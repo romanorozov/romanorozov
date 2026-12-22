@@ -1,0 +1,9 @@
+// Scans landmarks/, models/, quarters/ and systems/ and writes manifest.json. Run after adding a module; safe to run at any time.
+import fs from 'fs';import path from 'path';import{pathToFileURL}from'url';import{register}from'module';
+const root=path.resolve(import.meta.dirname,'..');
+register('data:text/javascript,'+encodeURIComponent(`export async function resolve(s,c,n){return s==='three'?{url:'${pathToFileURL(root)}/vendor/three.module.min.js',shortCircuit:true}:n(s,c)}`));
+globalThis.self??=globalThis;const out={landmarks:[],models:[],quarters:[],systems:[]};let bad=0;
+for(const k in out){const d=path.join(root,k);if(!fs.existsSync(d))continue;for(const f of fs.readdirSync(d).sort()){if(!f.endsWith('.js')||f.startsWith('_'))continue;try{const m=(await import(pathToFileURL(path.join(d,f)))).default;if(!m?.id)throw Error('needs export default {id,...}');const e={id:m.id,file:`${k}/${f}`};
+ for(const q of['x','z','radius','hide','clear','provides','variants','order','replaces','name','sets','heights'])if(m[q]!==undefined)e[q]=m[q];if(k==='landmarks'&&(typeof m.x!=='number'||typeof m.build!=='function'))throw Error('landmark needs x, z and build()');if(k==='models'&&(!m.provides||typeof m.make!=='function'))throw Error('model needs provides and make()');if(k==='quarters')e.finds=(m.finds||[]).map(({id,title,caption,hint,x,z,r})=>({id,title,caption,hint,x,z,r:r||10}));out[k].push(e)}catch(x){bad++;console.error('SKIPPED',k+'/'+f,x.message)}}}
+const gone=new Set(out.systems.flatMap(s=>s.replaces||[]));out.systems=out.systems.filter(s=>!gone.has(s.id));
+const t=path.join(root,`manifest.json.${process.pid}`);fs.writeFileSync(t,JSON.stringify(out,null,1));fs.renameSync(t,path.join(root,'manifest.json'));console.log(Object.entries(out).map(([k,v])=>k+' '+v.length).join(', '),bad?bad+' skipped':'');process.exit(0);

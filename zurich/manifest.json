@@ -1,0 +1,12 @@
+{
+ "landmarks": [],
+ "models": [],
+ "quarters": [],
+ "systems": [
+  {
+   "id": "base-sky",
+   "file": "systems/base-sky.js",
+   "order": 5
+  }
+ ]
+}

@@ -1,0 +1,2 @@
+// paving(colour from the painted map, stone amount 0..1, nearness 0..1, noise): stone under the wheels. Owner: cobbles.
+vec3 paving(vec3 c,float pv,float nr,float b){ if(pv>.6){vec2 q=wp.xz*vec2(7.,7.);q.x+=step(1.,mod(floor(q.y),2.))*.5;vec2 f=abs(fract(q)-.5);float j=smoothstep(.36,.48,max(f.x,f.y));return c*(.78+.34*h31(vec3(floor(q),2.))*mix(.6,1.,nr))*(1.-.45*j*nr);} vec2 q=wp.xz*vec2(1.7,1.25);q.x+=step(1.,mod(floor(q.y),2.))*.5;vec2 f=abs(fract(q)-.5);float j=smoothstep(.485,.497,max(f.x,f.y));return c*(.9+.12*h31(vec3(floor(q),2.))+.08*b)*(1.-.35*j*nr);}

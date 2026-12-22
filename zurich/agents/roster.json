@@ -1,0 +1,1010 @@
+[
+{
+"id": "grossmuenster",
+"name": "Grossmünster",
+"team": "landmark",
+"job": "Twin towers with their Gothic crowns, portals and the Zwingli door",
+"x": 487,
+"z": 328
+},
+{
+"id": "fraumuenster",
+"name": "Fraumünster",
+"team": "landmark",
+"job": "Slender green spire, cloister and the Chagall windows",
+"x": 278,
+"z": 373
+},
+{
+"id": "st-peter",
+"name": "St. Peter",
+"team": "landmark",
+"job": "The church with the largest clock face in Europe, showing the real time",
+"x": 239,
+"z": 220
+},
+{
+"id": "wasserkirche",
+"name": "Wasserkirche and Helmhaus",
+"team": "landmark",
+"job": "The late Gothic church on the river and its arcaded hall",
+"x": 429,
+"z": 380
+},
+{
+"id": "predigerkirche",
+"name": "Predigerkirche",
+"team": "landmark",
+"job": "High choir, slim neo-Gothic tower and Predigerplatz",
+"x": 593,
+"z": -96
+},
+{
+"id": "hauptbahnhof",
+"name": "Hauptbahnhof",
+"team": "landmark",
+"job": "The 1871 triumphal arch front, Alfred Escher fountain and train hall",
+"x": 197,
+"z": -535
+},
+{
+"id": "landesmuseum",
+"name": "Landesmuseum",
+"team": "landmark",
+"job": "Fairy-tale castle by Gull and the angular concrete wing of 2016",
+"x": 188,
+"z": -686
+},
+{
+"id": "opernhaus",
+"name": "Opernhaus",
+"team": "landmark",
+"job": "Neo-baroque opera front with columns, statues and lamps",
+"x": 711,
+"z": 897
+},
+{
+"id": "sechselaeutenplatz",
+"name": "Sechseläutenplatz",
+"team": "landmark",
+"job": "Vals quartzite square, loose chairs, water jets and the Böögg",
+"x": 631,
+"z": 804
+},
+{
+"id": "bellevue",
+"name": "Bellevue",
+"team": "landmark",
+"job": "Oval tram shelter, Café Odeon corner and Sternen Grill",
+"x": 583,
+"z": 655
+},
+{
+"id": "kunsthaus",
+"name": "Kunsthaus",
+"team": "landmark",
+"job": "Moser building, Chipperfield extension and Heimplatz",
+"x": 827,
+"z": 268
+},
+{
+"id": "eth",
+"name": "ETH main building",
+"team": "landmark",
+"job": "Semper front, Gull dome and the Polyterrasse view",
+"x": 761,
+"z": -373
+},
+{
+"id": "uzh",
+"name": "University of Zurich",
+"team": "landmark",
+"job": "Karl Moser tower with its stepped cap",
+"x": 836,
+"z": -166
+},
+{
+"id": "polybahn",
+"name": "Polybahn",
+"team": "landmark",
+"job": "Red funicular climbing over Seilergraben, moving",
+"x": 569,
+"z": -407
+},
+{
+"id": "rathaus",
+"name": "Rathaus and Rathausbrücke",
+"team": "landmark",
+"job": "Renaissance town hall standing in the Limmat",
+"x": 386,
+"z": 173
+},
+{
+"id": "zunfthaeuser",
+"name": "Guild houses",
+"team": "landmark",
+"job": "Zunfthaus zur Meisen, Zimmerleuten, Rüden and Saffran",
+"x": 412,
+"z": 251
+},
+{
+"id": "lindenhof",
+"name": "Lindenhof",
+"team": "landmark",
+"job": "Lime trees, big chess, the fountain and the old town view",
+"x": 242,
+"z": 9
+},
+{
+"id": "paradeplatz",
+"name": "Paradeplatz",
+"team": "landmark",
+"job": "Tram shelter, Savoy, Sprüngli and the bank fronts",
+"x": 107,
+"z": 372
+},
+{
+"id": "buerkliplatz",
+"name": "Bürkliplatz",
+"team": "landmark",
+"job": "Ship landing stage, Ganymed, music pavilion and flea market",
+"x": 260,
+"z": 720
+},
+{
+"id": "quaibruecke",
+"name": "Quaibrücke",
+"team": "landmark",
+"job": "The lake bridge: flags, railings, tram tracks and lamps",
+"x": 418,
+"z": 696
+},
+{
+"id": "altstadt-bridges",
+"name": "Old town bridges",
+"team": "landmark",
+"job": "Münsterbrücke, Rudolf-Brun-Brücke and Bahnhofbrücke railings and arches",
+"x": 368,
+"z": 352
+},
+{
+"id": "frauenbad",
+"name": "River baths",
+"team": "landmark",
+"job": "Art nouveau Frauenbad and Männerbad am Schanzengraben",
+"x": 349,
+"z": 512
+},
+{
+"id": "urania",
+"name": "Urania observatory",
+"team": "landmark",
+"job": "The domed tower, Jules Verne bar and the Urania parking ramp",
+"x": 149,
+"z": -145
+},
+{
+"id": "bahnhofstrasse",
+"name": "Bahnhofstrasse",
+"team": "landmark",
+"job": "Lime tree avenue, flagships, Jelmoli and tram wires",
+"x": 51,
+"z": -122
+},
+{
+"id": "lucy",
+"name": "Lucy, the Christmas lights",
+"team": "landmark",
+"job": "Thousands of falling lights above Bahnhofstrasse",
+"x": 84,
+"z": 67
+},
+{
+"id": "prime-tower",
+"name": "Prime Tower",
+"team": "landmark",
+"job": "Green glass facets that widen as it rises, and its Annexe buildings",
+"x": -1556,
+"z": -1423
+},
+{
+"id": "freitag",
+"name": "Freitag tower",
+"team": "landmark",
+"job": "Rusty stacked shipping containers",
+"x": -1391,
+"z": -1376
+},
+{
+"id": "viadukt",
+"name": "Im Viadukt",
+"team": "landmark",
+"job": "Stone railway arches with shops, market hall and the path on top",
+"x": -883,
+"z": -1610
+},
+{
+"id": "letten",
+"name": "Letten river bath",
+"team": "landmark",
+"job": "Oberer Letten decks, lifeguard hut, bridge jumpers and power station",
+"x": -384,
+"z": -1550
+},
+{
+"id": "swissmill",
+"name": "Swissmill and Löwenbräu",
+"team": "landmark",
+"job": "The 118 m bare concrete grain silo and the red brewery",
+"x": -864,
+"z": -1821
+},
+{
+"id": "schiffbau",
+"name": "Schiffbau and Puls 5",
+"team": "landmark",
+"job": "Old shipbuilding halls, foundry and Turbinenplatz",
+"x": -1459,
+"z": -1780
+},
+{
+"id": "toni",
+"name": "Toni-Areal and Hardbrücke",
+"team": "landmark",
+"job": "Dairy turned arts university, ramps, and the raised Hardbrücke",
+"x": -1974,
+"z": -1840
+},
+{
+"id": "mobimo",
+"name": "Mobimo and Technopark",
+"team": "landmark",
+"job": "Mobimo Tower, Renaissance hotel and Technopark",
+"x": -1779,
+"z": -1648
+},
+{
+"id": "hardau",
+"name": "Hardau and Lochergut",
+"team": "landmark",
+"job": "Four brown Hardau towers and the stepped Lochergut slab",
+"x": -2121,
+"z": -850
+},
+{
+"id": "letzigrund",
+"name": "Letzigrund stadium",
+"team": "landmark",
+"job": "Rust-red bowl with its leaning floodlight masts",
+"x": -2567,
+"z": -1031
+},
+{
+"id": "europaallee",
+"name": "Europaallee and Sihlpost",
+"team": "landmark",
+"job": "Google blocks, Sihlpost tower and Negrellisteg bridge",
+"x": -241,
+"z": -529
+},
+{
+"id": "stadelhofen",
+"name": "Stadelhofen station",
+"team": "landmark",
+"job": "Calatrava ribs, concrete canopy and the old station",
+"x": 834,
+"z": 712
+},
+{
+"id": "kreis4",
+"name": "Volkshaus and Helvetiaplatz",
+"team": "landmark",
+"job": "Volkshaus, Helvetiaplatz, Langstrasse neon and St. Jakob",
+"x": -769,
+"z": -255
+},
+{
+"id": "enge",
+"name": "Enge",
+"team": "landmark",
+"job": "Kirche Enge on its hill and the curved Bahnhof Enge",
+"x": -529,
+"z": 1087
+},
+{
+"id": "rote-fabrik",
+"name": "Rote Fabrik",
+"team": "landmark",
+"job": "Red brick lakeside factory covered in murals",
+"x": -60,
+"z": 3260
+},
+{
+"id": "seefeld",
+"name": "Zürichhorn",
+"team": "landmark",
+"job": "Pavillon Le Corbusier, China Garden and Tinguely’s Heureka",
+"x": 1093,
+"z": 1965
+},
+{
+"id": "botanic",
+"name": "Botanical Garden",
+"team": "landmark",
+"job": "Three plexiglass domes on the slope",
+"x": 1721,
+"z": 1554
+},
+{
+"id": "zoo",
+"name": "Zoo Zürich",
+"team": "landmark",
+"job": "Masoala rainforest hall, elephant park roof and flamingos",
+"x": 3091,
+"z": -1328
+},
+{
+"id": "dolder",
+"name": "Dolder",
+"team": "landmark",
+"job": "Grand Hotel with its turrets and Foster wings, and the Dolderbahn",
+"x": 2712,
+"z": -15
+},
+{
+"id": "fifa",
+"name": "FIFA",
+"team": "landmark",
+"job": "FIFA headquarters and its flags on the Zürichberg",
+"x": 2808,
+"z": -983
+},
+{
+"id": "oerlikon",
+"name": "Hallenstadion and Messe",
+"team": "landmark",
+"job": "Hallenstadion, Messeturm and the open racing track",
+"x": 1004,
+"z": -4277
+},
+{
+"id": "mfo-park",
+"name": "MFO-Park",
+"team": "landmark",
+"job": "Giant steel pergola overgrown with vines",
+"x": 119,
+"z": -4448
+},
+{
+"id": "andreasturm",
+"name": "Oerlikon towers",
+"team": "landmark",
+"job": "Andreasturm, Franklinturm and Oerlikon station",
+"x": 666,
+"z": -4449
+},
+{
+"id": "uetliberg",
+"name": "Uetliberg",
+"team": "landmark",
+"job": "Lookout tower, TV mast and red summit railway",
+"x": -3457,
+"z": 2668
+},
+{
+"id": "sihlcity",
+"name": "Sihlcity",
+"team": "landmark",
+"job": "Paper mill chimney, mall and the Sihl motorway overhead",
+"x": -1088,
+"z": 1640
+},
+{
+"id": "q-rathaus",
+"name": "Rathaus / Niederdorf",
+"team": "quarter",
+"job": "Shop fronts, colours, small scenes and a test ride through Rathaus / Niederdorf",
+"x": 499,
+"z": 28
+},
+{
+"id": "q-hochschulen",
+"name": "Hochschulen",
+"team": "quarter",
+"job": "Shop fronts, colours, small scenes and a test ride through Hochschulen",
+"x": 900,
+"z": 55
+},
+{
+"id": "q-lindenhof",
+"name": "Lindenhof",
+"team": "quarter",
+"job": "Shop fronts, colours, small scenes and a test ride through Lindenhof",
+"x": 183,
+"z": 143
+},
+{
+"id": "q-city",
+"name": "City",
+"team": "quarter",
+"job": "Shop fronts, colours, small scenes and a test ride through City",
+"x": -235,
+"z": -40
+},
+{
+"id": "q-wollishofen",
+"name": "Wollishofen",
+"team": "quarter",
+"job": "Shop fronts, colours, small scenes and a test ride through Wollishofen",
+"x": -452,
+"z": 3299
+},
+{
+"id": "q-leimbach",
+"name": "Leimbach",
+"team": "quarter",
+"job": "Shop fronts, colours, small scenes and a test ride through Leimbach",
+"x": -1496,
+"z": 4370
+},
+{
+"id": "q-enge",
+"name": "Enge",
+"team": "quarter",
+"job": "Shop fronts, colours, small scenes and a test ride through Enge",
+"x": -555,
+"z": 1354
+},
+{
+"id": "q-altwiedikon",
+"name": "Alt-Wiedikon",
+"team": "quarter",
+"job": "Shop fronts, colours, small scenes and a test ride through Alt-Wiedikon",
+"x": -1545,
+"z": 812
+},
+{
+"id": "q-friesenberg",
+"name": "Friesenberg",
+"team": "quarter",
+"job": "Shop fronts, colours, small scenes and a test ride through Friesenberg",
+"x": -2746,
+"z": 1384
+},
+{
+"id": "q-sihlfeld",
+"name": "Sihlfeld",
+"team": "quarter",
+"job": "Shop fronts, colours, small scenes and a test ride through Sihlfeld",
+"x": -1934,
+"z": -17
+},
+{
+"id": "q-werd",
+"name": "Werd",
+"team": "quarter",
+"job": "Shop fronts, colours, small scenes and a test ride through Werd",
+"x": -912,
+"z": 158
+},
+{
+"id": "q-langstrasse",
+"name": "Langstrasse",
+"team": "quarter",
+"job": "Shop fronts, colours, small scenes and a test ride through Langstrasse",
+"x": -807,
+"z": -477
+},
+{
+"id": "q-hard",
+"name": "Hard",
+"team": "quarter",
+"job": "Shop fronts, colours, small scenes and a test ride through Hard",
+"x": -2174,
+"z": -1047
+},
+{
+"id": "q-gewerbeschule",
+"name": "Gewerbeschule",
+"team": "quarter",
+"job": "Shop fronts, colours, small scenes and a test ride through Gewerbeschule",
+"x": -441,
+"z": -1316
+},
+{
+"id": "q-escherwyss",
+"name": "Escher Wyss",
+"team": "quarter",
+"job": "Shop fronts, colours, small scenes and a test ride through Escher Wyss",
+"x": -1507,
+"z": -1913
+},
+{
+"id": "q-fluntern",
+"name": "Fluntern",
+"team": "quarter",
+"job": "Shop fronts, colours, small scenes and a test ride through Fluntern",
+"x": 1756,
+"z": -791
+},
+{
+"id": "q-hottingen",
+"name": "Hottingen",
+"team": "quarter",
+"job": "Shop fronts, colours, small scenes and a test ride through Hottingen",
+"x": 1848,
+"z": 320
+},
+{
+"id": "q-hirslanden",
+"name": "Hirslanden",
+"team": "quarter",
+"job": "Shop fronts, colours, small scenes and a test ride through Hirslanden",
+"x": 2616,
+"z": 1198
+},
+{
+"id": "q-witikon",
+"name": "Witikon",
+"team": "quarter",
+"job": "Shop fronts, colours, small scenes and a test ride through Witikon",
+"x": 4133,
+"z": 1621
+},
+{
+"id": "q-seefeld",
+"name": "Seefeld",
+"team": "quarter",
+"job": "Shop fronts, colours, small scenes and a test ride through Seefeld",
+"x": 1185,
+"z": 1552
+},
+{
+"id": "q-muehlebach",
+"name": "Mühlebach",
+"team": "quarter",
+"job": "Shop fronts, colours, small scenes and a test ride through Mühlebach",
+"x": 1408,
+"z": 1271
+},
+{
+"id": "q-weinegg",
+"name": "Weinegg",
+"team": "quarter",
+"job": "Shop fronts, colours, small scenes and a test ride through Weinegg",
+"x": 2402,
+"z": 2091
+},
+{
+"id": "q-albisrieden",
+"name": "Albisrieden",
+"team": "quarter",
+"job": "Shop fronts, colours, small scenes and a test ride through Albisrieden",
+"x": -3975,
+"z": -156
+},
+{
+"id": "q-altstetten",
+"name": "Altstetten",
+"team": "quarter",
+"job": "Shop fronts, colours, small scenes and a test ride through Altstetten",
+"x": -3920,
+"z": -1713
+},
+{
+"id": "q-hoengg",
+"name": "Höngg",
+"team": "quarter",
+"job": "Shop fronts, colours, small scenes and a test ride through Höngg",
+"x": -3035,
+"z": -3226
+},
+{
+"id": "q-wipkingen",
+"name": "Wipkingen",
+"team": "quarter",
+"job": "Shop fronts, colours, small scenes and a test ride through Wipkingen",
+"x": -984,
+"z": -2309
+},
+{
+"id": "q-unterstrass",
+"name": "Unterstrass",
+"team": "quarter",
+"job": "Shop fronts, colours, small scenes and a test ride through Unterstrass",
+"x": 160,
+"z": -1547
+},
+{
+"id": "q-oberstrass",
+"name": "Oberstrass",
+"team": "quarter",
+"job": "Shop fronts, colours, small scenes and a test ride through Oberstrass",
+"x": 915,
+"z": -1557
+},
+{
+"id": "q-affoltern",
+"name": "Affoltern",
+"team": "quarter",
+"job": "Shop fronts, colours, small scenes and a test ride through Affoltern",
+"x": -2001,
+"z": -4964
+},
+{
+"id": "q-oerlikon",
+"name": "Oerlikon",
+"team": "quarter",
+"job": "Shop fronts, colours, small scenes and a test ride through Oerlikon",
+"x": 501,
+"z": -4109
+},
+{
+"id": "q-seebach",
+"name": "Seebach",
+"team": "quarter",
+"job": "Shop fronts, colours, small scenes and a test ride through Seebach",
+"x": 482,
+"z": -5443
+},
+{
+"id": "q-saatlen",
+"name": "Saatlen",
+"team": "quarter",
+"job": "Shop fronts, colours, small scenes and a test ride through Saatlen",
+"x": 2163,
+"z": -4021
+},
+{
+"id": "q-schwamendingen",
+"name": "Schwamendingen-Mitte",
+"team": "quarter",
+"job": "Shop fronts, colours, small scenes and a test ride through Schwamendingen-Mitte",
+"x": 2548,
+"z": -3527
+},
+{
+"id": "q-hirzenbach",
+"name": "Hirzenbach",
+"team": "quarter",
+"job": "Shop fronts, colours, small scenes and a test ride through Hirzenbach",
+"x": 3607,
+"z": -3375
+},
+{
+"id": "tram-cobra",
+"name": "Cobra tram",
+"team": "vehicle",
+"job": "The rounded blue and white low-floor tram, seven sections"
+},
+{
+"id": "tram-2000",
+"name": "Tram 2000",
+"team": "vehicle",
+"job": "The angular 1980s tram with its folding doors"
+},
+{
+"id": "tram-flexity",
+"name": "Flexity tram",
+"team": "vehicle",
+"job": "The newest long tram"
+},
+{
+"id": "bus-trolley",
+"name": "Trolleybus and buses",
+"team": "vehicle",
+"job": "Swisstrolley with its poles on the wires, and city buses"
+},
+{
+"id": "train-sbahn",
+"name": "S-Bahn and trains",
+"team": "vehicle",
+"job": "Red double-deck S-Bahn, long-distance trains and the red SZU"
+},
+{
+"id": "ship-lake",
+"name": "Lake ships",
+"team": "vehicle",
+"job": "Paddle steamer Stadt Zürich and the Panta Rhei"
+},
+{
+"id": "boat-limmat",
+"name": "Limmat boats",
+"team": "vehicle",
+"job": "Glass-roofed river boats, pedalos and sailing boats"
+},
+{
+"id": "cars",
+"name": "Cars",
+"team": "vehicle",
+"job": "Hatchbacks, estates, an electric taxi and Zurich plates"
+},
+{
+"id": "vans",
+"name": "Vans and trucks",
+"team": "vehicle",
+"job": "Yellow post vans, delivery trucks and the bin lorry"
+},
+{
+"id": "emergency",
+"name": "Police, ambulance and fire",
+"team": "vehicle",
+"job": "Stadtpolizei, Schutz & Rettung, with two-tone horns"
+},
+{
+"id": "bike-player",
+"name": "Your bicycle",
+"team": "vehicle",
+"job": "The bike-share bike in full detail: handlebars, bell, display"
+},
+{
+"id": "bikes-parked",
+"name": "Bikes and scooters",
+"team": "vehicle",
+"job": "Parked bikes, cargo bikes, e-scooters and docks"
+},
+{
+"id": "trees",
+"name": "Trees",
+"team": "street",
+"job": "Lime, plane, horse chestnut, spruce and bare winter crowns"
+},
+{
+"id": "fountains",
+"name": "Fountains",
+"team": "street",
+"job": "Some of the 1,200 drinking fountains, from stone basins to iron posts"
+},
+{
+"id": "tram-stops",
+"name": "Tram stops",
+"team": "street",
+"job": "Shelters, blue line boards, ticket machines and live departures"
+},
+{
+"id": "street-lamps",
+"name": "Street lamps",
+"team": "street",
+"job": "Hanging wire lamps, old town lanterns and modern masts"
+},
+{
+"id": "traffic-lights",
+"name": "Traffic lights",
+"team": "street",
+"job": "Swiss signals, bicycle lights and zebra crossings"
+},
+{
+"id": "signs",
+"name": "Street signs",
+"team": "street",
+"job": "Blue name plates, yellow hiking signs and red cycle route signs"
+},
+{
+"id": "overhead-wires",
+"name": "Overhead wires",
+"team": "street",
+"job": "Tram and trolleybus wires, span wires and masts"
+},
+{
+"id": "benches-bins",
+"name": "Benches and bins",
+"team": "street",
+"job": "Green benches, Abfallhai bins, recycling points and post boxes"
+},
+{
+"id": "kiosks",
+"name": "Kiosks and stands",
+"team": "street",
+"job": "Sausage stands, marroni huts, newspaper kiosks and terraces"
+},
+{
+"id": "cobbles",
+"name": "Paving",
+"team": "street",
+"job": "Cobbles, granite setts, Vals quartzite, asphalt and tram bed"
+},
+{
+"id": "facades",
+"name": "Facades",
+"team": "street",
+"job": "Shutters, bay windows, old town plaster, glass and concrete"
+},
+{
+"id": "roofs",
+"name": "Roofs",
+"team": "street",
+"job": "Clay tiles, dormers, chimneys, solar panels and roof terraces"
+},
+{
+"id": "railings-walls",
+"name": "Railings and walls",
+"team": "street",
+"job": "River railings, retaining walls, stairs and hedges"
+},
+{
+"id": "christmas-market",
+"name": "Christmas market",
+"team": "street",
+"job": "Huts, the singing tree at Werdmühleplatz and mulled wine"
+},
+{
+"id": "pedestrians",
+"name": "People",
+"team": "life",
+"job": "Walkers, shoppers, bankers, students and skiers on the way home"
+},
+{
+"id": "cyclists",
+"name": "Cyclists",
+"team": "life",
+"job": "Commuters, couriers and cargo bikes with children"
+},
+{
+"id": "birds",
+"name": "Birds",
+"team": "life",
+"job": "Swans, ducks, coots, gulls and pigeons that scatter"
+},
+{
+"id": "dogs-cats",
+"name": "Dogs and cats",
+"team": "life",
+"job": "Dogs on leads and cats with cat ladders"
+},
+{
+"id": "voices",
+"name": "What people say",
+"team": "life",
+"job": "Things people call out in Swiss German, High German and English"
+},
+{
+"id": "river-swimmers",
+"name": "Bathers",
+"team": "life",
+"job": "Summer swimmers in the Limmat and winter dippers"
+},
+{
+"id": "riding",
+"name": "Riding feel",
+"team": "system",
+"job": "Leaning, wheelies, hops, skids and tram track wobble"
+},
+{
+"id": "traffic-brain",
+"name": "Traffic brain",
+"team": "system",
+"job": "Cars, trams and right of way on the real street network"
+},
+{
+"id": "sky-weather",
+"name": "Sky and weather",
+"team": "system",
+"job": "Sun over Zurich, high fog, rain, snow and alpenglow"
+},
+{
+"id": "night",
+"name": "Night",
+"team": "system",
+"job": "Lit windows, lamps, reflections and shop light"
+},
+{
+"id": "water",
+"name": "Water",
+"team": "system",
+"job": "Lake and Limmat: ripples, reflections and wakes"
+},
+{
+"id": "alps",
+"name": "Alps and horizon",
+"team": "system",
+"job": "The Glarus Alps beyond the lake, from true elevation"
+},
+{
+"id": "sound",
+"name": "Sound",
+"team": "system",
+"job": "Freewheel, bell, trams, church bells on the hour, water"
+},
+{
+"id": "city-map",
+"name": "City map",
+"team": "system",
+"job": "The camera climbs until Zurich lies below; click to land"
+},
+{
+"id": "display",
+"name": "Display",
+"team": "system",
+"job": "Speed, street name, round map and finds"
+},
+{
+"id": "finds",
+"name": "Finds",
+"team": "system",
+"job": "The collection book, hints and stamps"
+},
+{
+"id": "docks",
+"name": "Bike docks",
+"team": "system",
+"job": "Take and return bikes at the real stations"
+},
+{
+"id": "touch",
+"name": "Phone controls",
+"team": "system",
+"job": "Hold to pedal, slide to steer"
+},
+{
+"id": "photo",
+"name": "Photo mode",
+"team": "system",
+"job": "Free camera, lenses and postcards"
+},
+{
+"id": "opening",
+"name": "Opening",
+"team": "system",
+"job": "The first ten seconds: flight over the lake to your bike"
+},
+{
+"id": "t-old-town",
+"name": "Old town tester",
+"team": "tester",
+"job": "Rides every lane between Central and Bellevue"
+},
+{
+"id": "t-lake",
+"name": "Lakeside tester",
+"team": "tester",
+"job": "Rides both lake shores"
+},
+{
+"id": "t-west",
+"name": "Zürich West tester",
+"team": "tester",
+"job": "Rides Kreis 4 and 5"
+},
+{
+"id": "t-hills",
+"name": "Hill tester",
+"team": "tester",
+"job": "Climbs Zürichberg, Dolder and Uetliberg"
+},
+{
+"id": "t-north",
+"name": "North tester",
+"team": "tester",
+"job": "Rides Oerlikon, Seebach and Affoltern"
+},
+{
+"id": "t-speed",
+"name": "Frame rate tester",
+"team": "tester",
+"job": "Finds and fixes what is slow"
+},
+{
+"id": "t-seams",
+"name": "Seam tester",
+"team": "tester",
+"job": "Hunts for gaps, floating things and flicker"
+},
+{
+"id": "t-facts",
+"name": "Fact checker",
+"team": "tester",
+"job": "Checks names, places and claims against sources"
+},
+{
+"id": "t-german",
+"name": "Language checker",
+"team": "tester",
+"job": "Checks German and Swiss German spelling"
+},
+{
+"id": "t-newcomer",
+"name": "First-time player",
+"team": "tester",
+"job": "Plays with no instructions and reports what confuses"
+}
+]
