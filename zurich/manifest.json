@@ -22,19 +22,9 @@
    ],
    "clear": [
     {
-     "x": 571,
-     "z": 689,
-     "r": 4
-    },
-    {
-     "x": 576,
-     "z": 690,
-     "r": 4
-    },
-    {
-     "x": 580,
-     "z": 691,
-     "r": 3
+     "x": 575.5,
+     "z": 694,
+     "r": 7.5
     }
    ],
    "name": "Bellevue"
@@ -710,8 +700,8 @@
      "title": "Private staircase, second class",
      "caption": "Zurich builds stairs for its cats. The upstairs tenant has right of way.",
      "hint": "On Lavaterstrasse a zigzag runs down a façade that no human could use.",
-     "x": -376.28,
-     "z": 1196.3,
+     "x": -359.07,
+     "z": 1279.7,
      "r": 11
     }
    ]

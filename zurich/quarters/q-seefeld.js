@@ -1,14 +1,14 @@
 // Seefeld: twelve small scenes between Kreuzstrasse and Tiefenbrunnen, the shop signs of Seefeldstrasse, and what people say there.
 // Every scene stands with its back to a wall (z=0) and looks to the street (+z).
 const PI=Math.PI;
-const ell=(b,x,y,z,rx,ry,rz,col,mat='matte',s=10)=>{const T=b.kitT,q=Math.max(rx,ry,rz);s=Math.min(s,q<.04?5:q<.09?7:9);return b.geo(new T.SphereGeometry(1,s,Math.ceil(s*.7)),col,mat,new T.Matrix4().makeScale(rx,ry,rz).setPosition(x,y,z))};
+const ell=(b,x,y,z,rx,ry,rz,col,mat='matte',s=10)=>{const T=b.kitT,q=Math.max(rx,ry,rz);s=Math.min(s,q<.04?4:q<.09?6:8);return b.geo(new T.SphereGeometry(1,s,Math.ceil(s*.7)),col,mat,new T.Matrix4().makeScale(rx,ry,rz).setPosition(x,y,z))};
 // Round things get only as many facets as their size deserves, so that a whole scene stays near 4,000 triangles.
-const make=kit=>{const b=new kit.Builder(),T=b.kitT=kit.THREE,cap=(r,n)=>Math.min(n,r<.03?5:r<.09?7:r<.2?10:16),{sphere,cyl,lathe,tube}=b;
-  b.sphere=(x,y,z,r,c,m,n=14)=>sphere.call(b,x,y,z,r,c,m,Math.min(n,r<.03?5:r<.09?6:9));
+const make=kit=>{const b=new kit.Builder(),T=b.kitT=kit.THREE,cap=(r,n)=>Math.min(n,r<.03?4:r<.09?6:r<.2?9:14),{sphere,cyl,lathe,tube}=b;
+  b.sphere=(x,y,z,r,c,m,n=14)=>sphere.call(b,x,y,z,r,c,m,Math.min(n,r<.03?4:r<.09?5:8));
   b.cyl=(x,y,z,r0,r1,h,c,m,n=16,o)=>cyl.call(b,x,y,z,r0,r1,h,c,m,cap(Math.max(r0,r1),n),o);
   b.lathe=(x,y,z,p,c,m,n=20)=>lathe.call(b,x,y,z,p,c,m,cap(Math.max(...p.map(q=>q[0])),n));
-  b.tube=(p,r,c,m,n=6,s)=>tube.call(b,p,r,c,m,Math.min(n,r<.012?3:r<.03?4:6),s);
-  b.torus=(x,y,z,r,t,c,m,n=24,a=PI*2)=>b.geo(new T.TorusGeometry(r,t,t<.012?3:5,Math.min(n,r<.06?9:r<.15?12:20),a),c,m,new T.Matrix4().makeTranslation(x,y,z));return b};
+  b.tube=(p,r,c,m,n=6,s)=>tube.call(b,p,r,c,m,Math.min(n,r<.012?3:r<.03?4:5),s);
+  b.torus=(x,y,z,r,t,c,m,n=24,a=PI*2)=>b.geo(new T.TorusGeometry(r,t,t<.03?3:5,Math.min(n,r<.06?7:r<.15?10:18),a),c,m,new T.Matrix4().makeTranslation(x,y,z));return b};
 const limb=(b,p,r,col)=>{b.tube(p,r,col,'matte',7);for(let i=1;i<p.length-1;i++)b.sphere(...p[i],r,col,'matte',7)};
 /** a person; o: sit, coat, legs, skin, hair, bald, hat, scarf, beard, apron, nod, hands [[x,y,z] left, right] */
 function person(b,x,y,z,ry,o={}){const{sit,coat='#3d5a73',legs='#2c3038',skin='#dba987',hair='#4b3524',shoe='#2a211c',nod=0}=o,H=sit?.5:.9;b.at(x,y,z,ry,()=>{

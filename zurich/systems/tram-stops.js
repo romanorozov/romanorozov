@@ -54,7 +54,7 @@ rebuild(){const w=this.w,{x:fx,z:fz}=this.ctx.focus,skip=this.ctx.scatter?.skip|
   put('bus_stop',pole.x,pole.y,pole.z,ra(pole));e.signs.push([pole.x,pole.y,pole.z,ra(pole)]);
   if(len>13){const q=spot(len/2-5.4,W>2?.8:.4);put('stop_board',q.x,q.y,q.z,ra(q));e.boards.push([q.x,q.y,q.z,ra(q)])}
   const v=W<2?-1:W<2.4?2:len>24?0:1,D=[1.5,1.4,1.05][v];if(v>=0&&len>14&&s.name!=='Paradeplatz'&&s.name!=='Bellevue'){const q=spot(-len*.1,W-D/2-.08);if(free(q.x,q.z)&&ok(q,D/2+.25)){put('stop_shelter'+v,q.x,q.y,q.z,face(q));e.lab.push([q.x,q.y+2.47,q.z,face(q),D/2+.232])}}
-  if(W>=2&&len>17){const q=spot(-len*.1-[4.2,3.2,2.7][max(0,v)],W-.4);if(ok(q,.5))put('stop_ticket',q.x,q.y,q.z,face(q))}
+  if(W>=2&&len>17){const q=spot(-len*.1-[4.2,3.2,2.7][max(0,v)],W-.4);let own=false;const V2=tile.t.pts;for(let i=0;i<V2.length;i+=6)if(V2[i]===14&&hypot(V2[i+1]-s.x,V2[i+3]-s.z)<25)own=true;if(!own&&ok(q,.5))put('stop_ticket',q.x,q.y,q.z,face(q))}
   S.push(e)}
  for(const s of this.pl)if(s._d){if(this.tiles.get(s._t.i+'_'+s._t.j)?.t===s._t&&hypot(s.x-fx,s.z-fz)<=460)s._t.decks.push(s._d);s._d=null}
  for(const o of this.tiles.values()){if(hypot((o.t.i+.5)*T-fx,(o.t.j+.5)*T-fz)>620)continue;o.bus||=this.bus(o);for(const s of o.bus){const y=w.ground(s.x,s.z),ra=atan2(-s.dx,-s.dz),e={...s,signs:[[s.x,y,s.z,ra]],boards:[],lab:[]};put('bus_stop',s.x,y,s.z,ra);
@@ -87,6 +87,6 @@ letter(){const{x:fx,z:fz}=this.ctx.focus,L=this.stops.map(s=>[hypot(s.signs[0][0
   for(const o of s.lab)q(k,[o[0],o[1],o[2],o[3]],-1.2,1.2,-.19,.186,o[4],2,2,SW-2,78)});
  mk(this.led,(s,k,q)=>{for(const o of s.boards){q(k,o,.14,1.7,2.68,3.545,.105,171,151,SW-1,SH-1);q(k,o,1.7,.14,2.68,3.545,-.105,171,151,SW-1,SH-1)}})},
 update(dt){const{x,z}=this.ctx.focus;this.t+=dt;const d=hypot(x-this.lx,z-this.lz);
- if((this.dirty&&this.t>.4)||d>110){this.dirty=false;this.t=0;this.lx=x;this.lz=z;this.rebuild();this.sx=1e9}
+ if((this.dirty&&this.t>.4)||d>110){this.dirty=false;this.t=0;this.lx=x;this.lz=z;this.rebuild();this.sx=null}
  if(this.sx==null||hypot(x-this.sx,z-this.sz)>14){this.sx=x;this.sz=z;this.letter()}
  this.c=(this.c||0)+dt;if(this.c>2){this.c=0;let ch=false;this.slots.forEach((s,k)=>{if(s&&s.boards.length&&this.board(k,s))ch=true});if(ch)this.tex.needsUpdate=true}}};
