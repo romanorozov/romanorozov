@@ -1,6 +1,50 @@
 {
  "landmarks": [
   {
+   "id": "bahnhofstrasse-nord",
+   "file": "landmarks/bahnhofstrasse-nord.js",
+   "x": 135,
+   "z": -330,
+   "radius": 430,
+   "clear": [
+    {
+     "x": 109.5,
+     "z": -283.5,
+     "r": 2.6
+    },
+    {
+     "x": 92,
+     "z": -272,
+     "r": 2.6
+    }
+   ],
+   "name": "Bahnhofstrasse, Pestalozziwiese"
+  },
+  {
+   "id": "bahnhofstrasse-rennweg",
+   "file": "landmarks/bahnhofstrasse-rennweg.js",
+   "x": 51,
+   "z": -20,
+   "radius": 380,
+   "name": "Bahnhofstrasse, St. Annahof"
+  },
+  {
+   "id": "bahnhofstrasse-sued",
+   "file": "landmarks/bahnhofstrasse-sued.js",
+   "x": 85,
+   "z": 180,
+   "radius": 420,
+   "name": "Bahnhofstrasse, Peterhof"
+  },
+  {
+   "id": "bahnhofstrasse",
+   "file": "landmarks/bahnhofstrasse.js",
+   "x": 51,
+   "z": -122,
+   "radius": 400,
+   "name": "Bahnhofstrasse"
+  },
+  {
    "id": "bellevue",
    "file": "landmarks/bellevue.js",
    "x": 583,
@@ -172,6 +216,22 @@
     }
    ],
    "name": "Kunsthaus Zürich"
+  },
+  {
+   "id": "landesmuseum",
+   "file": "landmarks/landesmuseum.js",
+   "x": 188,
+   "z": -686,
+   "radius": 1500,
+   "hide": [
+    {
+     "id": "305B53F2"
+    },
+    {
+     "id": "8FD96C09"
+    }
+   ],
+   "name": "Landesmuseum"
   },
   {
    "id": "opernhaus",
@@ -473,6 +533,123 @@
  ],
  "quarters": [
   {
+   "id": "q-altwiedikon",
+   "file": "quarters/q-altwiedikon.js",
+   "x": -1545,
+   "z": 812,
+   "name": "Alt-Wiedikon",
+   "finds": [
+    {
+     "id": "altwiedikon-esel",
+     "title": "Eselsschrei, live",
+     "caption": "The local museum lives in the Haus zum Eselsschrei, the House of the Donkey’s Cry. The name is on record since around 1400.",
+     "hint": "Something loud stands outside the old farmhouse in Steinstrasse.",
+     "x": -1352.91,
+     "z": 559.02,
+     "r": 10
+    },
+    {
+     "id": "altwiedikon-schmied",
+     "title": "Horseshoe, size 28 inch",
+     "caption": "Schmiede Wiedikon was a real smithy, built in 1808 and pulled down in 1933. The tram stop kept the name.",
+     "hint": "Hammering in Schlossgasse, just off Birmensdorferstrasse.",
+     "x": -1323.24,
+     "z": 421.27,
+     "r": 10
+    },
+    {
+     "id": "altwiedikon-bethaus",
+     "title": "Full house on Sunday",
+     "caption": "This prayer house was opened in 1791 by Johann Caspar Lavater. Today’s congregation came mainly for the crumbs.",
+     "hint": "Someone is preaching beside the Bethaus, near the fountain.",
+     "x": -1335.21,
+     "z": 441.98,
+     "r": 10
+    },
+    {
+     "id": "altwiedikon-ja",
+     "title": "1113 to 23",
+     "caption": "On 9 August 1891 the men of Wiedikon voted to join the city: 1113 yes, 23 no. The 23 are still not talking to anyone.",
+     "hint": "Two piles of paper on Birmensdorferstrasse. One is much smaller.",
+     "x": -1288.55,
+     "z": 356.81,
+     "r": 10
+    },
+    {
+     "id": "altwiedikon-lehm",
+     "title": "Signed by the artist",
+     "caption": "Wiedikon dug clay and fired bricks for centuries. The Binz brickworks gave up in 1912. The paw print stays.",
+     "hint": "Fresh bricks are drying in Grubenstrasse, and somebody walked across them.",
+     "x": -1597.24,
+     "z": 1273.89,
+     "r": 10
+    },
+    {
+     "id": "altwiedikon-zunft",
+     "title": "Out of step",
+     "caption": "The Zunft zu Wiedikon was founded in 1897. The parade shoes feel older.",
+     "hint": "A guildsman has sat down on Birmensdorferstrasse. Listen for the sigh.",
+     "x": -1409.65,
+     "z": 358.13,
+     "r": 10
+    },
+    {
+     "id": "altwiedikon-waschplan",
+     "title": "The laundry treaty",
+     "caption": "Monday is Frau Hugentobler’s washing day. So are the others, it turns out.",
+     "hint": "Sheets on a line in Zelgstrasse, and a negotiation behind them.",
+     "x": -1216.31,
+     "z": 542.65,
+     "r": 10
+    },
+    {
+     "id": "altwiedikon-katzentreppe",
+     "title": "Priority from the right",
+     "caption": "Many Zurich cats have their own staircase. None of them has a passing place.",
+     "hint": "Look up at the wall in Kehlhofstrasse. There is a traffic jam.",
+     "x": -1398.07,
+     "z": 444.83,
+     "r": 10
+    },
+    {
+     "id": "altwiedikon-sofa",
+     "title": "Gratis zum Mitnehmen",
+     "caption": "Free to take away, says the note. The sofa was gone within the hour. The fox came with it.",
+     "hint": "A living room has moved out into the Meiliweg.",
+     "x": -1636.95,
+     "z": 715.13,
+     "r": 10
+    },
+    {
+     "id": "altwiedikon-altpapier",
+     "title": "The perfect knot",
+     "caption": "Waste paper goes out bundled, tied crosswise, with string. In this house they own a ruler for it.",
+     "hint": "Suspiciously neat towers on Goldbrunnenstrasse.",
+     "x": -1563.13,
+     "z": 756.25,
+     "r": 10
+    },
+    {
+     "id": "altwiedikon-dackel",
+     "title": "Short coffee, long dog",
+     "caption": "He ordered an espresso forty minutes ago. The dachshund has measured the table twice.",
+     "hint": "A lead is wound round a café table in Zurlindenstrasse.",
+     "x": -1230.92,
+     "z": 476.72,
+     "r": 10
+    },
+    {
+     "id": "altwiedikon-schnecken",
+     "title": "Grand Prix of Wiedikon",
+     "caption": "Three snails, two judges, one lap. The favourite left on Tuesday.",
+     "hint": "Chalk lines on the pavement in Steinstrasse, close to the ground.",
+     "x": -1207.6,
+     "z": 809.26,
+     "r": 10
+    }
+   ]
+  },
+  {
    "id": "q-city",
    "file": "quarters/q-city.js",
    "x": -235,
@@ -698,7 +875,7 @@
     {
      "id": "enge-katzenleiter",
      "title": "Private staircase, second class",
-     "caption": "Zurich builds stairs for its cats. The upstairs tenant has right of way.",
+     "caption": "Zurich builds stairs for its cats. The café had been hoping for a shop window.",
      "hint": "On Lavaterstrasse a zigzag runs down a façade that no human could use.",
      "x": -359.07,
      "z": 1279.7,
@@ -807,9 +984,9 @@
      "id": "escherwyss-coiffeur",
      "title": "Waiting time: ask him later",
      "caption": "Walk-ins welcome. Snoring is included in the price.",
-     "hint": "A red, white and blue pole near the Limmatstrasse tram.",
-     "x": -1063.18,
-     "z": -1862.06,
+     "hint": "A red, white and blue pole on Giessereistrasse, by the long factory wall.",
+     "x": -1381.67,
+     "z": -1791.64,
      "r": 10
     },
     {

@@ -1,5 +1,5 @@
 // Rathaus (1694-1698) standing in the Limmat, the Rathausbrücke ("Gmüesbrugg") beside it and the portico of the Rathauswache.
-// All heights in here are metres above the lake; build() takes off the ground height of the anchor.
+// All heights in here are metres above the lake (the module stands at y 0).
 const PI=Math.PI,X0=386,Z0=173;
 const SAND='#b9b5a2',SAND2='#c9c5b2',DARK='#a29e8c',MARB='#24262b',GOLD='#e0ad3c',ROOF='#5e3f34',BLUE='#1f63ae',WHITE='#f4f3ee',GRAN='#a5a39c';
 const FR={frame:SAND2,sill:SAND2,glass:'#2c3a42',bars:1};
@@ -116,9 +116,9 @@ function rim(b,G,P,bottom,o={}){const Q=[];for(let i=1;i<P.length;i++){const a=P
  const rail=S.map((s,i)=>s.at(E-.2,sm[i]));b.railing(rail,1.05,'#4a5357',1.25,4);
  for(const i of o.lamps||[])if(S[i])b.at(...S[i].at(E-.75,sm[i]),0,()=>lamp(b))}
 
-export default{id:'rathaus',name:'Rathaus',x:X0,z:Z0,radius:900,hide:[{id:'40629ED1'}],clear:[{x:380.2,z:139.8,r:3}],
-build(ctx,kit){const b=new kit.Builder(),r=kit.rng('gmuesbrugg'),w=ctx.world,G=x=>2.5+(Math.max(326,x)-326)*.0096;   // the square rises evenly towards the town hall (survey)
- b.at(0,-w.terrain(X0,Z0),0,0,()=>{rathaus(b,kit);wache(b);
+export default{id:'rathaus',name:'Rathaus',x:X0,z:Z0,y:0,radius:900,hide:[{id:'40629ED1'}],clear:[{x:380.2,z:139.8,r:3}],
+build(ctx,kit){const b=new kit.Builder(),r=kit.rng('gmuesbrugg'),G=x=>2.5+(Math.max(326,x)-326)*.0096;   // the square rises evenly towards the town hall (survey)
+ b.at(0,0,0,0,()=>{rathaus(b,kit);wache(b);
   rim(b,G,[[371,120.1],[323.4,123.1]],-.5,{lamps:[2,7,12,17]});
   rim(b,G,[[342.7,177.1],[342.2,169.8],[364.8,168.4],[364.3,161.1],[374.2,160.3]],-1.2,{lamps:[4,9]});
   const put=(x,z,ry,col)=>b.at(x-X0,G(x,z),z-Z0,ry,()=>stall(b,r,col));

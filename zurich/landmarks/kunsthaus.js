@@ -2,7 +2,7 @@
 // David Chipperfield's extension opened in 2021, Rodin's Gates of Hell by the entrance and the front of the Schauspielhaus in the Pfauen.
 // Outlines and heights follow the official models; the back of the old complex is the official shape in new materials (kunsthaus-shell.js).
 import{V,I}from'./kunsthaus-shell.js';
-const PI=Math.PI,LIME='#d9d1bd',LIME2='#cdc4ae',LIME3='#e2dbc9',MOS='#c9bfa6',MOS2='#d6cdb6',MOS3='#b3a88f',BRASS='#b98d45',BRASS2='#8f6a30',DARK='#23282a',BRONZE='#4b4a3a',BRONZE2='#34352b',PF='#c4bfb2';
+const PI=Math.PI,LIME='#d9d1bd',LIME2='#cdc4ae',LIME3='#e2dbc9',MOS='#c9bfa6',MOS2='#d6cdb6',MOS3='#b3a88f',BRASS='#a98e62',BRASS2='#7b6645',DARK='#23282a',BRONZE='#7f7a62',BRONZE2='#4a4a3c',PF='#c4bfb2';
 // run fn in the frame of a wall from p to q (left to right seen from outside), origin in the middle at ground level, +z outwards
 const wall=(b,p,q,fn)=>{const dx=q[0]-p[0],dz=q[1]-p[1];b.at((p[0]+q[0])/2,0,(p[1]+q[1])/2,Math.atan2(-dz,dx),()=>fn(Math.hypot(dx,dz)))};
 export default{id:'kunsthaus',name:'Kunsthaus Zürich',x:827,z:268,radius:1000,hide:[{id:'BFE365CF'},{id:'A4B314D1'}],
@@ -52,7 +52,7 @@ build(ctx,kit){const{THREE,MAT,patch}=kit,b=new kit.Builder(),R=kit.rng('kunstha
  {const P=i=>[V[i*3]/50,V[i*3+1]/50,V[i*3+2]/50],G={};const e1=new THREE.Vector3(),e2=new THREE.Vector3();
   for(let t=0;t<I.length;t+=3){const a=P(I[t]),c=P(I[t+1]),d=P(I[t+2]);e1.set(c[0]-a[0],c[1]-a[1],c[2]-a[2]);e2.set(d[0]-a[0],d[1]-a[1],d[2]-a[2]);const ny=e1.cross(e2).normalize().y,top=Math.max(a[1],c[1],d[1]);
    const k=Math.abs(ny)<.25?'w':ny>.97?'f':top>19.2?'t':'z';(G[k]??=[]).push(a,c,d)}
-  for(const[k,c,m]of[['w',MOS,A],['f','#a9a69c','matte'],['t','#8b5a42','tile'],['z','#8d979a','copper']])if(G[k])b.geo(new THREE.BufferGeometry().setAttribute('position',new THREE.BufferAttribute(new Float32Array(G[k].flat()),3)),c,m)}
+  for(const[k,c,m]of[['w',MOS,A],['f','#a9a69c','matte'],['t','#8b5a42','tile'],['z','#8a8b85','copper']])if(G[k])b.geo(new THREE.BufferGeometry().setAttribute('position',new THREE.BufferAttribute(new Float32Array(G[k].flat()),3)),c,m)}
 
  // a tall Moser window: stone surround, bronze bars
  const win=(x,y,w,h,z=.02)=>{b.window(x,y,z,w,h,{frame:MOS2,sill:MOS2,bars:2,depth:.16,glass:'#33434d'});b.box(x,y+h+.1,z+.12,w+.5,.22,.3,MOS3,L)};
@@ -62,7 +62,7 @@ build(ctx,kit){const{THREE,MAT,patch}=kit,b=new kit.Builder(),R=kit.rng('kunstha
  const RIDER=[[-.08,1.42,.02,1.92,.12],[.05,2.12,.06,2.16,.1],[-.02,1.42,.24,1.08,.08],[.24,1.08,.12,.72,.055],[.02,1.86,.32,1.98,.05],[.02,1.88,-.32,1.98,.05]];
  const WALK=[[0,.95,.06,1.5,.14],[.08,1.72,.09,1.78,.11],[0,.92,.26,.5,.09],[.26,.5,.2,.06,.06],[0,.92,-.24,.5,.09],[-.24,.5,-.46,.1,.06],[.06,1.45,.4,1.3,.055],[.4,1.3,.62,1.56,.045],[.06,1.45,-.3,1.2,.055]];
  const FALL=[[-.35,.4,.2,.62,.14],[.4,.78,.43,.8,.11],[-.35,.4,-.6,.72,.09],[-.6,.72,-.85,.2,.06],[-.35,.35,-.95,.14,.07],[.18,.6,.42,.16,.055],[.18,.62,-.02,1.05,.05]];
- const metope=(x,y,k)=>{b.box(x,y,.0,2.5,2.5,.1,MOS3,L);for(const e of[-1,1])b.box(x+e*1.29,y-.14,.09,.16,2.78,.24,MOS2,L).box(x,y+1.25+e*1.3-.08,.09,2.6,.16,.24,MOS2,L);
+ const metope=(x,y,k)=>{b.box(x,y,.0,2.5,2.5,.1,'#978b6d',L);for(const e of[-1,1])b.box(x+e*1.29,y-.14,.09,.16,2.78,.24,MOS2,L).box(x,y+1.25+e*1.3-.08,.09,2.6,.16,.24,MOS2,L);
   b.at(x,y+.05,0,0,()=>{const f=k%2?-1:1,go=(P,dx,dy=0,s=1,m=f)=>limb(P.map(([a,c,d,e,r])=>[(a*m+dx)*s,c*s+dy,(d*m+dx)*s,e*s+dy,r*s]),.07,MOS2,L);
    if(k%5===2){go(WALK,-.55,.05,1.15,1);go(WALK,.5,.05,1.15,-1)}else if(k%5===4){go(HORSE,0,.02,1.02);go(FALL,-.1,.0,.8,-f)}else{go(HORSE,0,.02,1.02);go(RIDER,0,.02,1.02)}})};
 
@@ -74,15 +74,16 @@ build(ctx,kit){const{THREE,MAT,patch}=kit,b=new kit.Builder(),R=kit.rng('kunstha
   // entrance: steps, four square piers, bronze doors
   b.at(h-6.2,0,0,0,()=>{b.box(0,5,1.2,10.6,.9,2.6,MOS2,L).box(0,5.9,1.3,11,.25,3,MOS3,L);for(let i=0;i<4;i++){const x=-4.8+i*3.2;b.box(x,.3,2.05,.8,4.7,.8,MOS2,A).box(x,4.72,2.05,1,.28,1,MOS2,L).box(x,.3,2.05,.96,.3,.96,MOS3,L)}
    for(let i=0;i<3;i++)b.box(0,-.3-i*.0,1.3+i*.36,11.4+i*.7,.62-i*.18,2.9,MOS2,L);
-   for(let i=0;i<3;i++){const x=-3.2+i*3.2;b.box(x,.3,.05,2.3,4.1,.12,'#2f3431','khRoom');for(const e of[-1,0,1])b.box(x+e*1.12,.3,.14,.13,4.1,.12,BRASS2,'metal');for(const y of[.3,2.65,4.3])b.box(x,y,.14,2.3,.12,.12,BRASS2,'metal');b.sphere(x,4.62,1.5,.15,'#ffe0ad','glow',8)}
+   for(let i=0;i<3;i++){const x=-3.2+i*3.2;b.box(x,.3,.36,2.3,4.1,.12,'#2f3431','khRoom');for(const e of[-1,0,1])b.box(x+e*1.12,.3,.45,.13,4.1,.12,BRASS2,'metal');for(const y of[.3,2.65,4.3])b.box(x,y,.45,2.3,.12,.12,BRASS2,'metal');b.sphere(x,4.62,1.5,.15,'#ffe0ad','glow',8)}
    b.text('KUNSTHAUS',0,5.47,2.52,{size:.5,color:'#3b3428',weight:600,font:'Georgia,serif'})})});
  // corner and Rämistrasse side
  wall(b,[17.4,53.1],[15.5,49.5],w=>b.box(0,10.6,.2,w,.6,.5,MOS2,L).box(0,-2.5,.1,w,3.4,.2,MOS3,A));
  wall(b,[7.7,71.4],[17.7,54.7],w=>{b.box(0,-4,.14,w,4.9,.3,MOS3,A).box(0,10.6,.2,w+.2,.62,.5,MOS2,L).box(0,6.15,.12,w,.24,.26,MOS2,L);for(let i=0;i<6;i++)b.box((i-2.5)*3.7,.9,.1,.75,9.7,.24,MOS2,L);for(let i=0;i<5;i++)win((i-2)*3.7,7,2,2.8),win((i-2)*3.7,1.9,1.7,3.1)});
  // collection building: three storeys under a big hipped roof
- const block=(p,q,n)=>wall(b,p,q,w=>{const s=(w-1.6)/n;b.box(0,-3.9,.14,w,5.2,.3,MOS3,A).box(0,5.4,.14,w+.1,.35,.32,MOS2,L).box(0,16.4,.2,w+.2,.4,.5,MOS2,L).box(0,16.8,.36,w+.6,.4,.9,MOS2,L);
-  for(let i=0;i<=n;i++)b.box(-w/2+.8+i*s,5.75,.1,.85,10.65,.26,MOS2,L);for(let i=0;i<n;i++){const x=-w/2+.8+(i+.5)*s;win(x,2,1.7,2.6);win(x,6.7,2.1,4.4);win(x,13,2.1,2.4);b.box(x,11.75,.06,2.4,.7,.14,MOS3,L)}});
- block([-7.6,29.8],[-29.4,16.7],6);block([-29.4,16.7],[-42.2,38.2],6);
+ const block=(p,q,n,o=0)=>wall(b,p,q,w=>b.at(0,0,o,0,()=>{const s=(w-1.6)/n;if(o)b.box(0,-3.9,-o/2,w,20.9,o,MOS,A);b.box(0,-3.9,.14,w,5.2,.3,MOS3,A).box(0,5.4,.14,w+.1,.35,.32,MOS2,L).box(0,16.4,.2,w+.2,.4,.5,MOS2,L).box(0,16.8,.36,w+.6,.4,.9,MOS2,L);
+  for(let i=0;i<=n;i++)b.box(-w/2+.8+i*s,5.75,.1,.85,10.65,.26,MOS2,L);for(let i=0;i<n;i++){const x=-w/2+.8+(i+.5)*s;win(x,2,1.7,2.6);win(x,6.7,2.1,4.4);win(x,13,2.1,2.4);b.box(x,11.75,.06,2.4,.7,.14,MOS3,L)}}));
+ block([-7.6,29.8],[-29.4,16.7],6,.75);
+ wall(b,[-12.1,22.1],[-20.5,17.1],w=>{b.box(0,-1,.08,w,1.9,.2,MOS3,A).box(0,4.6,.1,w+.2,.3,.4,MOS2,L);for(const x of[-3,0,3])win(x,1.5,1.5,2.5)});block([-29.4,16.7],[-42.2,38.2],6);
  // the back of 1976: long strips of glass
  for(const[p,q,y]of[[[-76,62.2],[-58.3,92.1],[1.5,6.5,11.5]],[[-64.6,82.8],[-49.6,109.7],[8.6]]])wall(b,p,q,w=>y.forEach(v=>{b.box(0,v,.03,w-3,1.7,.08,'#33434d','glass');for(let i=0;i<=14;i++)b.box((i/14-.5)*(w-3),v,.08,.08,1.7,.08,DARK,'metal')}));
 

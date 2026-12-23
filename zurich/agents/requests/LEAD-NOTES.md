@@ -9,3 +9,4 @@ For testers (collected by the lead):
 - (-45,-213): facade fault at building 6EB31D55: its official outline at ground level is only 1.5 m deep though the roof is about 11 m deep, so it probably stands on an arcade or has no lower walls.
 - Facts to verify: Seefeld 1963 lake freeze, Heureka 1964/1967; trolleybus streets in systems/overhead-wires.js; Helmhaus bays and Zwingli statue facing; q-lindenhof marroni prices and "never idle" chess caption.
 - q-seefeld scenes over 4,000 triangles: wohnung 5718, hund 4810, muehle 4686, schwan 4514.
+- From memory: Bellevue's Odeon and cinema fronts and the cinema's exact building; q-hochschulen: Suslowa's lymph-heart topic, Kantonsschule 1842. Bellevue: clock unlit at night, 22 meshes.

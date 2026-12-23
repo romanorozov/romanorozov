@@ -1,4 +1,4 @@
-import {paint} from './paint.js';
+import {paint,onSquare} from './paint.js';
 import {LEVELS} from './levels.js';
 // Decodes 1 km blocks and makes 250 m tiles: terrain, buildings, kerbs, bridge decks, collision lines and the painted ground.
 const B=new Map(); const T=250,K=1000,N=401,GS=2.5; let base='';
@@ -46,7 +46,7 @@ function kerbs(h,ox,oz){const P=[],I=[];for(const k of h.k){const n=k.length/2;l
    if(run!==null&&(ins||run))for(let e=0;e<3;e++)I.push(q-4+e,q+e,q-3+e,q-3+e,q+e,q+1+e);run=ins}}
  return{pos:new Float32Array(P),idx:new Uint32Array(I)}}
 // Bridge decks whose ends stand on the slope of a cutting: lift them to the street and reach out to it. Runs once a block.
-function liftBridges(h){if(h.lifted)return;h.lifted=true;const B=h.r.filter(r=>(r[3]&1)&&r[0]!==16&&r[0]!==17&&r[4].length>3),N=new Map(),key=(p,i)=>Math.round(p[i*2])+','+Math.round(p[i*2+1]);
+function liftBridges(h){if(h.lifted)return;h.lifted=true;for(const r of h.r)if(r[3]&1&&r[0]<15){let n=0;for(let i=0;i<r[4].length;i+=2)n+=onSquare(r[4][i]+h.cx*K,r[4][i+1]+h.cz*K);if(n*2>r[4].length*.7)r[3]&=~1}const B=h.r.filter(r=>(r[3]&1)&&r[0]!==16&&r[0]!==17&&r[4].length>3),N=new Map(),key=(p,i)=>Math.round(p[i*2])+','+Math.round(p[i*2+1]);
  const nd=k=>{let v=N.get(k);if(!v)N.set(k,v={e:[]});return v};B.forEach(r=>{const p=r[4],n=p.length/2;let l=0;for(let i=1;i<n;i++)l+=Math.hypot(p[i*2]-p[i*2-2],p[i*2+1]-p[i*2-1]);const a=nd(key(p,0)),b=nd(key(p,n-1));a.e.push([b,l,r,0]);b.e.push([a,l,r,1])});
  for(const v of N.values()){const[,,r,s]=v.e[0],p=r[4],n=p.length/2,i=s?n-1:0,j=s?n-2:1,x=p[i*2],z=p[i*2+1];v.y=r[5][i];if(v.e.length>1)continue;v.end=true;let dx=x-p[j*2],dz=z-p[j*2+1];const l=Math.hypot(dx,dz)||1;let m=v.y,at=0;for(let d=2;d<=14;d+=2){const X=x+dx/l*d,Z=z+dz/l*d;if(X<0||Z<0||X>K||Z>K)break;const q=hs(h.H,X,Z);if(q>m+.15){m=q;at=d}}if(m-v.y>.8&&m-v.y<9){v.up=true;v.y=m;v.out=[x+dx/l*at,z+dz/l*at]}}
  for(let t=0;t<40;t++)for(const v of N.values())if(!v.end){let s=0,w=0;for(const[o,l]of v.e){const q=1/Math.max(1,l);s+=o.y*q;w+=q}v.y=s/w}

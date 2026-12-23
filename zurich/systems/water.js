@@ -2,6 +2,7 @@
 // The look of the surface is in js/water.glsl. For other modules: ctx.sys.water.wake(x,z,strength) leaves ripples (duck .1, swan .2, pedalo .4, ship 1); call it as often as you like.
 // ctx.sys.water.level(x,z) = height of the water next to a quay, or null.
 import * as THREE from 'three';
+import {onSquare} from '../js/paint.js';
 const T=250,N=401,GS=2.5,K=1000,FAR=14,key=(i,j)=>(i+512)*1024+j+512;
 const LAMP=1,V2=THREE.Vector2;
 const inside=(p,x,z)=>{let c=false;for(let a=0,b=p.length-3;a<p.length;b=a,a+=3)if((p[a+2]>z)!==(p[b+2]>z)&&x<(p[b]-p[a])*(z-p[a+2])/(p[b+2]-p[a+2])+p[a])c=!c;return c};
@@ -26,7 +27,10 @@ export default{id:'water',order:12,
  decode(buf){const dv=new DataView(buf),P=[];let o=28;for(let i=0;i<7;i++){P.push(o);o+=dv.getUint32(i*4,true)}const a=new Uint8Array(buf),r=n=>{let v=0,m=1,b;do{b=a[P[n]++];v+=(b&127)*m;m*=128}while(b>127);return v&1?-(v+1)/2:v/2};
   for(let n=r(0);n--;){const k=r(0)+'_'+r(0),c=r(0),I=new Uint32Array(c),V=new Float32Array(c);let q=0,l=0;for(let i=0;i<c;i++){q+=r(1);l+=r(2);I[i]=q;V[i]=l/100}this.B.set(k,[I,V])}
   for(let n=r(0);n--;){const i=r(0),j=r(0),t={i,j,cut:new Map(),q:[]};for(const s of['l','w']){let c=0,y=0;for(let m=r(0);m--;){c+=r(3);const p=[];for(let e=r(3);e--;){const x=r(4),z=r(4);y+=r(5);p.push(x/100+c%100*GS,y/100,z/100+(c/100|0)*GS)}let u=t.cut.get(c);u||t.cut.set(c,u={l:[],w:[]});u[s].push(p)}}
-   for(let m=r(0);m--;){const p=[],l=[0,0,0,0,0,0];for(let e=r(6)*6,f=0;f<e;f++)p.push((l[f%6]+=r(6))/100);t.q.push(p)}this.T.set(key(i,j),t)}},
+   for(let m=r(0);m--;){const p=[],l=[0,0,0,0,0,0];for(let e=r(6)*6,f=0;f<e;f++)p.push((l[f%6]+=r(6))/100);t.q.push(p)}this.T.set(key(i,j),t)}
+  // the Rathausbrücke is a paved square on piers: keep its ground, no cut and no quay wall there (landmarks/rathaus.js builds its edge)
+  const b=this.B.get('0_0');if(b){const o=[[],[]];b[0].forEach((q,i)=>{if(!onSquare(q%N*GS,(q/N|0)*GS)){o[0].push(q);o[1].push(b[1][i])}});this.B.set('0_0',o)}
+  const t=this.T.get(key(1,0));if(t){for(const c of[...t.cut.keys()])if(onSquare(T+(c%100+.5)*GS,((c/100|0)+.5)*GS))t.cut.delete(c);t.q=t.q.flatMap(p=>{const o=[];let r=[];for(let e=0;e<p.length;e+=6)if(onSquare(T+p[e],p[e+1])){if(r.length>6)o.push(r);r=[]}else r.push(...p.slice(e,e+6));if(r.length>6)o.push(r);return o})}},
  /** level the water, cut the ground at the quay line, tell each point its bank and current */
  ground(t){const w=this.ctx.world,cx=Math.floor(t.i/4),cz=Math.floor(t.j/4),bk=cx+'_'+cz,H=w.H.get(bk);this.shade(t.mat);if(!H)return;const D=this.B.get(bk);if(D&&!this.seen.has(H)){this.seen.add(H);const[I,V]=D;for(let i=0;i<I.length;i++)H[I[i]]=V[i];
    // between the lake and the Platzspitz weir the Limmat stands level (the survey has a bump there)
