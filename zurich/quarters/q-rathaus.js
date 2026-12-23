@@ -27,12 +27,12 @@ const sausage=(b,x,y,z,ry,l=.2,col='#9c4a2c')=>b.at(x,y,z,ry,()=>{b.tube([[-l/2,
 const glass=(b,x,y,z,wine='#e6cf7a')=>b.cyl(x,y,z,.03,.03,.008,'#cfd8da','paint',10).cyl(x,y,z,.005,.005,.08,'#cfd8da','paint',5).lathe(x,y+.075,z,[[.005,0],[.034,.025],[.035,.06]],wine,'paint',10);
 const table=(b,x,z,w,d,h,col='#7a5233')=>{b.box(x,h-.05,z,w,.05,d,col,'wood');for(const i of[-1,1])for(const j of[-1,1])b.box(x+i*(w/2-.06),-.4,z+j*(d/2-.06),.06,h+.35,.06,col,'wood')};
 const crate=(b,x,y,z,w,h,d,col='#a9814f')=>{for(let i=0;i<3;i++)for(const s of[-1,1])b.box(x,y+i*h/3+.01,z+s*d/2,w,h/3-.03,.02,col,'wood').box(x+s*w/2,y+i*h/3+.01,z,.02,h/3-.03,d,col,'wood');b.box(x,y,z,w,.02,d,col,'wood')};
-/** a lit window you can look into, hung in front of the wall */
-function bay(b,w,h,d,y,frame,inside,fn){b.box(0,-1,d/2,w,y+1,d,frame,'wood').box(0,y,.06,w,h,.05,inside);for(const s of[-1,1])b.box(s*(w/2-.03),y,d/2+.02,.06,h,d-.04,frame,'wood');b.box(0,y+h,d/2,w+.16,.1,d+.12,frame,'wood').box(0,y+h-.05,d/2,w*.6,.03,.1,'#ffd79a','light');b.box(0,y,d-.02,w,.05,.05,frame,'wood').box(0,y+h-.3,d-.02,w,.04,.04,frame,'wood');b.box(0,y+.05,d-.02,w-.12,h-.08,.012,'#cfe0e2','pane');b.at(0,y,0,0,fn)}
+/** an open window you can look into, hung in front of the wall */
+function bay(b,w,h,d,y,frame,inside,fn){b.box(0,-1,d/2,w,y+1,d,frame,'wood').box(0,y,.06,w,h,.05,inside);for(const s of[-1,1])b.box(s*(w/2-.03),y,d/2+.02,.06,h,d-.04,frame,'wood');b.box(0,y+h,d/2,w+.16,.1,d+.12,frame,'wood').box(0,y+h-.05,d/2,w*.6,.03,.1,'#ffd79a','light');b.box(0,y,d-.02,w,.05,.05,frame,'wood').box(0,y+h-.3,d-.02,w,.04,.04,frame,'wood');b.at(0,y,0,0,fn)}
 const plaque=(b,s,x,y,z,o={})=>b.text(s,x,y,z,{size:.055,color:'#f4f1e6',bg:'#23407a',weight:600,...o});
 
 const finds=[
-{id:'rathaus-gemuesebruecke',title:'The leek has right of way',caption:'Officially the Rathausbrücke, but Zurich says Gemüsebrücke: vegetables were sold on this crossing for centuries.',hint:'A striped awning on the wide bridge by the town hall.',x:364,z:144.2,ry:0,build(kit){const b=make(kit),r=kit.rng('leek');
+{id:'rathaus-gemuesebruecke',title:'The leek has right of way',caption:'Officially the Rathausbrücke, but Zurich says Gemüsebrücke: vegetables were sold on this crossing for centuries.',hint:'A striped awning by the town hall, where the wide bridge lands.',x:384,z:140.8,ry:0,build(kit){const b=make(kit),r=kit.rng('leek');
   for(const s of[-1,1]){b.cyl(s*1.25,-.1,-.45,.03,.03,2.6,'#4b5a50','metal',8).cyl(s*1.25,-.1,.5,.03,.03,2.25,'#4b5a50','metal',8)}
   for(let i=0;i<10;i++){const x=-1.35+i*.27,c=i%2?'#f3efe2':'#2f7a4a';b.face([[x,2.12,.85],[x+.27,2.12,.85],[x+.27,2.58,-.6],[x,2.58,-.6]],c).face([[x+.27,2.1,.85],[x,2.1,.85],[x,2.56,-.6],[x+.27,2.56,-.6]],c).box(x+.135,1.95,.86,.27,.18,.015,c)}
   b.box(0,.62,.1,2.5,.05,.95,'#8d683f','wood');for(const s of[-1,1])b.box(s*1.1,-.2,.1,.08,.84,.8,'#6f5030','wood');b.box(0,.16,.56,2.4,.5,.02,'#2f7a4a','wood');
@@ -71,7 +71,7 @@ const finds=[
   b.box(1,-.4,.45,1.0,.82,.4,'#8a857a','stone');b.box(1,.42,.45,1.08,.05,.46,'#a39d90','stone');b.at(.8,.47,.45,.2,()=>b.box(0,0,0,.34,.25,.12,'#7d4e2b').box(0,.1,.065,.35,.16,.012,'#69401f').box(-.1,.06,.075,.03,.12,.01,'#d9b24a','gold').box(.1,.06,.075,.03,.12,.01,'#d9b24a','gold'));
   b.at(1.24,.47,.5,-.25,()=>{b.box(0,0,0,.36,.03,.24,'#4b3021','wood');['#c33a2d','#e2a72e','#3f7a48','#2f5d9c','#f0ead8'].forEach((c,i)=>b.cyl(-.13+i*.065,.03,-.04,.024,.024,.012,c,'paint',9));b.tube([[-.14,.045,.06],[.12,.045,.08]],.007,'#c9a25d','wood',5)});
   b.at(.35,0,.42,.15,()=>b.box(0,.05,0,.62,.46,.02,'#e9e0c8').box(0,.09,.014,.54,.38,.006,'#b9d0d6').slab([[-.27,.09],[.27,.09],[.27,.2],[.05,.32],[-.1,.24],[-.27,.3]],.026,.006,'#5b8a58').slab([[-.02,.12],[.06,.12],[.06,.3],[.02,.38],[-.02,.3]],.034,.006,'#a07a5a'),1,-.2);
-  plaque(b,'HAUS ZUR SICHEL: NR. 9',1,1.6,.05);return b}},
+  plaque(b,'HAUS ZUR SICHEL: NR. 9',1.72,1.6,.05);return b}},
 
 {id:'rathaus-balkenprobe',title:'Upside down, bottoms up',caption:'In the old Oepfelchammer tavern on Rindermarkt, guests try to swing themselves over the ceiling beams and drink a glass of wine hanging head down.',hint:'There are boots where the lamp should be, on Rindermarkt.',x:593.1,z:63.15,ry:3.04,build(kit){const b=make(kit),W='#5a3a22';
   bay(b,2.9,2.45,1.25,.35,W,'#8a5c34',()=>{for(let i=0;i<7;i++)b.box(-1.26+i*.42,.02,.1,.4,2.3,.03,i%2?'#96673c':'#8a5c34','wood');
@@ -90,7 +90,7 @@ const finds=[
   // chess on a crate, black to move, nobody coming back
   crate(b,.92,-.1,.42,.5,.52,.4);b.box(.92,.42,.42,.46,.03,.42,'#5b3a20','wood');for(let i=0;i<8;i++)for(let j=0;j<8;j++)if((i+j)%2)b.box(.745+i*.05,.45,.245+j*.05,.05,.004,.05,'#ead7ae');const man=(i,j,c,h)=>b.lathe(.745+i*.05,.454,.245+j*.05,[[.018,0],[.016,.008],[.007,h*.5],[.012,h*.75],[0,h]],c,'paint',7);[[0,7,.07],[4,7,.085],[5,6,.04],[6,6,.04],[3,4,.04],[2,5,.055],[7,6,.04]].forEach(q=>man(q[0],q[1],'#efe3c6',q[2]));[[4,0,.085],[3,3,.04],[0,1,.04],[1,1,.04],[6,2,.055],[7,0,.07],[5,1,.04]].forEach(q=>man(q[0],q[1],'#2a1d16',q[2]));
   b.lathe(1.32,-.02,.36,[[.09,0],[.05,.05],[.06,.1],[.11,.18],[.11,.32],[.07,.38],[.04,.4],[0,.46]],'#c08a3a','gold',14);b.tube([[1.32,.16,.46],[1.32,.15,.52]],.012,'#c08a3a','gold',6);for(const s of[-1,1])b.tube([[1.32+s*.1,.3,.36],[1.32+s*.16,.27,.36],[1.32+s*.11,.2,.36]],.01,'#3a2414','matte',5,true);
-  b.box(.12,1.25,.05,.62,.42,.03,'#e9e0c8').text('ZIMMER FREI\nab April 1917',.12,1.46,.075,{size:.075,color:'#2a211c',font:'Georgia,serif'});cat(b,-1.3,0,.4,.5,'#4a4744');return b}},
+  b.box(.12,1.25,.05,.62,.42,.03,'#e9e0c8').text('ZIMMER FREI\nab April 1917',.12,1.46,.075,{size:.06,color:'#2a211c',font:'Georgia,serif'});cat(b,-1.3,0,.4,.5,'#4a4744');return b}},
 
 {id:'rathaus-katzenleiter',title:'Lift out of order, stairs fine',caption:'Cat ladders like this one climb house walls all over Zurich. The rent for the top step is one sardine.',hint:'Look up in Leuengasse. Somebody is looking down.',x:484.8,z:109.25,ry:-3.03,build(kit){const b=make(kit),w='#a77b4b';
   const ramp=(x0,y0,x1,y1,z)=>{const l=Math.hypot(x1-x0,y1-y0),a=Math.atan2(y1-y0,x1-x0);b.at((x0+x1)/2,(y0+y1)/2,z,0,()=>{b.box(0,0,0,l,.025,.2,w,'wood');const n=Math.round(l/.16);for(let i=0;i<=n;i++)b.box(-l/2+i*l/n,.025,0,.025,.018,.2,'#7d5932','wood')},1,0,a)};

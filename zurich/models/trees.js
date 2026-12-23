@@ -4,7 +4,7 @@ import {THREE,patch,rng} from '../js/kit.js';
 const V=(x,y,z)=>new THREE.Vector3(x,y,z),{sin,cos,PI,sqrt,max,min,abs,hypot}=Math,UP=V(0,1,0),mix=(a,b,t)=>a+(b-a)*t,sm=(a,b,x)=>{x=min(1,max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
 let MATL;const BARE={value:0};
 function material(ctx){if(MATL)return MATL;const S=ctx?.quality?.name==='low'?256:512,isW=()=>ctx?.time?.season==='winter';
- const m=patch(new THREE.MeshStandardMaterial({vertexColors:true,roughness:.86,side:THREE.DoubleSide,alphaTest:.42,map:foliage(S,isW())}),{
+ const m=patch(new THREE.MeshStandardMaterial({vertexColors:true,roughness:.86,side:THREE.DoubleSide,alphaTest:.42,alphaToCoverage:true,blending:THREE.CustomBlending,blendSrc:THREE.OneFactor,blendDst:THREE.ZeroFactor,blendSrcAlpha:THREE.ZeroFactor,blendDstAlpha:THREE.OneFactor, /* alpha only steers coverage, it must not reach the picture */ map:foliage(S,isW())}),{
   vhead:'attribute float aK;varying float vK;varying vec2 vI;varying vec3 vO;\n',
   vert:`vK=aK;vO=position;vI=vec2(0.);
 #ifdef USE_INSTANCING
@@ -15,7 +15,7 @@ function material(ctx){if(MATL)return MATL;const S=ctx?.quality?.name==='low'?25
   color:`float snowK=1.,lodT=max(0.,log2(max(length(dFdx(vMapUv)),length(dFdy(vMapUv)))*TW));
  if(vK<.5){if(vK<uBare*.15)discard;vec3 fv=normalize(cross(dFdx(vViewPosition),dFdy(vViewPosition)));   // some twigs go in winter; cards seen edge-on fade out
   diffuseColor.a*=(1.+mix(.24,.13,uBare)*lodT)*mix(1.,smoothstep(.04,.3,abs(dot(fv,normalize(vViewPosition)))),smoothstep(60.,25.,length(vViewPosition)));if(vK>.42)diffuseColor.rgb*=mix(vec3(1.),vec3(.72,.68,.72),uBare);
-  float r1=h31(vec3(floor(vI*3.),1.)),r2=h31(vec3(floor(vI*3.),7.));diffuseColor.rgb*=vec3(.86+.3*r1,.88+.22*r2,.8+.3*r1);snowK=(vK>.42?.55:.3)*smoothstep(.45,.68,n3(vO*3.4+3.));diffuseColor.rgb=mix(vec3(dot(diffuseColor.rgb,vec3(.3,.6,.1))),diffuseColor.rgb,mix(.8,.62,uBare))*mix(.94,.85,uBare);}
+  float r1=h31(vec3(floor(vI*3.),1.)),r2=h31(vec3(floor(vI*3.),7.));diffuseColor.rgb*=vec3(.86+.3*r1,.88+.22*r2,.8+.3*r1);snowK=(vK>.42?.55:.3)*smoothstep(.45,.68,n3(vO*3.4+3.));diffuseColor.rgb=mix(vec3(dot(diffuseColor.rgb,vec3(.3,.6,.1))),diffuseColor.rgb,mix(.8,vK>.42?.82:.62,uBare))*mix(.94,.85,uBare);if(vK<.42)diffuseColor.rgb*=mix(1.,1.2/max(.55,vColor.g*.5+.5),uBare);}
  else{diffuseColor=vec4(vColor.rgb,1.);snowK=.8;
   if(vK<1.5){float a=n3(vO*vec3(14.,2.6,14.)),b=n3(vO*vec3(38.,9.,38.));diffuseColor.rgb*=.55+.62*smoothstep(.25,.7,a)*(.6+.5*b);}
   else if(vK<2.5){float a=n3(vO*vec3(8.,4.6,8.)),b=n3(vO*vec3(9.,5.6,9.)+11.),c=n3(vO*30.);vec3 k=mix(vec3(.30,.29,.22),vec3(.62,.58,.42),smoothstep(.46,.52,a));k=mix(k,vec3(.40,.42,.27),smoothstep(.55,.6,b));diffuseColor.rgb=k*(.85+.25*c)*vColor.rgb;}
@@ -23,10 +23,11 @@ function material(ctx){if(MATL)return MATL;const S=ctx?.quality?.name==='low'?25
  }`,
   emit:`
 #if NUM_DIR_LIGHTS > 0
- if(vK<.5){float bk=max(0.,-dot(normalize(vNormal),directionalLights[0].direction));totalEmissiveRadiance+=diffuseColor.rgb*vec3(1.,1.05,.62)*directionalLights[0].color*(.03+.1*bk)*(1.-.9*uBare);}
+ if(vK<.5){float bk=max(0.,-dot(normalize(vNormal),directionalLights[0].direction));totalEmissiveRadiance+=diffuseColor.rgb*vec3(1.,1.05,.62)*directionalLights[0].color*(.03+.1*bk)*(1.-.9*uBare);if(vK<.42)totalEmissiveRadiance+=diffuseColor.rgb*vec3(.94,.97,1.1)*directionalLights[0].color*.07*uBare;}
 #endif\n`});
  const f=m.onBeforeCompile,k=m.customProgramCacheKey;m.customProgramCacheKey=()=>'tree'+k();
- m.onBeforeCompile=s=>{f(s);s.fragmentShader=s.fragmentShader.replace('*uSnow;diffuseColor','*uSnow*snowK;diffuseColor').replace('#include <lights_physical_fragment>','#include <lights_physical_fragment>\nif(vK<.5){material.specularColor*=.35;material.specularF90=.25;}').replace('#include <normal_fragment_begin>','vec3 normal=normalize(vNormal);vec3 nonPerturbedNormal=normal;')}; // cards look the same from behind
+ m.onBeforeCompile=s=>{f(s);s.fragmentShader=s.fragmentShader.replace('*uSnow;diffuseColor','*uSnow*snowK;diffuseColor').replace('#include <alphatest_fragment>',`if(vK<.5){float a=diffuseColor.a,w=max(fwidth(a),.02),far=smoothstep(.6,2.6,lodT);   // near: crisp leaf edges; far: the true share of twig and sky, as soft coverage
+ a=mix(smoothstep(.42-w*.5,.42+w*.5,a),min(1.,a*mix(1.15,1.5,1.-uBare)),far);if(a<.06)discard;diffuseColor.a=a;diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(1.3,1.27,1.25)+vec3(.022,.019,.017),far*uBare);}else diffuseColor.a=1.;`).replace('#include <lights_physical_fragment>','#include <lights_physical_fragment>\nif(vK<.5){material.specularColor*=.35;material.specularF90=.25;}').replace('#include <normal_fragment_begin>','vec3 normal=normalize(vNormal);if(vK<.42)normal=normalize(mix(normal,normalize((viewMatrix*vec4(0.,1.,0.,0.)).xyz),.4*uBare));vec3 nonPerturbedNormal=normal;')}; // cards look the same from behind
  m.onBeforeRender=(_,s,cam,g,o)=>{const w=isW(),t=foliage(S,w);if(m.map!==t)m.map=t;BARE.value=w?1:0;const L=g.userData.lod,b=o?.boundingSphere;if(L){const d=b?hypot(b.center.x-cam.position.x,b.center.z-cam.position.z)-b.radius:0;g.setDrawRange(0,d>230?L.far:d>90?L.mid:L.near)}};   // the season may change while riding
  return MATL=m}
 // ---- mesh being grown ----

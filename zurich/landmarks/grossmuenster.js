@@ -1,6 +1,6 @@
 // Grossmünster. Built in the church's own axes: +x runs east along the nave, +z south. Outline, eaves, ridge and tower heights follow the official model.
-const ROT=-.6145,S='#a3a792',S2='#b3b5a2',S3='#94957f',DK='#1d2224',GL='#46565d',TILE='#8a5644',CAP='#75614f',GOLD='#e6b74a',BRZ='#6f5534';
-export default{id:'grossmuenster',name:'Grossmünster',x:487,z:328,y:10.33,rot:0,radius:1800,hide:[{id:'672464AC'}],
+const ROT=-.6145,S='#a3a694',S2='#b2b4a4',S3='#959485',DK='#1d2224',GL='#46565d',TILE='#805646',CAP='#75614f',GOLD='#e6b74a',BRZ='#54472f';
+export default{id:'grossmuenster',name:'Grossmünster',x:487,z:328,rot:0,radius:1800,hide:[{id:'672464AC'}],
 build(ctx,kit){const{THREE}=kit,b=new kit.Builder(),PI=Math.PI,slab0=b.slab.bind(b);
  // slabs sit against walls: leave out the back face nobody can see (b.slab0 keeps it)
  b.slab0=slab0;b.slab=(pts,z,d,col,mat,holes=[],flat)=>{const V=p=>new THREE.Vector2(p[0],p[1]),s=new THREE.Shape(pts.map(V));s.holes=holes.map(H=>new THREE.Path(H.map(V)));let g=new THREE.ExtrudeGeometry(s,{depth:d,bevelEnabled:false});if(g.index)g=g.toNonIndexed();const n=g.groups[0].count/2*3,o=new THREE.BufferGeometry();for(const k of['position','normal'])o.setAttribute(k,new THREE.BufferAttribute(g.attributes[k].array.slice(n,flat?n*2:undefined),3));return b.geo(o,col,mat,new THREE.Matrix4().makeTranslation(0,0,z-d))};
@@ -53,11 +53,11 @@ build(ctx,kit){const{THREE}=kit,b=new kit.Builder(),PI=Math.PI,slab0=b.slab.bind
   // ---------- chapel of the Twelve and its round apse at the south-east
   side(0,17.45,12.55,()=>{wall(-7.1,7.1,-4.4,8.5,[-4.7,0,4.7].map(x=>[x,2.4,1.1,3.6,'round']));for(const x of[-6.8,-2.35,2.35,6.7])lis(x,-4.4,7.6,.6);frieze(-7.1,7.1,7.5);band(-7.1,7.2,8.1,.34,.4);b.box(0,-4.4,.1,14.2,3.5,.34,S3,'ashlar')});
   side(1,24.6,8.5,()=>wall(-4.05,4.05,-4.4,8.5,[],.6,[[-4.05,-4.4],[4,-4.4],[4,12.1],[-4.05,8.5]]));lean(10.3,24.95,12.95,8.35,4.9,12.35);
-  b.at(24.5,0,8.1,()=>{b.cyl(0,-4.4,0,3.25,3.25,3.6,S3,'stone',28).cyl(0,-.9,0,3.05,3.05,7,S,'stone',28);b.cyl(0,6,0,3.35,3.35,.25,S2,'stone',28).cone(0,6.25,0,3.5,2.6,TILE,'tile',28);
+  b.at(24.5,0,8.1,()=>{b.cyl(0,-4.4,0,3.25,3.25,3.6,S3,'stone',28);b.ring(32,3.02,()=>b.box(0,-.9,-.2,.6,7,.4,S,'ashlar'));b.cyl(0,6,0,3.35,3.35,.25,S2,'stone',28).cone(0,6.25,0,3.5,2.6,TILE,'tile',28);
    for(let i=0;i<5;i++){const a=PI/2+(i-2)*.62;b.at(Math.sin(a)*3.03,0,Math.cos(a)*3.03,a,()=>{if(i%2===0)open([0,1.6,.8,2.6,'round',{blind:1}],.14);b.box(.95,-.9,0,.3,6.3,.2,S2,'stone')});}
    for(let i=0;i<22;i++){const a=(i+.5)/22*PI;b.at(Math.sin(a)*3.1,5.45,Math.cos(a)*3.1,a,()=>{b.box(-.21,0,.0,.1,.55,.2,S2,'stone').box(0,.32,0,.44,.24,.2,S2,'stone')})}});
   // ---------- west front between the towers
-  side(3,-25,-.35,()=>{wall(-4.75,4.75,-4.6,20.8,[[0,9.6,2.2,6,'round',{rim:.45}],[-2.9,9.6,.9,3.2,'round'],[2.9,9.6,.9,3.2,'round'],[0,17.2,.9,2,'round']]);frieze(-4.7,4.7,7.4);band(-4.7,4.7,8.05);frieze(-4.7,4.7,16);band(-4.7,4.7,16.6);frieze(-4.7,4.7,19.9);band(-4.75,4.75,20.5,.34,.4);
+  side(3,-25,-.35,()=>{wall(-5,5,-4.6,20.8,[[0,9.6,2.2,6,'round',{rim:.45}],[-2.9,9.6,.9,3.2,'round'],[2.9,9.6,.9,3.2,'round'],[0,17.2,.9,2,'round']]);frieze(-4.7,4.7,7.4);band(-4.7,4.7,8.05);frieze(-4.7,4.7,16);band(-4.7,4.7,16.6);frieze(-4.7,4.7,19.9);band(-4.75,4.75,20.5,.34,.4);
    for(const x of[-1.75,1.75])lis(x,-4.6,7.4,.45);for(const x of[-3.2,0,3.2])b.slab(out(x,1.2,1.7,4.6,'round',.16),.08,.1,S2,'stone',[out(x,1.2,1.7,4.6,'round')]);b.box(0,-4.6,.1,9.5,4,.4,S3,'ashlar')});
   b.face([[-25.5,20.75,-5],[-25.5,20.75,4.35],[-16.9,24.8,4.35],[-16.9,24.8,-5]],TILE,'tile');
   // ---------- towers
@@ -110,7 +110,7 @@ build(ctx,kit){const{THREE}=kit,b=new kit.Builder(),PI=Math.PI,slab0=b.slab.bind
  function portal(r,sp,n){const R0=r+n*.42;for(let i=0;i<n;i++){const q=r+.3+i*.42,z=.12+i*.28;for(const s of[-1,1]){b.cyl(s*q,.35,z,.13,.12,sp-.75,S2,'stone',10).box(s*q,0,z,.38,.35,.34,S2,'stone');b.lathe(s*q,sp-.42,z,[[.13,0],[.24,.3],[.24,.42]],S3,'stone',8)}b.box(-q,sp,z,.4,.16,.34,S2,'stone').box(q,sp,z,.4,.16,.34,S2,'stone');b.torus(0,sp+.16,z,q,.14,i%2?S3:S2,'stone',18,PI)}
   if(n===1){const W=R0+.35;b.slab([[-W,sp+.2],[W,sp+.2],[0,sp+W+1.3]],.1,.12,S2,'stone',[out(0,sp+.21,(R0-.05)*2,R0,'round')]);b.box(0,-.6,.6,W*2,.6,1.5,S3,'stone')}}
  // two bronze leaves with rows of relief panels
- function bronze(w,h,z){const lw=w/2-.03,nx=w>2.3?3:2,ny=w>2.3?7:6,r=kit.rng('bronze'+w);b.box(0,0,z,w,h,.1,'#453827','metal');for(const s of[-1,1]){for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const pw=lw/nx,ph=(h-.1)/ny,x=s*.03+(s>0?0:-lw)+(i+.5)*pw,y=.05+j*ph;b.box(x,y+.03,z+.06,pw-.05,ph-.06,.04,BRZ,'metal');for(let k=0;k<3;k++){const q=.05+r()*.03;b.box(x+(k-1)*pw*.24,y+.07,z+.09,q*1.3,ph*(.4+r()*.3),.05,'#86683f','metal').sphere(x+(k-1)*pw*.24,y+.07+ph*.62,z+.1,q*.62,'#9a7a4e','metal',4)}}b.torus(s*.14,h*.42,z+.14,.08,.016,'#a98a55','metal',10)}
+ function bronze(w,h,z){const lw=w/2-.03,nx=w>2.3?3:2,ny=w>2.3?7:6,r=kit.rng('bronze'+w);b.box(0,0,z,w,h,.1,'#453827','metal');for(const s of[-1,1]){for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const pw=lw/nx,ph=(h-.1)/ny,x=s*.03+(s>0?0:-lw)+(i+.5)*pw,y=.05+j*ph;b.box(x,y+.03,z+.06,pw-.05,ph-.06,.04,BRZ,'metal');for(let k=0;k<3;k++){const q=.05+r()*.03;b.box(x+(k-1)*pw*.24,y+.07,z+.09,q*1.3,ph*(.4+r()*.3),.05,'#695735','metal').sphere(x+(k-1)*pw*.24,y+.07+ph*.62,z+.1,q*.62,'#7d6a45','metal',4)}}b.torus(s*.14,h*.42,z+.14,.08,.016,'#a98a55','metal',10)}
   b.slab([[-w/2,h],[w/2,h],...Array.from({length:9},(_,i)=>[Math.cos(i/8*PI)*w/2,h+.05+Math.sin(i/8*PI)*w/2])],z+.04,.08,'#8f8f7c','stone');b.box(0,h-.02,z+.06,w,.16,.14,S2,'stone')}
  // north portal: a rectangular porch block, three columns a side, blind niches beside and above
  function northPortal(){b.at(-9.25,1.15,-15.1,PI,()=>{const W=5.85,sp=4.1,r=1.45,o=out(0,0,5.5,6.85,'round');

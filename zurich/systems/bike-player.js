@@ -74,7 +74,7 @@ export default{id:'bike-player',order:60,
   const rock=sin(cr)*stand*.10*(p.pedalling?1:0),jit=sin(dist*37)*.0025*rum;
   // where the bike is
   if(fp){const L=p.pos.y+1.62+wh*.16+sp*.2;rig.rotation.set(num(p.pitch)*.80+wh*.78-sp*.68,p.yaw,lean*.78+rock*.5);const o=(this._o??=V()).copy(EYE);o.y+=clamp((cam.y-L)*.55,-.07,.07)-jit;o.z+=num(p.pedalling)*sin(cr*2)*.003;o.applyEuler(rig.rotation);rig.position.copy(cam).sub(o)}
-  else{rig.rotation.set(num(p.pitch)+wh-sp,p.yaw,lean+rock+foot*.055);const s=wh>=sp?.55:-.55,a=V(0,0,s).applyEuler(new THREE.Euler(num(p.pitch),p.yaw,0,'YXZ')),b=V(0,0,s).applyEuler(rig.rotation);rig.position.copy(p.pos).add(a).sub(b);rig.position.y+=jit*2}
+  else{rig.rotation.set(num(p.pitch)+wh-sp,p.yaw,lean+rock+foot*.055);const s=wh>=sp?.55:-.55,a=V(0,P.R,s).applyEuler(new THREE.Euler(num(p.pitch),p.yaw,0,'YXZ')),b=V(0,P.R,s).applyEuler(new THREE.Euler(rig.rotation.x,p.yaw,0,'YXZ'));/* a trick turns about the axle, a lean about the tyre */rig.position.copy(p.pos).add(a).sub(b);rig.position.y+=jit*2}
   U:{const S=ctx.sunDir;this.U.probe.value.copy(p.pos);this.U.probe.value.y+=1.2;if(S)this.U.probe.value.addScaledVector(S,1.6)}
   // moving parts of the bike
   this.rear.rotation.x=-dist/P.R%(PI*2);this.fw.rotation.x=-(dist+(wh>.05?t*3:0))/P.R%(PI*2);this.crank.rotation.x=-cr%(PI*2);
@@ -85,7 +85,7 @@ export default{id:'bike-player',order:60,
   // the body, in the frame of the bike
   const B=this.B,T=this._T??={hip:V(),sh:V(),w:V(),e:V(),a:V(),k:V(),q:new THREE.Quaternion(),q2:new THREE.Quaternion(),m:new THREE.Matrix4(),pl:V(),sd:V(),z:V(1,1,1),e3:new THREE.Euler()};
   const back=clamp(num(p._back)*PI+num(p.look?.x)*.35,-1.25,1.25),row=p.pedalling?go:0,bend=.25+stand*.42+(p.sprint?.10:0)*row-nh*.17-wh*.45+sp*.15,hx=sin(cr)*.012*row+rock*-.35,hy=1.0+stand*.13+sin(cr*2)*.012*stand*row,hz=.265-stand*.20+wh*.12+sp*.10;
-  T.hip.set(hx,hy,hz);B.torso.position.copy(T.hip);B.torso.rotation.set(-bend,back*.32,-lean*.25-rock*.8+sin(cr)*.025*row,'YXZ');
+  T.hip.set(hx-.05*foot,hy-.115*foot,hz-.19*foot)/* at a stop: off the saddle, one foot down */;B.torso.position.copy(T.hip);B.torso.rotation.set(-bend,back*.32,-lean*.25-rock*.8+sin(cr)*.025*row,'YXZ');
   T.q2.setFromEuler(B.torso.rotation);T.a.set(0,.515,-.008).applyQuaternion(T.q2).add(T.hip);B.head.position.copy(T.a);B.head.rotation.set(-.02-num(p.pitch)*.3+wh*-.3,back,-lean*.55-rock,'YXZ');
   rig.updateMatrix();this.steer.parent.updateMatrix();this.steer.updateMatrix();this.top.updateMatrix();const inv=T.m;this._nh=nh;
   [-1,1].forEach((s,i)=>{ // arms
@@ -99,7 +99,7 @@ export default{id:'bike-player',order:60,
   [-1,1].forEach((s,i)=>{ // legs: left pedal is half a turn behind
    const a=cr+(s>0?0:PI),py=P.BB[1]+cos(a)*P.CRANK,pz=P.BB[2]-sin(a)*P.CRANK,pd=this.pedals[i],fp0=-.10-.20*sin(a+.6)*row;pd.position.set(0,py,pz);pd.rotation.x=fp0;const S=B.shoe[i];let tip=fp0;
    T.a.set(s*.143,.097,.085).applyAxisAngle(X,tip);T.a.x=s*.143;T.a.y+=py;T.a.z+=pz;
-   if(s<0&&foot>.01){const f=foot*foot*(3-2*foot);T.pl.set(-.27,.088,.02);T.a.lerp(T.pl,f);tip*=1-f}
+   if(s<0&&foot>.01){const f=foot*foot*(3-2*foot);T.pl.set(-.25,.10,.06);T.a.lerp(T.pl,f);tip*=1-f}
    S.position.copy(T.a);S.rotation.set(tip,-s*.10,0,'YXZ');T.pl.set(s*.085,-.01,0).applyQuaternion(T.q2.setFromEuler(T.e3.set(-bend*.3,0,-lean*.1,'YXZ'))).add(T.hip);if(fp){T.pl.z+=.10;T.pl.y-=.03}
    T.sd.set(s*.12,.25,-1);this.joint(T.pl,T.a,LEN.th,LEN.sh,T.sd,T.k);this.aim(B.thigh[i],T.pl,T.k,X);this.aim(B.shin[i],T.k,T.a,X)});
   if(rig.parent!==ctx.scene)ctx.scene.add(rig)}};

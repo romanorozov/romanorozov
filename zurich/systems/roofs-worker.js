@@ -12,7 +12,7 @@ class Out{constructor(){this.p=[];this.n=[];this.c=[];this.k=[]}
  done(){return{pos:new Float32Array(this.p),nor:new Int8Array(this.n),col:new Uint8Array(this.c),kin:new Float32Array(this.k)}}}
 const add=(a,b,s)=>[a[0]+b[0]*s,a[1]+b[1]*s,a[2]+b[2]*s],sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
 const ZINC=hex(0x84857f),COPPER=hex(0x5b4334),DARK=hex(0x35373a),WHITE=hex(0xe6e2d8),CON=hex(0xaaa79f),SOLAR=[.012,.018,.035],GLASS=[.03,.04,.05];
-self.onmessage=({data:{id,pos,uv,wall}})=>{const big=new Out(),fine=new Out(),N=pos.length/9;
+self.onmessage=({data:{id,pos,uv,wall,G,streets}})=>{const big=new Out(),fine=new Out(),N=pos.length/9;
  let i=0;while(i<N){let s=null,s2=null,g=null;const R=[],W=[];const cl=Math.round(wall[i*12+3]);
   for(;i<N;i++){const w=i*12,roof=wall[w]<0,sd=wall[w+2];if(Math.round(wall[w+3])!==cl)break;if(roof){if(s2===null)s2=sd;else if(sd!==s2)break}else{if(s===null){if(R.length)break;s=sd}else if(sd!==s)break;g??=pos[i*9+1]-uv[i*6+1]}(roof?R:W).push(i)}
   if(R.length)try{house(R,W,s2,cl,g)}catch(e){console.error('roofs',e.message)}}
@@ -49,6 +49,15 @@ self.onmessage=({data:{id,pos,uv,wall}})=>{const big=new Out(),fine=new Out(),N=
    if(lev&&my<lowY+.4&&len>.9){const pr=[[0,.0],[.03,-.12],[.13,-.12],[.17,.0]];for(let k=0;k<3;k++){const P=(e,j)=>add(add(e,o,pr[j][0]),y,pr[j][1]);fine.quad(P(a,k),P(b,k),P(b,k+1),P(a,k+1),met)}}
    else if(lev&&my>hiY-.2&&len>2.5){const t=add(a,y,.09),t1=add(b,y,.09);fine.quad(add(add(a,o,-.16),y,-.03),add(add(b,o,-.16),y,-.03),t1,t,clay,5,len,.1);fine.quad(t,t1,add(add(b,o,.16),y,-.03),add(add(a,o,.16),y,-.03),clay,5,len,.1)}
    else if(!lev&&len>1){const x=add(a,o,.03),z=add(b,o,.03);fine.quad(add(x,y,.05),add(z,y,.05),add(z,y,-.17),add(x,y,-.17),cl===1?hex(0x5d4a3a):met)}}
+  // the official roofs are sheets seen only from above: boards under the eaves, ceilings and posts under open roofs
+  if(cl<9)for(const f of F){if(!f.up||f.n[1]<.2||f.flat&&cl!==8)continue;const O=cl===8?big:fine,col=cl===8&&f.flat?hex(0xb9b7ae):cl===1||cl===8?hex(0x7a6048):hex(0xb3a48c);
+   for(const t of f.T){const v=t.v.map(p=>[p[0],p[1]-.09,p[2]]);O.tri(v[0],v[2],v[1],col,f.flat?0:4,t.q[0],t.q[2],t.q[1])}}
+  if(cl===8&&G){const at=[],road=(x,z)=>streets.some(s=>{for(let k=0;k+3<s.p.length;k+=2){const a=s.p[k],b=s.p[k+1],c=s.p[k+2]-a,d=s.p[k+3]-b,q=Math.max(0,Math.min(1,((x-a)*c+(z-b)*d)/(c*c+d*d||1)));if(Math.hypot(a+c*q-x,b+d*q-z)<s.w/2+.4)return true}return false});
+   for(const[key,L]of E){if(L.length!==1||up.has(key))continue;const A=T[L[0][0]],a=A.v[L[0][1]],b=A.v[(L[0][1]+1)%3],c=A.v[(L[0][1]+2)%3],dx=b[0]-a[0],dz=b[2]-a[2],l=Math.hypot(dx,dz);if(!A.f.up||A.n[1]<.2||A.f.A<6||l<2)continue;
+    let ox=-dz/l,oz=dx/l;if((c[0]-a[0])*ox+(c[2]-a[2])*oz<0){ox=-ox;oz=-oz}const m=Math.max(1,Math.round((l-.8)/6));
+    for(let k=0;k<=m;k++){const q=(.4+(l-.8)*k/m)/l,x=a[0]+dx*q+ox*.4,z=a[2]+dz*q+oz*.4,ro=T.find(t=>{const[p,r,w]=t.v,S=(m,n)=>(n[0]-m[0])*(z-m[2])-(n[2]-m[2])*(x-m[0]),i=S(p,r),j=S(r,w),k=S(w,p);return t.n[1]>.2&&(i>=0&&j>=0&&k>=0||i<=0&&j<=0&&k<=0)});if(!ro)continue;
+     const y1=ro.v[0][1]-((x-ro.v[0][0])*ro.n[0]+(z-ro.v[0][2])*ro.n[2])/ro.n[1]-.08,gx=Math.max(0,Math.min(15.999,(x-G.x)/G.s)),gz=Math.max(0,Math.min(15.999,(z-G.z)/G.s)),i=gx|0,j=gz|0,u=gx-i,v=gz-j,h=(i,j)=>G.h[j*17+i],y0=(h(i,j)*(1-u)+h(i+1,j)*u)*(1-v)+(h(i,j+1)*(1-u)+h(i+1,j+1)*u)*v;
+     if(y1-y0<1.7||y1-y0>9||at.length>60||at.some(p=>Math.hypot(p[0]-x,p[1]-z)<2.4)||road(x,z))continue;at.push([x,z]);big.box(x,z,y0-.8,y1,[dx/l,dz/l],.13,.13,DARK)}}}
   if(quiet)return;
   // windows for the dormers that the official model has as bare walls
   {const X=W.map(t=>{const v=[V(t,0),V(t,1),V(t,2)],a=sub(v[1],v[0]),b=sub(v[2],v[0]);const n=[a[1]*b[2]-a[2]*b[1],0,a[0]*b[1]-a[1]*b[0]],l=Math.hypot(n[0],n[2])||1;return{v,k:v.map(K),n:[n[0]/l,0,n[2]/l],d:0}}),M=new Map();

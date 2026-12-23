@@ -15,7 +15,7 @@ export class Player{
  constructor(ctx){this.ctx=ctx;const c=ctx.cfg,s=c.at||[420,610];this.pos=new THREE.Vector3(s[0],0,s[1]);this.yaw=(c.heading??330)*-PI/180;this.look=new THREE.Vector2();this.view=c.view||'bars';
   Object.assign(this,{v:0,lean:0,steer:0,vy:0,pitch:0,slope:0,wheelie:0,stoppie:0,slip:0,stand:0,skid:0,nohands:0,pedalling:0,braking:0,sprint:0,air:false,bob:0,crank:0,dist:0,surface:'asphalt',rumble:0,tilt:0,road:null,
    _near:[],_nx:1e9,_nz:1e9,_nt:0,_dip:0,_dv:0,_shake:0,_sv:0,_wob:0,_wt:9,_wd:0,_back:0,_time:0,_rev:0,_want:-9,_stuck:0,_safe:null,_sd:0,_wet:0,_hit:0,_trick:{},_calm:matchMedia('(prefers-reduced-motion: reduce)').matches?.2:1});
-  this.pos.y=ctx.world.ground(s[0],s[1]);
+  this.pos.y=ctx.world.ground(s[0],s[1]);this._fresh=true;
   const I=ctx.input;addEventListener('keydown',e=>{if(e.target.matches?.('input,select,textarea')||e.ctrlKey||e.metaKey)return;if(!e.repeat){I.keys.add(e.code);ctx.emit('key',e.code)}if(/Arrow|Space/.test(e.code))e.preventDefault()});addEventListener('keyup',e=>I.keys.delete(e.code));addEventListener('blur',()=>I.keys.clear());
   ctx.on('key',k=>{if(ctx.mode!=='ride')return;if(k==='KeyV'){this.view=this.view==='bars'?'behind':'bars';this._c=null;ctx.emit('view',this.view)}if(k==='Space')this._want=this._time;if(k==='KeyR')this.reset();if(k==='KeyB')ctx.emit('bell')});
   let id=null,x=0,y=0;const cv=ctx.canvas,end=e=>{if(e.pointerId===id){id=null;this._drag=false;this._idle=0}};
@@ -24,7 +24,9 @@ export class Player{
   cv?.addEventListener('pointerup',end);cv?.addEventListener('pointercancel',end)}
  /** forward direction: yaw 0 faces -z (north), positive yaw turns left (counter-clockwise from above) */
  get dir(){return{x:-sin(this.yaw),z:-cos(this.yaw)}}
- place(x,z,yaw){const w=this.ctx.world;this.pos.set(x,w.ground(x,z),z);if(yaw!=null)this.yaw=yaw;this.still();this._nt=0;this._safe=null;this._c=null;this.ctx.emit('place',{x,z})}
+ place(x,z,yaw){const w=this.ctx.world;this.pos.set(x,w.ground(x,z),z);if(yaw!=null)this.yaw=yaw;this.still();this._nt=0;this._fresh=true;this._safe=null;this._c=null;this.ctx.emit('place',{x,z})}
+ /** has the piece of town under the wheels arrived? */
+ get here(){const p=this.pos;return!!this.ctx.world.tiles.get(Math.floor(p.x/250)+'_'+Math.floor(p.z/250))?.state} // 1 loaded, -1 nothing there, 0 on its way
  still(){this.v=this.vy=this.steer=this.lean=this.slip=this._stuck=this._wet=this._rev=0;this._wt=9;this.air=false}
  /** back onto the nearest street, on the right-hand side, facing the way you were going if that is allowed */
  reset(){const p=this.pos,s=this.ctx.world.street(p.x,p.z,150,s=>s.c>=2&&s.c<=10)||this.cityStreet(p.x,p.z);if(!s)return;let{dx,dz}=s;const d=this.dir;if(!(s.f&2)&&d.x*dx+d.z*dz<0){dx=-dx;dz=-dz}const o=min(2.6,s.w*.27);
@@ -47,12 +49,14 @@ export class Player{
     if(cr<lim){const k=(1-cr/lim)*min(1,this.v/5)*(1+.4*wet);if(k>.12){this._wt=0;this._wob=min(1,.25+k);const ra=al>0?atan2(-s.dx,-s.dz):atan2(s.dx,s.dz);this._wd=clamp(wrap(ra-this.yaw),-.2,.2);this.v*=1-.12*k;this.ctx.emit('wobble',{k:this._wob,v:this.v})}}}s.o=side}
   this.road=best&&best.c<15?best:null;const old=((p.x-60)/430)**2+((p.z+150)/800)**2<1,c=best?.c;
   const k=!best?this._park||(old?'cobbles':'pavement'):c===13?'steps':c>=15?'rails':c===9||c===7&&old?'cobbles':c===14||c===12?'gravel':c===11?(this._park?'gravel':'pavement'):'asphalt';
-  if(k!==this.surface){const a=this.surface;this.surface=k;if(!this.air&&abs(this.v)>1.5&&(a==='asphalt'||k==='asphalt')&&/pavement|cobbles|grass/.test(a+k)){this._dv-=.12+min(.2,this.v*.02);this.ctx.emit('kerb',{v:this.v})}this.ctx.emit('surface',k)}
+  if(k!==this._kc){this._kc=k;this._kt=0}else this._kt+=dt;this._kd=max(0,(this._kd||0)-dt);
+  if(k!==this.surface&&this._kt>.1){const a=this.surface;this.surface=k;if(!this.air&&abs(this.v)>1.5&&(a==='asphalt'||k==='asphalt')&&/pavement|cobbles|grass/.test(a+k)&&!this._kd){this._kd=.9;this._dv-=.12+min(.2,this.v*.02);this.ctx.emit('kerb',{v:this.v})}this.ctx.emit('surface',k)}
   this._roadD=near}
  /** runs the clock of a trick: ten events a second, one more when it is over */
  trick(n,on,dt){const T=this._trick,q=T[n];if(on){if(!q)T[n]={t:dt,e:0};else{q.t+=dt;q.e-=dt;if(q.e<=0){q.e=.1;this.ctx.emit(n,{t:q.t,on:true})}}}else if(q){delete T[n];if(q.t>.25)this.ctx.emit(n,{t:q.t,on:false})}}
  update(dt){if(this.ctx.mode==='ride'||this.ctx.mode==null)this.ride(dt);else for(const n of['wheelie','stoppie','nohands'])this.trick(n,false,0);this.camera(dt)}
  ride(dt){if(!(dt>0))return;const ctx=this.ctx,{input:I,world:w,weather:W}=ctx,K=I.keys,p=this.pos,ok=ctx.started!==false,k=(...a)=>ok&&a.some(q=>K.has(q))?1:0;this._time+=dt;
+  if(this._fresh){p.y=w.ground(p.x,p.z);if(this.here){this._fresh=false;this._nt=0}} // bridges arrive with their tile: stand on top of them, not underneath
   let pedal=max(k('KeyW','ArrowUp'),ok?I.pedal:0),brake=max(k('KeyS','ArrowDown'),ok?I.brake:0),turn=clamp(k('KeyA','ArrowLeft')-k('KeyD','ArrowRight')-(ok?I.steer:0),-1,1);
   const sprint=k('ShiftLeft','ShiftRight'),X=k('KeyX'),grip=1-.25*max(W.rain||0,W.snow||0);this.feel(dt);const[roll,rough]=RIDE[this.surface];
   // tricks: X lifts the front wheel, S held first makes it the back wheel
@@ -104,7 +108,7 @@ export class Player{
   this._dv+=(-this._dip*170-this._dv*17)*dt;this._dip=clamp(this._dip+this._dv*dt,-.16,.08);
   if(this.pedalling)this.crank+=dt*clamp(this.v*1.3,3.5,sprint?11.5:9);this.bob=this.crank;ctx.emit('move',this)}
  /** remembers dry land, and puts a wet rider back on it */
- water(dt){const p=this.pos,w=this.ctx.world;this._sd-=dt;if(this._sd>0||this.air)return;this._sd=.15;const deck=p.y-w.terrain(p.x,p.z)>.35,wet=!deck&&this._roadD>1.2&&this.inPoly(w.city?.water||[],p.x,p.z);
+ water(dt){const p=this.pos,w=this.ctx.world;this._sd-=dt;if(this._sd>0||this.air||!this.here)return;this._sd=.15;const deck=p.y-w.terrain(p.x,p.z)>.35,wet=!deck&&this._roadD>1.2&&this.inPoly(w.city?.water||[],p.x,p.z);
   if(!wet){this._wet=0;if(!this._safe||hypot(this._safe.x-p.x,this._safe.z-p.z)>3){this._last=this._safe;this._safe={x:p.x,z:p.z,y:p.y,yaw:this.yaw}}return}
   this._wet+=.15;if(this._wet<.4)return;this.ctx.emit('splash',{x:p.x,z:p.z});const s=this._last||this._safe;if(!s){this.reset();return}const st=w.street(s.x,s.z,60,q=>q.c>=2&&q.c<=11);this.still();p.set(s.x,s.y,s.z);this.yaw=st&&st.d>1?atan2(-(st.x-s.x),-(st.z-s.z)):wrap(s.yaw+PI);this._safe=this._last=null;this._c=null;this._nt=0}
  camera(dt){if(this.ctx.mode!=='ride'||this.ctx.cameraOwner)return;const c=this.ctx.camera,p=this.pos,d=this.dir,L=this.look,calm=this._calm,go=min(1,abs(this.v)/3);c.rotation.order='YXZ';

@@ -4,11 +4,11 @@ const W='#efebe0',S='#d5d0c2',S2='#bdb8ab',PL='#8f8d86',ROOF='#71807a',ROOF2='#5
 export default{id:'opernhaus',name:'Opernhaus Zürich',x:711,z:897,y:3.29,rot:-2.6748,radius:1400,hide:[{id:'D8B33F55'}],
 build(ctx,kit){const{THREE,MAT,patch}=kit,b=new kit.Builder();
  // floodlights: warm, strongest just above the ground, the terrace and the main cornice, fading upwards
- const flood='{float y=wp.y-3.29;float a=exp(-max(y-.8,0.)*.28)*step(y,6.7)+exp(-max(y-6.7,0.)*.13)*step(6.7,y)*step(y,16.)+.75*exp(-max(y-16.,0.)*.12)*step(16.,y);totalEmissiveRadiance+=diffuseColor.rgb*vec3(1.,.66,.33)*uNight*a*.62*(1.-.75*abs(wn.y));}';
+ const flood='{float y=wp.y-3.29;float a=exp(-max(y-.8,0.)*.28)*step(y,6.7)+exp(-max(y-6.7,0.)*.13)*step(6.7,y)*step(y,16.)+.75*exp(-max(y-16.,0.)*.12)*step(16.,y);totalEmissiveRadiance+=diffuseColor.rgb*vec3(1.,.66,.33)*uNight*a*.5*(1.-.75*abs(wn.y));}';
  const std=o=>new THREE.MeshStandardMaterial({vertexColors:true,roughness:.9,...o}),weather='diffuseColor.rgb*=.9+.09*n3(wp*vec3(1.1,.5,1.1))+.05*n3(wp*6.);diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(.8,.8,.77),smoothstep(.45,.85,n3(wp*vec3(2.6,.22,2.6)))*.35);';
  MAT.opStone??=patch(std(),{color:weather,emit:flood});
  MAT.opRust??=patch(std(),{color:weather+`{vec3 t=normalize(vec3(wn.z,0.,-wn.x)+1e-5);float u=dot(wp,t);float r=(wp.y-3.29)/.56;float q=u/1.15+step(1.,mod(floor(r),2.))*.5;float far=clamp(1.-length(wp-cameraPosition)/110.,.25,1.);float j=max(smoothstep(.9,.95,abs(fract(r)*2.-1.)),smoothstep(.95,.975,abs(fract(q)*2.-1.)))*step(abs(wn.y),.5);diffuseColor.rgb*=(.95+.09*h31(vec3(floor(r),floor(q),3.)))*(1.-.42*j*far);}`,emit:flood});
- MAT.opGlass??=patch(std({roughness:.07,metalness:.5}),{emit:'totalEmissiveRadiance+=vec3(1.,.68,.34)*uNight*(.75+.5*n3(wp*vec3(1.4,.9,1.4)));'});
+ MAT.opGlass??=patch(std({roughness:.07,metalness:.5}),{emit:'totalEmissiveRadiance+=vec3(1.,.68,.34)*uNight*(1.15+.6*n3(wp*vec3(1.4,.9,1.4)));'});
  MAT.opRoof??=patch(std({roughness:.6,metalness:.25}),{color:'diffuseColor.rgb*=.8+.3*n3(wp*vec3(.9,.35,.9));{vec3 t=normalize(vec3(wn.z,0.,-wn.x)+1e-5);diffuseColor.rgb*=1.-.28*smoothstep(.86,.95,abs(fract(dot(wp,t)/.65)*2.-1.))*clamp(1.4-length(wp-cameraPosition)/140.,0.,1.);}',emit:'totalEmissiveRadiance+=diffuseColor.rgb*vec3(1.,.7,.4)*uNight*.12;'});
  const ST='opStone',RU='opRust',bx=(x,y,z,w,h,d,c=S,m=ST)=>b.box(x,y,z,w,h,d,c,m);
  // outline of an opening, y = sill
@@ -86,8 +86,8 @@ build(ctx,kit){const{THREE,MAT,patch}=kit,b=new kit.Builder();
  const Z=35,F=-.72;b.at(0,0,Z-.45,0,()=>{wall(11.2,-2.5,5.5,xs.map(x=>({x:x*.98,y:F,w:2.25,h:5.6,open:1,door:1})),{mat:RU,col:S,d:.75});
   for(const i of[-1.5,-.5,.5,1.5])for(const t of[-.31,.31]){const x=i*B*.965+t*(Math.abs(i)>1?.9:1);bx(x,-2,.36,.6,2.9,.66,PL);bx(x,.9,.36,.56,.65,.62,S);b.lathe(x,1.55,.36,[[.27,0],[.27,.1],[.2,.2],[.205,1.4],[.175,3.55],[.21,3.6],[.18,3.68],[.27,3.86]],W,ST,14);bx(x,5.36,.36,.56,.14,.56)}});
  for(const s of[-1,1])b.at(s*5.6,0,32.6,s*PI/2,()=>{wall(3.8,-2.5,5.5,[{x:0,y:F,w:2.2,h:5.5,open:1,door:1}],{mat:RU,col:S,d:.75});b.at(0,5.5,0,0,()=>{bx(0,0,.0,4.6,.5,.4,W);bx(0,.5,.1,4.8,.2,.7);bx(0,.7,.16,4.9,.15,.9,W)})});
- bx(0,5.45,32.9,11.1,.9,4.4,W);b.at(0,0,Z,0,()=>{bx(0,5.5,-.1,11.3,.55,.6,W);const n=24;for(let i=0;i<n;i++)bx((i-11.5)*.47,5.88,.24,.2,.14,.2);bx(0,6,.05,11.6,.18,.85);bx(0,6.18,.1,11.8,.17,1,W);b.text('OPERNHAUS',0,5.69,.215,{size:.26,color:'#6d4f1c',font:'Georgia,"Times New Roman",serif',weight:700})});
- for(const x of xs)bal(x*.96,6.35,Z,2.9,0,.36);for(const s of[-1,1]){bal(s*5.5,6.35,32.9,3.6,PI/2,.4);for(const x of[s*5.45,s*B/2*.96]){bx(x,6.35,Z,.62,1.12,.62,W);cand(x,7.47,Z,.62)}}
+ bx(0,5.45,32.9,11.1,.9,4.4,W);b.at(0,0,Z,0,()=>{bx(0,5.5,-.1,11.3,.55,.6,W);const n=24;for(let i=0;i<n;i++)bx((i-11.5)*.47,5.88,.24,.2,.14,.2);bx(0,6,.05,11.6,.18,.85);bx(0,6.18,.1,11.8,.17,1,W);b.text('OPERNHAUS',0,5.61,.225,{size:.4,color:'#5a3d10',font:'Georgia,"Times New Roman",serif',weight:700})});
+ for(const x of xs)bal(x*.96,6.35,Z,2.9,0,.36);for(const s of[-1,1]){bal(s*5.5,6.35,32.9,3.6,PI/2,.4);for(const x of[s*5.45,s*B/2*.96]){bx(x,6.35,Z,.62,1.12,.62,W);cand(x,7.47,Z,.5)}}
  for(let i=0;i<3;i++)bx(0,-2.5,33.4+(2-i)*.17,12.2+(2-i)*.7,1.4+i*.14,5+(2-i)*.34,'#a5a299');
  for(const x of xs){b.tube([[x,5.45,32.7],[x,4.9,32.7]],.02,IRON,'metal',5);b.lathe(x,4.3,32.7,[[.08,0],[.2,.12],[.24,.5],[.05,.66]],'#ffdf9c','glow',6)}
  for(const s of[-1,1]){bx(s*8.2,-1.5,34.6,1.1,2.9,1.1,S);cand(s*8.2,1.4,34.6,1.05)}
@@ -102,4 +102,6 @@ build(ctx,kit){const{THREE,MAT,patch}=kit,b=new kit.Builder();
   for(const[ry,d,L]of[[0,8.1,[-5.4,0,5.4]],[PI,8.1,[-5.4,0,5.4]],[PI/2,11.3,[0]],[-PI/2,11.3,[0]]])b.at(0,0,0,ry,()=>{for(const x of L)b.at(x,24.5,d,()=>{b.slab(out(0,0,1.9,2.2),.35,1.9,S,ST);b.slab(out(0,.55,.85,1.15,'oval'),.38,.02,GL,'opGlass');b.slab(out(0,.55,.85,1.15,'oval',.16),.46,.1,W,ST,[out(0,.55,.85,1.15,'oval')])})})})}
  for(const s of[-1,1])for(const z of[-30.6,.4])urn(s*17.8,16.4,z);for(const s of[-1,1])for(const z of[20.9,26.1])if(z<21)urn(s*17.85,16.45,z);
  });
+ // the plain annexe of 1984, the Fleischkaese: its body is the official building; letters stand on the edge of its low front
+ b.at(32.3,4.4,36.5,0,()=>{b.text('BERNHARD THEATER',0,.12,.06,{size:.75,color:'#7a2320',font:'Helvetica,Arial,sans-serif',weight:700});bx(0,0,0,9.4,.07,.07,IRON,'metal')});
  return b}};

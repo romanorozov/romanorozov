@@ -80,7 +80,7 @@ build(ctx,kit){const{THREE}=kit,b=new kit.Builder(),r=kit.rng('prime-tower'),A={
  CE.forEach((e,i)=>{const n=wall(e,cy,23.4,0,6,i+40,1.5,cf0,.2,1);for(let f=0;f<6;f++)for(let k=1;k<n-1;k++)if(r()<.05)open(e,n,k,cy+f*cf0,cf0,f,i+40,cf0,.2,1);wall(e,0,cy-.4,0,1,i+60,3,4,.04,2);corner(e.p,-2,24.4,.2);
   b.at(e.m[0],0,e.m[1],e.ry,()=>{b.box(0,cy-.4,-.06,e.l,.4,.2,'#48524f','metal').box(0,-4,-.15,e.l,4.1,.4,'#7d807a','stone').box(0,23.4,-.2,e.l+.1,1,.4,'#48524f','metal');
    if(!i)b.box(-e.l/2+7,0,.02,5.6,3.4,.12,'#323b39','metal').text('Parking',-e.l/2+7,3.7,.1,{size:.42,color:'#ffffff',bg:'#1f4f9c'})})});
- b.prism(ccw(CUBUS),23.3,.25,'#858983');b.at(33,23.5,-40,.55,()=>b.box(0,0,0,12,1.1,7,'#6f7773','metal'));b.text('Cubus',0,0,0,{size:.01,color:'#fff'});b.extra.pop();
+ b.prism(ccw(CUBUS),23.3,.25,'#858983');b.at(33,23.5,-40,.55,()=>b.box(0,0,0,12,1.1,7,'#6f7773','metal'));
  {const e=CE[4];b.at(e.m[0],cy-.36,e.m[1],e.ry,()=>b.text('Cubus',0,.18,.1,{size:.26,color:'#e8eeea',weight:500,glow:.6}))}
 
  // --- Diagonal: the old gear works, rendered walls and slender steel windows

@@ -67,11 +67,12 @@ extend(V){const far=V.s+V.look+25;for(let g=0;g<40&&V.path.at(-1).s<far&&!V.end;
   const vj=max(2.6,min(l.v,q.v,sqrt(2.3*Rr))),i0=V.path.length;this.push(V,X,Z,l.f|q.f?4:0,vj);for(let i=i0;i<V.path.length;i++)V.path[i].v=vj;this.push(V,q.X,q.Z,q.f,q.v);const pe=V.path.find(p=>p.s>=mark.s+D*.98);mark.e=pe?pe.s:mark.s+D;if(mark.j)V.marks.push(mark);V.at=o}
  const lo=V.s-V.length-4;let c=0;while(c<V.path.length-2&&V.path[c+1].s<lo)c++;if(c>24)V.path.splice(0,c);while(V.marks.length&&V.marks[0].e<V.s-V.length)V.marks.shift()},
 spot(V,s,o){const P=V.path;let a=0,b=P.length-1;while(b-a>1){const m=(a+b)>>1;P[m].s<=s?a=m:b=m}const p=P[a],q=P[b]||p,l=q.s-p.s||1,f=clamp((s-p.s)/l,-9,9),dx=(q.x-p.x)/l,dz=(q.z-p.z)/l,g=o??V.lat;return{x:p.x+(q.x-p.x)*f-dz*g,z:p.z+(q.z-p.z)*f+dx*g,dx,dz,f:p.f===q.f?p.f:p.f|q.f}},
-height(x,z,f,y){const w=this.ctx.world;return w.ground(x,z,y)},
+/** trains stay down in the cutting unless their own track is on a bridge; everything else follows the deck it came along */
+height(V,x,z,f,y){const w=this.ctx.world;return V.kind==='train'&&!(f&1)?w.terrain(x,z):w.ground(x,z,y)},
 pose(V,first){let s=V.s;const c=this.ctx.camera.position,far=hypot(V.x-c.x,V.z-c.z)>130;const slow=!first&&far&&(this.frame+V.id)%4;
  V.sec.forEach((q,i)=>{const L=q.length,one=V.sec.length===1,a=one?.17:.02,b=one?.8:.98,A=this.spot(V,s-L*a),B=this.spot(V,s-L*b),o=V.poses[i]||={y0:null,y1:null};s-=L;let dx=A.x-B.x,dz=A.z-B.z;const l=hypot(dx,dz)||1;dx/=l;dz/=l;
   o.x=A.x-dx*L*(.5-a);o.z=A.z-dz*L*(.5-a);o.dx=dx;o.dz=dz;o.len=L;o.ry=atan2(-dx,-dz);o.hid=!!(A.f&2&&B.f&2);
-  if(!slow||o.y0==null){const y=o.y0;o.y0=this.height(A.x,A.z,A.f,y==null?1e9:y+.6);o.y1=this.height(B.x,B.z,B.f,y==null?1e9:o.y1+.6);o.sl=(o.y0-o.y1)/l}else{o.y0+=o.sl*V.v*this.dt;o.y1+=o.sl*V.v*this.dt}
+  if(!slow||o.y0==null){const y=o.y0;o.y0=this.height(V,A.x,A.z,A.f,y==null?1e9:y+.6);o.y1=this.height(V,B.x,B.z,B.f,y==null?1e9:o.y1+.6);o.sl=(o.y0-o.y1)/l}else{o.y0+=o.sl*V.v*this.dt;o.y1+=o.sl*V.v*this.dt}
   if(A.f&2)o.y0=o.y1;if(B.f&2)o.y1=o.y0;o.y=o.y1+(o.y0-o.y1)*(one?(.5-(1-b))/(b-a):.5);o.rx=Math.atan((o.y0-o.y1)/l)});
  const p=V.poses[0];V.x=p.x;V.y=p.y;V.z=p.z;V.dx=p.dx;V.dz=p.dz},
 /** the points a vehicle covers now and wants to cover next */
@@ -79,9 +80,11 @@ sample(V){const nb=V.nb=Math.ceil(V.length/H)+1,na=Math.ceil(V.look/H),n=nb+na;i
  for(let i=0;i<n;i++){const s=i<nb?V.s-V.length+i*h0:V.s+(i-nb+1)*H;while(j<P.length-2&&P[j+1].s<s)j++;const p=P[j],q=P[j+1]||p,l=q.s-p.s||1,f=min(1,(s-p.s)/l),g=i<nb?V.lat:V.latT,x=p.x+(q.x-p.x)*f-(q.z-p.z)/l*g,z=p.z+(q.z-p.z)*f+(q.x-p.x)/l*g;V.X[i]=x;V.Z[i]=z;V.F[i]=p.f===4||q.f===4?4:p.f;if(x<x0)x0=x;if(x>x1)x1=x;if(z<z0)z0=z;if(z>z1)z1=z}
  V.x0=x0;V.x1=x1;V.z0=z0;V.z1=z1},
 /** first point of A's way that B is on or wants to be on */
-meet(A,B,upto){if((A.kind==='train')!==(B.kind==='train')&&abs(A.y-B.y)>2.2)return null;const t=(A.w+B.w)/2+(A.rail!==B.rail?.16:.03),m=min(B.n,upto);if(A.x0>B.x1+t||A.x1<B.x0-t||A.z0>B.z1+t||A.z1<B.z0-t)return null;const u=this.dirAt(A,A.nb-1),fx=A.X[A.nb-1],fz=A.Z[A.nb-1];
- for(let i=A.nb;i<A.n;i++){const x=A.X[i],z=A.Z[i];if(x<B.x0-t||x>B.x1+t||z<B.z0-t||z>B.z1+t)continue;for(let j=0;j<m;){const d=hypot(B.X[j]-x,B.Z[j]-z);if(d<t){if(j<B.nb&&A.wait>2.5&&A.pr>B.pr&&(B.X[j]-fx)*u[0]+(B.Z[j]-fz)*u[1]<.3){j++;continue} // both stuck side by side: one of them goes
-    const a=A.F[i]&3,b=B.F[j]&3;if(a===b||A.F[i]===4||B.F[j]===4&&abs(A.y-B.y)<4)return{i,j};return null}j+=max(1,Math.floor((d-t)/H))}}return null},
+meet(A,B,upto){if((A.kind==='train')!==(B.kind==='train')&&abs(A.y-B.y)>2.2)return null;const t0=(A.w+B.w)/2+(A.rail!==B.rail?.2:A.kind==='train'?.3:.03),t=t0+.25,m=min(B.n,upto);if(A.x0>B.x1+t||A.x1<B.x0-t||A.z0>B.z1+t||A.z1<B.z0-t)return null;const u=this.dirAt(A,A.nb-1),fx=A.X[A.nb-1],fz=A.Z[A.nb-1];
+ for(let i=A.nb;i<A.n;i++){const x=A.X[i],z=A.Z[i];if(x<B.x0-t||x>B.x1+t||z<B.z0-t||z>B.z1+t)continue;for(let j=0;j<m;){const d=hypot(B.X[j]-x,B.Z[j]-z);if(d<(A.F[i]===4&&B.F[j]===4?t:t0)){if(j<B.nb&&A.wait>2.5&&A.pr>B.pr&&(B.X[j]-fx)*u[0]+(B.Z[j]-fz)*u[1]<.3){j++;continue} // both stuck side by side: one of them goes
+    const a=A.F[i]&3,b=B.F[j]&3;if(a===b||A.F[i]===4||B.F[j]===4&&abs(A.y-B.y)<4||this.level(A,B,x,z))return{i,j};return null}j+=max(1,Math.floor((d-t)/H))}}return null},
+/** rails and streets don't agree on where a bridge starts: do these two really meet at x,z? */
+level(A,B,x,z){if(A.kind==='train'||B.kind==='train')return false;const w=this.ctx.world;return abs(w.ground(x,z)-w.terrain(x,z))<1.2||abs(A.y-B.y)<1.5},
 dirAt(V,i){const a=max(0,i-1),b=min(V.n-1,i+1),x=V.X[b]-V.X[a],z=V.Z[b]-V.Z[a],l=hypot(x,z)||1;return[x/l,z/l]},
 think(){const L=this.vehicles,ctx=this.ctx,P=ctx.player,lights=ctx.sys['traffic-lights'],riding=!ctx.cfg.cam&&P;for(const V of L){V.look=V.kind==='train'?130:clamp(V.v*V.v/(1.5*V.b)+V.v*1.2+9,13,V.rail?75:60);this.extend(V);this.sample(V)}
  L.sort((a,b)=>b.pr-a.pr);const pd=riding?P.dir:null;
@@ -138,7 +141,8 @@ spawnRail(tram,any){const L=tram?this.tcand:this.rcand;if(!L?.length)return;cons
   const d=V.at,m=d.X.length>>1,x=(d.X[m]+d.X[m-1])/2,z=(d.Z[m]+d.Z[m-1])/2,ux=d.X[m]-d.X[m-1],uz=d.Z[m]-d.Z[m-1],l=hypot(ux,uz);let e=0,bd=6;for(const {d:o} of L){if(o===d)continue;for(let i=1;i<o.X.length;i++){const q=clamp(((x-o.X[i-1])*(o.X[i]-o.X[i-1])+(z-o.Z[i-1])*(o.Z[i]-o.Z[i-1]))/((o.X[i]-o.X[i-1])**2+(o.Z[i]-o.Z[i-1])**2||1),0,1),X=o.X[i-1]+(o.X[i]-o.X[i-1])*q-x,Z=o.Z[i-1]+(o.Z[i]-o.Z[i-1])*q-z,g=hypot(X,Z);if(g>2.5&&g<bd){bd=g;e=(-X*uz+Z*ux)/l}}}if(e<0)return}
  this.push(V,V.at.X,V.at.Z,V.at.f,V.top,1);V.s=V.length+.5+this.R()*max(0,V.path.at(-1).s-V.length-1);this.enter(V,any)},
 enter(V,any){V.look=V.kind==='train'?130:20;this.extend(V);if(V.path.at(-1).s<V.s+3)return;this.sample(V);const f=this.ctx.focus,P=this.ctx.player.pos,reach=V.rail?430:345;let seen=false;const hx=V.X[V.nb-1],hz=V.Z[V.nb-1];if(hypot(hx-f.x,hz-f.z)>reach)return;
- for(let i=0;i<V.nb;i+=2){const x=V.X[i],z=V.Z[i];if(hypot(x-P.x,z-P.z)<(any?14:40))return;if(!this.loaded(x,z)&&!(V.F[i]&2))return;if(!any&&!(V.F[i]&2)&&this.seen(x,z,90))seen=true}if(seen)return;
+ for(let i=0;i<V.nb;i+=2){const x=V.X[i],z=V.Z[i];if(hypot(x-P.x,z-P.z)<(any?14:40))return;if(!this.loaded(x,z)&&!(V.F[i]&2))return;if(V.kind!=='train'&&!(V.F[i]&1)&&this.ctx.world.ground(x,z)-this.ctx.world.terrain(x,z)>.6)return; // above or below? don't start here
+  if(!any&&!(V.F[i]&2)&&this.seen(x,z,90))seen=true}if(seen)return;
  for(const B of this.vehicles){if(!B.X)continue;const m=(V.w+B.w)/2+.4;for(let i=0;i<V.nb+4;i++)for(let j=0;j<B.nb+(B.kind===V.kind&&V.kind==='train'?B.n-B.nb:4);j++)if(hypot(V.X[i]-B.X[j],V.Z[i]-B.Z[j])<m)return;if(V.kind==='train'&&B.kind==='train')for(let i=0;i<V.n;i+=2)for(let j=0;j<B.n;j+=2)if(hypot(V.X[i]-B.X[j],V.Z[i]-B.Z[j])<2.4)return}
  V.v=min(6,KMH[4]);V.last=V.s-60;this.pose(V,true);V.v=min(V.v,V.path.find(p=>p.s>=V.s)?.v??5);this.vehicles.push(V)},
 manage(){const f=this.ctx.focus,L=this.vehicles;for(let i=L.length;i--;){const V=L[i],d=hypot(V.x-f.x,V.z-f.z),e=V.poses.at(-1),dead=V.jam>14||V.end&&V.v<.1&&V.hold<1.5,far=d>(V.rail?470:360)||d>300&&!this.seen(V.x,V.z);if(far||dead&&!this.seen(V.x,V.z,60)&&!this.seen(e.x,e.z,60)||V.jam>90&&d>120){if(dead)this.stat.removedStuck++;L.splice(i,1)}}

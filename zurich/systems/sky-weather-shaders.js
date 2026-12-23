@@ -45,7 +45,7 @@ vec3 zhHaze(vec3 c){vec3 w=vFogP*mat3(viewMatrix);float d=max(length(w),1e-3);w/
 export function cloudTexture(){const N=512,P=new Uint8Array(512);let s=11;const r=()=>(s=(Math.imul(s,1664525)+1013904223)>>>0)/4294967296;for(let i=0;i<256;i++)P[i]=i;for(let i=255;i>0;i--){const j=r()*(i+1)|0,t=P[i];P[i]=P[j];P[j]=t}for(let i=0;i<256;i++)P[i+256]=P[i];
  const GX=[],GY=[];for(let i=0;i<256;i++){const a=i/256*Math.PI*2;GX.push(Math.cos(a));GY.push(Math.sin(a))}
  const pn=(x,y,m)=>{const i=Math.floor(x),j=Math.floor(y),f=x-i,g=y-j,u=f*f*f*(f*(f*6-15)+10),v=g*g*g*(g*(g*6-15)+10),h=(a,b)=>P[P[a%m]+b%m],d=(a,b,c,e)=>{const q=h(a,b);return GX[q]*c+GY[q]*e};const a=d(i,j,f,g),b=d(i+1,j,f-1,g),c=d(i,j+1,f,g-1),e=d(i+1,j+1,f-1,g-1);return(a+(b-a)*u+(c-a)*v+(a-b-c+e)*u*v)*1.5};
- const R=new Float32Array(N*N),G=new Float32Array(N*N);for(let j=0;j<N;j++)for(let i=0;i<N;i++){const x=i/N,y=j/N;let a=0,b=0,w=1;for(let o=0,f=4;o<5;o++,f*=2){const n=pn(x*f,y*f,f);a+=w*(o<1?n:.45*n+.55*(.35-Math.abs(n)));w*=.52}w=1;for(let o=0,f=14;o<4;o++,f*=2){b+=w*(.5-Math.abs(pn(x*f+.3,y*f+.7,f)));w*=.55}R[j*N+i]=a;G[j*N+i]=b}
+ const R=new Float32Array(N*N),G=new Float32Array(N*N);for(let j=0;j<N;j++)for(let i=0;i<N;i++){const x=i/N,y=j/N;let a=0,b=0,w=1;for(let o=0,f=4;o<5;o++,f*=2){const n=pn(x*f,y*f,f);a+=w*(o<1?n:.72*n+.28*(.35-Math.abs(n)));w*=.52}w=1;for(let o=0,f=14;o<4;o++,f*=2){b+=w*(.5-Math.abs(pn(x*f+.3,y*f+.7,f)));w*=.55}R[j*N+i]=a;G[j*N+i]=b}
  const even=a=>{const n=a.length,o=Float32Array.from(a).sort();return v=>{let l=0,h=n-1;while(l<h){const m=(l+h)>>1;o[m]<v?l=m+1:h=m}return l/n}},er=even(R),eg=even(G),D=new Uint16Array(N*N*2),H=THREE.DataUtils.toHalfFloat;for(let i=0;i<N*N;i++){D[i*2]=H(er(R[i]));D[i*2+1]=H(eg(G[i]))}
  const t=new THREE.DataTexture(D,N,N,THREE.RGFormat,THREE.HalfFloatType);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.magFilter=THREE.LinearFilter;t.minFilter=THREE.LinearMipmapLinearFilter;t.generateMipmaps=true;t.needsUpdate=true;return t}
 
@@ -54,7 +54,7 @@ export const domeFrag=`varying vec3 d;uniform vec3 sun,moon,hor,zen,glow,pink,su
 #define BASE 1100.
 #define TOP 1950.
 float dens(vec3 p,float lod){float y=(p.y-BASE)/(TOP-BASE);if(y<0.||y>1.)return 0.;float n=textureLod(noise,(p.xz+drift)/11000.,lod+2.2).r,m=(n-1.+cov)/max(cov,.05);if(m<=0.)return 0.;
- float g=textureLod(noise,(p.xz+drift*1.1+p.y*vec2(1.5,-1.1))/3100.,lod+2.).g;float e=sqrt(m)*1.15-y-.42*(1.-g)*(.35+y);return smoothstep(0.,.75,e)*smoothstep(0.,.05+.12*g,y);}
+ float g=textureLod(noise,(p.xz+drift*1.1+p.y*vec2(.5,-.36))/3100.,lod+2.).g;float e=sqrt(m)*1.15-y-.42*(1.-g)*(.35+y);return smoothstep(0.,.75,e)*smoothstep(0.,.05+.12*g,y);}
 vec4 clouds(vec3 v,vec3 haze){if(v.y<.018||cov<.02)return vec4(0.);float t0=BASE/v.y,t1=min(TOP/v.y,t0+7000.),dt=(t1-t0)/float(STEPS),lod=max(0.,log2(t0/7000.));
  float j=.3+.4*fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))));float T=1.,mu=max(dot(v,sun),0.);vec3 c=vec3(0.);float ph=.75+1.5*pow(mu,10.)+.5*mu*mu;float t=t0+dt*j;
  for(int i=0;i<STEPS;i++){vec3 p=v*t;float q=dens(p,lod);if(q>.01){float od=dens(p+sun*130.,lod+.5)*130.+dens(p+sun*380.,lod+1.)*330.;float L=exp(-od*.0075)*.8+.2*exp(-od*.0015);float a=1.-exp(-q*min(dt,160.)*.016),y=(p.y-BASE)/(TOP-BASE);

@@ -1,5 +1,5 @@
 // Fraumünster, its cloister and Münsterhof. Built in the church's own axes: +u (x) runs east along the nave, +w (z) south. Outline, eaves, ridges and tower follow the official model.
-const ROT=-.057,S='#aaa898',S2='#bfbcac',S3='#918f82',DK='#20262a',TILE='#6c5247',CU='#6fa398',CU2='#5a8a80',GOLD='#e8bd52',OAK='#5a4331',Y0=2.23,BRZ='#6d5a41';
+const ROT=-.057,S='#aea89f',S2='#c2bcb0',S3='#959087',DK='#20262a',TILE='#625249',CU='#6fa398',CU2='#5a8a80',GOLD='#e8bd52',OAK='#5a4331',Y0=2.23,BRZ='#6d5a41';
 // ---- coloured glass: our own abstract patterns in the colour each window is known for, all on one picture
 const CELLS={prophets:[0,0,160,1024],jacob:[160,0,160,1024],christ:[320,0,160,1024],zion:[480,0,160,1024],law:[640,0,160,1024],heaven:[800,0,430,1024],rose:[1240,0,290,290],fresco:[1240,300,290,420],sign:[1240,730,290,64],plain:[1240,800,290,220]};
 const PAL={prophets:['#c8281c','#e2502a','#a3161d','#ee8a3c','#d43a56','#2b50a8'],jacob:['#1c46b8','#2f6fe0','#15307f','#5a9af0','#7a4fc0','#d63a3a'],christ:['#1f8f5a','#46b878','#13684a','#9bd48a','#e8d06a','#2c6fc0'],zion:['#f0bc2c','#f7d864','#d98f1c','#fbeaa0','#e8662e','#3f8fd0'],law:['#2458c4','#163a90','#4f8fe8','#7fc0ee','#cf3338','#e8c050'],heaven:['#e8b030','#c8401f','#2f55b8','#7a2f8a','#f2d060','#2f8a68']};
@@ -135,7 +135,7 @@ build(ctx,kit){const{THREE}=kit,b=new kit.Builder(),PI=Math.PI,Q=[],hands=[];
  for(const a of[2.6,3.3,4.4,5.4])b.at(13.8,0.04,-50,()=>chair(Math.sin(a)*4.4,Math.cos(a)*4.4,a+PI+.2,'#4d6a5b'));
 
  const G=b.build(),k=Object.keys(b.p).indexOf('ashlar');
- // Zurich's grey-green sandstone in squared courses; softly floodlit after dark
+ // Zurich's grey sandstone in squared courses; softly floodlit after dark
  G.children[k].material=kit.patch(new THREE.MeshStandardMaterial({vertexColors:true,roughness:.93}),{color:`{float d=length(wp-cameraPosition),far=clamp(1.-d/75.,0.,1.);vec3 g=normalize(vec3(wn.x,0.,wn.z)+1e-5);vec2 q=vec2(dot(wp.xz-vec2(278.,373.),vec2(-g.z,g.x)),wp.y)/vec2(.98,.46);float row=floor(q.y);q.x+=h31(vec3(row,5.,9.))*.9;vec2 c=vec2(floor(q.x),row),f=fract(q);float t=h31(vec3(c,4.));diffuseColor.rgb*=.86+.15*t*(.35+.65*far)+.16*n3(wp*vec3(.6,.28,.6));diffuseColor.rgb*=mix(vec3(1.),vec3(1.06,1.,.88),step(.7,t)*far);vec2 e=min(f,1.-f)*vec2(.98,.46);diffuseColor.rgb*=1.-.28*far*(1.-smoothstep(.006,.022,min(e.x,e.y)));diffuseColor.rgb*=.9+.1*smoothstep(2.,10.,wp.y);}`,emit:'totalEmissiveRadiance+=diffuseColor.rgb*vec3(1.,.8,.52)*uNight*(.12+.16*smoothstep(14.,42.,wp.y));'});
  // the coloured glass
  const t=new THREE.CanvasTexture(glassPicture(kit));t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;const g=new THREE.BufferGeometry(),F=(a,n)=>new THREE.BufferAttribute(new Float32Array(a),n);

@@ -1,6 +1,28 @@
 {
  "landmarks": [
   {
+   "id": "bellevue",
+   "file": "landmarks/bellevue.js",
+   "x": 583,
+   "z": 655,
+   "radius": 900,
+   "hide": [
+    {
+     "id": "9D674140"
+    },
+    {
+     "id": "4F4A38BE"
+    },
+    {
+     "id": "859D4C10"
+    },
+    {
+     "id": "1EBB1EAF"
+    }
+   ],
+   "name": "Bellevue"
+  },
+  {
    "id": "fraumuenster",
    "file": "landmarks/fraumuenster.js",
    "x": 278,
@@ -177,6 +199,29 @@
     }
    ],
    "name": "St. Peter"
+  },
+  {
+   "id": "wasserkirche",
+   "file": "landmarks/wasserkirche.js",
+   "x": 429,
+   "z": 380,
+   "radius": 1300,
+   "hide": [
+    {
+     "id": "3A36D013"
+    },
+    {
+     "id": "758EC652"
+    }
+   ],
+   "clear": [
+    {
+     "x": 436.5,
+     "z": 401.2,
+     "r": 3
+    }
+   ],
+   "name": "Wasserkirche und Helmhaus"
   }
  ],
  "models": [
@@ -369,7 +414,7 @@
      "caption": "Zurich fits its houses with small wooden ladders for cats. Priority is settled by staring.",
      "hint": "Look up in St. Annagasse, then look down again.",
      "x": -50.5,
-     "z": 10.7,
+     "z": 13.6,
      "r": 9
     },
     {
@@ -393,6 +438,240 @@
    ]
   },
   {
+   "id": "q-langstrasse",
+   "file": "quarters/q-langstrasse.js",
+   "x": -807,
+   "z": -477,
+   "name": "Langstrasse",
+   "finds": [
+    {
+     "id": "langstrasse-sirup",
+     "title": "Cheers! It’s raspberry",
+     "caption": "The Volkshaus opened in 1910 without a drop of alcohol, and stayed dry until 1978. The comrades toasted with syrup.",
+     "hint": "Two caps and a very red bottle outside the Volkshaus.",
+     "x": -789,
+     "z": -242,
+     "r": 10
+    },
+    {
+     "id": "langstrasse-achttausend",
+     "title": "Number 8,501",
+     "caption": "About 8,500 cyclists a day ride through the Langstrasse underpass, says the city. Somebody finally brought a cake.",
+     "hint": "A finishing tape on the way to the railway underpass.",
+     "x": -756.6,
+     "z": -739.8,
+     "r": 10
+    },
+    {
+     "id": "langstrasse-markt",
+     "title": "The pumpkins were up first",
+     "caption": "Helvetiaplatz has its farmers’ market on Tuesday and Friday mornings, from six. The farmer has been awake since three. Was.",
+     "hint": "Green stripes on Helvetiaplatz, and gentle snoring.",
+     "x": -769.2,
+     "z": -323.2,
+     "r": 10
+    },
+    {
+     "id": "langstrasse-flohmi",
+     "title": "One careful owner, possibly a duke",
+     "caption": "Every Saturday the old Kanzlei school yard turns into a flea market. Everything leaves with a better story than it came with.",
+     "hint": "By the Kanzlei gym, an armchair is waiting for an offer.",
+     "x": -854.2,
+     "z": -228.9,
+     "r": 10
+    },
+    {
+     "id": "langstrasse-cheib",
+     "title": "Not a cheib. Just tired",
+     "caption": "Kreis 4 is lovingly called Chreis Cheib. A “cheib” was a dead animal: the carcass pits lay out here. This horse wishes to be left out of it.",
+     "hint": "Someone large has lain down on Langstrasse with a pillow.",
+     "x": -878,
+     "z": -430.5,
+     "r": 10
+    },
+    {
+     "id": "langstrasse-neinsager",
+     "title": "The one per cent",
+     "caption": "In 1891, 99 per cent of Aussersihl voted to become part of Zurich. We found the other one.",
+     "hint": "A ballot box is overflowing on Langstrasse. Someone is not amused.",
+     "x": -845.5,
+     "z": -501.2,
+     "r": 10
+    },
+    {
+     "id": "langstrasse-coiffeur",
+     "title": "Next, please. Quietly",
+     "caption": "He promised to close his eyes only while the dryer warmed up. That was before lunch.",
+     "hint": "A barber’s pole and no sound of scissors on Dienerstrasse.",
+     "x": -828.4,
+     "z": -593.8,
+     "r": 10
+    },
+    {
+     "id": "langstrasse-dj",
+     "title": "Resident DJ",
+     "caption": "Plays every night from ten, mostly by sitting on the record. The purring is the bass line.",
+     "hint": "Two turntables, one tail, on Langstrasse.",
+     "x": -804.5,
+     "z": -607.1,
+     "r": 10
+    },
+    {
+     "id": "langstrasse-fuchs",
+     "title": "With everything, no onions",
+     "caption": "City foxes know the closing time of every kitchen in Kreis 4. This one has a loyalty card.",
+     "hint": "Two bins on Militärstrasse, one of them rustling.",
+     "x": -739.8,
+     "z": -697.8,
+     "r": 10
+    },
+    {
+     "id": "langstrasse-schach",
+     "title": "Pigeon to E4",
+     "caption": "She knocks over the pieces, walks across the board and coos as if she had won. He has asked for a rematch.",
+     "hint": "A very slow game at the edge of the Bäckeranlage park.",
+     "x": -976,
+     "z": -523.8,
+     "r": 10
+    },
+    {
+     "id": "langstrasse-fondue",
+     "title": "Fondue, first floor, no heating",
+     "caption": "Whoever loses his bread in the pot pays the next round. The neighbour below collects the evidence.",
+     "hint": "Look up on Brauerstrasse when it smells of Gruyère.",
+     "x": -849.5,
+     "z": -538.1,
+     "r": 10
+    },
+    {
+     "id": "langstrasse-nonna",
+     "title": "Neighbourhood watch, since 1964",
+     "caption": "No camera on Brauerstrasse is as sharp. She saw you brake late at the corner, too.",
+     "hint": "A pillow on a window sill, and somebody on it.",
+     "x": -898.3,
+     "z": -574.7,
+     "r": 10
+    }
+   ]
+  },
+  {
+   "id": "q-lindenhof",
+   "file": "quarters/q-lindenhof.js",
+   "x": 183,
+   "z": 143,
+   "name": "Lindenhof",
+   "finds": [
+    {
+     "id": "lindenhof-koenig",
+     "title": "The king has taken the afternoon off",
+     "caption": "The big outdoor chess sets on the Lindenhof are never idle for long. This king simply walked off the board, and nobody dares to call it.",
+     "hint": "On the hill, by the western wall, somebody in a scarf is reading the paper.",
+     "x": 220,
+     "z": -11.1,
+     "r": 8
+    },
+    {
+     "id": "lindenhof-hedwig",
+     "title": "Does this helmet suit me?",
+     "caption": "Legend says that in 1292 the women of Zurich, led by Hedwig ab Burghalden, put on armour up here and fooled Duke Albrecht’s besieging army. The fountain honours her.",
+     "hint": "Two sentries by the parapet, and the washing is still in the basket.",
+     "x": 288.4,
+     "z": 23.5,
+     "r": 8
+    },
+    {
+     "id": "lindenhof-boules",
+     "title": "Measured by the dog",
+     "caption": "The boules players of the Lindenhof argue in millimetres. Waldi settles it: whoever has the jack has won.",
+     "hint": "Steel balls in the gravel on the south side of the hill, and a very pleased dachshund.",
+     "x": 256.4,
+     "z": 42,
+     "r": 8
+    },
+    {
+     "id": "lindenhof-urbicus",
+     "title": "The boy who kept the name",
+     "caption": "The Roman gravestone of little Lucius Aelius Urbicus, found on this hill, is the first to spell the city’s name: Turicum. The original is in the Landesmuseum, a copy in this lane.",
+     "hint": "In Pfalzgasse, an old stone with a very young name.",
+     "x": 240.3,
+     "z": 68.3,
+     "r": 7
+    },
+    {
+     "id": "lindenhof-therme",
+     "title": "Still warm after 1,900 years",
+     "caption": "The baths of Roman Turicum lie under Thermengasse, found in 1983 when a toyshop was being renovated. Look down through the metal grating.",
+     "hint": "Between Schlüsselgasse and Weinplatz a lane smells of bath oil. Something yellow is floating.",
+     "x": 270.8,
+     "z": 198.9,
+     "r": 7
+    },
+    {
+     "id": "lindenhof-schupfen",
+     "title": "Heave! No, the other heave!",
+     "caption": "The Schipfe takes its name from “schupfen”, to shove: here boats were pushed ashore and back into the Limmat.",
+     "hint": "At the Schipfe, below the hill, a boat has a passenger who will not get out.",
+     "x": 312.7,
+     "z": 13.8,
+     "r": 8
+    },
+    {
+     "id": "lindenhof-erker",
+     "title": "She knows when you left",
+     "caption": "Augustinergasse is famous for its painted, carved oriels. They let in light, and they let you see who is coming up the lane.",
+     "hint": "Look up in Augustinergasse. You are being looked at.",
+     "x": 135.4,
+     "z": 99.3,
+     "r": 8
+    },
+    {
+     "id": "lindenhof-kaminfeger",
+     "title": "Touch wood, or touch the sweep",
+     "caption": "In Switzerland a Kaminfeger brings good luck, and so does a pig. In Kaminfegergasse they share a lunch break.",
+     "hint": "Below the north side of the hill, soot and a pink nose.",
+     "x": 203.7,
+     "z": -38.7,
+     "r": 8
+    },
+    {
+     "id": "lindenhof-fortuna",
+     "title": "Fortuna spins on request",
+     "caption": "Fortunagasse, so why not the Roman goddess of luck herself: ball, horn of plenty and all. Her wheel came off a bicycle.",
+     "hint": "Under the high northern wall of the hill, something golden is balancing.",
+     "x": 265.8,
+     "z": -20.2,
+     "r": 9
+    },
+    {
+     "id": "lindenhof-rennweg",
+     "title": "The great Rennweg race",
+     "caption": "In the Middle Ages Rennweg was the widest street in town, straight as a racetrack. The favourite has been in the lead since breakfast.",
+     "hint": "Halfway up Rennweg there is a finishing line at ankle height.",
+     "x": 155.2,
+     "z": 8,
+     "r": 8
+    },
+    {
+     "id": "lindenhof-marroni",
+     "title": "Pocket heating, 100 grams",
+     "caption": "Heissi Marroni: when the chestnut roasters light their drums, Zurich knows that winter has permission to begin.",
+     "hint": "Follow the smoke to Münzplatz.",
+     "x": 124.3,
+     "z": 153.8,
+     "r": 8
+    },
+    {
+     "id": "lindenhof-straehl",
+     "title": "One poodle, forty minutes",
+     "caption": "“Strähl” is Swiss German for a comb. In Strehlgasse the poodle has been told this will only take a moment.",
+     "hint": "A comb the size of a bicycle hangs over Strehlgasse.",
+     "x": 281.8,
+     "z": 148,
+     "r": 7
+    }
+   ]
+  },
+  {
    "id": "q-rathaus",
    "file": "quarters/q-rathaus.js",
    "x": 499,
@@ -403,9 +682,9 @@
      "id": "rathaus-gemuesebruecke",
      "title": "The leek has right of way",
      "caption": "Officially the Rathausbrücke, but Zurich says Gemüsebrücke: vegetables were sold on this crossing for centuries.",
-     "hint": "A striped awning on the wide bridge by the town hall.",
-     "x": 364,
-     "z": 144.2,
+     "hint": "A striped awning by the town hall, where the wide bridge lands.",
+     "x": 384,
+     "z": 140.8,
      "r": 10
     },
     {
@@ -549,6 +828,11 @@
    "id": "traffic-brain",
    "file": "systems/traffic-brain.js",
    "order": 30
+  },
+  {
+   "id": "water",
+   "file": "systems/water.js",
+   "order": 12
   }
  ]
 }
