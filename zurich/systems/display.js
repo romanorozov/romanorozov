@@ -57,7 +57,7 @@ const CSS=`
 @media(max-width:700px){
  #hud{--g:max(12px,env(safe-area-inset-left));--t:max(12px,env(safe-area-inset-top))}
  #hud .top{right:max(12px,env(safe-area-inset-right));gap:8px}
- #hud .plate{font-size:22px;max-width:calc(100vw - 176px);top:var(--t);box-sizing:border-box}#hud .plate small{font-size:12px}
+ #hud .plate{font-size:22px;max-width:calc(100vw - 176px);top:var(--t);box-sizing:border-box}#hud .plate.long{font-size:18px}#hud .plate small{font-size:12px}#menu .seg button{flex-basis:28%}
  #hud .dial{left:auto;right:max(15px,env(safe-area-inset-right));top:calc(var(--t) + 58px);bottom:auto;width:104px}#hud .round{width:104px;height:104px}
  #hud .read{position:static;text-align:right;margin-top:12px}#hud .speed{font-size:38px}#hud .speed i{font-size:14px;margin-left:4px}#hud .where{display:none}
  #hud .word{top:calc(var(--t) + 250px)}#hud .say{font-size:16px}#hud .hint{gap:14px;font-size:15px;padding:9px 13px}
@@ -70,7 +70,7 @@ const CSS=`
 const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
 const clock=h=>{const m=Math.round(h*60)%1440;return String(m/60|0).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
 export default{id:'display',order:6,
- init(ctx){this.ctx=ctx;const{store,cfg,time,weather}=ctx;this.pages=new Map();this.extra=[];this.timers=new Map();this.held=false;
+ init(ctx){this.ctx=ctx;const{store,cfg,time,weather}=ctx;this.pages=new Map();this.extra=[];this.timers=new Map();this.held=false;this.isBare=false;
   // what you chose last time
   if(!cfg.shot){const h=store.get('hour',null);if(cfg.hour==null&&typeof h==='number')time.hour=h;const s=store.get('season',null);if(!cfg.season&&s)time.season=s;const w=store.get('weather',null);if(!cfg.weather&&w)weather.kind=w;if(!cfg.view)ctx.player.view=store.get('view',ctx.player.view);if(store.get('clock',false))time.speed=120}
   const st=el('style');st.textContent=CSS;document.head.append(st);
@@ -83,16 +83,16 @@ export default{id:'display',order:6,
   this.used=new Set();if(!store.get('hinted',false)&&!matchMedia('(pointer:coarse)').matches){this.hint=el('div','hint');for(const[k,t]of[['W','pedal'],['A D','steer'],['M','map']]){const s=el('span');s.dataset.k=k;s.append(el('b',null,k),t);this.hint.append(s)}H.append(this.hint)}
   ctx.ui.append(H);this.map=new RoundMap(ctx,cv);this.buildMenu();
   ctx.on('say',({text,ms})=>{if(!text)return;this.sayBox.textContent=text;this.sayBox.classList.remove('away');this.sayT=(ms||3500)/1000});
-  ctx.on('place',()=>{this.cand=null;this.name=null;this.quarter=null});
-  ctx.on('key',k=>{const m=ctx.mode;if(k==='Escape'){if(m==='ride')this.open();else if(m==='menu')this.close()}else if(k==='KeyH'&&m!=='menu')this.bare(!ctx.ui.classList.contains('bare'))});
+  ctx.on('place',()=>{this.cand=null;this.name=null;this.quarter=null;this.plateT=0;this.plate.classList.add('away')});
+  ctx.on('key',k=>{const m=ctx.mode;if(k==='Escape'){if(m==='ride')this.open();else if(m==='menu')this.close()}else if(k==='KeyH'&&m!=='menu'&&m!=='map')this.bare(!this.isBare)});
  },
  hold(b){this.held=!!b},
- bare(b){this.ctx.ui.classList.toggle('bare',b);this.ctx.emit('bare',b)},
+ bare(b){this.isBare=b;this.ctx.ui.classList.toggle('bare',b&&this.ctx.mode!=='map');this.ctx.emit('bare',b)},
  timer(id,label,s){let t=this.timers.get(id);if(s==null){if(t&&t.left==null)t.left=1.8;return}if(!t){t={el:el('div','clock'),b:el('b')};t.el.append(label,t.b);this.word.prepend(t.el);this.timers.set(id,t)}t.left=null;t.el.style.opacity=1;t.b.textContent=s.toFixed(1)+' s'},
  control(k,t){this.extra.push([k,t])},
  /** which finds are in the book: the finds module may hold them as Set, array, map or in store 'finds' */
  found(f){const s=this._fs;return s instanceof Set||s instanceof Map?s.has(f.id):Array.isArray(s)?s.includes(f.id):!!s?.[f.id]},
- update(dt,ctx){const p=ctx.player,ride=ctx.mode==='ride';this.hud.classList.toggle('off',!ctx.started&&!ctx.cfg.shot||!ride||this.held);
+ update(dt,ctx){const p=ctx.player,ride=ctx.mode==='ride';if(ctx.mode!==this._m){this._m=ctx.mode;ctx.ui.classList.toggle('bare',this.isBare&&ctx.mode!=='map')}this.hud.classList.toggle('off',!ctx.started&&!ctx.cfg.shot||!ride||this.held);
   if(this.sayT>0&&(this.sayT-=dt)<=0)this.sayBox.classList.add('away');
   if(this.menu.hidden===false&&ctx.mode!=='menu')this.close(true);
   for(const[id,t]of this.timers)if(t.left!=null){t.left-=dt;if(t.left<.4)t.el.style.opacity=0;if(t.left<=0){t.el.remove();this.timers.delete(id)}}
@@ -109,7 +109,7 @@ export default{id:'display',order:6,
   const q=ctx.quarters?.at(p.x,p.z);let news=false;
   // a new quarter counts only once you are clearly inside it
   if(q&&q.id!==this.quarter?.id){const o=this.quarter;if(!o||Math.hypot(o.x-p.x,o.z-p.z)-Math.hypot(q.x-p.x,q.z-p.z)>60){news=!!o||!this.name;this.quarter=q}}
-  if((n&&n!==this.name&&this.candT>=.5)||(news&&this.name)){const ch=n&&n!==this.name&&this.candT>=.5;if(ch)this.name=n;this.pName.textContent=this.name;this.pSub.textContent=news||this.plateQ!==this.quarter?.id?this.quarter?.name||'':'';this.plateQ=this.quarter?.id;this.plate.classList.remove('away');this.plateT=6}
+  if((n&&n!==this.name&&this.candT>=.5)||(news&&(this.name||!n))){const ch=n&&n!==this.name&&this.candT>=.5;if(ch)this.name=n;this.pName.textContent=this.name||this.quarter.name;this.plate.classList.toggle('long',this.pName.textContent.length>13);this.pSub.textContent=this.name&&(news||this.plateQ!==this.quarter?.id)?this.quarter?.name||'':'';if(this.name)this.plateQ=this.quarter?.id;this.plate.classList.remove('away');this.plateT=6}
   this.where.textContent=this.name||this.quarter?.name||'';
   const L=ctx.quarters?.finds||[];const F=ctx.sys.finds;this._fs=F?.found&&typeof F.found!=='function'?F.found:ctx.store.get('finds',[]);let c=0;for(const f of L)if(this.found(f))c++;this.count=c;this.tally.hidden=!L.length;const t=`${c} of ${L.length} finds`,short=innerWidth<=700?`${c}/${L.length}`:t;if(this._t!==short){this._t=short;this.tally.textContent=short;this.tally.setAttribute('aria-label',t)}},
  // ---- menu
@@ -122,11 +122,11 @@ export default{id:'display',order:6,
  buildNav(){const N=this.nav,ctx=this.ctx,b=(t,fn,id)=>{const e=el('button',null,t);e.onclick=fn;if(id){e.dataset.id=id;e.setAttribute('aria-current',String(this.at===id))}N.append(e);return e};N.replaceChildren(el('h2',null,'Ride a bike through Zurich'));
   b('Resume',()=>this.close());if(ctx.sys['city-map']&&!this.pages.has('map'))b('City map',()=>{this.close();const c=ctx.sys['city-map'];c.open?c.open():ctx.emit('key','KeyM')});
   const order=['map','finds','settings'],last=['controls','credits'],ids=[...this.pages.keys()];for(const id of[...order.filter(i=>ids.includes(i)),...ids.filter(i=>!order.includes(i)&&!last.includes(i)),...last.filter(i=>ids.includes(i))])b(this.pages.get(id).title,()=>this.show(id),id);
-  const l=b(ctx.ui.classList.contains('bare')?'Show the display':'Hide the display',()=>{this.wasBare=!this.wasBare;this.close()});l.className='low';if(this.wasBare)l.textContent='Show the display'},
- show(id){const P=this.pages.get(id);if(!P)return;this.at=id;for(const b of this.nav.querySelectorAll('[data-id]'))b.setAttribute('aria-current',String(b.dataset.id===id));const back=el('button','back','Back to the menu');back.onclick=()=>this.root();const c=typeof P.element==='function'?P.element():P.element;this.sec.replaceChildren(back,el('h3',null,P.title),...(c?[c]:[]));this.sec.hidden=false;this.sec.scrollTop=0;this.menu.classList.add('paged');if(back.offsetParent)back.focus({preventScroll:true});this.ctx.emit('menu',{open:true,page:id})},
+  const l=b(this.wasBare?'Show the display':'Hide the display',()=>{this.wasBare=!this.wasBare;this.close()});l.className='low'},
+ show(id){const P=this.pages.get(id);if(!P)return;this.at=id;for(const b of this.nav.querySelectorAll('[data-id]'))b.setAttribute('aria-current',String(b.dataset.id===id));const back=el('button','back','Back to the menu');back.onclick=()=>this.root();const c=typeof P.element==='function'?P.element():P.element;this.sec.replaceChildren(back,el('h3',null,P.title),...(c?[c]:[]));this.sec.hidden=false;this.sec.scrollTop=0;this.menu.classList.add('paged');(back.offsetParent?back:this.nav.querySelector(`[data-id="${id}"]`))?.focus({preventScroll:true});this.ctx.emit('menu',{open:true,page:id})},
  root(){this.at=null;this.sec.hidden=true;this.sec.replaceChildren();this.menu.classList.remove('paged');this.buildNav();this.nav.querySelector('button').focus({preventScroll:true})},
- open(id){const ctx=this.ctx;if(!ctx.started&&!ctx.cfg.shot)return;if(this.menu.hidden){if(ctx.mode!=='ride')return;ctx.mode='menu';ctx.input.keys.clear();this.wasBare=ctx.ui.classList.contains('bare');this.menu.hidden=false;ctx.emit('menu',{open:true,page:id||null})}this.root();if(id&&this.pages.has(id))this.show(id)},
- close(keep){if(this.menu.hidden)return;this.menu.hidden=true;this.at=null;this.sec.replaceChildren();if(!keep)this.ctx.mode='ride';if(this.wasBare!==this.ctx.ui.classList.contains('bare'))this.bare(this.wasBare);this.ctx.canvas.focus({preventScroll:true});this.ctx.emit('menu',{open:false})},
+ open(id){const ctx=this.ctx;if(!ctx.started&&!ctx.cfg.shot)return;if(this.menu.hidden){if(ctx.mode!=='ride')return;ctx.mode='menu';ctx.input.keys.clear();this.wasBare=this.isBare;this.menu.hidden=false;ctx.emit('menu',{open:true,page:id||null})}this.root();if(id&&this.pages.has(id))this.show(id)},
+ close(keep){if(this.menu.hidden)return;this.menu.hidden=true;this.at=null;this.sec.replaceChildren();if(!keep)this.ctx.mode='ride';if(this.wasBare!==this.isBare)this.bare(this.wasBare);this.ctx.canvas.focus({preventScroll:true});this.ctx.emit('menu',{open:false})},
  toggle(){this.menu.hidden?this.open():this.close()},
  seg(label,opts,get,set){const r=el('div','row'),s=el('div','seg');s.setAttribute('role','group');s.setAttribute('aria-label',label);r.append(el('div','lab',label),s);for(const[v,t]of opts){const b=el('button',null,t);b.dataset.v=v;b.onclick=()=>{set(v);mark()};s.append(b)}const mark=()=>{for(const b of s.children)b.setAttribute('aria-pressed',String(b.dataset.v===String(get())))};mark();r.mark=mark;return r},
  slider(label,min,max,step,val,fmt,set){const r=el('div','row'),l=el('label'),o=el('output',null,fmt(val)),i=el('input');i.type='range';i.id='z-'+label.replace(/\W/g,'');l.htmlFor=i.id;Object.assign(i,{min,max,step});i.value=val;l.append(label,o);i.setAttribute('aria-valuetext',fmt(val));i.oninput=()=>{const v=+i.value;o.textContent=fmt(v);i.setAttribute('aria-valuetext',fmt(v));set(v)};r.append(l,i);r.input=i;return r},

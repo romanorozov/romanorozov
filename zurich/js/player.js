@@ -60,7 +60,7 @@ export class Player{
   if(this._xmode==='w'&&brake&&this._tt<.25&&this.v>2.5){this._xmode='s';this._tt=0}
   if(this._xmode)this._tt+=dt;
   if(this._xmode==='w'){ // balance point 0.6 rad; the rider helps, but the wobble grows until W and S have to catch it
-   const t=this._tt,e=this.wheelie-.6,sway=min(2.6,.35+.3*t)*(sin(t*1.3+.6)*.7+sin(t*2.17)*.5);let a=t<.5&&this.wheelie<.45?9-this._wv*4:4*e-5.2*e-this._wv*2.2+sway*.55+(pedal*2-brake*3.2)*(t>.6?1:.2);if(this.air)a=-this._wv*2;
+   const t=this._tt,e=this.wheelie-.6,sway=min(3.8,.35+.42*t)*(sin(t*1.3+.6)*.7+sin(t*2.17)*.5);let a=t<.6?-44*e-this._wv*12:-1.2*e-this._wv*2.2+sway*.55+(pedal*2-brake*3.2)*(t>.6?1:.2);if(this.air)a=-this._wv*2;
    this._wv+=a*dt;this.wheelie+=this._wv*dt;if(this.wheelie>1.15||this.v<.9||t>.6&&this.wheelie<.03){if(this.wheelie>1.15){this.v*=.45;this._dv-=.35}this._xmode='x'}}
   else{this._wv=min(this._wv||0,0)-9*dt;const was=this.wheelie;this.wheelie=max(0,this.wheelie+this._wv*dt);if(!this.wheelie){if(was)this._dv+=this._wv*.12;this._wv=0}}
   if(this._xmode==='s'){this.stoppie+=(min(.62,this.v*.13)*brake-this.stoppie)*ease(5,dt);if(!brake||this.v<.7)this._xmode='x'}else{const was=this.stoppie;this.stoppie=max(0,this.stoppie-dt*2.6);if(was&&!this.stoppie)this._dv-=.18}
@@ -71,12 +71,12 @@ export class Player{
   const d=this.dir,h0=w.ground(p.x+d.x*FRONT,p.z+d.z*FRONT,p.y+.4),h1=w.ground(p.x-d.x*FRONT,p.z-d.z*FRONT,p.y+.4),sl=this.air?this.slope:clamp((h0-h1)/(2*FRONT),-.6,.6);this.slope+=(sl-this.slope)*ease(12,dt);const s=clamp(this.slope,-.42,.42);
   let v=this.v;const top=sprint?12.6:8.2;
   if(!this.air){const g=9.81*s/sqrt(1+s*s),help=pedal&&s>0?.5*clamp((7.6-v)/1.6,0,1):0;let a=pedal*(sprint?3.5:2.5)*max(0,1-max(0,v)/top)-g*(1-help*pedal);
-   const slow=roll*(this.surface==='grass'||this.surface==='gravel'?1.6:1)+.0036*v*v+brake*(tail?5.4:up?1.2:6.6)*grip+skid*4.2*grip+(up?.12:0);
+   const slow=roll*(this.surface==='grass'||this.surface==='gravel'?1.6:1)+.0036*v*v+(v>0?brake*(tail?3.8:up?1.2:6.6)*grip:0)+skid*4.2*grip+(up?.12:0);
    if(v===0&&!pedal)a=0;v+=a*dt;const dv=slow*dt;v=abs(v)<=dv?0:v-sign(v)*dv;
    if(pedal>.2&&!brake&&v<1.4)v=min(1.4,max(v,0)+2.6*pedal*dt+max(0,g)*dt); // nobody gets stuck on a hill: the first metres always work
    else if(!pedal&&v<=.15&&!brake)v=v<-.15?v:0;
    if(brake&&v<=.05){this._rev+=dt;if(this._rev>.35)v=max(-1.3*brake,v-2.4*dt-max(0,-g)*dt)}else if(!brake)this._rev=0;
-   if(this.surface==='steps'&&v>5.5)v-=(v-5.5)*dt*1.4}
+   if(this.surface==='steps'&&v>5)v-=(v-5)*dt*2.4}
   else v-=.0036*v*v*dt;
   this.v=v=clamp(v,-1.6,18.5);this.pedalling=v<-.05?0:pedal;this.sprint=sprint;this.braking=brake;this.stand+=((sprint&&pedal?1:0)-this.stand)*ease(5,dt);
   // turning: sharp at walking pace, at speed limited by how far a person dares to lean
@@ -84,7 +84,7 @@ export class Player{
   const want=turn*most*(1-.62*this.nohands)*(up?.6:1);this.steer+=(want/1.5-this.steer)*ease(turn?4.6:7.5,dt);let rate=this.steer*1.5*slowTurn*(v<-.05?-1:1);if(this.air)rate*=.25;
   this._wt+=dt;const wob=this._wob*Math.exp(-this._wt*3.2);let kick=0;if(this._wt<1.6){kick=this._wd*Math.exp(-this._wt*5)*3.2*this._wob+sin(this._wt*21)*wob*.42}
   if(this.nohands>.5)kick+=(sin(this._time*1.7)+sin(this._time*2.9))*.035*clamp(6/av,0,2);
-  let extra=0;if(skid&&!this.air){extra=turn*1.5*min(1,v/4);this.slip-=(extra+rate*.35)*dt}this.slip=clamp(this.slip,-.95,.95);const back=this.slip*ease(skid?.7:5.5,dt);this.slip-=back;this.yaw=wrap(this.yaw+(rate+kick+extra)*dt);if(abs(this.slip)>.08&&!skid)this.v=v*=1-min(.5,abs(this.slip))*dt*1.5;
+  let extra=0;if(skid&&!this.air){extra=turn*1.15*min(1,v/4);this.slip-=(extra+rate*.35)*dt}this.slip=clamp(this.slip,-.95,.95);const back=this.slip*ease(skid?.7:5.5,dt);this.slip-=back;this.yaw=wrap(this.yaw+(rate+kick+extra)*dt);if(abs(this.slip)>.08&&!skid)this.v=v*=1-min(.5,abs(this.slip))*dt*1.5;
   this.lean+=(Math.atan(v*(rate+extra*.5)/9.81)*.92+wob*sin(this._wt*21+.8)*.16-this.lean)*ease(7,dt);
   // move in short steps so that no wall is thin enough to pass
   const course=this.yaw+this.slip,mx=-sin(course),mz=-cos(course),n=max(1,Math.ceil(av*dt/.3)),x0=p.x,z0=p.z;let nx=0,nz=0;for(let i=0;i<n;i++){p.x+=mx*v*dt/n;p.z+=mz*v*dt/n;const bx=p.x,bz=p.z;if(w.collide(p,.45)){nx+=p.x-bx;nz+=p.z-bz}}

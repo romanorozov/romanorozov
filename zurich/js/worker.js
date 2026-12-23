@@ -25,14 +25,15 @@ function buildings(h,ox,oz,hide){const P=[],Nn=[],U=[],W=[],C=[],S=[],info=[];co
   const s=rnd(id+cl),s2=rnd(id+'r'),pal=PAL[cl]||PAL[0],wc=fc||pal[s*pal.length|0],pt=q=>{const o=(vs+ix[q])*3;return[v[o]/50-100,v[o+1]/50+h.by,v[o+2]/50-100]};
   const faces=new Map(),tri=[];const e0=ts*3;
   for(let t=0;t<nw+nr;t++){const a=pt(e0+t*3),c=pt(e0+t*3+1),d=pt(e0+t*3+2);let nx=(c[1]-a[1])*(d[2]-a[2])-(c[2]-a[2])*(d[1]-a[1]),ny=(c[2]-a[2])*(d[0]-a[0])-(c[0]-a[0])*(d[2]-a[2]),nz=(c[0]-a[0])*(d[1]-a[1])-(c[1]-a[1])*(d[0]-a[0]);const l=Math.hypot(nx,ny,nz);if(l<1e-4)continue;nx/=l;ny/=l;nz/=l;
-   let f=null;if(t<nw||Math.abs(ny)<.08){const q=Math.hypot(nx,nz)||1,ax=nx/q,az=nz/q,key=Math.round(Math.atan2(az,ax)*14)+','+Math.round((ax*a[0]+az*a[2])*1.5);f=faces.get(key);if(!f)faces.set(key,f={ax,az,u0:1e9,u1:-1e9,lo:1e9});for(const p of[a,c,d]){const u=p[0]*f.az-p[2]*f.ax;f.u0=Math.min(f.u0,u);f.u1=Math.max(f.u1,u);f.lo=Math.min(f.lo,p[1])}}
+   let f=null;if(t<nw||Math.abs(ny)<.08){const q=Math.hypot(nx,nz)||1,ax=nx/q,az=nz/q,key=Math.round(Math.atan2(az,ax)*14)+','+Math.round((ax*a[0]+az*a[2])*1.5);f=faces.get(key);if(!f)faces.set(key,f={ax,az,u0:1e9,u1:-1e9,lo:1e9});for(const p of[a,c,d]){const u=p[0]*f.az-p[2]*f.ax;f.u0=Math.min(f.u0,u);f.u1=Math.max(f.u1,u);f.lo=Math.min(f.lo,p[1]);(f.pts??=[]).push(u,p[1])}}
    tri.push([a,c,d,nx,ny,nz,f])}
-  const steep=nr&&y1-ev>1.6;
+  // height of each wall: the lower of its two upper corners (eaves for a gable)
+  for(const f of faces.values()){const top=U=>{let m=-1e9;for(let i=0;i<f.pts.length;i+=2)if(Math.abs(f.pts[i]-U)<.4)m=Math.max(m,f.pts[i+1]);return m};f.top=Math.min(top(f.u0),top(f.u1))}
   for(const[a,c,d,nx,ny,nz,f]of tri){if(f&&!f.p){f.p=a}
    if(hid)continue;const roof=!f,col=roof?(rc||(Math.abs(ny)<.985&&cl!==2&&cl!==3||cl===5?RP[s2*RP.length|0]:RF[s2*RF.length|0])):wc;
    for(const p of[a,c,d]){P.push(p[0],p[1],p[2]);Nn.push(nx*127,ny*127,nz*127,0);
     if(roof){const q=Math.hypot(nx,nz);if(q<.05)U.push(p[0],p[2]);else U.push((p[0]*nz-p[2]*nx)/q,p[1]/q);W.push(-1,Math.abs(ny),s2,cl)}
-    else{U.push(p[0]*f.az-p[2]*f.ax-f.u0,p[1]-g);W.push(f.u1-f.u0,Math.max(2.2,(steep?ev:y1)-g),s,cl)}
+    else{U.push(p[0]*f.az-p[2]*f.ax-f.u0,p[1]-g);W.push(f.u1-f.u0,Math.max(2.2,f.top-g),s,cl)}
     C.push(col>>16&255,col>>8&255,col&255,255)}}
   for(const f of faces.values())if(f.p&&f.lo<g+3&&f.u1-f.u0>.25&&cl!==8){const k=f.ax*f.p[0]+f.az*f.p[2];info.push(k*f.ax+f.u0*f.az,k*f.az-f.u0*f.ax,k*f.ax+f.u1*f.az,k*f.az-f.u1*f.ax)}}
  return{pos:new Float32Array(P),nor:new Int8Array(Nn),uv:new Float32Array(U),wall:new Float32Array(W),col:new Uint8Array(C),solid:new Float32Array(info)}}
@@ -41,7 +42,15 @@ function kerbs(h,ox,oz){const P=[],I=[];for(const k of h.k){const n=k.length/2;l
    P.push(x-dz*w,y-.05,z+dx*w,x-dz*w,y+.1,z+dx*w,x+dz*w,y+.1,z-dx*w,x+dz*w,y-.05,z-dx*w);
    if(run!==null&&(ins||run))for(let e=0;e<3;e++)I.push(q-4+e,q+e,q-3+e,q-3+e,q+e,q+1+e);run=ins}}
  return{pos:new Float32Array(P),idx:new Uint32Array(I)}}
-function decks(h,ox,oz){const P=[],I=[],U=[],L=[];for(const[c,w,name,fl,p,y,sf,lv]of h.r){if(!(fl&1))continue;const n=p.length/2,m=(n>>1)*2;if(p[m]<ox||p[m]>=ox+T||p[m+1]<oz||p[m+1]>=oz+T)continue;
+// Bridge decks whose ends stand on the slope of a cutting: lift them to the street and reach out to it. Runs once a block.
+function liftBridges(h){if(h.lifted)return;h.lifted=true;const B=h.r.filter(r=>(r[3]&1)&&r[0]!==16&&r[0]!==17&&r[4].length>3),N=new Map(),key=(p,i)=>Math.round(p[i*2])+','+Math.round(p[i*2+1]);
+ const nd=k=>{let v=N.get(k);if(!v)N.set(k,v={e:[]});return v};B.forEach(r=>{const p=r[4],n=p.length/2;let l=0;for(let i=1;i<n;i++)l+=Math.hypot(p[i*2]-p[i*2-2],p[i*2+1]-p[i*2-1]);const a=nd(key(p,0)),b=nd(key(p,n-1));a.e.push([b,l,r,0]);b.e.push([a,l,r,1])});
+ for(const v of N.values()){const[,,r,s]=v.e[0],p=r[4],n=p.length/2,i=s?n-1:0,j=s?n-2:1,x=p[i*2],z=p[i*2+1];v.y=r[5][i];if(v.e.length>1)continue;v.end=true;let dx=x-p[j*2],dz=z-p[j*2+1];const l=Math.hypot(dx,dz)||1;let m=v.y,at=0;for(let d=2;d<=14;d+=2){const X=x+dx/l*d,Z=z+dz/l*d;if(X<0||Z<0||X>K||Z>K)break;const q=hs(h.H,X,Z);if(q>m+.15){m=q;at=d}}if(m-v.y>.8&&m-v.y<9){v.up=true;v.y=m;v.out=[x+dx/l*at,z+dz/l*at]}}
+ for(let t=0;t<40;t++)for(const v of N.values())if(!v.end){let s=0,w=0;for(const[o,l]of v.e){const q=1/Math.max(1,l);s+=o.y*q;w+=q}v.y=s/w}
+ const seen=new Set();const reach=v=>{const st=[v];while(st.length){const q=st.pop();if(seen.has(q))continue;seen.add(q);for(const[o]of q.e)st.push(o)}};for(const v of N.values())if(v.up)reach(v);
+ for(const r of B){let p=r[4],y=r[5],n=p.length/2;const a=N.get(key(p,0)),b=N.get(key(p,n-1));if(!seen.has(a))continue;const D=[0];for(let i=1;i<n;i++)D.push(D[i-1]+Math.hypot(p[i*2]-p[i*2-2],p[i*2+1]-p[i*2-1]));r[5]=y=y.map((v,i)=>Math.max(v,a.y+(b.y-a.y)*D[i]/(D[n-1]||1)));
+  if(a.out){r[4]=p=[...a.out,...p];r[5]=y=[a.y,...y]}if(b.out){r[4]=[...p,...b.out];r[5]=[...y,b.y]}}}
+function decks(h,ox,oz){liftBridges(h);const P=[],I=[],U=[],L=[];for(const[c,w,name,fl,p,y,sf,lv]of h.r){if(!(fl&1))continue;const n=p.length/2,m=(n>>1)*2;if(p[m]<ox||p[m]>=ox+T||p[m+1]<oz||p[m+1]>=oz+T)continue;
   const lift=c>=15?.03:c>=9&&c<=13?.05:c*.002,car=c<9,rail=c>=15,ww=rail?w:car&&w>5?w+3.6:w+.3,th=rail||c>8?.35:.9;let d=0;const q0=P.length/3;
   for(let i=0;i<n;i++){const x=p[i*2],z=p[i*2+1],a=Math.max(0,i-1),b=Math.min(n-1,i+1);let dx=p[b*2]-p[a*2],dz=p[b*2+1]-p[a*2+1];const l=Math.hypot(dx,dz)||1;dx/=l;dz/=l;if(i)d+=Math.hypot(x-p[i*2-2],z-p[i*2-1]);const Y=y[i]+lift,e=ww/2;
    for(const[s,t]of[[-1,0],[1,0],[1,0],[1,-th],[1,-th],[-1,-th],[-1,-th],[-1,0]]){P.push(x-dz*e*s,Y+t,z+dx*e*s);U.push(s*e,d,w,t<0?-1:c)}

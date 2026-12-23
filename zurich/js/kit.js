@@ -9,7 +9,7 @@ export const GLSL_NOISE=NOISE;
 export function patch(m,{color='',emit='',vert='',rough='',head='',vhead='',uniforms={}}={}){
  m.onBeforeCompile=s=>{Object.assign(s.uniforms,{uNight:U.night,uTime:U.time,uWet:U.wet,uSnow:U.snow,uWind:U.wind},uniforms);
   s.vertexShader='varying vec3 wp;varying vec3 wn;uniform float uTime,uWind;\n'+vhead+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n'+vert).replace('#include <project_vertex>',`#include <project_vertex>
-   {vec4 q=vec4(transformed,1.);vec3 nn=objectNormal;\n#ifdef USE_INSTANCING\n q=instanceMatrix*q;nn=mat3(instanceMatrix)*nn;\n#endif\n wp=(modelMatrix*q).xyz;wn=normalize(mat3(modelMatrix)*nn);}`);
+   {vec4 q=vec4(transformed,1.);vec3 nn=normal;\n#ifdef USE_INSTANCING\n q=instanceMatrix*q;nn=mat3(instanceMatrix)*nn;\n#endif\n wp=(modelMatrix*q).xyz;wn=normalize(mat3(modelMatrix)*nn);}`);
   s.fragmentShader='varying vec3 wp;varying vec3 wn;uniform float uNight,uTime,uWet,uSnow;\n'+NOISE+'\n'+head+'\n'+s.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\n'+color+`\n{float sn=smoothstep(.55,.8,wn.y+n3(wp*1.3)*.25-.12)*uSnow;diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.86,.9,.96),sn);}`).replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\n'+rough).replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\n'+emit)};
  m.customProgramCacheKey=()=>color+emit+vert+rough+head+vhead;return m}
 const std=o=>new THREE.MeshStandardMaterial({vertexColors:true,...o});

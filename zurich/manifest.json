@@ -1,6 +1,223 @@
 {
- "landmarks": [],
+ "landmarks": [
+  {
+   "id": "fraumuenster",
+   "file": "landmarks/fraumuenster.js",
+   "x": 278,
+   "z": 373,
+   "radius": 1800,
+   "hide": [
+    {
+     "id": "13544A1E"
+    },
+    {
+     "id": "F5046C11"
+    }
+   ],
+   "clear": [
+    {
+     "x": 291.8,
+     "z": 323,
+     "r": 4.2
+    }
+   ],
+   "name": "Fraumünster"
+  },
+  {
+   "id": "grossmuenster",
+   "file": "landmarks/grossmuenster.js",
+   "x": 487,
+   "z": 328,
+   "radius": 1800,
+   "hide": [
+    {
+     "id": "672464AC"
+    }
+   ],
+   "name": "Grossmünster"
+  },
+  {
+   "id": "hauptbahnhof",
+   "file": "landmarks/hauptbahnhof.js",
+   "x": 180.1,
+   "z": -469.5,
+   "radius": 1300,
+   "hide": [
+    {
+     "id": "A0FE4398"
+    },
+    {
+     "id": "1EB38693"
+    },
+    {
+     "id": "FCE29AAB"
+    },
+    {
+     "id": "C10874FF"
+    },
+    {
+     "id": "60C71C4B"
+    },
+    {
+     "id": "18C3F0DA"
+    },
+    {
+     "id": "4FEB1EA5"
+    },
+    {
+     "id": "A2A33051"
+    },
+    {
+     "id": "D369C96B"
+    },
+    {
+     "id": "BAC8C881"
+    },
+    {
+     "id": "5E3C3F12"
+    },
+    {
+     "id": "2FE563C0"
+    },
+    {
+     "id": "90231977"
+    },
+    {
+     "id": "FFA48904"
+    },
+    {
+     "id": "E3F15F76"
+    },
+    {
+     "id": "3EC45F4B"
+    },
+    {
+     "id": "AC795627"
+    },
+    {
+     "id": "FCA9D994"
+    },
+    {
+     "id": "961F99A7"
+    },
+    {
+     "id": "DFE5A135"
+    },
+    {
+     "id": "B0790E0F"
+    },
+    {
+     "id": "9229FC2D"
+    },
+    {
+     "id": "61687615"
+    }
+   ],
+   "clear": [
+    {
+     "x": 173.2,
+     "z": -451.4,
+     "r": 7
+    }
+   ],
+   "name": "Zürich Hauptbahnhof"
+  },
+  {
+   "id": "opernhaus",
+   "file": "landmarks/opernhaus.js",
+   "x": 711,
+   "z": 897,
+   "radius": 1400,
+   "hide": [
+    {
+     "id": "D8B33F55"
+    }
+   ],
+   "name": "Opernhaus Zürich"
+  },
+  {
+   "id": "prime-tower",
+   "file": "landmarks/prime-tower.js",
+   "x": -1556,
+   "z": -1423,
+   "radius": 2500,
+   "hide": [
+    {
+     "id": "85D5F868"
+    },
+    {
+     "id": "A75F528B"
+    },
+    {
+     "id": "261EB7F1"
+    }
+   ],
+   "clear": [],
+   "name": "Prime Tower"
+  },
+  {
+   "id": "st-peter",
+   "file": "landmarks/st-peter.js",
+   "x": 239,
+   "z": 220,
+   "radius": 1800,
+   "hide": [
+    {
+     "id": "4CECFDE3"
+    },
+    {
+     "id": "9A1A9DBA"
+    }
+   ],
+   "clear": [
+    {
+     "x": 246.71194396373434,
+     "z": 189.65900594409896,
+     "r": 3.4
+    }
+   ],
+   "name": "St. Peter"
+  }
+ ],
  "models": [
+  {
+   "id": "bike-player",
+   "file": "models/bike-player.js",
+   "provides": [
+    "bike_share",
+    "dock"
+   ],
+   "variants": {
+    "bike_share": 3,
+    "dock": 3
+   }
+  },
+  {
+   "id": "cars",
+   "file": "models/cars.js",
+   "provides": [
+    "car",
+    "taxi",
+    "car_off",
+    "taxi_off"
+   ],
+   "variants": {
+    "car": 10,
+    "taxi": 2,
+    "car_off": 10,
+    "taxi_off": 2
+   }
+  },
+  {
+   "id": "pedestrians",
+   "file": "models/pedestrians.js",
+   "provides": [
+    "person"
+   ],
+   "variants": {
+    "person": 24
+   }
+  },
   {
    "id": "tram-cobra",
    "file": "models/tram-cobra.js",
@@ -57,12 +274,247 @@
    }
   }
  ],
- "quarters": [],
+ "quarters": [
+  {
+   "id": "q-city",
+   "file": "quarters/q-city.js",
+   "x": -235,
+   "z": -40,
+   "name": "City",
+   "finds": [
+    {
+     "id": "city-saeumaert",
+     "title": "Bulls, bears and pigs",
+     "caption": "Before the banks came, Paradeplatz was a livestock market. People called it Säumärt, the pig market.",
+     "hint": "Look for a stock exchange with curly tails on Paradeplatz.",
+     "x": 131.2,
+     "z": 403,
+     "r": 9
+    },
+    {
+     "id": "city-froesche",
+     "title": "The ditch strikes back",
+     "caption": "Bahnhofstrasse was once a moat, the Fröschengraben or frogs' ditch. Filling it in began in the 1860s.",
+     "hint": "Someone is croaking in four parts on Bahnhofstrasse.",
+     "x": 60,
+     "z": 140,
+     "r": 9
+    },
+    {
+     "id": "city-maennerbad",
+     "title": "Gentlemen first, ducks anyway",
+     "caption": "The wooden men's bath in the Schanzengraben opened in 1864 and is still for men only by day.",
+     "hint": "Striped bathing suits near the moat, on Talstrasse.",
+     "x": -235.6,
+     "z": 175.5,
+     "r": 9
+    },
+    {
+     "id": "city-taubenhaus",
+     "title": "Coo d'état",
+     "caption": "In June 1968 young people demanded a youth centre in the empty Globus store by the station. The night of 29 June became the Globuskrawall.",
+     "hint": "A very small demonstration in Schützengasse.",
+     "x": 185,
+     "z": -352.2,
+     "r": 9
+    },
+    {
+     "id": "city-wache",
+     "title": "Nothing to report since 1642",
+     "caption": "The Schanzengraben was dug from 1642 as the moat of the new ramparts. Nobody told this guard they were pulled down.",
+     "hint": "He sleeps at Basteiplatz, the square of the bastion.",
+     "x": -169.7,
+     "z": 332.5,
+     "r": 9
+    },
+    {
+     "id": "city-hamlet",
+     "title": "To neigh or not to neigh",
+     "caption": "The theatre on Gessnerallee plays in the army's old stables and riding hall. One actor never left.",
+     "hint": "Follow the smell of hay and greasepaint on Gessnerallee.",
+     "x": -249.3,
+     "z": -198.2,
+     "r": 10
+    },
+    {
+     "id": "city-pelikan",
+     "title": "Pelican to move",
+     "caption": "Pelikanstrasse, a Tuesday. White has been thinking since the last one.",
+     "hint": "A long beak over a small board in Pelikanstrasse.",
+     "x": -87,
+     "z": 167.9,
+     "r": 9
+    },
+    {
+     "id": "city-maulwurf",
+     "title": "Sound investment",
+     "caption": "He was told there was gold under Bahnhofstrasse. So far it is chocolate, and he is not complaining.",
+     "hint": "Loose cobbles in Bärengasse, close to the banks.",
+     "x": 90,
+     "z": 258.4,
+     "r": 9
+    },
+    {
+     "id": "city-coiffeur",
+     "title": "A cut above the snore",
+     "caption": "Open all day. The barber, less so.",
+     "hint": "A striped pole turns no more in Löwenstrasse.",
+     "x": -180.6,
+     "z": -93.7,
+     "r": 9
+    },
+    {
+     "id": "city-katzenleiter",
+     "title": "Rush hour on the cat ladder",
+     "caption": "Zurich fits its houses with small wooden ladders for cats. Priority is settled by staring.",
+     "hint": "Look up in St. Annagasse, then look down again.",
+     "x": -50.5,
+     "z": 10.7,
+     "r": 9
+    },
+    {
+     "id": "city-fondue",
+     "title": "A long thread",
+     "caption": "Whoever loses their bread pays the wine. The mouse has never paid.",
+     "hint": "Cheese weather on a balcony in Dianastrasse.",
+     "x": -295,
+     "z": 461.3,
+     "r": 9
+    },
+    {
+     "id": "city-fuchs",
+     "title": "The inspector of recycling",
+     "caption": "Foxes really do live in Zurich. This one sorts brown glass from green.",
+     "hint": "Neat piles and a bushy tail in Gerbergasse.",
+     "x": -45.2,
+     "z": -211.2,
+     "r": 9
+    }
+   ]
+  },
+  {
+   "id": "q-rathaus",
+   "file": "quarters/q-rathaus.js",
+   "x": 499,
+   "z": 28,
+   "name": "Rathaus / Niederdorf",
+   "finds": [
+    {
+     "id": "rathaus-gemuesebruecke",
+     "title": "The leek has right of way",
+     "caption": "Officially the Rathausbrücke, but Zurich says Gemüsebrücke: vegetables were sold on this crossing for centuries.",
+     "hint": "A striped awning on the wide bridge by the town hall.",
+     "x": 364,
+     "z": 144.2,
+     "r": 10
+    },
+    {
+     "id": "rathaus-froschauer",
+     "title": "The sausages that started it",
+     "caption": "Printer Christoph Froschauer served sausage in Lent, 9 March 1522, and set off Zurich’s Reformation. The lane has his name, but the meal was at another address.",
+     "hint": "Look for the frog in Froschaugasse, and follow the smell of ink.",
+     "x": 548.6,
+     "z": 0.55,
+     "r": 10
+    },
+    {
+     "id": "rathaus-dada",
+     "title": "jolifanto bambla ô falli bambla",
+     "caption": "Dada was born in this lane: Cabaret Voltaire opened at Spiegelgasse 1 on 5 February 1916. The cardboard costume is still waiting for a sensible word.",
+     "hint": "Where Spiegelgasse meets Münstergasse, something has a very tall hat.",
+     "x": 480.2,
+     "z": 163.5,
+     "r": 10
+    },
+    {
+     "id": "rathaus-gruener-heinrich",
+     "title": "Airing the green coat",
+     "caption": "Gottfried Keller grew up in this street, at Rindermarkt 9, the Haus zur Sichel, and turned those years into his novel “Der grüne Heinrich”, Green Henry.",
+     "hint": "A golden sickle and somebody’s washing on Rindermarkt.",
+     "x": 579.1,
+     "z": 58.45,
+     "r": 10
+    },
+    {
+     "id": "rathaus-balkenprobe",
+     "title": "Upside down, bottoms up",
+     "caption": "In the old Oepfelchammer tavern on Rindermarkt, guests try to swing themselves over the ceiling beams and drink a glass of wine hanging head down.",
+     "hint": "There are boots where the lamp should be, on Rindermarkt.",
+     "x": 593.1,
+     "z": 63.15,
+     "r": 10
+    },
+    {
+     "id": "rathaus-lenin",
+     "title": "One room to let, tenant leaving",
+     "caption": "Lenin lodged at Spiegelgasse 14 from February 1916 until April 1917, a short walk from the noise of Cabaret Voltaire. Then he caught a train.",
+     "hint": "A packed suitcase high up in narrow Spiegelgasse.",
+     "x": 556,
+     "z": 118.05,
+     "r": 10
+    },
+    {
+     "id": "rathaus-katzenleiter",
+     "title": "Lift out of order, stairs fine",
+     "caption": "Cat ladders like this one climb house walls all over Zurich. The rent for the top step is one sardine.",
+     "hint": "Look up in Leuengasse. Somebody is looking down.",
+     "x": 484.8,
+     "z": 109.25,
+     "r": 10
+    },
+    {
+     "id": "rathaus-fondue",
+     "title": "Man overboard",
+     "caption": "Fondue rule: whoever loses their bread in the pot pays a forfeit. Losing it over the balcony is a matter for the pigeons.",
+     "hint": "Follow the smell of Gruyère near Hirschenplatz, one floor up.",
+     "x": 457.35,
+     "z": -37.9,
+     "r": 10
+    },
+    {
+     "id": "rathaus-fuchs",
+     "title": "He read the collection calendar",
+     "caption": "Foxes really do live all over Zurich. This one knows the night the white Züri-Säcke are put out, and which bag had the cervelat.",
+     "hint": "Something orange is sorting the rubbish in Preyergasse.",
+     "x": 480,
+     "z": -99.15,
+     "r": 10
+    },
+    {
+     "id": "rathaus-coiffeur",
+     "title": "A little off the afternoon",
+     "caption": "The barber is testing the chair. He has been testing it since lunch.",
+     "hint": "A turning pole, and no scissors to be heard, on Marktgasse.",
+     "x": 473.7,
+     "z": 99.3,
+     "r": 10
+    },
+    {
+     "id": "rathaus-koffer",
+     "title": "Cobblestones 1, suitcase 0",
+     "caption": "“Five minutes from the station,” said the hotel. It did not mention the paving.",
+     "hint": "A small wheel lies alone in Münstergasse. Its owner is not far off.",
+     "x": 487.4,
+     "z": 174.1,
+     "r": 10
+    },
+    {
+     "id": "rathaus-alphorn",
+     "title": "Too long for the lane",
+     "caption": "An alphorn measures about three and a half metres. Stüssihofstatt is one of the few places in the Niederdorf where you can turn round with one.",
+     "hint": "A low, slow note on Stüssihofstatt, and a cat with an opinion.",
+     "x": 457.6,
+     "z": 78,
+     "r": 10
+    }
+   ]
+  }
+ ],
  "systems": [
   {
-   "id": "base-sky",
-   "file": "systems/base-sky.js",
-   "order": 5
+   "id": "bike-player",
+   "file": "systems/bike-player.js",
+   "order": 60
   },
   {
    "id": "city-map",
@@ -74,6 +526,29 @@
    "id": "display",
    "file": "systems/display.js",
    "order": 6
+  },
+  {
+   "id": "pedestrians",
+   "file": "systems/pedestrians.js",
+   "order": 40
+  },
+  {
+   "id": "roofs",
+   "file": "systems/roofs.js",
+   "order": 40
+  },
+  {
+   "id": "sky-weather",
+   "file": "systems/sky-weather.js",
+   "order": 5,
+   "replaces": [
+    "base-sky"
+   ]
+  },
+  {
+   "id": "traffic-brain",
+   "file": "systems/traffic-brain.js",
+   "order": 30
   }
  ]
 }

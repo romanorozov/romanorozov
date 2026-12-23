@@ -13,6 +13,8 @@ const TOP=K.length-1;
 
 function builder(kit){
  const{THREE}=kit,B=new kit.Builder(),decals={pos:[],nor:[],uv:[]};
+ // rods without end caps: half the triangles
+ B.tube=(pts,r,col,mat,seg=5)=>{const n=mat==='inside'?Math.min(seg,4):Math.min(seg,5),up=new THREE.Vector3(0,1,0);for(let i=1;i<pts.length;i++){const a=new THREE.Vector3(...pts[i-1]),b=new THREE.Vector3(...pts[i]),d=b.clone().sub(a),l=d.length();if(l<1e-4)continue;B.geo(new THREE.CylinderGeometry(r,r,l,n,1,true),col,mat,new THREE.Matrix4().compose(a.add(b).multiplyScalar(.5),new THREE.Quaternion().setFromUnitVectors(up,d.normalize()),new THREE.Vector3(1,1,1)))}return B};
  /** grid over a surface f(u,v)->[x,y,z]; always faces away from the tram's axis (or towards it with o.in) */
  const patch=(f,u0,u1,nu,v0,v1,nv,col,mat,o={})=>{const pos=[],nor=[],uv=[],e=1e-3,S=(u,v)=>new THREE.Vector3(...f(u,v));let flip=null;
   const node=(i,j)=>{const u=u0+(u1-u0)*i/nu,v=v0+(v1-v0)*j/nv,p=S(u,v),mu=u+(u<(u0+u1)/2?e:-e),mv=v+(v<(v0+v1)/2?e:-e);const du=S(mu,v).sub(p).multiplyScalar(Math.sign(mu-u)*Math.sign(u1-u0)),dv=S(u,mv).sub(p).multiplyScalar(Math.sign(mv-v)*Math.sign(v1-v0));return{p,n:du.cross(dv),q:[i/nu,j/nv]}};
@@ -37,6 +39,8 @@ function flank(T,s,z0,z1,open,bogie){const{B,patch,side}=T,F=side(s),I=side(s,-.
   patch(F,a,b,1,bogie&&a<bogie[1]&&b>bogie[0]?V(.3):0,V(.36),1,DARK,'paint');patch(F,a,b,1,V(.36),belt,4,BLUE,'paint');patch(I,a,b,1,V(.36),belt,2,'#c9ccc8','inside',{in:1});
   if(k==='win'){patch(F,a,b,1,belt,head,4,TINT,'pane');patch(side(s,-.012),a,b,1,V(2.12),V(2.135),1,BLACK,'paint')}
   else{patch(F,a,b,1,belt,head,4,BLACK,'paint');patch(I,a,b,1,belt,head,2,'#d8d9d4','inside',{in:1})}}
+ // dark frame closing the wall at both open ends
+ for(const z of[z0,z1])for(const inn of[0,1])patch((u,v)=>{const p=P(v);return[s*Math.max(0,p[0]-u*.1),p[1],z]},0,1,1,0,TOP,6,'#15191c','matte',{in:inn});
  // thin panel joints and the lower edge
  for(const q of seg)if(q[2]!=='door'&&q[1]-q[0]>1.1)patch(side(s,.003),q[1]-.012,q[1],1,V(.36),belt,3,'#07336c','matte')}
 
@@ -52,21 +56,21 @@ function nose(T,dir,zb){const{B,patch}=T,front=dir<0,H=Math.PI/2,E=.78,pw=(a,e)=
  const deco=(t0,t1,y0,y1,uv)=>patch(N(.009),t0,t1,10,V(y0),V(y1),3,0,0,{uv,cz:zb,mirror:front});
  for(const s of[-1,1]){
   patch(N(.006),s*.56,s*1.06,6,V(.6),V(.82),2,'#0c0f12','glass',cz);
-  if(front){on(s*.66,.71,.006,()=>B.geo(new B_.SphereGeometry(.075,12,8).scale(1,1,.35),'#fff6e2','light'));on(s*.82,.71,.006,()=>B.geo(new B_.SphereGeometry(.06,10,7).scale(1,1,.35),'#fff1d0','light'));on(s*.97,.71,.006,()=>B.geo(new B_.SphereGeometry(.045,8,6).scale(1,1,.35),'#a85a10','glow'))}
-  else{on(s*.66,.71,.006,()=>B.geo(new B_.SphereGeometry(.07,12,8).scale(1,1,.35),'#e01212','light'));on(s*.82,.71,.006,()=>B.geo(new B_.SphereGeometry(.055,10,7).scale(1,1,.35),'#7e0c0c','paint'));on(s*.97,.71,.006,()=>B.geo(new B_.SphereGeometry(.045,8,6).scale(1,1,.35),'#a85a10','glow'))}}
+  if(front){on(s*.66,.71,.006,()=>B.geo(lens(.075),'#fff6e2','light'));on(s*.82,.71,.006,()=>B.geo(lens(.06),'#fff1d0','light'));on(s*.97,.71,.006,()=>B.geo(lens(.045),'#a85a10','glow'))}
+  else{on(s*.66,.71,.006,()=>B.geo(lens(.07),'#e01212','light'));on(s*.82,.71,.006,()=>B.geo(lens(.055),'#7e0c0c','paint'));on(s*.97,.71,.006,()=>B.geo(lens(.045),'#a85a10','glow'))}}
  // coupling flap, joint line, buffer strip
  patch(N(.004),-.3,.3,6,V(.38),V(.39),1,'#07336c','matte',cz);for(const s of[-1,1])patch(N(.004),s*.3,s*.31,1,V(.16),V(.62),2,'#07336c','matte',cz);
  patch(N(.004),-.3,.3,6,V(.62),V(.63),1,'#07336c','matte',cz);patch(N(.03),-1.1,1.1,16,V(.26),V(.34),1,'#15181a','matte',cz);
  // floor following the plan
  const pl=[];for(let i=0;i<=12;i++){const p=N(-.08)(-H+Math.PI*i/12,V(.36));pl.push([p[0],p[2]])}if(!front)pl.reverse();B.prism(pl.reverse(),.3,.06,'#5a6166','inside').prism(pl,.2,.09,'#1a1d1f');
- if(front){deco(-.62,.62,2.6,2.81,[0,0,1024,150]);
+ if(front){deco(-.54,.54,2.61,2.8,[0,0,1024,150]);
   patch(N(.009),-.2,.2,4,V(.66),V(.92),2,0,0,{uv:[0,320,256,150],cz:zb,mirror:true});
   // wipers, mirror
   for(const s of[-1,1]){const pts=[];for(let i=0;i<=5;i++)pts.push(N(.025)(s*(.12+.5*i/5)-.1,V(1.04+.62*i/5)));B.tube(pts,.012,'#0b0d0e','matte',5)}
-  const m=N()(1.25,V(2.5));B.tube([m,[m[0]+.16,2.52,m[2]-.12],[m[0]+.2,2.4,m[2]-.14]],.018,WHITE,'paint',6).box(m[0]+.21,1.98,m[2]-.15,.17,.42,.09,WHITE,'paint').box(m[0]+.21,2.01,m[2]-.1,.14,.36,.012,'#aebcc4','metal');
+  const m=N()(1.25,V(2.5));B.tube([m,[m[0]+.16,2.52,m[2]-.12],[m[0]+.2,2.4,m[2]-.14]],.018,WHITE,'paint',6).box(m[0]+.2,2.04,m[2]-.15,.15,.34,.07,BLACK,'paint').box(m[0]+.2,2.06,m[2]-.11,.125,.3,.012,'#aebcc4','metal');
   // desk, seat, driver, partition
   B.box(0,.36,zb-1.12,1.5,.62,.4,'#33383c','inside').box(0,.98,zb-1.05,1.7,.05,.6,'#262a2d','inside').box(.35,1.03,zb-1.12,.3,.2,.05,'#1a2024','inside').box(.35,1.05,zb-1.09,.25,.15,.01,'#5ba6d8','light');
-  B.at(0,1.12,zb-.78,0,()=>B.geo(new B_.TorusGeometry(.17,.016,5,16),'#16181a','inside'),1,-1.05);
+  B.at(0,1.12,zb-.78,0,()=>B.geo(new B_.TorusGeometry(.17,.016,3,12),'#16181a','inside'),1,-1.05);
   B.box(0,.36,zb-.3,.12,.42,.12,'#222','inside').box(0,.78,zb-.3,.46,.1,.46,'#27406b','inside').box(0,.88,zb-.08,.44,.7,.09,'#27406b','inside');
   person(B,0,.86,zb-.28,'#1d3560','#c99676','#3a2a20',true);
   B.box(-.72,.36,zb+.06,.8,1.0,.04,'#c2a071','inside').box(-.2,.36,zb+.06,.05,2.3,.05,GREY,'inside').box(-.72,1.36,zb+.06,.84,1.1,.02,TINT,'pane')}
@@ -74,18 +78,20 @@ function nose(T,dir,zb){const{B,patch}=T,front=dir<0,H=Math.PI/2,E=.78,pw=(a,e)=
   // raised seats in the panorama end
   B.box(0,.36,zb+.35,2.1,.2,.9,'#6d7478','inside');for(const x of[-.75,-.27,.27,.75])seat(B,x,.56,zb+.55,1);person(B,-.27,1.0,zb+.5,'#8c3b32','#b98262','#201a18',false,Math.PI)}}
 let B_;
-function seat(B,x,y,z,d=-1){B.box(x,y,z,.3,.32,.26,'#4a5054','inside').box(x,y+.36,z,.42,.05,.42,'#b98a55','inside').box(x,y+.41,z,.37,.04,.37,'#2b57a0','inside');B.at(x,y+.4,z-d*.2,0,()=>B.box(0,0,0,.42,.5,.035,'#b98a55','inside').box(0,.06,d*.03,.36,.38,.03,'#2b57a0','inside'),1,d*.12)}
-function person(B,x,y,z,coat,skin,hair,drive,ry=0){B.at(x,y,z,ry,()=>{B.geo(new B_.CylinderGeometry(.14,.19,.52,8).scale(1,1,.72).translate(0,.27,0),coat,'inside').geo(new B_.SphereGeometry(.105,9,7).scale(.9,1.12,1).translate(0,.68,0),skin,'inside').geo(new B_.SphereGeometry(.115,9,6,0,7,0,1.7).translate(0,.71,.02),hair,'inside');
+const lens=r=>new B_.SphereGeometry(r,12,2,0,Math.PI*2,0,Math.PI/2).rotateX(Math.PI/2).scale(1,1,.35);
+function seat(B,x,y,z,d=-1){B.box(x,y,z,.3,.34,.26,'#4a5054','inside').box(x,y+.34,z,.42,.11,.42,'#2b57a0','inside');B.at(x,y+.4,z-d*.2,0,()=>B.box(0,0,0,.42,.5,.035,'#b98a55','inside').box(0,.06,d*.03,.36,.38,.03,'#2b57a0','inside'),1,d*.12)}
+function person(B,x,y,z,coat,skin,hair,drive,ry=0){B.at(x,y,z,ry,()=>{B.geo(new B_.CylinderGeometry(.13,.19,.54,7,1,true).scale(1,1,.72).translate(0,.27,0),coat,'inside').geo(new B_.SphereGeometry(.105,8,6).scale(.88,1.15,1).translate(0,.7,0),skin,'inside').geo(new B_.SphereGeometry(.112,8,3,0,7,0,1.55).scale(.95,1.1,1).rotateX(.55).translate(0,.72,.014),hair,'inside');
  for(const s of[-1,1]){B.tube([[s*.18,.46,0],[s*.23,.24,-.1],[s*.13,drive?.3:.12,-.42]],.045,coat,'inside',5);B.tube([[s*.09,.05,0],[s*.1,.04,-.42],[s*.1,-.4,-.45]],.065,'#2a2e38','inside',5)}})}
 
 /** folded bellows on the open end of a body: from z to z+d*len */
 function bellows(T,z,d,len){const n=5,{patch,B}=T,st=len/n/2;for(let i=0;i<n*2;i++){const a=z+d*st*i,b=a+d*st,ia=i%2?-.02:-.09,ib=i%2?-.09:-.02;for(const s of[-1,1]){const f=(q,v)=>{const p=P(v),k=(q-a)/(b-a);return[s*Math.max(0,p[0]+(p[0]>.1?ia+(ib-ia)*k:0)),p[1]-.05,q]};patch(f,a,b,1,V(.3),TOP,9,i%2?'#2c3134':'#383e42','matte');}}
  for(const s of[-1,1])patch((q,v)=>{const p=P(v);return[s*Math.max(0,p[0]-.1),p[1]-.1,q]},z,z+d*len,1,V(.3),TOP,5,'#6f7679','inside',{in:1});B.box(0,.31,z+d*len/2,1.9,.05,len,'#4c5256','inside')}
 /** two wheel pairs with frame, magnetic brake and side covers */
-function bogie(B,z){for(const e of[-1.625,1.625])for(const s of[-1,1]){B.at(s*.53,.28,z+e,0,()=>{B.geo(new B_.CylinderGeometry(.28,.28,.09,18).rotateZ(Math.PI/2),'#6d6a66','metal').geo(new B_.CylinderGeometry(.13,.13,.14,10).rotateZ(Math.PI/2),'#2a2d2f')});B.box(s*.85,.17,z+e,.3,.2,.5,'#1f2224')}
+function bogie(B,z){for(const e of[-1.625,1.625])for(const s of[-1,1]){B.at(s*.53,.28,z+e,0,()=>{B.geo(new B_.CylinderGeometry(.28,.28,.09,14).rotateZ(Math.PI/2),'#6d6a66','metal').geo(new B_.CylinderGeometry(.13,.13,.14,7).rotateZ(Math.PI/2),'#2a2d2f')});B.box(s*.85,.17,z+e,.3,.2,.5,'#1f2224')}
  for(const s of[-1,1])B.box(s*.72,.2,z,.14,.14,3.2,'#26292b').box(s*.5,.05,z,.07,.09,1.1,'#5a5550','metal')}
 function roof(T,z0,z1,units){const{B}=T,l=z1-z0,m=(z0+z1)/2;for(const s of[-1,1]){B.at(s*.8,3.19,m,0,()=>B.box(0,0,0,.035,.27,l,WHITE,'paint'),1,0,s*.16);}
- B.box(0,3.3,m,1.3,.03,l,'#8b9296','matte');for(const[z,w,d,h,k]of units){B.box(0,3.32,z,w,h,d,k==='ac'?'#d5d9da':'#aeb4b7','paint');if(k==='ac')for(const e of[-.25,.25])B.cyl(0,3.32+h,z+e*d*1,.2,.2,.025,'#2d3234','matte',14);else for(let i=0;i<4;i++)B.box(0,3.32+h,z-d*.3+i*d*.2,w*.8,.02,.04,'#767d81')}}
+ for(const e of[z0+.04,z1-.04])B.box(0,3.2,e,1.58,.25,.03,WHITE,'paint');
+ B.box(0,3.3,m,1.3,.03,l,'#8b9296','matte');for(const[z,w,d,h,k]of units){B.box(0,3.32,z,w,h,d,k==='ac'?'#d5d9da':'#aeb4b7','paint');if(k==='ac')for(const e of[-.25,.25])B.cyl(0,3.32+h,z+e*d*1,.2,.2,.025,'#2d3234','matte',10);else for(let i=0;i<4;i++)B.box(0,3.32+h,z-d*.3+i*d*.2,w*.8,.02,.04,'#767d81')}}
 function pantograph(B,z){const y=3.5;for(const s of[-1,1])for(const e of[-.5,.5])B.cyl(s*.42,3.33,z+e,.05,.04,.17,'#8c4a35','paint',8);B.box(0,y,z-.5,.95,.05,.06,DARK,'metal').box(0,y,z+.5,.95,.05,.06,DARK,'metal');for(const s of[-1,1])B.box(s*.42,y,z,.05,.05,1.05,DARK,'metal').tube([[s*.34,y+.05,z+.45],[s*.12,4.5,z-.72]],.03,'#a33227','paint',6).tube([[s*.12,4.5,z-.72],[s*.3,5.42,z+.12]],.02,'#a33227','paint',6);
  B.tube([[0,y+.05,z+.2],[0,4.42,z-.68]],.016,DARK,'metal',5).box(0,4.47,z-.72,.36,.05,.05,'#a33227','paint');for(const e of[0,.26])B.tube([[-.82,5.33,z+e],[-.6,5.48,z+e],[.6,5.48,z+e],[.82,5.33,z+e]],.022,'#3a3d3f','metal',5);for(const s of[-1,1])B.box(s*.3,5.42,z+.13,.03,.03,.3,DARK,'metal')}
 

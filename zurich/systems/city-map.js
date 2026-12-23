@@ -2,16 +2,16 @@
 import * as THREE from 'three';
 import {patch} from '../js/kit.js';
 import {layer} from './city-map-layer.js';
-// name, x, z, rank (1 is always tried first), kind: q quarter, s sight; from:[x,z] = stand near here, look at the place; path = no street there, use the footpaths
+// name, x, z, rank (1 is always tried first), kind: q quarter, s sight; then the plate's height in metres, and at:[x,z] where to stand when no street leads there
 const P=[
- ['Altstadt',330,120,1,'q'],['Seefeld',1185,1552,2,'q'],['Enge',-555,1254,2,'q'],['Wollishofen',-452,3199,1,'q'],['Leimbach',-1496,4370,2,'q'],
+ ['Altstadt',330,120,.5,'q'],['Seefeld',1185,1552,2,'q'],['Enge',-555,1254,2,'q'],['Wollishofen',-452,3199,1,'q'],['Leimbach',-1496,4370,2,'q'],
  ['Wiedikon',-1545,812,1,'q'],['Albisrieden',-3975,-156,1,'q'],['Altstetten',-3920,-1713,1,'q'],['Höngg',-3035,-3226,1,'q'],['Wipkingen',-984,-2309,2,'q'],
  ['Unterstrass',160,-1747,2,'q'],['Oerlikon',501,-4109,1,'q'],['Seebach',482,-5443,2,'q'],['Affoltern',-2001,-4964,1,'q'],['Schwamendingen',2548,-3527,1,'q'],
  ['Fluntern',1756,-791,2,'q'],['Hottingen',1848,320,2,'q'],['Witikon',4133,1621,1,'q'],['Langstrasse',-807,-477,2,'q'],['Zürich West',-1507,-1700,1,'q'],
  ['Hauptbahnhof',197,-535,1,'s',18],['Grossmünster',487,328,2,'s',55],['Fraumünster',278,373,4,'s',50],['Bellevue',583,655,3,'s'],['Bürkliplatz',260,720,3,'s'],['Paradeplatz',107,372,3,'s'],
  ['Opernhaus',711,897,3,'s',20],['Lindenhof',242,9,4,'s'],['ETH',761,-373,3,'s',30],['Letten',-384,-1550,4,'s'],['Prime Tower',-1556,-1423,3,'s',120],['Letzigrund',-2567,-1031,3,'s',15],
- ['Zürichhorn',1093,1965,3,'s'],['Rote Fabrik',-60,3260,3,'s',10],['Sihlcity',-1088,1640,3,'s',15],['Hallenstadion',1004,-4277,3,'s',15],['Zoo',3091,-1328,2,'s',10],['Dolder',2712,-15,3,'s',20],['Uetliberg',-3457,2668,1,'s',30]
-].map(([name,x,z,rank,kind,h=4])=>({name,x,z,rank,kind,h}));
+ ['Zürichhorn',1093,1965,3,'s'],['Rote Fabrik',-60,3260,3,'s',10],['Sihlcity',-1088,1640,3,'s',15],['Hallenstadion',1004,-4277,3,'s',15],['Zoo',3091,-1328,2,'s',10],['Dolder',2712,-15,3,'s',20],['Uetliberg',-3457,2668,1,'s',30,[-3420,2674]]
+].map(([name,x,z,rank,kind,h=4,at])=>({name,x,z,rank,kind,h,at}));
 const cl=(v,a,b)=>Math.max(a,Math.min(b,v)),ss=(a,b,x)=>{x=cl((x-a)/(b-a),0,1);return x*x*(3-2*x)},turn=(a,b)=>Math.atan2(Math.sin(b-a),Math.cos(b-a)),mix=(a,b,k)=>a+(b-a)*k;
 const CSS=`#citymap{position:absolute;inset:0;visibility:hidden;touch-action:none;cursor:grab;font:600 14px/1 "Helvetica Neue",Helvetica,Arial,sans-serif;overflow:hidden}
 #citymap.on{visibility:visible;pointer-events:auto}#citymap.drag{cursor:grabbing}#citymap.hit{cursor:pointer}
@@ -48,13 +48,13 @@ export default{id:'city-map',name:'City map',order:80,places:P,
  open(){const c=this.ctx;if(this.state==='fly'){this.dir=1;this.gate=0;return true}if(this.state!=='off'||c.mode!=='ride'||c.cameraOwner||c.started===false)return false;
   const p=c.player,f=c.camera.fov;this.rideFov=p.view==='bars'?70:58;const W=innerWidth/innerHeight;this.fov=W<.8?58:46;c.player.v=0;this.A=this.ridePose();this.A.fov=f;
   c.mode='map';c.cameraOwner='city-map';c.freeFocus=true;c.focus.x=p.pos.x;c.focus.z=p.pos.z;this.fog=c.scene.fog?.density;
-  this.cur={x:W<.8?300:-150,z:W<.8?150:-350,D:W<.8?7000:5600,az:0,tilt:0};this.goal={...this.cur};this.dir=1;this.v=0;this.t=0;this.gate=0;this.state='fly';this.vel=null;
+  this.cur={x:W<.8?300:-150,z:W<.8?150:-350,D:W<.8?7000:5600,az:0,tilt:W<.8?.12:0};this.goal={...this.cur};this.dir=1;this.v=0;this.t=0;this.gate=0;this.state='fly';this.vel=null;
   this.root.classList.add('on');c.ui.classList.add('mapping');layer.open(c);if(!this.grid)this.index();c.emit('map',{open:true});return true},
  close(){if(this.state==='off')return;if(this.state==='fly'){this.dir=-1;return}this.fly(this.ctx.player.pos.x,this.ctx.player.pos.z)},
  /** swoop down to a place: {x,z,yaw} */
  fly(){const c=this.ctx;this.A=this.ridePose();this.A.fov=this.rideFov;this.t=1;this.v=0;this.dir=-1;this.state='fly';this.gate=9;c.focus.x=c.player.pos.x;c.focus.z=c.player.pos.z;this.root.classList.remove('ready','hit');this.spot.style.visibility='hidden';document.activeElement?.blur?.()},
  land(x,z,yaw,then){if(this.state!=='map')return false;this.ctx.player.place(x,z,yaw);this.fine=then||null;this.fly();return true},
- landAt(p){const s=this.approach(p);if(s)return this.land(s.x,s.z,s.yaw,()=>this.settle(p,s));return this.land(p.x,p.z,0,()=>this.settle(p,null))},
+ landAt(p){if(p.at){const[x,z]=p.at,y=Math.atan2(x-p.x,z-p.z);return this.land(x,z,y,()=>this.ctx.player.place(x,z,y))}const s=this.approach(p);if(s)return this.land(s.x,s.z,s.yaw,()=>this.settle(p,s));return this.land(p.x,p.z,0,()=>this.settle(p,null))},
  landStreet(s){let dx=s.dx,dz=s.dz;const a=this.cur.az;if(!(s.f&2)&&-dx*Math.sin(a)-dz*Math.cos(a)<0){dx=-dx;dz=-dz}const q=this.lane(s.x,s.z,dx,dz,s.w);return this.land(q.x,q.z,q.yaw,()=>this.settle(null,q))},
  lane(x,z,dx,dz,w){const o=Math.min(2,w*.25);return{x:x-dz*o,z:z+dx*o,yaw:Math.atan2(-dx,-dz)}},
  // the best bit of street from which to see a place: 35 to 110 m away, the street pointing at it
@@ -84,7 +84,7 @@ export default{id:'city-map',name:'City map',order:80,places:P,
  ridePose(){const c=this.ctx,m=c.mode,o=c.cameraOwner,k=c.camera,n=k.near;k.updateMatrixWorld();const p0=k.position.clone(),r0=k.rotation.clone();c.mode='ride';c.cameraOwner=null;c.player.camera(0);const e=new THREE.Euler().setFromQuaternion(k.quaternion,'YXZ'),r={pos:k.position.clone(),pitch:e.x,yaw:e.y,roll:e.z,fov:this.rideFov};c.mode=m;c.cameraOwner=o;k.position.copy(p0);k.rotation.copy(r0);return r},
  mapPose(){const c=this.cur,far=ss(500,4500,c.D),pt=cl(mix(.82,.6,far)+c.tilt,.22,1.5),ty=this.ctx.world.terrain(c.x,c.z);this.ty=this.ty==null||this.state==='fly'?ty:mix(this.ty,ty,.12);const h=Math.cos(pt)*c.D,pos=new THREE.Vector3(c.x+Math.sin(c.az)*h,this.ty+Math.sin(pt)*c.D,c.z+Math.cos(c.az)*h);pos.y=Math.max(pos.y,this.ctx.world.terrain(pos.x,pos.z)+50);return{pos,yaw:c.az,pitch:-pt,roll:0,fov:this.fov}},
  tilesHere(){const{x,z}=this.ctx.player.pos,w=this.ctx.world;for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++){const i=Math.floor(x/250)+a,j=Math.floor(z/250)+b;if(i<-24||i>=20||j<-24||j>=20)continue;if(!w.tiles.get(i+'_'+j)?.state)return false}return true},
- update(dt,ctx){if(this.state==='off')return;const k=ctx.camera,w=ctx.world,g=this.goal,c=this.cur;layer.update(ctx,this.state==='map'?1:ss(.35,.8,this.t));
+ update(dt,ctx){if(this.state==='off')return;const k=ctx.camera,w=ctx.world,g=this.goal,c=this.cur;layer.update(ctx,this.state==='map'?1:ss(.35,.8,this.t),k.position.y-(this.ty||0));
   if(this.state==='map'){const K=ctx.input.keys,ax=(K.has('KeyD')||K.has('ArrowRight')?1:0)-(K.has('KeyA')||K.has('ArrowLeft')?1:0),az=(K.has('KeyS')||K.has('ArrowDown')?1:0)-(K.has('KeyW')||K.has('ArrowUp')?1:0);if(K.has('KeyQ'))g.az+=dt;if(K.has('KeyE'))g.az-=dt;
    if(ax||az){const s=c.D*.55*dt,C=Math.cos(c.az),S=Math.sin(c.az);g.x+=(ax*C+az*S)*s;g.z+=(az*C-ax*S)*s;this.keep()}
    if(this.vel&&!this.ptr.size){g.x+=this.vel.x*dt;g.z+=this.vel.z*dt;const f=Math.exp(-dt*4);this.vel.x*=f;this.vel.z*=f;if(Math.hypot(this.vel.x,this.vel.z)<c.D*.005)this.vel=null;this.keep()}
