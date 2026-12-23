@@ -9,7 +9,7 @@ const OLD=[[270,-330],[480,-440],[600,-230],[690,60],[680,320],[590,530],[440,56
 const inside=(P,x,z)=>{let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const[a,b]=P[i],[d,e]=P[j];if(b>z!==e>z&&x<(d-a)*(z-b)/(e-b)+a)c=!c}return c};
 const HEAD=[[0,8.05,1.3],[0,4.4,0],[0,3.8,0],[0,4.6,.62],[0,-.36,0]]; // where the light sits in each model
 const REACH=[17,11,11,10,15];
-const TONE='#include <tonemapping_fragment>\n#include <colorspace_fragment>';
+const TONE='\n#include <tonemapping_fragment>\n#include <colorspace_fragment>';
 export default{id:'street-lamps',order:42,lamps:[],
 async init(ctx){this.ctx=ctx;this.w=ctx.world;this.tiles=new Map();this.grid=new Map();this.queue=[];this.dirty=true;this.lx=1e9;this.lz=1e9;
  const R=ctx.registry;this.fl=[];for(let v=0;v<4;v++)this.fl.push(await R.fleet('street_lamp',v,700));this.fl.push(await R.fleet('lamp_wire',0,700));

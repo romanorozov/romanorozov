@@ -198,6 +198,21 @@
    "name": "Rathaus"
   },
   {
+   "id": "sechselaeutenplatz",
+   "file": "landmarks/sechselaeutenplatz.js",
+   "x": 631,
+   "z": 804,
+   "radius": 900,
+   "clear": [
+    {
+     "x": 635.2,
+     "z": 748.2,
+     "r": 2.5
+    }
+   ],
+   "name": "Sechseläutenplatz"
+  },
+  {
    "id": "st-peter",
    "file": "landmarks/st-peter.js",
    "x": 239,
@@ -1361,6 +1376,24 @@
      "x": 1063.9,
      "z": 1339,
      "r": 10
+    }
+   ]
+  },
+  {
+   "id": "sechselaeutenplatz",
+   "file": "quarters/sechselaeutenplatz.js",
+   "x": 645,
+   "z": 812,
+   "name": "Sechseläutenplatz",
+   "finds": [
+    {
+     "id": "sechselaeutenplatz-boeoegg",
+     "title": "The Böögg, waiting",
+     "caption": "Every spring at six in the evening he is burned on this square. The sooner his head explodes, the better the summer, they say. In 1974 it took 5 minutes and 7 seconds, in 2023 it took 57 minutes.",
+     "hint": "A snowman with a broom is watching the opera square from the top of a woodpile.",
+     "x": 665.6,
+     "z": 829.2,
+     "r": 9
     }
    ]
   }
