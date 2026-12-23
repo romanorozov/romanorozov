@@ -10,6 +10,10 @@ const AM={1:'#ff0000',2:'#00b000',3:'#00d000',4:'#00ff00',5:'#00e000',6:'#00c000
 const ORD=[17,16,15,5,4,12,2,3,6,11,10,7,8,9,13,14,1,19,18];
 // the old town: right bank inside Limmatquai and the Graben streets, left bank between Bahnhofstrasse and the river (world metres)
 const OLD=[[[462,-440],[452,-330],[408,-57],[404,15],[418,209],[450,331],[474,436],[566,574],[640,566],[712,233],[744,29],[616,-178],[518,-396]],[[75,-80],[170,-145],[322,-140],[322,110],[305,210],[322,440],[150,390],[95,168]]];
+// squares that stand on piers above the river (world metres): paved after the water. Owner: rathaus.
+const PLAZA=[[[323,122.2],[373.2,119.4],[373.2,134.3],[390.3,134.3],[390.3,152.6],[374.8,155.4],[376.5,161],[365.2,161.9],[365.8,169.3],[343.1,170.7],[343.7,178],[327.4,178],[326.8,163.7],[337.6,162],[335.4,144],[325.2,145.6],[324.3,144.2]]];
+// surveyed as parking, but closed to cars today: no blue bays there (x,z,r)
+const NOBAY=[[380.6,142.5,8]];
 const inP=(p,x,z)=>{let c=false;for(let i=0,j=p.length-1;i<p.length;j=i++)if((p[i][1]>z)!==(p[j][1]>z)&&x<(p[j][0]-p[i][0])*(z-p[i][1])/(p[j][1]-p[i][1])+p[i][0])c=!c;return c};
 const old=(h,x,z)=>{x+=h.cx*K;z+=h.cz*K;return x>70&&x<750&&z>-445&&z<580&&(inP(OLD[0],x,z)||inP(OLD[1],x,z))};
 const rng=s=>()=>{s=Math.imul(s^s>>>15,0x2c1b3c6d)+0x9e3779b9|0;let t=Math.imul(s^s>>>13,0x297a2d39);return((t^t>>>16)>>>0)/4294967296};
@@ -54,7 +58,7 @@ function marks(h){const Rd=h.rp.filter(r=>r.c<=7),grid=new Map(),C=8;
  for(const[x,z]of pts([11])){const[d,r,s]=edge(x,z);if(!r||r.c>6||d>5||onTram(x,z))continue;const l=Math.hypot(s[2]-s[0],s[3]-s[1])||1;let dx=(s[2]-s[0])/l,dz=(s[3]-s[1])/l;const t=(x-s[0])*dx+(z-s[1])*dz,side=(x-s[0])*-dz+(z-s[1])*dx;if(side<0){if(!(r.f&2)){dx=-dx;dz=-dz}}const nx=side<0&&r.f&2?dz:-dz,nz=side<0&&r.f&2?-dx:dx,cx=s[0]+(s[2]-s[0])/l*t+nx*(r.w/2-1.45),cz=s[1]+(s[3]-s[1])/l*t+nz*(r.w/2-1.45);out.push({bus:1,x:cx,z:cz,a:Math.atan2(dx,-dz),x0:cx-12,x1:cx+12,z0:cz-12,z1:cz+12})}
  // parking bays from the surveyed outlines
  for(const a of h.a){if(a[0]!==11)continue;const r=a[1][0].map(v=>v/10),n=r.length;let bl=0,ux=1,uz=0;for(let i=0;i<n;i+=2){const j=(i+2)%n,dx=r[j]-r[i],dz=r[j+1]-r[i+1],l=Math.hypot(dx,dz);if(l>bl){bl=l;ux=dx/l;uz=dz/l}}let a0=1e9,a1=-1e9,b0=1e9,b1=-1e9;for(let i=0;i<n;i+=2){const u=r[i]*ux+r[i+1]*uz,v=-r[i]*uz+r[i+1]*ux;a0=Math.min(a0,u);a1=Math.max(a1,u);b0=Math.min(b0,v);b1=Math.max(b1,v)}
-  const L=a1-a0,w=b1-b0;if(w<1.5||w>7||L<3)continue;const m=Math.max(1,Math.round(L/(w<3.3?5.6:2.5))),pt=(u,v)=>[u*ux-v*uz,u*uz+v*ux],p=new Path2D,ln=(...e)=>{p.moveTo(e[0],e[1]);p.lineTo(e[2],e[3])};b0+=.12;b1-=.12;ln(...pt(a0,b0),...pt(a1,b0));ln(...pt(a0,b1),...pt(a1,b1));for(let i=0;i<=m;i++)ln(...pt(a0+L*i/m,b0),...pt(a0+L*i/m,b1));out.push(grow(box({col:BLUE,w:.2,p},r),1))}
+  const L=a1-a0,w=b1-b0;if(NOBAY.some(q=>Math.hypot(r[0]+h.cx*K-q[0],r[1]+h.cz*K-q[1])<q[2]))continue;if(w<1.5||w>7||L<3)continue;const m=Math.max(1,Math.round(L/(w<3.3?5.6:2.5))),pt=(u,v)=>[u*ux-v*uz,u*uz+v*ux],p=new Path2D,ln=(...e)=>{p.moveTo(e[0],e[1]);p.lineTo(e[2],e[3])};b0+=.12;b1-=.12;ln(...pt(a0,b0),...pt(a1,b0));ln(...pt(a0,b1),...pt(a1,b1));for(let i=0;i<=m;i++)ln(...pt(a0+L*i/m,b0),...pt(a0+L*i/m,b1));out.push(grow(box({col:BLUE,w:.2,p},r),1))}
  // the row of setts along the kerb, on the street's side
  const gut=[];for(const k of h.k){const q=k.map(v=>v/10);if(q.length<4)continue;const a=shift(q,.4),i=(q.length>>2)<<1,x=a[i],z=a[i+1],s=edge(x,z)[0]<edge(2*q[i]-x,2*q[i+1]-z)[0]?1:-1,g=shift(q,.25*s),G=new Path2D;for(const p of walk(shift(q,.42*s),1).filter((_,i)=>i%31===14)){const c=[p[0]-p[2]*.22,p[1]-p[3]*.22];G.moveTo(...c);G.lineTo(p[0]+p[2]*.22,p[1]+p[3]*.22)}gut.push(grow(box({p:pathOf(g),G},q),2))}
  return{out,gut,Rd}}
@@ -73,6 +77,7 @@ export function paint(h,ox,oz,size){const cv=new OffscreenCanvas(size,size),mk=n
  // around the houses: courtyards in the dense town, a narrow edge of gravel in the suburbs
  for(const pass of[0,1,2])for(const b of H){const d=b.dense>.3||b.old?2:b.dense>.19&&b.cl!==4?1:0;if(d!==pass)continue;const w=d===2?16:d===1?6:1.3,c=b.old?[FAN,M('fan')]:d?(b.dense>.42||b.x*7+b.z*3&3?['#8b8983',M('pave')]:[GRAV,M('gravel')]):['#96907f',M('gravel')];both(q=>{q.fill(b.p);q.lineWidth=w;q.stroke(b.p)},...c)}
  for(const c of ORD)for(const a of A)if(a.c===c)both(q=>q.fill(a.p,'evenodd'),a.quartz?'#8e918c':a.old?FAN:AC[c],a.quartz?M('quartz'):a.old?M('fan'):AM[c]);
+ for(const P of PLAZA)if(P.some(p=>Math.abs(p[0]-h.cx*K-ox-T/2)<T&&Math.abs(p[1]-h.cz*K-oz-T/2)<T)){const q=pathOf(P.flatMap(p=>[p[0]-h.cx*K,p[1]-h.cz*K]));q.closePath();both(c=>c.fill(q),SLAB,M('slab'))}
  g.lineCap=m.lineCap='butt';
  const bhf=r=>r.n==='Bahnhofstrasse'&&!h.cx&&r.q[0]<260||r.n==='Bahnhofstrasse'&&h.cx===-1&&h.cz<1&&h.cz>-2;
  for(const r of R)if(r.c<8&&r.c>1)both(st(r,r.w+4.6),r.old?FAN:PAVE,M(r.old?'fan':'pave'));

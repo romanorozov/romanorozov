@@ -1,7 +1,9 @@
 // Wasserkirche, Helmhaus and the Zwingli monument. Heights are absolute (y 0 = lake). Outline, eaves, ridges, turret and buttress spacing follow the official model.
 // Church frame: turned by .34, +z runs along the nave to the choir (south). Helmhaus frame: turned by .286.
 import {mergeGeometries} from '../vendor/BufferGeometryUtils.js';
-const RC=.34,RH=.286,PI=Math.PI,ST='#c9c2b0',ST2='#b9b19e',ST3='#a49c8a',PL='#ddd6c4',TILE='#8b5a43',TILE2='#6e4f41',CU='#61756c',BR='#54604f',OAK='#4e3a2a',IRON='#2c3133',GOLD='#e3b64c',FL=3.05;
+const RC=.34,RH=.286,PI=Math.PI,ST='#c9c2b0',ST2='#b9b19e',ST3='#a49c8a',PL='#ddd6c4',TILE='#7d5140',TILE2='#6e4f41',CU='#61756c',BR='#3f463b',OAK='#4e3a2a',IRON='#2c3133',GOLD='#e3b64c',FL=3.05,FW=3.95;
+// the hall floor is level with Münsterbrücke at the river end and falls towards the Limmatquai
+const FQ=[[-10.2,FW],[-5,FW],[2,3.8],[10,3.32],[17.3,2.86]],fy=x=>{for(let i=1;i<FQ.length;i++)if(x<=FQ[i][0]){const[a,b]=[FQ[i-1],FQ[i]];return a[1]+(b[1]-a[1])*Math.max(0,(x-a[0])/(b[0]-a[0]))}return 2.86};
 // ---- leaded glass on one picture: quarry panes, and three choir lights in deep colour (Augusto Giacometti's windows, freely abstracted)
 function glassPicture(kit){const c=document.createElement('canvas');c.width=1024;c.height=1024;const g=c.getContext('2d'),R=kit.rng('wasserkirche-glas');g.fillStyle='#15181a';g.fillRect(0,0,1024,1024);
  for(let y=0;y<64;y++)for(let x=0;x<16;x++){const v=R();g.fillStyle=v<.5?'#55625f':v<.75?'#626c62':v<.92?'#4b5a5e':'#76745f';g.fillRect(x*16+1,y*16+1,14,14)}
@@ -20,7 +22,7 @@ function tracery(w,h,kind){const s=h-w*.866,H=[],l=(w-.12)/3,g=.11,k=w/2.2,L=(i,
  else if(kind===1){L(0,s-.05);L(1,s+.45*k);L(2,s-.05);H.push(drop(-.46*k,s+.72*k,.95*k,.46*k,.42,-.6),drop(.46*k,s+.72*k,.95*k,.46*k,-.42,.6),drop(0,s+1.22*k,.72*k,.34*k,0,0))}
  else{L(0,s-.12);L(1,s-.12);L(2,s-.12);H.push(drop(-.45*k,s+.42*k,.74*k,.46*k,.9,-.6),drop(.45*k,s+.42*k,.74*k,.46*k,-.9,.6));for(let i=0;i<4;i++)H.push(circ(Math.cos(i*PI/2)*.17*k,s+1.18*k+Math.sin(i*PI/2)*.17*k,.125*k,8))}
  return H}
-export default{id:'wasserkirche',name:'Wasserkirche und Helmhaus',x:429,z:380,y:0,radius:1300,hide:[{id:'3A36D013'},{id:'758EC652'}],clear:[{x:436.5,z:401.2,r:3}],
+export default{id:'wasserkirche',name:'Wasserkirche und Helmhaus',x:429,z:380,y:0,radius:1300,hide:[{id:'3A36D013'},{id:'758EC652'}],clear:[{x:436.5,z:401.2,r:3},{x:415.9,z:356.7,r:1.5},{x:417.8,z:361.6,r:1.5},{x:414.8,z:352.3,r:1.5},{x:418.1,z:352.2,r:1.5}],
 build(ctx,kit){this._n=kit.U.night;const{THREE}=kit,b=new kit.Builder(),GL=[];
  // wall walked anticlockwise from outside: fn works in a frame where +z looks out and x runs along the wall
  const wall=(x0,z0,x1,z1,fn)=>b.at((x0+x1)/2,0,(z0+z1)/2,Math.atan2(-(z1-z0),x1-x0),()=>fn(Math.hypot(x1-x0,z1-z0)));
@@ -55,7 +57,7 @@ build(ctx,kit){this._n=kit.U.night;const{THREE}=kit,b=new kit.Builder(),GL=[];
   // buttresses at the corners of the choir, turned to the bisectors
   [[1,-3*PI/8],[2,-PI/8],[3,PI/8],[4,3*PI/8]].forEach(([i,a])=>b.at(V[i][0],0,V[i][1],a,()=>buttress(0)));
   // foot of the church standing in the river
-  b.prism([[-9.6,-14],[-9.6,12.2],[-4.8,17.4],[-1,17.6],[-1,-14]],-3,FL+2.6-3,ST3,'brick');b.prism([[-9.75,-14.1],[-9.75,12.3],[-4.85,17.55],[-1,17.75],[-1,-14.1]],2.62,.2,ST2,'stone');
+  b.prism([[-9.6,-14],[-9.6,11.6],[-1,11.6],[-1,-14]],-3,FL+2.6-3,ST3,'brick');b.prism([[-9.75,-14.1],[-9.75,11.7],[-1,11.7],[-1,-14.1]],2.62,.2,ST2,'stone');
   // steep roof with a kick at the eaves, choir end hipped
   const A=off(.62),B=off(-.75),yA=15.3,yB=16.75,yR=23.6,RS=[cx,yR,10.9],RN=[cx,yR,-14.3],p=(q,y)=>[q[0],y,q[1]];
   for(let k=0;k<5;k++){b.face([p(A[k],yA),p(A[k+1],yA),p(B[k+1],yB),p(B[k],yB)],TILE,'tile');if(k===0)b.face([p(B[0],yB),p(B[1],yB),RS,RN],TILE,'tile');else if(k===4)b.face([p(B[4],yB),p(B[5],yB),RN,RS],TILE,'tile');else b.face([p(B[k],yB),p(B[k+1],yB),RS],TILE,'tile');
@@ -72,32 +74,32 @@ build(ctx,kit){this._n=kit.U.night;const{THREE}=kit,b=new kit.Builder(),GL=[];
  b.at(0,0,0,RH,()=>{const X0=-10.3,X1=17.4,Z0=-35,Z1=-13.2,CX=3.55,CZ=-24.1,G=8.5,bayN=(X1-X0)/7,bayW=(Z1-Z0)/5,core=[-5.1,-26.2];
   const sides=[[X1,Z0,X0,Z0,7,bayN,()=>1],[X0,Z0,X0,Z1,5,bayW,()=>1],[X0,Z1,X1,Z1,7,bayN,()=>0],[X1,Z1,X1,Z0,5,bayW,i=>i>2]];
   sides.forEach(([x0,z0,x1,z1,n,bay,open],s)=>wall(x0,z0,x1,z1,L=>{const xs=i=>-L/2+bay*(i+.5),H=[],r=bay/2-.48;
-    if(s!==2)for(let i=0;i<n;i++)H.push(round(xs(i)-r,xs(i)+r,FL-(s===1?0:.6),7.6));
+    if(s!==2)for(let i=0;i<n;i++)H.push(round(xs(i)-r,xs(i)+r,s===1?FW-.05:2.5,7.9));
     b.slab([[-L/2,-3],[L/2,-3],[L/2,G],[-L/2,G]],0,.75,ST,'brick',H);b.box(0,G,-.12,L+.12,9.05,.5,PL,'matte');
-    if(s!==2)for(let i=0;i<n;i++){const x=xs(i);const y=7.6-r;for(const q of[-1,1])b.box(x+q*(r+.2),y-.24,-.33,.62,.2,.9,ST2,'stone'); // imposts
-      b.slab([[x-.17,7.5],[x+.17,7.5],[x+.24,8.12],[x-.24,8.12]],.1,.2,ST2,'stone');
-      const ring=round(x-r-.16,x+r+.16,y,7.76).slice(2),inn=round(x-r-.005,x+r+.005,y,7.605).slice(2).reverse();b.slab(ring.concat(inn),.06,.1,ST2,'stone');
-      if(!open(i)){b.slab(round(x-r,x+r,FL-.6,7.6),-.4,.15,ST2,'brick');if(i===1){b.slab(round(x-1,x+1,FL-.6,6.2),-.36,.06,OAK,'wood').window(x,3.9,-.34,1.5,1.7,{frame:OAK,bars:1})}else b.window(x,4.1,-.38,1.9,2.6,{arch:'round',frame:ST,bars:2})}
-      if(s===1)b.railing([[x-r,FL,-.35],[x+r,FL,-.35]],1.05,IRON,.5,1)}
+    if(s!==2)for(let i=0;i<n;i++){const x=xs(i);const y=7.9-r;for(const q of[-1,1])b.box(x+q*(r+.2),y-.24,-.33,.62,.2,.9,ST2,'stone'); // imposts
+      b.slab([[x-.17,7.8],[x+.17,7.8],[x+.24,8.37],[x-.24,8.37]],.1,.2,ST2,'stone');
+      const ring=round(x-r-.16,x+r+.16,y,8.06).slice(2),inn=round(x-r-.005,x+r+.005,y,7.905).slice(2).reverse();b.slab(ring.concat(inn),.06,.1,ST2,'stone');
+      if(!open(i)){b.slab(round(x-r,x+r,2.5,7.9),-.4,.15,ST2,'brick');if(i===1){b.slab(round(x-1,x+1,FL-.6,6.2),-.36,.06,OAK,'wood').window(x,3.9,-.34,1.5,1.7,{frame:OAK,bars:1})}else b.window(x,4.1,-.38,1.9,2.6,{arch:'round',frame:ST,bars:2})}
+      if(s===1)b.railing([[x-r,FW,-.35],[x+r,FW,-.35]],1.05,IRON,.5,1)}
     b.box(0,G-.12,.03,L+.3,.3,.42,ST2,'stone').box(0,G+.18,.02,L+.14,.12,.32,ST2,'stone').box(0,12.75,.12,L+.1,.16,.16,ST2,'stone');
     for(const q of[-1,1])b.box(q*(L/2-.42),G+.3,.14,.95,8.7,.14,ST2,'brick');
     for(let i=0;i<n;i++){const x=xs(i);if(s===2&&x<5.2)continue;const o={frame:ST2,bars:1,sill:ST2};b.window(x,9.7,.13,1.35,2.35,o).window(x,13.75,.13,1.35,2.05,o);
       b.box(x,12.2,.2,1.85,.16,.32,ST2,'stone').box(x,12.08,.17,1.65,.12,.2,ST2,'stone');}
     b.box(0,17.3,.15,L+.5,.2,.5,ST2,'stone').box(0,17.5,.3,L+1.1,.18,.7,ST2,'stone')}));
   // hall: paving, cross-vaulted feeling kept simple: beams and lit ceiling, core walls with doors, inner pillars
-  b.prism([[X0+.3,Z0+.3],[X1-.3,Z0+.3],[X1-.3,core[1]],[core[0],core[1]],[core[0],Z1-.2],[X0+.3,Z1-.2]],-1,FL+1,'#a9a293','stone');
+  b.slab([[X0+.1,-1],[X1-.1,-1],...FQ.slice().reverse()],core[1]+.1,core[1]+.1-Z0-.02,'#a9a293','stone').box((X0+core[0])/2+.05,-1,(core[1]+Z1)/2,core[0]-X0-.1,FW+.98,Z1-core[1],'#a9a293','stone');
+  for(const z of[-31.6,-26.05,-20.8])b.at(-5.55-(z<-27?.4:0),FW-.02,z,-PI/2,()=>{for(const q of[-.75,.75])b.box(q,0,0,.12,.42,.42,ST3,'stone');for(let k=0;k<4;k++)b.box(0,.42,-.18+k*.12,2,.05,.1,'#7a5a3c','wood')});
+  b.at(-2.6,fy(-2.6)-.05,-29.7,0,()=>b.lathe(0,0,0,[[.3,0],[.3,.12],[.17,.2],[.15,.72],[.42,.9],[.45,1],[.36,1],[.1,.88],[.01,.87]],ST3,'stone',20).tube([[0,.88,0],[0,1.25,0],[.12,1.3,0],[.16,1.22,0]],.022,GOLD,'gold',6,true));
   b.box(CX,8.2,CZ,X1-X0-1.4,.12,Z1-Z0-1.4,'#efe6d0','paint');
-  wall(X1-.7,core[1],core[0],core[1],L=>{b.box(0,FL-1,-.2,L,6.2,.4,'#e6dcc6','paint');b.box(0,FL,.03,L,.9,.1,ST3,'stone');for(let i=0;i<5;i++){const x=-L/2+L*(i+.5)/5;b.slab(round(x-.95,x+.95,FL,6.1),.1,.1,ST2,'stone').slab(round(x-.78,x+.78,FL,5.93),.13,.06,i===2?OAK:'#5c4835','wood');if(i===2)b.box(x,FL,.13,.04,2.8,.05,'#2f2217')}
-   b.text('Helmhaus',L*.2,6.2,.06,{size:.42,color:'#33302a'}).text('Ausstellungen der Stadt Zürich',L*.2,5.6,.06,{size:.15,color:'#33302a',weight:400})});
-  wall(core[0],core[1],core[0],Z1-.6,L=>{b.box(0,FL-1,-.2,L,6.2,.4,'#e6dcc6','paint').box(0,FL,.03,L,.9,.1,ST3,'stone');});
-  const pil=(x,z)=>b.box(x,FL,z,.85,.5,.85,ST3,'stone').box(x,FL+.5,z,.66,3.3,.66,ST,'brick').box(x,FL+3.8,z,.9,.2,.9,ST2,'stone').box(x,FL+4,z,.62,1.16,.62,ST,'brick');
+  wall(X1-.7,core[1],core[0],core[1],L=>{b.box(0,FL-1,-.2,L,6.2,.4,'#e6dcc6','paint');for(let i=0;i<12;i++){const x=-L/2+L*(i+.5)/12;b.box(x,2.5,.03,L/12,fy((X1-.7+core[0])/2-x)-2.5+.75,.1,ST3,'stone')}for(let i=0;i<5;i++){const x=-L/2+L*(i+.5)/5,F=fy((X1-.7+core[0])/2-x);b.slab(round(x-.95,x+.95,2.6,F+3.05),.1,.1,ST2,'stone').slab(round(x-.78,x+.78,2.6,F+2.88),.13,.06,i===2?OAK:'#5c4835','wood');if(i===2)b.box(x,F,.13,.04,2.2,.05,'#2f2217')}
+   b.text('Helmhaus',0,7.2,.06,{size:.42,color:'#33302a'}).text('Ausstellungen der Stadt Zürich',0,6.62,.06,{size:.15,color:'#33302a',weight:400})});
+  wall(core[0],core[1],core[0],Z1-.6,L=>{b.box(0,FL-1,-.2,L,6.2,.4,'#e6dcc6','paint').box(0,FW,.03,L,.75,.1,ST3,'stone')});
+  const pil=(x,z)=>{const F=fy(x);b.box(x,F-.3,z,.85,.75,.85,ST3,'stone').box(x,F+.45,z,.66,6.5-F-.45,.66,ST,'brick').box(x,6.5,z,.9,.2,.9,ST2,'stone').box(x,6.7,z,.62,1.55,.62,ST,'brick')};
   for(let i=1;i<7;i++){const x=X0+bayN*i;b.box(x,7.75,(Z0+core[1])/2,.36,.46,8,'#e2d7bf','paint');if(i>1)pil(x,-30.6)}for(let i=1;i<5;i++)b.box((X0+core[0])/2,7.75,Z0+bayW*i,4.6,.46,.36,'#e2d7bf','paint');
   const lamp=(x,z)=>b.tube([[x,8.2,z],[x,7.05,z]],.02,IRON,'metal',4).cyl(x,6.5,z,.16,.24,.5,'#ffd79a','glow',6).cone(x,7,z,.32,.2,IRON,'metal',6).cyl(x,6.44,z,.12,.17,.06,IRON,'metal',6);
   for(let i=0;i<7;i++)lamp(X0+bayN*(i+.5),-32.7);for(let i=1;i<5;i++)lamp(-7.7,Z0+bayW*(i+.5));
-  // steps from the Limmatquai pavement up to the hall
-  for(const z of[Z0+bayW*.5,Z0+bayW*1.5])b.box(X1+.2,1.5,z,1.2,FL-1.5-.2,3.4,ST3,'stone').box(X1-.2,1.5,z,1.1,FL-1.5-.02,3.4,ST3,'stone');
   // exhibition banners towards the bridge
-  for(const[i,c,t]of[[2,'#c7402f','HELM'],[4,'#23525c','HAUS']])b.at(X0+bayN*(i+0),0,Z0-.12,PI,()=>{b.tube([[0,12.4,0],[0,12.4,.95]],.03,IRON,'metal',5);b.at(0,0,.5,PI/2,()=>{b.box(0,9.3,0,.8,3.05,.03,c);for(const s of[0,PI])b.at(0,0,0,s,()=>[...t].forEach((l,j)=>b.text(l,0,11.9-j*.68,.03,{size:.42,color:'#f6f0e2'})))})});
+  for(const[i,c,t]of[[4,'#c7402f','HELM'],[2,'#23525c','HAUS']])b.at(X0+bayN*(i+0),0,Z0-.12,PI,()=>{b.tube([[0,12.4,0],[0,12.4,.95]],.03,IRON,'metal',5);b.at(0,0,.5,PI/2,()=>{b.box(0,9.3,0,.8,3.05,.03,c);for(const s of[0,PI])b.at(0,0,0,s,()=>[...t].forEach((l,j)=>b.text(l,0,11.9-j*.68,.03,{size:.42,color:'#f6f0e2'})))})});
   b.hip(CX,17.68,CZ,X1-X0,6.4,Z1-Z0,TILE2,'tile',.95,10.3);b.face([[X0-.9,17.66,Z0-.9],[X1+.9,17.66,Z0-.9],[X1+.9,17.66,Z1+.9],[X0-.9,17.66,Z1+.9]],ST2,'matte');
   b.tube([[CX-5.15,24.1,CZ],[CX+5.15,24.1,CZ]],.13,'#5d4337','matte',6);for(const x of[-1.7,8.8])b.sphere(x,24.45,CZ,.2,CU,'copper',10).cyl(x,24.05,CZ,.06,.1,.3,CU,'copper',8);
   for(const x of[1,7])b.box(x,21.6,CZ+3.2,.9,3.1,.7,'#b98f78','matte').box(x,24.7,CZ+3.2,1.1,.14,.9,ST3,'stone');
@@ -105,25 +107,25 @@ build(ctx,kit){this._n=kit.U.night;const{THREE}=kit,b=new kit.Builder(),GL=[];
  // ================= Zwingli, bronze by Heinrich Natter, 1885: sword in the left hand with its tip on the ground, Bible in the right
  const loft=(rings,col,mat,n=20,fold=0,nf=9)=>{const P=(r,i)=>{const a=i/n*2*PI,k=1+(r[5]??1)*fold*(Math.sin(a*nf)+.5*Math.sin(a*(nf-4)+1));return[r[1]*Math.sin(a)*k+(r[3]||0),r[0],r[2]*Math.cos(a)*k+(r[4]||0)]},t=[],f=[];
    rings.forEach(r=>{for(let i=0;i<=n;i++)t.push(...P(r,i))});for(let j=0;j<rings.length-1;j++)for(let i=0;i<n;i++){const a=j*(n+1)+i,c=a+n+1;f.push(a,a+1,c+1,a,c+1,c)}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(t,3));g.setIndex(f);g.computeVertexNormals();return b.geo(g,col,mat)};
- b.at(7.5,0,21.2,RC,()=>{const y0=ctx.world?.terrain?Math.max(2.2,ctx.world.terrain(436.5,401.2)):2.6,GR='#8f8a84',GR2='#a29c94';
+ b.at(7.5,0,21.2,RC,()=>{const y0=ctx.world?.terrain?Math.max(2.2,ctx.world.terrain(436.5,401.2))+.18:2.8,GR='#8f8a84',GR2='#a29c94';
   b.cyl(0,y0-1.6,0,3,3,1.66,'#b5ad9c','stone',32);b.ring(32,3,()=>b.box(0,y0-.5,0,.6,.62,.2,GR2,'stone'));
   b.box(0,y0-1,0,3.3,1.25,3.3,GR,'stone').box(0,y0+.25,0,2.7,.24,2.7,GR2,'stone').box(0,y0+.49,0,2.15,.5,2.15,GR,'stone');b.cyl(0,y0+.99,0,1.42,1.2,.16,GR2,'stone',4).box(0,y0+1.1,0,1.56,1.75,1.56,GR,'stone').box(0,y0+2.85,0,1.76,.12,1.76,GR2,'stone').box(0,y0+2.97,0,1.98,.17,1.98,GR,'stone').box(0,y0+3.14,0,1.5,.12,1.5,BR,'copper');
   b.text('ZWINGLI',0,y0+2.15,.8,{size:.2,color:'#e2cf9a',font:'Georgia,serif'}).text('1484 – 1531',0,y0+1.78,.8,{size:.12,color:'#e2cf9a',font:'Georgia,serif'});
-  b.at(0,y0+3.26,0,0,()=>{const M='copper',D='#434e41';
+  b.at(0,y0+3.26,0,0,()=>{const M='copper',D='#31382f';
    for(const s of[-1,1])b.box(s*.2,0,.36+(s<0?.06:0),.2,.14,.42,D,M);
    loft([[.03,.6,.46,0,-.04],[.5,.56,.43],[1.1,.5,.38],[1.7,.45,.34],[2.05,.5,.35,0,0,.5],[2.3,.5,.31,0,0,.2],[2.42,.34,.24,0,0,0],[2.5,.16,.15,0,.02,0]],BR,M,54,.075,11);
    loft([[.06,.24,.1,0,.42],[1,.2,.09,0,.36],[2,.18,.08,0,.31],[2.42,.12,.06,0,.2]],D,M,16,.1,6);         // gown under the open robe
    for(const s of[-1,1])b.tube([[s*.24,.06,.46],[s*.2,1.1,.42],[s*.17,2,.37],[s*.15,2.46,.17]],.055,BR,M,6,true); // facings
    const arm=(p)=>{b.tube([p[0],p[1]],.17,BR,M,10).tube([p[1],p[2]],.145,BR,M,10).sphere(...p[1],.17,BR,M,10).sphere(...p[0],.19,BR,M,10);b.sphere(...p[2],.095,D,M,10)};
    arm([[.42,2.25,0],[.68,1.8,.08],[.44,1.5,.5]]);arm([[-.42,2.25,0],[-.68,1.83,.12],[-.2,1.86,.52]]);
-   for(const[x,y,z]of[[.68,1.72,.08],[-.68,1.74,.12]])b.cone(x,y-.62,z,.2,.75,BR,M,9);                  // hanging sleeves
+   for(const[x,y,z]of[[.68,1.72,.08],[-.68,1.74,.12]])b.tube([[x,y+.05,z],[x*1.02,y-.4,z-.03],[x*.96,y-.85,z-.05]],.1,BR,M,8,true);                  // hanging sleeves
    // sword
-   b.at(.44,0,.58,0,()=>b.box(0,.02,0,.085,1.32,.03,'#5e6858','metal').box(0,1.32,0,.52,.06,.07,D,M).cyl(0,1.36,0,.035,.035,.32,D,M,8).sphere(0,1.72,0,.065,D,M,10));
+   b.at(.44,0,.58,0,()=>b.box(0,.02,0,.085,1.32,.03,'#59625a','metal').box(0,1.32,0,.52,.06,.07,D,M).cyl(0,1.36,0,.035,.035,.32,D,M,8).sphere(0,1.72,0,.065,D,M,10));
    // Bible
-   b.at(-.12,1.84,.6,.12,()=>b.box(0,0,0,.36,.48,.13,D,M).box(.015,.02,0,.35,.44,.1,'#7d8570',M).box(0,.22,.07,.1,.1,.02,'#7d8570',M));
+   b.at(-.12,1.84,.6,.12,()=>b.box(0,0,0,.36,.48,.13,D,M).box(.015,.02,0,.35,.44,.1,'#5d6553',M).box(0,.22,.07,.1,.1,.02,'#5d6553',M));
    // head: bobbed hair, clean-shaven profile, flat beret
-   loft([[2.44,.12,.12,0,.03],[2.56,.125,.135,0,.05],[2.62,.15,.175,0,.05],[2.72,.165,.2,0,.04],[2.84,.17,.2,0,.03],[2.95,.15,.18,0,.02],[3,.05,.06,0,.02]],'#5c6856',M,16);
-   b.at(0,2.72,.23,0,()=>b.slab([[-.03,-.06],[.03,-.06],[.012,.08],[-.012,.08]],.045,.09,'#5c6856',M));for(const s of[-1,1])b.sphere(s*.065,2.78,.2,.026,'#38423a',M,6);b.box(0,2.6,.215,.09,.018,.02,'#38423a',M);
+   loft([[2.44,.12,.12,0,.03],[2.56,.125,.135,0,.05],[2.62,.15,.175,0,.05],[2.72,.165,.2,0,.04],[2.84,.17,.2,0,.03],[2.95,.15,.18,0,.02],[3,.05,.06,0,.02]],'#4a5245',M,16);
+   b.at(0,2.72,.23,0,()=>b.slab([[-.03,-.06],[.03,-.06],[.012,.08],[-.012,.08]],.045,.09,'#4a5245',M));for(const s of[-1,1])b.sphere(s*.065,2.78,.2,.026,'#38423a',M,6);b.box(0,2.6,.215,.09,.018,.02,'#38423a',M);
    loft([[2.56,.19,.15,0,-.06],[2.7,.215,.18,0,-.055],[2.88,.2,.19,0,-.04]],D,M,18,.05,9);
    loft([[2.87,.2,.225,0,.01],[2.9,.29,.31,0,-.01],[2.97,.31,.33,.01,-.02],[3.04,.24,.26,.02,-.03],[3.06,.02,.02,.02,-.03]],D,M,20,.03,8)})});
  // ---- put together: 'brick' becomes coursed sandstone, 'paint' the lime-washed hall that glows warmly after dark
@@ -134,6 +136,6 @@ build(ctx,kit){this._n=kit.U.night;const{THREE}=kit,b=new kit.Builder(),GL=[];
  const hall=kit.patch(new THREE.MeshStandardMaterial({vertexColors:true,roughness:.9}),{color:'diffuseColor.rgb*=.94+.08*n3(wp*2.);',emit:'totalEmissiveRadiance+=diffuseColor.rgb*(vec3(.1)+vec3(1.,.74,.42)*uNight*.55);'});
  G.traverse(m=>{if(m.material===kit.MAT.brick)m.material=ash;else if(m.material===kit.MAT.paint)m.material=hall});
  const tx=new THREE.CanvasTexture(glassPicture(kit));tx.colorSpace=THREE.SRGBColorSpace;tx.wrapT=THREE.RepeatWrapping;tx.anisotropy=8;
- const gm=new THREE.MeshStandardMaterial({map:tx,roughness:.22,metalness:.35,emissive:'#ffd9a0',emissiveMap:tx,emissiveIntensity:.12}),gl=new THREE.Mesh(mergeGeometries(GL),gm);gl.receiveShadow=true;G.add(gl);G.userData.glass=gm;return G},
-update(dt,ctx,o){const g=o?.userData?.glass??o?.children?.find(c=>c.userData.glass)?.userData.glass;if(g)g.emissiveIntensity=.12+1.5*(this._n?.value??0)},
+ const gm=new THREE.MeshStandardMaterial({map:tx,color:'#8d8d8d',roughness:.22,metalness:.35,emissive:'#ffd9a0',emissiveMap:tx,emissiveIntensity:.03}),gl=new THREE.Mesh(mergeGeometries(GL),gm);gl.receiveShadow=true;G.add(gl);G.userData.glass=gm;return G},
+update(dt,ctx,o){const g=o?.userData?.glass??o?.children?.find(c=>c.userData.glass)?.userData.glass;if(g)g.emissiveIntensity=.03+1.5*(this._n?.value??0)},
 _n:null};

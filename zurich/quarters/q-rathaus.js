@@ -32,7 +32,7 @@ function bay(b,w,h,d,y,frame,inside,fn){b.box(0,-1,d/2,w,y+1,d,frame,'wood').box
 const plaque=(b,s,x,y,z,o={})=>b.text(s,x,y,z,{size:.055,color:'#f4f1e6',bg:'#23407a',weight:600,...o});
 
 const finds=[
-{id:'rathaus-gemuesebruecke',title:'The leek has right of way',caption:'Officially the Rathausbrücke, but Zurich says Gemüsebrücke: vegetables were sold on this crossing for centuries.',hint:'A striped awning by the town hall, where the wide bridge lands.',x:384,z:140.8,ry:0,build(kit){const b=make(kit),r=kit.rng('leek');
+{id:'rathaus-gemuesebruecke',title:'The leek has right of way',caption:'Officially the Rathausbrücke, but Zurich says Gemüsebrücke: vegetables were sold on this crossing for centuries.',hint:'A striped awning by the town hall, where the wide bridge lands.',x:364,z:144.2,ry:0,build(kit){const b=make(kit),r=kit.rng('leek');
   for(const s of[-1,1]){b.cyl(s*1.25,-.1,-.45,.03,.03,2.6,'#4b5a50','metal',8).cyl(s*1.25,-.1,.5,.03,.03,2.25,'#4b5a50','metal',8)}
   for(let i=0;i<10;i++){const x=-1.35+i*.27,c=i%2?'#f3efe2':'#2f7a4a';b.face([[x,2.12,.85],[x+.27,2.12,.85],[x+.27,2.58,-.6],[x,2.58,-.6]],c).face([[x+.27,2.1,.85],[x,2.1,.85],[x,2.56,-.6],[x+.27,2.56,-.6]],c).box(x+.135,1.95,.86,.27,.18,.015,c)}
   b.box(0,.62,.1,2.5,.05,.95,'#8d683f','wood');for(const s of[-1,1])b.box(s*1.1,-.2,.1,.08,.84,.8,'#6f5030','wood');b.box(0,.16,.56,2.4,.5,.02,'#2f7a4a','wood');

@@ -1,4 +1,5 @@
 import {paint} from './paint.js';
+import {LEVELS} from './levels.js';
 // Decodes 1 km blocks and makes 250 m tiles: terrain, buildings, kerbs, bridge decks, collision lines and the painted ground.
 const B=new Map(); const T=250,K=1000,N=401,GS=2.5; let base='';
 const rnd=s=>{let h=0;for(let i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),0x01000193)>>>0;h^=h>>>15;h=Math.imul(h,0x85ebca6b)>>>0;return((h^h>>>13)>>>0)/4294967296};
@@ -9,6 +10,8 @@ async function load(cx,cz){const k=cx+'_'+cz;if(B.has(k))return B.get(k);const p
  for(const[nm,t,o,l]of h.arr)A[nm]=new self[t+'Array'](b,4+n+o,l);
  const H=new Float32Array(N*N);for(let j=0;j<N;j++){let v=0;for(let i=0;i<N;i++){const q=j*N+i;v=i?v+A.terrain[q]:j?H[q-N]+A.terrain[q]:A.terrain[q];H[q]=v}}
  for(let i=0;i<H.length;i++)H[i]=H[i]*.02+h.tmin;
+ // levelled places
+ for(const[x,z,r0,r1,y,only]of LEVELS){const lx=x-cx*K,lz=z-cz*K;if(lx<-r1||lz<-r1||lx>K+r1||lz>K+r1)continue;const st=K/(N-1),i0=Math.max(0,Math.ceil((lx-r1)/st)),i1=Math.min(N-1,Math.floor((lx+r1)/st)),j0=Math.max(0,Math.ceil((lz-r1)/st)),j1=Math.min(N-1,Math.floor((lz+r1)/st));for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){const d=Math.hypot(i*st-lx,j*st-lz);if(d>r1)continue;const q=j*N+i,T=y,v=H[q];if(only==='cut'&&v<T||only==='fill'&&v>T)continue;let w=d<=r0?1:1-(d-r0)/(r1-r0);w=w*w*(3-2*w);H[q]=v+(T-v)*w}}
  h.H=H;h.bv=A.bv;h.bi=A.bi;h.p=A.p;h.s=A.s;return h})();B.set(k,p);return p}
 const hs=(H,x,z)=>{x=Math.max(0,Math.min(N-1.001,x/GS));z=Math.max(0,Math.min(N-1.001,z/GS));const i=x|0,j=z|0,f=x-i,g=z-j,q=j*N+i;return(H[q]*(1-f)+H[q+1]*f)*(1-g)+(H[q+N]*(1-f)+H[q+N+1]*f)*g};
 function terrain(h,ox,oz){const n=101,s=n+2,P=new Float32Array(s*s*3),Nn=new Int8Array(s*s*4),I=[];
@@ -25,7 +28,7 @@ function buildings(h,ox,oz,hide){const P=[],Nn=[],U=[],W=[],C=[],S=[],info=[];co
   const s=rnd(id+cl),s2=rnd(id+'r'),pal=PAL[cl]||PAL[0],wc=fc||pal[s*pal.length|0],pt=q=>{const o=(vs+ix[q])*3;return[v[o]/50-100,v[o+1]/50+h.by,v[o+2]/50-100]};
   const faces=new Map(),tri=[];const e0=ts*3;
   for(let t=0;t<nw+nr;t++){const a=pt(e0+t*3),c=pt(e0+t*3+1),d=pt(e0+t*3+2);let nx=(c[1]-a[1])*(d[2]-a[2])-(c[2]-a[2])*(d[1]-a[1]),ny=(c[2]-a[2])*(d[0]-a[0])-(c[0]-a[0])*(d[2]-a[2]),nz=(c[0]-a[0])*(d[1]-a[1])-(c[1]-a[1])*(d[0]-a[0]);const l=Math.hypot(nx,ny,nz);if(l<1e-4)continue;nx/=l;ny/=l;nz/=l;
-   let f=null;if(t<nw||Math.abs(ny)<.08){const q=Math.hypot(nx,nz)||1,ax=nx/q,az=nz/q,key=Math.round(Math.atan2(az,ax)*14)+','+Math.round((ax*a[0]+az*a[2])*1.5);f=faces.get(key);if(!f)faces.set(key,f={ax,az,u0:1e9,u1:-1e9,lo:1e9});for(const p of[a,c,d]){const u=p[0]*f.az-p[2]*f.ax;f.u0=Math.min(f.u0,u);f.u1=Math.max(f.u1,u);f.lo=Math.min(f.lo,p[1]);(f.pts??=[]).push(u,p[1])}}
+   let f=null;if(t<nw||Math.abs(ny)<.08){const q=Math.hypot(nx,nz)||1,ax=nx/q,az=nz/q,k0=ax*a[0]+az*a[2];for(const g of faces.values())if(g.ax*ax+g.az*az>.996&&Math.abs(g.ax*a[0]+g.az*a[2]-g.k)<.35){f=g;break}if(!f)faces.set(faces.size,f={ax,az,k:k0,u0:1e9,u1:-1e9,lo:1e9});for(const p of[a,c,d]){const u=p[0]*f.az-p[2]*f.ax;f.u0=Math.min(f.u0,u);f.u1=Math.max(f.u1,u);f.lo=Math.min(f.lo,p[1]);(f.pts??=[]).push(u,p[1])}}
    tri.push([a,c,d,nx,ny,nz,f])}
   // height of each wall: the lower of its two upper corners (eaves for a gable)
   for(const f of faces.values()){const top=U=>{let m=-1e9;for(let i=0;i<f.pts.length;i+=2)if(Math.abs(f.pts[i]-U)<.4)m=Math.max(m,f.pts[i+1]);return m};f.top=Math.min(top(f.u0),top(f.u1))}

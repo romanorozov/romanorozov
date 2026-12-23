@@ -54,7 +54,7 @@ export const domeFrag=`varying vec3 d;uniform vec3 sun,moon,hor,zen,glow,pink,su
 #define BASE 1100.
 #define TOP 1950.
 float dens(vec3 p,float lod){float y=(p.y-BASE)/(TOP-BASE);if(y<0.||y>1.)return 0.;float n=textureLod(noise,(p.xz+drift)/11000.,lod+2.2).r,m=(n-1.+cov)/max(cov,.05);if(m<=0.)return 0.;
- float g=textureLod(noise,(p.xz+drift*1.1+p.y*vec2(.5,-.36))/3100.,lod+2.).g;float e=sqrt(m)*1.15-y-.42*(1.-g)*(.35+y);return smoothstep(0.,.75,e)*smoothstep(0.,.05+.12*g,y);}
+ float g=textureLod(noise,(p.xz+drift*1.1+p.y*vec2(.14,-.1)+55.*vec2(sin(p.y*.0083),cos(p.y*.0061)))/3100.,lod+2.).g;float e=sqrt(m)*1.15-y-.42*(1.-g)*(.35+y);return smoothstep(0.,.75,e)*smoothstep(0.,.05+.12*g,y);}
 vec4 clouds(vec3 v,vec3 haze){if(v.y<.018||cov<.02)return vec4(0.);float t0=BASE/v.y,t1=min(TOP/v.y,t0+7000.),dt=(t1-t0)/float(STEPS),lod=max(0.,log2(t0/7000.));
  float j=.3+.4*fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))));float T=1.,mu=max(dot(v,sun),0.);vec3 c=vec3(0.);float ph=.75+1.5*pow(mu,10.)+.5*mu*mu;float t=t0+dt*j;
  for(int i=0;i<STEPS;i++){vec3 p=v*t;float q=dens(p,lod);if(q>.01){float od=dens(p+sun*130.,lod+.5)*130.+dens(p+sun*380.,lod+1.)*330.;float L=exp(-od*.0075)*.8+.2*exp(-od*.0015);float a=1.-exp(-q*min(dt,160.)*.016),y=(p.y-BASE)/(TOP-BASE);
@@ -69,9 +69,9 @@ void main(){vec3 v=normalize(d);float h=max(v.y,0.),s=max(dot(v,sun),0.);
  if(env<.5){float r=length(v-sun);c+=sunC*disc*(1.-smoothstep(.0052,.0062,r))*12.;
   vec3 mq=v-moon;float mr=length(mq)/.0075;if(mr<1.3&&night>.02){vec3 up=normalize(cross(moon,vec3(.2,1.,.1))),rt=cross(up,moon);vec2 q=vec2(dot(mq,rt),dot(mq,up))/.0075;float z=sqrt(max(0.,1.-dot(q,q)));vec3 n=q.x*rt+q.y*up-moon*z;float lit=smoothstep(-.1,.35,dot(n,sun));float mar=texture2D(noise,q*.06+.37).r;c+=vec3(1.,.95,.85)*night*lit*(.75+.55*smoothstep(.3,.6,mar))*(1.-smoothstep(.94,1.,mr))*1.5;}
   if(night>.02)c+=vec3(.05,.055,.065)*night*(exp(-length(mq)*16.)*.35+exp(-length(mq)*60.)*.8);}
- if(v.y>.0){if(cir>.01){vec2 q=v.xz/(v.y+.09)*.16+drift*.00001;q=mat2(.8,.6,-.6,.8)*q;q.x*=.32;q+=.05*texture2D(noise,q*.7).g;float a=texture2D(noise,q).r*.62+texture2D(noise,q*vec2(2.1,5.3)).g*.38;a=smoothstep(.95-cir*.6,1.1,a)*smoothstep(.02,.3,v.y);c=mix(c,sunC*(.17+.4*pow(s,12.))+cAmb*.75,a*.75);}
+ if(v.y>.0){if(cir>.01){vec2 q=v.xz/(v.y+.09)*.16+drift*.00001;q=mat2(.8,.6,-.6,.8)*q;q.x*=.32;q+=.16*(textureLod(noise,q*.4,5.).rg-.5);float a=texture2D(noise,q,1.6).r*.6+texture2D(noise,q*vec2(1.6,4.1)+.4,1.2).r*.4;a=smoothstep(.95-cir*.6,1.1,a)*smoothstep(.02,.3,v.y);c=mix(c,sunC*(.17+.4*pow(s,12.))+cAmb*.75,a*.75);}
   vec4 k=clouds(v,haze);c=c*(1.-k.a)+k.rgb;
-  if(over>.005){vec2 q=v.xz/(v.y+.16)*.11+drift*.00003;float a=texture2D(noise,q).r,b=texture2D(noise,q*3.1+.2).g,m=mix(a,b,.35);vec3 o=grey*(1.+rough*(m-.5)*1.5+.25*h);o+=sunC*.02*pow(s,6.);float gap=smoothstep(.0,.16,m-1.+min(1.,over*1.12)+.02);o=mix(o,hazeC,exp(-h*9.));c=mix(c,o,gap*smoothstep(.0,.5,over));}}
+  if(over>.005){vec2 q=v.xz/(v.y+.16)*.11+drift*.00003;float a=texture2D(noise,q).r,b=texture2D(noise,q*3.1+.2,2.).g,m=mix(a,b,.35);vec3 o=grey*(1.+rough*(m-.5)*1.5+.25*h);o+=sunC*.02*pow(s,6.);float gap=smoothstep(.0,.16,m-1.+min(1.,over*1.12)+.02+.16*smoothstep(.8,1.,over));o=mix(o,hazeC,exp(-h*9.));c=mix(c,o,gap*smoothstep(.0,.5,over));}}
  else{c=mix(haze,ground,env*smoothstep(0.,-.12,v.y));if(above>.01&&v.y<0.){vec2 q=v.xz/max(-v.y,.01)*.02+drift*.00002;float m=texture2D(noise,q).r;c=mix(c,mix(layC*(.72+.5*m),haze,exp(v.y*22.)),above);}}
  gl_FragColor=vec4(min(c,vec3(80.)),1.);
  #include <tonemapping_fragment>

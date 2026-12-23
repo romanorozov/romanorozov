@@ -12,7 +12,7 @@ const GAUGE=.5,FRONT=.55; // trams run on metre gauge: rails 0.5 m either side; 
 const RIDE={asphalt:[.05,0],pavement:[.06,.06],cobbles:[.1,.55],gravel:[.14,.35],grass:[.3,.3],steps:[.2,1],rails:[.1,.45]}; // rolling resistance, shake
 const BUMPY=x=>(sin(x*7.3)+sin(x*11.9+1.7)+sin(x*19.1+.6)*.6)/2.6;
 export class Player{
- constructor(ctx){this.ctx=ctx;const c=ctx.cfg,s=c.at||[420,610];this.pos=new THREE.Vector3(s[0],0,s[1]);this.yaw=(c.heading??330)*-PI/180;this.look=new THREE.Vector2();this.view=c.view||'bars';
+ constructor(ctx){this.ctx=ctx;const c=ctx.cfg,s=c.at||[479.6,468];this.pos=new THREE.Vector3(s[0],0,s[1]);this.yaw=(c.heading??323)*-PI/180;this.look=new THREE.Vector2();this.view=c.view||'bars';
   Object.assign(this,{v:0,lean:0,steer:0,vy:0,pitch:0,slope:0,wheelie:0,stoppie:0,slip:0,stand:0,skid:0,nohands:0,pedalling:0,braking:0,sprint:0,air:false,bob:0,crank:0,dist:0,surface:'asphalt',rumble:0,tilt:0,road:null,
    _near:[],_nx:1e9,_nz:1e9,_nt:0,_dip:0,_dv:0,_shake:0,_sv:0,_wob:0,_wt:9,_wd:0,_back:0,_time:0,_rev:0,_want:-9,_stuck:0,_safe:null,_sd:0,_wet:0,_hit:0,_trick:{},_calm:matchMedia('(prefers-reduced-motion: reduce)').matches?.2:1});
   this.pos.y=ctx.world.ground(s[0],s[1]);this._fresh=true;
@@ -78,7 +78,8 @@ export class Player{
    const slow=roll*(this.surface==='grass'||this.surface==='gravel'?1.6:1)+.0036*v*v+(v>0?brake*(tail?3.8:up?1.2:6.6)*grip:0)+skid*4.2*grip+(up?.12:0);
    if(v===0&&!pedal)a=0;v+=a*dt;const dv=slow*dt;v=abs(v)<=dv?0:v-sign(v)*dv;
    if(pedal>.2&&!brake&&v<1.4)v=min(1.4,max(v,0)+2.6*pedal*dt+max(0,g)*dt); // nobody gets stuck on a hill: the first metres always work
-   else if(!pedal&&v<=.15&&!brake)v=v<-.15?v:0;
+   else if(!pedal&&v<=.15&&!brake)v=min(0,v<-.15?v+(3-min(0,g))*dt:0); // a foot goes down
+
    if(brake&&v<=.05){this._rev+=dt;if(this._rev>.35)v=max(-1.3*brake,v-2.4*dt-max(0,-g)*dt)}else if(!brake)this._rev=0;
    if(this.surface==='steps'&&v>5)v-=(v-5)*dt*2.4}
   else v-=.0036*v*v*dt;
@@ -91,7 +92,7 @@ export class Player{
   let extra=0;if(skid&&!this.air){extra=turn*1.15*min(1,v/4);this.slip-=(extra+rate*.35)*dt}this.slip=clamp(this.slip,-.95,.95);const back=this.slip*ease(skid?.7:5.5,dt);this.slip-=back;this.yaw=wrap(this.yaw+(rate+kick+extra)*dt);if(abs(this.slip)>.08&&!skid)this.v=v*=1-min(.5,abs(this.slip))*dt*1.5;
   this.lean+=(Math.atan(v*(rate+extra*.5)/9.81)*.92+wob*sin(this._wt*21+.8)*.16-this.lean)*ease(7,dt);
   // move in short steps so that no wall is thin enough to pass
-  const course=this.yaw+this.slip,mx=-sin(course),mz=-cos(course),n=max(1,Math.ceil(av*dt/.3)),x0=p.x,z0=p.z;let nx=0,nz=0;for(let i=0;i<n;i++){p.x+=mx*v*dt/n;p.z+=mz*v*dt/n;const bx=p.x,bz=p.z;if(w.collide(p,.45)){nx+=p.x-bx;nz+=p.z-bz}}
+  this.rail(dt,v);const course=this.yaw+this.slip,mx=-sin(course),mz=-cos(course),n=max(1,Math.ceil(av*dt/.3)),x0=p.x,z0=p.z;let nx=0,nz=0;v=this.v;for(let i=0;i<n;i++){p.x+=mx*v*dt/n;p.z+=mz*v*dt/n;const bx=p.x,bz=p.z;if(w.collide(p,.45)){nx+=p.x-bx;nz+=p.z-bz}}
   this._hit=max(0,this._hit-dt);const q=hypot(nx,nz);if(q>1e-5){nx/=q;nz/=q;const into=-(mx*nx+mz*nz)*sign(v||1);if(into>0){let tx=-nz,tz=nx;if(tx*mx+tz*mz<0){tx=-tx;tz=-tz}if(turn&&into>.93){const l={x:-cos(this.yaw),z:sin(this.yaw)};if((tx*l.x+tz*l.z)*turn<0){tx=-tx;tz=-tz}}
     const hard=av*into;if(hard>1.8&&!this._hit){this._hit=.5;this._dv-=min(.5,hard*.06);ctx.emit('bump',hard)}
     if(v>0){const wall=atan2(-tx,-tz),turnTo=wrap(wall-this.yaw);this.yaw=wrap(this.yaw+clamp(turnTo,-1,1)*ease(into>.8?3.5:7,dt)+sign(turnTo)*min(abs(turnTo),.25*dt));this.v=v=max(min(v,.9),v*(1-(1-sqrt(max(0,1-into*into)))*ease(16,dt))-av*into*.25*dt)}else this.v=0}}
@@ -107,6 +108,10 @@ export class Player{
   this.rumble=this.air?0:rough*min(1,av/4.5)*(up?.5:1);this._shake=(this.surface==='steps'?abs(sin(this.dist*PI/.34))-.6:BUMPY(this.dist))*this.rumble;
   this._dv+=(-this._dip*170-this._dv*17)*dt;this._dip=clamp(this._dip+this._dv*dt,-.16,.08);
   if(this.pedalling)this.crank+=dt*clamp(this.v*1.3,3.5,sprint?11.5:9);this.bob=this.crank;ctx.emit('move',this)}
+ /** railings on bridges and quays: no riding over an edge with a drop behind it, you are led along it (a hop still clears it) */
+ rail(dt,v){this._edge=false;if(this.air||this._fresh||abs(v)<.05)return;const p=this.pos,w=this.ctx.world,s=sign(v),far=.55+abs(v)*.06,c=this.yaw+this.slip,drop=a=>{for(const r of[far*.5,far]){if(p.y-w.ground(p.x-sin(a)*r*s,p.z-cos(a)*r*s,p.y)>1.1)return true}return false};if(!drop(c))return;
+  for(let i=1;i<9;i++)for(const q of[1,-1]){const a=c+q*i*.2;if(drop(a))continue;this._edge=true;const hard=abs(v)*sin(min(1.57,i*.2));if(hard>1.8&&!this._hit){this._hit=.5;this._dv-=min(.4,hard*.05);this.ctx.emit('bump',hard)}
+   if(v<0){this.v=0;return}this.slip=0;this.yaw=wrap(this.yaw+q*i*.2);this.v=max(min(v,1),v*(1-.35*sin(min(1.57,i*.2))));return}}
  /** remembers dry land, and puts a wet rider back on it */
  water(dt){const p=this.pos,w=this.ctx.world;this._sd-=dt;if(this._sd>0||this.air||!this.here)return;this._sd=.15;const deck=p.y-w.terrain(p.x,p.z)>.35,wet=!deck&&this._roadD>1.2&&this.inPoly(w.city?.water||[],p.x,p.z);
   if(!wet){this._wet=0;if(!this._safe||hypot(this._safe.x-p.x,this._safe.z-p.z)>3){this._last=this._safe;this._safe={x:p.x,z:p.z,y:p.y,yaw:this.yaw}}return}

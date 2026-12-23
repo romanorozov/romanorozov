@@ -178,6 +178,26 @@
    "name": "Prime Tower"
   },
   {
+   "id": "rathaus",
+   "file": "landmarks/rathaus.js",
+   "x": 386,
+   "z": 173,
+   "radius": 900,
+   "hide": [
+    {
+     "id": "40629ED1"
+    }
+   ],
+   "clear": [
+    {
+     "x": 380.2,
+     "z": 139.8,
+     "r": 3
+    }
+   ],
+   "name": "Rathaus"
+  },
+  {
    "id": "st-peter",
    "file": "landmarks/st-peter.js",
    "x": 239,
@@ -219,12 +239,70 @@
      "x": 436.5,
      "z": 401.2,
      "r": 3
+    },
+    {
+     "x": 415.9,
+     "z": 356.7,
+     "r": 1.5
+    },
+    {
+     "x": 417.8,
+     "z": 361.6,
+     "r": 1.5
+    },
+    {
+     "x": 414.8,
+     "z": 352.3,
+     "r": 1.5
+    },
+    {
+     "x": 418.1,
+     "z": 352.2,
+     "r": 1.5
     }
    ],
    "name": "Wasserkirche und Helmhaus"
   }
  ],
  "models": [
+  {
+   "id": "benches-bins",
+   "file": "models/benches-bins.js",
+   "provides": [
+    "bench",
+    "bench_round",
+    "waste_basket",
+    "recycling",
+    "post_box",
+    "waste_disposal",
+    "vending_machine",
+    "bollard",
+    "fire_hydrant",
+    "toilets",
+    "street_cabinet",
+    "atm",
+    "flagpole",
+    "viewpoint",
+    "artwork"
+   ],
+   "variants": {
+    "bench": 8,
+    "bench_round": 1,
+    "waste_basket": 3,
+    "recycling": 2,
+    "post_box": 2,
+    "waste_disposal": 2,
+    "vending_machine": 2,
+    "bollard": 3,
+    "fire_hydrant": 3,
+    "toilets": 1,
+    "street_cabinet": 2,
+    "atm": 1,
+    "flagpole": 2,
+    "viewpoint": 1,
+    "artwork": 5
+   }
+  },
   {
    "id": "bike-player",
    "file": "models/bike-player.js",
@@ -261,6 +339,20 @@
    ],
    "variants": {
     "person": 24
+   }
+  },
+  {
+   "id": "street-lamps",
+   "file": "models/street-lamps.js",
+   "provides": [
+    "street_lamp",
+    "lamp",
+    "lamp_wire"
+   ],
+   "variants": {
+    "street_lamp": 4,
+    "lamp": 4,
+    "lamp_wire": 1
    }
   },
   {
@@ -304,6 +396,22 @@
      ],
      "speed": 9
     }
+   }
+  },
+  {
+   "id": "tram-stops",
+   "file": "models/tram-stops.js",
+   "provides": [
+    "bus_stop",
+    "stop_shelter",
+    "stop_ticket",
+    "stop_board"
+   ],
+   "variants": {
+    "bus_stop": 1,
+    "stop_shelter": 3,
+    "stop_ticket": 1,
+    "stop_board": 1
    }
   },
   {
@@ -434,6 +542,357 @@
      "x": -45.2,
      "z": -211.2,
      "r": 9
+    }
+   ]
+  },
+  {
+   "id": "q-enge",
+   "file": "quarters/q-enge.js",
+   "x": -555,
+   "z": 1354,
+   "name": "Enge",
+   "finds": [
+    {
+     "id": "enge-asyl",
+     "title": "Peace at last, almost",
+     "caption": "In 1857 Richard Wagner fled five pianists, a flautist and a tinsmith in town for a garden house here. He called it the Asyl and worked on Tristan.",
+     "hint": "In the green beside Villa Schönberg, somebody is trying to concentrate.",
+     "x": -551.5,
+     "z": 1509,
+     "r": 9
+    },
+    {
+     "id": "enge-voliere",
+     "title": "Number 47, please",
+     "caption": "The Voliere in the Arboretum has been the city’s bird hospital for generations. Sparrows wait like everyone else.",
+     "hint": "By the aviary near the lake there is a waiting room without walls.",
+     "x": -144.5,
+     "z": 1189,
+     "r": 9
+    },
+    {
+     "id": "enge-koenigin",
+     "title": "One night only",
+     "caption": "The Queen of the Night in the Sukkulenten-Sammlung opens for a single night. He waited all year and brought a very comfortable chair.",
+     "hint": "By the old city nursery on Mythenquai, something pale is glowing beside a deckchair.",
+     "x": -178,
+     "z": 1861.5,
+     "r": 12
+    },
+    {
+     "id": "enge-boccia",
+     "title": "A matter of four millimetres",
+     "caption": "The station of 1925–27 was built of Ticino granite, so this is Tessinerplatz. Its boccia disputes are conducted accordingly.",
+     "hint": "In front of Bahnhof Enge two gentlemen are measuring something very small.",
+     "x": -451.7,
+     "z": 876.8,
+     "r": 9
+    },
+    {
+     "id": "enge-keller",
+     "title": "One glass for the next chapter",
+     "caption": "From 1875 to 1882 the poet Gottfried Keller lived in the Bürgli with his sister Regula. The ink is his, the look is hers.",
+     "hint": "Up at the Bürgli, a writer has set up his table outdoors.",
+     "x": -654,
+     "z": 1240,
+     "r": 9
+    },
+    {
+     "id": "enge-sofa",
+     "title": "Nomen est omen",
+     "caption": "Enge means a tight spot: the narrow strip between the Sihl and the lake. The sofa was not informed.",
+     "hint": "On Gotthardstrasse, a removal has come to a philosophical stop.",
+     "x": -294,
+     "z": 916.1,
+     "r": 9
+    },
+    {
+     "id": "enge-schildli",
+     "title": "Everything has a name",
+     "caption": "The Arboretum was laid out in 1886–87 as a collection of trees with names. The gardener has recently expanded the collection.",
+     "hint": "In the Arboretum by the lake, read the small print.",
+     "x": -130,
+     "z": 1165.4,
+     "r": 9
+    },
+    {
+     "id": "enge-geranie",
+     "title": "Fully covered",
+     "caption": "Insurers have built their headquarters in Enge since 1897. After all that time, nobody here leaves a geranium to chance.",
+     "hint": "Alfred-Escher-Strasse: look up, then at the mattress.",
+     "x": -347,
+     "z": 903,
+     "r": 9
+    },
+    {
+     "id": "enge-fuchs",
+     "title": "Table for one",
+     "caption": "Zurich’s foxes know the collection days better than the residents. This one reserved.",
+     "hint": "On Waffenplatzstrasse, somebody dines by candlelight beside the white Züri-Säcke.",
+     "x": -826.2,
+     "z": 1327.1,
+     "r": 9
+    },
+    {
+     "id": "enge-seebad",
+     "title": "Water five, mood twenty-seven",
+     "caption": "In winter the Seebad Enge heats up a sauna. The lake does not heat up anything.",
+     "hint": "By the lakeside baths a gentleman in a felt hat is negotiating with a tub.",
+     "x": -74.8,
+     "z": 1244.3,
+     "r": 10
+    },
+    {
+     "id": "enge-schach",
+     "title": "Bello to move",
+     "caption": "He has been considering the same move since Sunday. He is considering the Cervelat.",
+     "hint": "In the Rieterpark, a grandmaster with a red collar.",
+     "x": -553,
+     "z": 1624,
+     "r": 9
+    },
+    {
+     "id": "enge-katzenleiter",
+     "title": "Private staircase, second class",
+     "caption": "Zurich builds stairs for its cats. The upstairs tenant has right of way.",
+     "hint": "On Lavaterstrasse a zigzag runs down a façade that no human could use.",
+     "x": -376.28,
+     "z": 1196.3,
+     "r": 11
+    }
+   ]
+  },
+  {
+   "id": "q-escherwyss",
+   "file": "quarters/q-escherwyss.js",
+   "x": -1507,
+   "z": -1913,
+   "name": "Escher Wyss",
+   "finds": [
+    {
+     "id": "escherwyss-schiffbau",
+     "title": "Ship number 601 is running late",
+     "caption": "Escher Wyss built around 600 ships, many of them here. The hall now belongs to the theatre, so only the drama is riveted.",
+     "hint": "Red lead and rivets, along the long brick hall on Schiffbaustrasse.",
+     "x": -1460.44,
+     "z": -1722.43,
+     "r": 10
+    },
+    {
+     "id": "escherwyss-turbine",
+     "title": "The very slow mouse wheel",
+     "caption": "Turbinenstrasse means it: this quarter made giant water turbines and still builds turbomachinery. The cat believes mice do.",
+     "hint": "A steel flower of spoons on Turbinenstrasse.",
+     "x": -1702.63,
+     "z": -1591.44,
+     "r": 10
+    },
+    {
+     "id": "escherwyss-toni",
+     "title": "Still life with former employer",
+     "caption": "The Toni dairy of 1977 was Europe’s largest milk plant in its day. Since 2014 art students work here. The cow is an alumna.",
+     "hint": "Where yoghurt became art, somebody is posing on Duttweilerstrasse.",
+     "x": -1906.64,
+     "z": -1937.43,
+     "r": 10
+    },
+    {
+     "id": "escherwyss-container",
+     "title": "Nineteen boxes, one tenant",
+     "caption": "The tower on Geroldstrasse is 19 used freight containers, about 26 metres high. This one is a tenth of that, and fully let.",
+     "hint": "Look for a second, smaller tower on Geroldstrasse.",
+     "x": -1416.77,
+     "z": -1431.63,
+     "r": 10
+    },
+    {
+     "id": "escherwyss-garten",
+     "title": "Radishes with a removal date",
+     "caption": "The garden on the Gerold site opened in 2012 as an interim use, planted so that it could pack up and move. The salad keeps a suitcase ready.",
+     "hint": "Vegetables with luggage, near the containers on Geroldstrasse.",
+     "x": -1376.79,
+     "z": -1416.6,
+     "r": 10
+    },
+    {
+     "id": "escherwyss-plane",
+     "title": "Forty tonnes of handbag",
+     "caption": "In 1993 two brothers, inspired by the lorries thundering past their flat, sewed a bag from old tarpaulin. The lorry was not consulted.",
+     "hint": "A lorry with a window it did not order, by the Hardbrücke.",
+     "x": -1254.56,
+     "z": -1841.58,
+     "r": 10
+    },
+    {
+     "id": "escherwyss-hamlet",
+     "title": "To mustard or not to mustard",
+     "caption": "Behind these walls the Schauspielhaus plays on three stages. Between acts four and five there are eleven minutes.",
+     "hint": "A prince on his break in Giessereistrasse, near the theatre hall.",
+     "x": -1342.71,
+     "z": -1749.44,
+     "r": 10
+    },
+    {
+     "id": "escherwyss-schal",
+     "title": "The four has been delayed since autumn",
+     "caption": "She only wanted to finish one row before the tram came.",
+     "hint": "Something woollen is growing along Hardturmstrasse.",
+     "x": -1281,
+     "z": -2002.6,
+     "r": 10
+    },
+    {
+     "id": "escherwyss-fondue",
+     "title": "Extractor hood: the whole of Kreis 5",
+     "caption": "New flat, open kitchen, minimalist concept. The fondue still has to go outside.",
+     "hint": "Look up on Hardturmstrasse. Or simply follow your nose.",
+     "x": -1311.05,
+     "z": -1967.04,
+     "r": 10
+    },
+    {
+     "id": "escherwyss-fuchs",
+     "title": "Series A for a fox",
+     "caption": "The Technopark opened in 1993 to bring research and business together. By night the pitches are mostly about chickens.",
+     "hint": "Someone is presenting by the bins on Technoparkstrasse.",
+     "x": -1639.5,
+     "z": -1812.4,
+     "r": 10
+    },
+    {
+     "id": "escherwyss-coiffeur",
+     "title": "Waiting time: ask him later",
+     "caption": "Walk-ins welcome. Snoring is included in the price.",
+     "hint": "A red, white and blue pole near the Limmatstrasse tram.",
+     "x": -1063.18,
+     "z": -1862.06,
+     "r": 10
+    },
+    {
+     "id": "escherwyss-reiher",
+     "title": "The apprentice has caught four",
+     "caption": "On the Fischerweg by the Limmat, one of them has a permit and the other has talent.",
+     "hint": "By the river on the Fischerweg, beside a blue bucket.",
+     "x": -1437.24,
+     "z": -2086.97,
+     "r": 10
+    }
+   ]
+  },
+  {
+   "id": "q-hochschulen",
+   "file": "quarters/q-hochschulen.js",
+   "x": 900,
+   "z": 55,
+   "name": "Hochschulen",
+   "finds": [
+    {
+     "id": "hochschulen-suslowa",
+     "title": "Doctor, with frog",
+     "caption": "In 1867 Nadeschda Suslowa became the first woman to earn a doctorate at the University of Zurich. The subject was lymph hearts, and frogs have those.",
+     "hint": "South wall of the University. Someone green is wearing a very good hat.",
+     "x": 834.75,
+     "z": -142,
+     "r": 10
+    },
+    {
+     "id": "hochschulen-gipspause",
+     "title": "Plaster break",
+     "caption": "The university’s archaeological collection grew out of plaster casts of ancient sculpture. After all those years of standing, they have earned a coffee.",
+     "hint": "On Rämistrasse, three very pale customers.",
+     "x": 905.37,
+     "z": -124.57,
+     "r": 10
+    },
+    {
+     "id": "hochschulen-sonnenflecken",
+     "title": "Counting freckles on the sun",
+     "caption": "Rudolf Wolf ran the federal observatory that Gottfried Semper built up the hill, and invented the sunspot number. Zurich counted for decades.",
+     "hint": "On Rämistrasse a brass telescope has caught the afternoon.",
+     "x": 968.2,
+     "z": -33.5,
+     "r": 10
+    },
+    {
+     "id": "hochschulen-mitschrift",
+     "title": "Notes on loan",
+     "caption": "Student Albert Einstein often skipped lectures and crammed from friends’ notes before the exams. These are due back, along with the violin.",
+     "hint": "Schönberggasse: a bench, a fiddle, no student.",
+     "x": 886.75,
+     "z": -63.95,
+     "r": 10
+    },
+    {
+     "id": "hochschulen-florseide",
+     "title": "Overtime at the silkworms",
+     "caption": "The Florhof grew up with the silk trade: homes with workshops attached, turning out a humbler grade called Florseide.",
+     "hint": "Florhofgasse, where the colours are drying.",
+     "x": 790.2,
+     "z": 61.8,
+     "r": 10
+    },
+    {
+     "id": "hochschulen-polyball",
+     "title": "The morning after the waltz",
+     "caption": "Since the 1940s every Polyball at ETH has had its own theme and matching decorations. The theme at five in the morning is always the same.",
+     "hint": "Opposite the ETH, a mirror ball that didn’t want to go home.",
+     "x": 858.62,
+     "z": -262.3,
+     "r": 10
+    },
+    {
+     "id": "hochschulen-rechberg",
+     "title": "Slightly over-trimmed",
+     "caption": "Behind the house zum Rechberg climbs a terraced baroque garden you cannot see from the street. Out front, someone is practising.",
+     "hint": "Hirschengraben: snip, snip, and a snail that isn’t one.",
+     "x": 747.9,
+     "z": -15.75,
+     "r": 10
+    },
+    {
+     "id": "hochschulen-karriereleiter",
+     "title": "The academic ladder",
+     "caption": "Zurich builds little stairs so that its cats can come and go. This one goes to full professor, with a long rest at the doctorate.",
+     "hint": "Freiestrasse: look for the narrowest career in town.",
+     "x": 1095.1,
+     "z": -63.75,
+     "r": 10
+    },
+    {
+     "id": "hochschulen-fuchs",
+     "title": "Evening classes",
+     "caption": "Foxes are the city’s most regular night students. This one is behind on Roman law, but strong on leftovers.",
+     "hint": "By the Züri-Säcke near the corner of Freiestrasse and Zürichbergstrasse.",
+     "x": 1120.55,
+     "z": -61.1,
+     "r": 10
+    },
+    {
+     "id": "hochschulen-fondue",
+     "title": "Study group, course one: cheese",
+     "caption": "Whoever loses the bread from the fork does the washing-up, or in this group, tomorrow’s presentation.",
+     "hint": "Plattenstrasse: follow the smell of Gruyère and panic.",
+     "x": 1163,
+     "z": -113.42,
+     "r": 10
+    },
+    {
+     "id": "hochschulen-beweis",
+     "title": "Nearly proved",
+     "caption": "The proof ran out of blackboard at noon and has been going down the wall ever since. The audience is one pigeon and very patient.",
+     "hint": "Zürichbergstrasse, chalk dust and muttering.",
+     "x": 1034.55,
+     "z": 8.6,
+     "r": 10
+    },
+    {
+     "id": "hochschulen-skelett",
+     "title": "Late for biology",
+     "caption": "The Alte Kantonsschule has stood on this rise since 1842. One member of the biology cupboard is still waiting for the bell.",
+     "hint": "On Rämistrasse, below the old school: a very thin pupil.",
+     "x": 962.2,
+     "z": 107.27,
+     "r": 10
     }
    ]
   },
@@ -575,8 +1034,8 @@
      "title": "Does this helmet suit me?",
      "caption": "Legend says that in 1292 the women of Zurich, led by Hedwig ab Burghalden, put on armour up here and fooled Duke Albrecht’s besieging army. The fountain honours her.",
      "hint": "Two sentries by the parapet, and the washing is still in the basket.",
-     "x": 288.4,
-     "z": 23.5,
+     "x": 284.6,
+     "z": 22.9,
      "r": 8
     },
     {
@@ -629,8 +1088,8 @@
      "title": "Touch wood, or touch the sweep",
      "caption": "In Switzerland a Kaminfeger brings good luck, and so does a pig. In Kaminfegergasse they share a lunch break.",
      "hint": "Below the north side of the hill, soot and a pink nose.",
-     "x": 203.7,
-     "z": -38.7,
+     "x": 184.1,
+     "z": -61.8,
      "r": 8
     },
     {
@@ -683,8 +1142,8 @@
      "title": "The leek has right of way",
      "caption": "Officially the Rathausbrücke, but Zurich says Gemüsebrücke: vegetables were sold on this crossing for centuries.",
      "hint": "A striped awning by the town hall, where the wide bridge lands.",
-     "x": 384,
-     "z": 140.8,
+     "x": 364,
+     "z": 144.2,
      "r": 10
     },
     {
@@ -787,6 +1246,123 @@
      "r": 10
     }
    ]
+  },
+  {
+   "id": "q-seefeld",
+   "file": "quarters/q-seefeld.js",
+   "x": 1185,
+   "z": 1552,
+   "name": "Seefeld",
+   "finds": [
+    {
+     "id": "seefeld-vermessung",
+     "title": "Please move the tram",
+     "caption": "Seefeldstrasse was laid out in the late 1830s, straight as a ruler. The surveyor is happy with it. He would only like the number 4 out of his picture.",
+     "hint": "A brass telescope on three legs looks down Seefeldstrasse.",
+     "x": 1256.8,
+     "z": 1611,
+     "r": 10
+    },
+    {
+     "id": "seefeld-riesbach",
+     "title": "Counter closed since 1893",
+     "caption": "Riesbach was a municipality of its own until 1893, when Zurich swallowed it and eleven neighbours. One clerk has not been informed.",
+     "hint": "A desk stands on the pavement of Feldeggstrasse, waiting for one last stamp.",
+     "x": 1087.3,
+     "z": 1420.3,
+     "r": 10
+    },
+    {
+     "id": "seefeld-kunming",
+     "title": "Thanks for the water",
+     "caption": "The Chinese Garden down at the lake is a present from Kunming, for Zurich’s help with its drinking water and drains. Plumbers rarely get a pavilion.",
+     "hint": "On Höschgasse a plumber is taking his tea under a very small roof.",
+     "x": 1192,
+     "z": 1733.5,
+     "r": 10
+    },
+    {
+     "id": "seefeld-gfroerni",
+     "title": "Any year now",
+     "caption": "In the winter of 1963 the whole lake froze and Zurich walked across it: the Seegfrörni. He has kept his skates sharp ever since.",
+     "hint": "Near the lake end of Klausstrasse, somebody is dressed for a very cold day.",
+     "x": 959.1,
+     "z": 1549,
+     "r": 10
+    },
+    {
+     "id": "seefeld-heureka",
+     "title": "It works. Nobody asks what for",
+     "caption": "Tinguely built his Heureka for the 1964 Expo in Lausanne; it has been rattling at Zürichhorn since 1967. The neighbours’ daughter has had an idea.",
+     "hint": "Clanking, pans and bicycle wheels on Höschgasse.",
+     "x": 1339.3,
+     "z": 1680.1,
+     "r": 10
+    },
+    {
+     "id": "seefeld-muehle",
+     "title": "First the beer, then the bread",
+     "caption": "Mühle Tiefenbrunnen began as a brewery and became a flour mill in 1913. The two foremen still cannot agree on lunch. Today a mill museum lives there.",
+     "hint": "Barrels on one side, sacks on the other, at the Tiefenbrunnen end of Seefeldstrasse.",
+     "x": 1640.2,
+     "z": 2211.4,
+     "r": 10
+    },
+    {
+     "id": "seefeld-hund",
+     "title": "The usual, with oat milk",
+     "caption": "He has a table, an account and a view of the number 2. She is allowed to come along and pay.",
+     "hint": "A poodle in a good coat holds court on Seefeldstrasse.",
+     "x": 1017.1,
+     "z": 1212,
+     "r": 10
+    },
+    {
+     "id": "seefeld-waschplan",
+     "title": "Tuesday is hers",
+     "caption": "In many Zurich houses the laundry room has a timetable. Wars have been avoided by it, and a few started.",
+     "hint": "Shirts, socks and a silent stand-off on Florastrasse.",
+     "x": 1014.7,
+     "z": 1288.5,
+     "r": 10
+    },
+    {
+     "id": "seefeld-schwan",
+     "title": "One scoop of perch, please",
+     "caption": "He walked up from the quay, crossed at the lights, and is now next. Do not discuss it with him.",
+     "hint": "Somebody large and white is standing in the ice cream queue on Färberstrasse.",
+     "x": 865.4,
+     "z": 1217.9,
+     "r": 10
+    },
+    {
+     "id": "seefeld-badi",
+     "title": "Back at one, still dripping",
+     "caption": "Lunch in Seefeld: twelve minutes to the lake, twenty in it, and a two o’clock meeting filmed strictly from the chest up.",
+     "hint": "On Dufourstrasse a very serious jacket is worn with very cheerful trunks.",
+     "x": 895.3,
+     "z": 1255.6,
+     "r": 10
+    },
+    {
+     "id": "seefeld-spinning",
+     "title": "Kilometre 40, still opposite the cake",
+     "caption": "The gym promised a view that motivates. It has kept its word.",
+     "hint": "Two windows on Seefeldstrasse, one of them pedalling.",
+     "x": 1084.8,
+     "z": 1352.9,
+     "r": 10
+    },
+    {
+     "id": "seefeld-wohnung",
+     "title": "Charming, compact, lake view if you jump",
+     "caption": "Flat viewing in Seefeld. The snail has brought its own home and is first in line; it still needs three payslips.",
+     "hint": "A short queue for a very short house on Mainaustrasse.",
+     "x": 1063.9,
+     "z": 1339,
+     "r": 10
+    }
+   ]
   }
  ],
  "systems": [
@@ -807,6 +1383,11 @@
    "order": 6
   },
   {
+   "id": "overhead-wires",
+   "file": "systems/overhead-wires.js",
+   "order": 45
+  },
+  {
    "id": "pedestrians",
    "file": "systems/pedestrians.js",
    "order": 40
@@ -825,9 +1406,19 @@
    ]
   },
   {
+   "id": "street-lamps",
+   "file": "systems/street-lamps.js",
+   "order": 42
+  },
+  {
    "id": "traffic-brain",
    "file": "systems/traffic-brain.js",
    "order": 30
+  },
+  {
+   "id": "tram-stops",
+   "file": "systems/tram-stops.js",
+   "order": 44
   },
   {
    "id": "water",

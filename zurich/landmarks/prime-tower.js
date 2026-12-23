@@ -22,7 +22,7 @@ vec3 inner;{float RW=rmW*vf.w,H=vg.x*(1.-vg.y);vec3 d=vec3(dot(gV,gT),gV.y,max(.
  inner*=mix(vec3(.86,.95,.9),mix(vec3(1.,.94,.82),vec3(1.,.78,.5),step(.62,rs)),uNight);}
 float bl=step(.8,h31(vec3(floor(vf.x/rmW),pI.y,vf.z+71.)))*(1.-lob),blD=1.-(.25+.75*rs);bl*=step(blD,pF.y)*(1.-slab);
 float R=reflect(gV,gN).y;vec3 rv=reflect(gV,gN);float az=atan(rv.x,rv.z)*24.,sky=.012+.035*h31(vec3(floor(az),1.,2.))+.02*h31(vec3(floor(az*2.7),4.,2.));float sk=mix(.42,1.,smoothstep(sky-.012,sky+.012,R));
-vec3 gl=mix(vec3(.44,.63,.575),vec3(.34,.46,.45),cub);gl=mix(gl,vec3(.5,.62,.58),lob);
+vec3 gl=mix(vec3(.47,.655,.55),vec3(.35,.47,.43),cub);gl=mix(gl,vec3(.5,.62,.58),lob);
 gl*=.93+.14*pr*(1.-farK)+.07*h31(vec3(pI.y,vf.z,9.));
 gl=mix(gl,gl*vec3(.8,.9,.87),slab);gl=mix(gl,vec3(.62,.68,.65),bl*.5);
 diffuseColor.rgb=mix(gl*sk,vec3(.13,.17,.16),max(jV,jH)*mix(.85,.5,farK));`;
@@ -41,7 +41,7 @@ const inset=(P,D)=>{const E=edges(P).map((e,i)=>({t:e.t,o:[e.p[0]-e.n[0]*D[i],e.
 
 export default{id:'prime-tower',name:'Prime Tower',x:-1556,z:-1423,radius:2500,hide:[{id:'85D5F868'},{id:'A75F528B'},{id:'261EB7F1'}],clear:[],
 build(ctx,kit){const{THREE}=kit,b=new kit.Builder(),r=kit.rng('prime-tower'),A={p:[],n:[],f:[],g:[]};
- const FR='#5d6b67',SOF='#6f807a',DK='#1c2323';
+ const FR='#5d6b67',SOF='#6f807a',DK='#46534f';
  const quad=(v,n,uv,seed,pw,fh,sl,kind)=>{for(const i of[0,1,2,0,2,3]){A.p.push(...v[i]);A.n.push(...n);A.f.push(uv[i][0],uv[i][1],seed,pw);A.g.push(fh,sl,kind)}};
  const wall=(e,y0,y1,f0,f1,seed,pitch,fh,sl,kind)=>{const n=Math.max(1,Math.round(e.l/pitch));quad([[e.p[0],y0,e.p[1]],[e.q[0],y0,e.q[1]],[e.q[0],y1,e.q[1]],[e.p[0],y1,e.p[1]]],[e.n[0],0,e.n[1]],[[0,f0],[n,f0],[n,f1],[0,f1]],seed,e.l/n,fh,sl,kind);return n};
  const corner=(p,y0,y1,w=.13)=>b.box(p[0],y0,p[1],w,y1-y0,w,FR,'metal');
@@ -70,7 +70,7 @@ build(ctx,kit){const{THREE}=kit,b=new kit.Builder(),r=kit.rng('prime-tower'),A={
   b.box(0,3.3,1.5,9,.22,3.4,'#59645f','metal').box(0,3.26,1.5,8.4,.05,2.9,'#ffe2b0','glow');
   for(const x of[-2.7,2.7]){b.cyl(x,0,.55,1.35,1.35,.06,'#3b4340','metal',24).cyl(x,2.75,.55,1.38,1.38,.5,FR,'metal',24).cyl(x,.06,.55,1.32,1.32,2.7,'#9fc2b6','pane',24,true);for(const a of[.4,1.97])b.at(x,.06,.55,a,()=>b.box(0,0,0,2.5,2.65,.05,'#7c8d87','metal'))}
   b.box(0,0,.12,1.9,3.1,.08,'#2a3432','glass').box(0,0,.18,.06,3.1,.06,'#b9c1bd','metal');for(const x of[-.18,.18])b.cyl(x,.8,.26,.02,.02,1.1,'#d4d8d5','metal',6);
-  b.text('Prime Tower',0,3.95,3.0,{size:.62,color:'#eef4f0',weight:500,glow:.9});b.box(0,3.52,2.95,6,.06,.06,FR,'metal')});
+  b.text('Prime Tower',0,3.95,3.0,{size:.62,color:'#f4f8f5',bg:'#26302e',weight:600,glow:.9});b.box(0,3.52,2.95,6,.06,.06,FR,'metal')});
  // café under the south-east face: round tables and chairs
  const cf=low[5];b.at(cf.m[0],-.02,cf.m[1],cf.ry,()=>{for(let i=0;i<5;i++)b.at(-7+i*3.4,0,3+(i%2)*.7,r()*3,()=>{b.cyl(0,.72,0,.38,.38,.035,'#e6e4dc','paint',16).cyl(0,0,0,.035,.035,.72,'#8b9390','metal',6).cyl(0,0,0,.24,.22,.03,'#8b9390','metal',12);
   for(const s of[0,2.1,4.2])b.at(Math.sin(s)*.72,0,Math.cos(s)*.72,s,()=>{b.box(0,.43,0,.42,.04,.42,'#36544a','paint').box(0,.47,.2,.42,.38,.03,'#36544a','paint');for(const[x,z]of[[-.18,-.18],[.18,-.18],[-.18,.18],[.18,.18]])b.box(x,0,z,.03,.43,.03,'#8b9390','metal')})})});

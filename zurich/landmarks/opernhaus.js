@@ -102,6 +102,6 @@ build(ctx,kit){const{THREE,MAT,patch}=kit,b=new kit.Builder();
   for(const[ry,d,L]of[[0,8.1,[-5.4,0,5.4]],[PI,8.1,[-5.4,0,5.4]],[PI/2,11.3,[0]],[-PI/2,11.3,[0]]])b.at(0,0,0,ry,()=>{for(const x of L)b.at(x,24.5,d,()=>{b.slab(out(0,0,1.9,2.2),.35,1.9,S,ST);b.slab(out(0,.55,.85,1.15,'oval'),.38,.02,GL,'opGlass');b.slab(out(0,.55,.85,1.15,'oval',.16),.46,.1,W,ST,[out(0,.55,.85,1.15,'oval')])})})})}
  for(const s of[-1,1])for(const z of[-30.6,.4])urn(s*17.8,16.4,z);for(const s of[-1,1])for(const z of[20.9,26.1])if(z<21)urn(s*17.85,16.45,z);
  });
- // the plain annexe of 1984, the Fleischkaese: its body is the official building; letters stand on the edge of its low front
- b.at(32.3,4.4,36.5,0,()=>{b.text('BERNHARD THEATER',0,.12,.06,{size:.75,color:'#7a2320',font:'Helvetica,Arial,sans-serif',weight:700});bx(0,0,0,9.4,.07,.07,IRON,'metal')});
+ // the plain annexe of 1984, the Fleischkaese: its body is the official building, only the theatre's name is added on its wall
+ b.at(52,6.1,33.4,0,()=>b.text('BERNHARD THEATER',0,0,.1,{size:.7,color:'#4a3a32',font:'Helvetica,Arial,sans-serif',weight:700}));
  return b}};

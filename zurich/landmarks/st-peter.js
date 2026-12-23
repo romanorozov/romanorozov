@@ -83,11 +83,11 @@ async build(ctx,kit){const{THREE}=kit,b=new kit.Builder();
  // ---- the clock: one dial texture on four faces, and two sets of hands that keep the player's time
  const O=b.build();
  // after dark: floodlights wash the walls from below, warm lamps behind whole windows
- {const mats=kit.MAT,wash=(q)=>`totalEmissiveRadiance+=diffuseColor.rgb*vec3(1.,.8,.55)*uNight*${q}*(1.-.5*smoothstep(12.,75.,wp.y))*(.35+.65*smoothstep(-.1,.0,.3-abs(wn.y)));`,own={
+ {const mats=kit.MAT,wash=(q)=>`totalEmissiveRadiance+=diffuseColor.rgb*vec3(1.,.8,.55)*uNight*${q}*mix(.3,1.,smoothstep(22.,40.,wp.y))*(.35+.65*smoothstep(-.1,.0,.3-abs(wn.y)));`,own={
    matte:kit.patch(new THREE.MeshStandardMaterial({vertexColors:true,roughness:.88}),{color:'diffuseColor.rgb*=.93+.1*n3(wp*2.3);',emit:wash('.3')}),
    stone:kit.patch(new THREE.MeshStandardMaterial({vertexColors:true,roughness:.92}),{color:'diffuseColor.rgb*=.84+.2*n3(wp*vec3(.9,1.7,.9))+.08*n3(wp*7.);',emit:wash('.3')}),
    tile:kit.patch(new THREE.MeshStandardMaterial({vertexColors:true,roughness:.85}),{color:'{float r=wp.y*7.;float far=clamp(1.-length(wp-cameraPosition)/90.,0.,1.);diffuseColor.rgb*=.86+.22*h31(vec3(floor(r),floor((wp.x+wp.z)*4.+step(1.,mod(r,2.))*.5),1.));diffuseColor.rgb*=1.-.35*far*smoothstep(.8,1.,fract(r));}',emit:'totalEmissiveRadiance+=diffuseColor.rgb*vec3(1.,.8,.55)*uNight*.16*smoothstep(36.,44.,wp.y);'}),
-   glass:kit.patch(new THREE.MeshStandardMaterial({vertexColors:true,roughness:.06,metalness:.55}),{emit:'totalEmissiveRadiance+=vec3(1.,.7,.38)*uNight*(.3+.12*n3(wp*.8))*(1.-step(27.,wp.y));'})};
+   glass:kit.patch(new THREE.MeshStandardMaterial({vertexColors:true,roughness:.06,metalness:.55}),{emit:'totalEmissiveRadiance+=vec3(1.,.6,.24)*uNight*(.62+.3*n3(wp*.8))*(1.-step(27.,wp.y));'})};
   let n=0;O.traverse(m=>{if(m.isMesh)for(const q in own)if(m.material===mats[q]){m.material=own[q];n++}});if(!n)console.warn('st-peter: night materials not applied')}
  if(ctx.registry?.has('tree')){const t=await ctx.registry.object('tree',10);t.position.set(LX,g-.05,LZ);t.scale.setScalar(1.3);O.add(t)}
  const c=document.createElement('canvas'),Q=1024;c.width=c.height=Q;const x=c.getContext('2d');x.translate(Q/2,Q/2);const k=Q/2/4.3,disc=(r,f)=>{x.fillStyle=f;x.beginPath();x.arc(0,0,r*k,0,7);x.fill()},line=(r,w)=>{x.strokeStyle=GOLD;x.lineWidth=w*k;x.beginPath();x.arc(0,0,r*k,0,7);x.stroke()};
