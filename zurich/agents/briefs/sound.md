@@ -1,0 +1,4 @@
+# Sound
+Your id: `sound`
+
+systems/sound.js: all sound is synthesised with WebAudio (no files): tyres on asphalt, cobbles and gravel by speed, freewheel ticking when coasting, chain, brake squeal, two bell sounds, wind by speed, trams (motor hum, wheel squeal in curves, gong), cars passing with Doppler, crowd murmur, water lapping by the lake, gulls, birdsong in parks in summer, rain, church bells: the great Zurich bells on the quarter hour by the player's clock and all together on the hour from the directions of Grossmünster, Fraumünster, St. Peter and Predigern; ship horn and siren events; night quieter. Starts only after a click or key; volume and mute from store 'sound'; expose ctx.sys.sound.set(v). Keep under 40 live nodes. Test with an OfflineAudioContext or at least error-free running with fake input.

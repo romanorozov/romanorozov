@@ -1,12 +1,79 @@
 {
  "landmarks": [],
- "models": [],
+ "models": [
+  {
+   "id": "tram-cobra",
+   "file": "models/tram-cobra.js",
+   "provides": [
+    "tram_cobra_a",
+    "tram_cobra_b",
+    "tram_cobra_c",
+    "tram_cobra_d"
+   ],
+   "variants": {
+    "tram_cobra_a": 8,
+    "tram_cobra_b": 1,
+    "tram_cobra_c": 8,
+    "tram_cobra_d": 8
+   },
+   "sets": {
+    "tram_cobra": {
+     "sections": [
+      {
+       "model": "tram_cobra_a",
+       "length": 10.3
+      },
+      {
+       "model": "tram_cobra_b",
+       "length": 4.7
+      },
+      {
+       "model": "tram_cobra_c",
+       "length": 6
+      },
+      {
+       "model": "tram_cobra_b",
+       "length": 4.7
+      },
+      {
+       "model": "tram_cobra_d",
+       "length": 10.3
+      }
+     ],
+     "speed": 9
+    }
+   }
+  },
+  {
+   "id": "trees",
+   "file": "models/trees.js",
+   "provides": [
+    "tree",
+    "shrub"
+   ],
+   "variants": {
+    "tree": 24,
+    "shrub": 6
+   }
+  }
+ ],
  "quarters": [],
  "systems": [
   {
    "id": "base-sky",
    "file": "systems/base-sky.js",
    "order": 5
+  },
+  {
+   "id": "city-map",
+   "file": "systems/city-map.js",
+   "order": 80,
+   "name": "City map"
+  },
+  {
+   "id": "display",
+   "file": "systems/display.js",
+   "order": 6
   }
  ]
 }

@@ -1,0 +1,4 @@
+# Alps and horizon
+Your id: `alps`
+
+systems/alps.js + data/alps.bin (your own file, under 400 KB): the horizon beyond the 11 km town: Zürichsee southwards, Albis ridge, Pfannenstiel, and the snow-covered Glarus Alps (Glärnisch, Tödi, Säntis to the east) at their true bearings and heights from real elevation: fetch terrarium tiles by curl from https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png (zoom 9 to 11), make a coarse mesh from about 5 km out to 90 km with earth curvature, coloured by height and slope with snow line by season, haze by distance, pink at sunset. The centre of the world is LV95 E 2683000, N 1247500 (47.376 N, 8.546 E approximately; use pyproj). Must join the town's edge without a gap (world.far terrain covers x -6000..5000, z -6000..5000). Camera far plane is 30 km: scale the mountains down towards the camera or change camera.far if safe. View them from Bürkliplatz, Quaibrücke and Lindenhof on a clear day: it's the postcard.

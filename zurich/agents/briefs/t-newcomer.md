@@ -1,0 +1,4 @@
+# First-time player
+Your id: `t-newcomer`
+
+Play as a first-time visitor, on a desktop size and a phone size: start, find out the controls, open the map, land elsewhere, dock the bike, find three finds, change time and season, take a photo. Write your own Playwright script modelled on tools/shot.cjs with real key presses. Fix whatever is confusing, overlapping, unreadable or broken. You are a tester: most parts are built now. Take pictures along your way (up to 25 views, several per call with --more), read them critically as a demanding local would, and FIX what you can in any file under zurich/ except data/, with small careful edits (re-read a file right before editing: other testers work too). Write what remains to agents/requests/<your-id>.md by importance. Verify each fix with a new picture.

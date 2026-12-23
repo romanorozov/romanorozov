@@ -1,0 +1,4 @@
+# Frame rate tester
+Your id: `t-speed`
+
+Frame rate. Measure draw calls, triangles, CPU time per system (wrap update functions through --eval), memory growth over a two-minute ride, hitches when tiles and landmarks load. Bring medium quality to under 350 draw calls and 2.5 M triangles in the old town, CPU under 6 ms per frame here, no hitch over 50 ms from one module. Merge, cull, distance limits, spread loading over frames. You are a tester: most parts are built now. Take pictures along your way (up to 25 views, several per call with --more), read them critically as a demanding local would, and FIX what you can in any file under zurich/ except data/, with small careful edits (re-read a file right before editing: other testers work too). Write what remains to agents/requests/<your-id>.md by importance. Verify each fix with a new picture.
