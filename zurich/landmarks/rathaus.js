@@ -109,8 +109,8 @@ function rim(b,G,P,bottom,o={}){const Q=[];for(let i=1;i<P.length;i++){const a=P
   const y=G(q[0]-nx*2),at=(d,h)=>[q[0]+nx*d-X0,h,q[1]+nz*d-Z0];return{y:y+.07,at}});
  const sm=S.map((s,i)=>Math.max(s.y,((S[i-1]||s).y+s.y+(S[i+1]||s).y)/3));
  const E=2.2;for(let i=1;i<S.length;i++){const a=S[i-1],c=S[i],u=sm[i-1],v=sm[i],f=(d0,h0,d1,h1,col)=>b.face([a.at(d0,u+h0),c.at(d0,v+h0),c.at(d1,v+h1),a.at(d1,u+h1)],col,'stone');
-  f(E,.05,E-.5,.05,'#b9b6ad');f(E-.5,.05,E-.5,0,'#9a978f');f(E-.5,0,-4.4,0,'#8d8a83');f(-4.4,0,-4.4,-1.2,'#8d8a83');f(E,-.55,E,.05,'#aaa79e');f(E-.5,-.55,E,-.55,'#6d6c68');
-  b.face([a.at(E-.5,bottom),c.at(E-.5,bottom),c.at(E-.5,v-.5),a.at(E-.5,u-.5)].reverse(),'#8f8d86','stone');
+  f(E,.05,E-.5,.05,'#b9b6ad');f(E-.5,.05,E-.5,0,'#9a978f');f(E-.5,0,-4.4,0,'#8d8a83');f(-4.4,0,-4.4,-1.2,'#8d8a83');f(E,-.55,E,.05,'#aaa79e');f(E-1.7,-.55,E,-.55,'#6d6c68');
+  b.face([a.at(E-1.6,bottom),c.at(E-1.6,bottom),c.at(E-1.6,v-.4),a.at(E-1.6,u-.4)],'#5b5b57','stone');
   if(i%3===1)b.at(...a.at(E-.35,bottom),Math.atan2(a.at(1,0)[0]-a.at(0,0)[0],a.at(1,0)[2]-a.at(0,0)[2]),()=>b.box(0,0,0,.7,u-.5-bottom,.7,'#9b988f','stone'));
   }
  const rail=S.map((s,i)=>s.at(E-.2,sm[i]));b.railing(rail.slice(o.skip||0),1.05,'#4a5357',1.25,4);

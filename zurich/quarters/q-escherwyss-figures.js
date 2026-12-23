@@ -1,7 +1,10 @@
 // Figures and props for the small scenes of Escher Wyss (same hand as the Rathaus quarter).
 const PI=Math.PI;
-const ell=(b,x,y,z,rx,ry,rz,col,mat='matte',s=10)=>{const T=b.kitT;return b.geo(new T.SphereGeometry(1,s,Math.ceil(s*.7)),col,mat,new T.Matrix4().makeScale(rx,ry,rz).setPosition(x,y,z))};
-const make=kit=>{const b=new kit.Builder();b.kitT=kit.THREE;return b};
+const ell=(b,x,y,z,rx,ry,rz,col,mat='matte',s=10)=>{const T=b.kitT;return b.geo(new T.SphereGeometry(1,s=Math.max(5,Math.round(s*.8)),Math.max(3,Math.ceil(s*.6))),col,mat,new T.Matrix4().makeScale(rx,ry,rz).setPosition(x,y,z))};
+/** a builder that keeps small round parts light: nobody counts the facets of a tomato */
+const make=kit=>{const b=new kit.Builder(),S=b.sphere,T=b.tube;b.kitT=kit.THREE;
+  b.sphere=(x,y,z,r,c,m,s=12)=>S.call(b,x,y,z,r,c,m,r<.022?4:r<.05?Math.min(s,5):r<.1?Math.min(s,7):s);
+  b.tube=(p,r,c,m,s=6,q)=>T.call(b,p,r,c,m,r<.012?3:r<.03?Math.min(s,4):Math.min(s,6),q);return b};
 const limb=(b,p,r,col)=>{b.tube(p,r,col,'matte',7);for(let i=1;i<p.length-1;i++)b.sphere(...p[i],r,col,'matte',7)};
 /** a person; o: sit, coat, legs, skin, hair, bald, hat, scarf, beard, apron, nod, hands [[x,y,z] left, right] */
 function person(b,x,y,z,ry,o={}){const{sit,coat='#3d5a73',legs='#2c3038',skin='#dba987',hair='#4b3524',shoe='#2a211c',nod=0}=o,H=sit?.5:.9;b.at(x,y,z,ry,()=>{

@@ -1,3 +1,4 @@
+import {smooth} from './smooth.js';
 import {paint,onSquare} from './paint.js';
 import {LEVELS} from './levels.js';
 // Decodes 1 km blocks and makes 250 m tiles: terrain, buildings, kerbs, bridge decks, collision lines and the painted ground.
@@ -6,7 +7,7 @@ const rnd=s=>{let h=0;for(let i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),0
 async function load(cx,cz){const k=cx+'_'+cz;if(B.has(k))return B.get(k);const p=(async()=>{
  const r=await fetch(`${base}data/b_${k}.bin`);if(!r.ok)return null;
  const b=await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
- const n=new DataView(b).getUint32(0,true),h=JSON.parse(new TextDecoder().decode(new Uint8Array(b,4,n))),A={};
+ const n=new DataView(b).getUint32(0,true),h=JSON.parse(new TextDecoder().decode(new Uint8Array(b,4,n))),A={};for(const r of h.r)if(r[0]===15&&!(r[3]&1))r[4]=smooth(r[4]);
  for(const[nm,t,o,l]of h.arr)A[nm]=new self[t+'Array'](b,4+n+o,l);
  const H=new Float32Array(N*N);for(let j=0;j<N;j++){let v=0;for(let i=0;i<N;i++){const q=j*N+i;v=i?v+A.terrain[q]:j?H[q-N]+A.terrain[q]:A.terrain[q];H[q]=v}}
  for(let i=0;i<H.length;i++)H[i]=H[i]*.02+h.tmin;

@@ -1,4 +1,5 @@
 // Streams the city around the camera and answers questions about it.
+import {smooth} from './smooth.js';
 import * as THREE from 'three';
 import {U,MAT,patch,GLSL_NOISE} from './kit.js';
 const T=250,K=1000,N=401,GS=2.5;
@@ -12,7 +13,7 @@ export class World{
   this.deckMat=patch(new THREE.MeshStandardMaterial({color:'#fff',roughness:.92,side:THREE.DoubleSide}),{vhead:'attribute vec4 duv;varying vec4 vD;\n',vert:'vD=duv;',head:'varying vec4 vD;\n',color:`{float x=vD.x,w=vD.z*.5,c=vD.w;vec3 k=vec3(.098,.1,.105)*(.85+.3*n3(wp*3.));if(c<-.5)k=vec3(.42,.41,.38)*(.8+.3*n3(wp*.7));else if(c>14.5&&c<15.5){k=vec3(.12);float r=abs(abs(x)-.55);k=mix(vec3(.5),k,smoothstep(.03,.05,r));}else if(c>15.5){k=vec3(.2,.17,.15)*(.7+.5*n3(wp*9.));k=mix(k,vec3(.32,.29,.26),step(fract(vD.y/.6),.4)*step(abs(x),1.2));k=mix(vec3(.55),k,smoothstep(.04,.06,abs(abs(x)-.75)));}else if(c>8.5||abs(x)>w)k=vec3(.36,.35,.32)*(.85+.25*n3(wp*2.));else if(c<4.5&&vD.z>8.)k=mix(k,vec3(.72),step(abs(x),.07)*step(fract(vD.y/7.),.43));diffuseColor.rgb=k;}`});
   this.far=null}
  ask(m,i=0){return new Promise(r=>{m.id=this.nid++;this.wait.set(m.id,r);this.W[i].postMessage(m)})}
- async loadCity(){const b=await new Response((await fetch(new URL('../data/city.bin',import.meta.url))).body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();const n=new DataView(b).getUint32(0,true),h=JSON.parse(new TextDecoder().decode(new Uint8Array(b,4,n)));for(const[k,t,o,l]of h.arr)h[k]=new globalThis[t+'Array'](b,4+n+o,l);this.city=h;this.names=h.names;this.buildFar();return h}
+ async loadCity(){const b=await new Response((await fetch(new URL('../data/city.bin',import.meta.url))).body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();const n=new DataView(b).getUint32(0,true),h=JSON.parse(new TextDecoder().decode(new Uint8Array(b,4,n)));for(const[k,t,o,l]of h.arr)h[k]=new globalThis[t+'Array'](b,4+n+o,l);for(const r of h.rails)if(r[0]===15&&!(r[1]&1))r[2]=smooth(r[2]);this.city=h;this.names=h.names;this.buildFar();return h}
  groundMat(a,m){const mk=(b,cs)=>{const t=new THREE.Texture(b);t.colorSpace=cs;t.flipY=false;t.anisotropy=8;t.generateMipmaps=true;t.minFilter=THREE.LinearMipmapLinearFilter;t.needsUpdate=true;t.onUpdate=()=>{b.close?.();t.onUpdate=null};return t};const map={value:mk(a,THREE.SRGBColorSpace)},mask={value:mk(m,THREE.NoColorSpace)},org={value:new THREE.Vector2()};
   const mat=patch(new THREE.MeshStandardMaterial({roughness:.95,envMapIntensity:1}),{uniforms:{gMap:map,gMask:mask,gOrg:org},head:`uniform sampler2D gMap,gMask;uniform vec2 gOrg;vec4 gK;\n`+WAT+'\n'+COB,color:`{vec2 q=(wp.xz-gOrg)/250.;gK=texture2D(gMask,q);vec3 c=texture2D(gMap,q).rgb;float d=length(wp-cameraPosition),nr=clamp(1.-d/45.,0.,1.);float water=smoothstep(.45,.6,gK.r),gr=gK.g*(1.-water),pv=gK.b*(1.-water);
  float a=n3(wp*vec3(.35,.1,.35)),b=n3(wp*vec3(6.,3.,6.)),f=n3(wp*38.);
