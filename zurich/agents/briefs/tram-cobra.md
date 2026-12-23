@@ -1,0 +1,4 @@
+# tram-cobra
+Your id: `tram-cobra`
+
+models/tram-cobra.js: the VBZ Cobra (Be 5/6, Bombardier/Pininfarina), blue and white, 36 m long, five body sections (check the real count and lengths), rounded nose with big windscreen, line number and destination display (invented mix is fine: real line numbers and termini such as "4 Bahnhof Tiefenbrunnen"), doors, bellows, pantograph, bogies with skirts, lit interior with seats and poles visible through the windows, headlights and tail lights. Provide models tram_cobra_a, _b, _c (more if needed; variants for line numbers on a), and export sets:{tram_cobra:{sections:[{model,length}],speed:9}}. It passes 2 m from the player, so the details count. Check by showing it on Bahnhofstrasse via --eval that adds registry.object(...) to the scene, or a small models-only camera trick of your own.

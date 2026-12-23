@@ -1,0 +1,4 @@
+# pedestrians
+Your id: `pedestrians`
+
+models/pedestrians.js providing `person` (24 variants: bankers in coats, students with backpacks, shoppers with bags, families, older couples, skiers with skis on their shoulder going home in winter, joggers, tourists; summer and winter clothes through ctx.time.season) and systems/pedestrians.js, which walks up to 160 of them (scaled by quality.life) on real pavements, footways, squares and pedestrian streets around the player; waiting at stops, standing in talking groups, stepping aside for the bike, crossing on zebras. Model believable bodies (proportions, faces kept simple, hair, layered clothes) under 700 triangles, with a walk cycle done in the vertex shader (limb index and phase in attributes, phase from the instance position). Follow the ground through world.ground. Export ctx.sys.pedestrians.near(x,z,r). Check Bahnhofstrasse, Niederdorf and Bellevue from the bike.

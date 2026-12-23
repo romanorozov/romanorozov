@@ -1,0 +1,4 @@
+# facades
+Your id: `facades`
+
+you own js/facade.glsl, the shader that dresses 56,000 buildings. Make walls look like real Zurich seen from 3 to 40 m: old town plaster with stone window surrounds, folding shutters and dates; Gründerzeit blocks in Kreis 3, 4 and 5 with sandstone ground floors, string courses, corner quoins, balconies with iron railings; 1950s housing; modern glass and concrete offices; brick industry; wooden chalet-like houses. Fake depth in windows (reveal shadow, parallax interior, curtains, sky reflection), varied lit windows at night, convincing shop fronts with displays instead of the present blocky noise, entrance doors with house numbers, plinths, gutters and downpipes, weathering. Avoid shimmer at distance (fade detail with derivatives). Keep it fast: no loops over textures. Check Bahnhofstrasse, Niederdorf, Langstrasse, Altstetten and an outer suburb, by day and at 21 h.

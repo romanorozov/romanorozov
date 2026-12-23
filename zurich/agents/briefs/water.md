@@ -1,0 +1,4 @@
+# water
+Your id: `water`
+
+you own js/water.glsl and systems/water.js. The Limmat is clear green and flows north then north-west; the lake is blue-green with small wind ripples and sun glitter. Water is painted onto the terrain through a mask (see groundMat in js/world.js), so the surface follows the terrain. Improve colour with depth near the banks, flow direction, sparkle, night reflections of lamps, foam at the Platzspitz weir and Letten; waves lapping. In systems/water.js add quay walls where the river and lake meet the paved town (the terrain just slopes into the water now): find mask/polygon edges from world.city.water and nearby streets, and build vertical stone quay walls from the street level down below the water, in chunks near the camera, plus wakes API ctx.sys.water.wake(x,z,strength). Check Limmatquai at x 380 z 130, Schipfe, Bürkliplatz, Zürichhorn, Letten.

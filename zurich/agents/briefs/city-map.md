@@ -1,0 +1,4 @@
+# city-map
+Your id: `city-map`
+
+systems/city-map.js: press M and the camera lifts off the handlebars and climbs in one smooth curve until Zurich lies below, seen obliquely from the south over the lake basin; drag to pan, wheel or pinch to zoom, turn with right drag; labels for about 30 places (quarters and sights from agents/roster.json knowledge: write the coordinates into your file) that thin out so they never overlap; click a label or any street and the camera swoops down and puts you on a bike there, facing along the street (player.place). Esc or M returns. Set ctx.mode='map', ctx.cameraOwner, ctx.freeFocus as needed (see js/main.js, js/player.js; the far city is world.far). Improve how the distant city reads from above only through your own additions. Labels as crisp HTML in Zurich blue plates. Works with touch. Emit 'map' {open}. Check at several heights, on a phone size too, and that landing works at 6 places through --eval.

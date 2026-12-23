@@ -1,0 +1,4 @@
+# sky-weather
+Your id: `sky-weather`
+
+systems/sky-weather.js with replaces:['base-sky'] (start from systems/base-sky.js and keep setting everything it sets: ctx.sun, ctx.hemi, ctx.sunDir, ctx.day, U.night, environment, fog, shadows following the camera). The present picture is pale and flat: aim for photographic, crisp light with warm sun and blue shadows, deeper sky, believable clouds, soft distance haze, good tone mapping exposure at every hour, golden and alpenglow evenings, moon and stars. Weather kinds clear, cloudy, highfog (Zurich's Hochnebel), rain, snow, driven by ctx.weather.kind with smooth change; falling rain and snow around the camera; set U.wet, U.snow, U.wind. In winter season the hills above 250 m have light snow. Also try a cheap bloom/vignette pass only if quality is 'high'. Check at 8, 13, 17 and 22 h in both seasons.

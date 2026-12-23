@@ -1,0 +1,4 @@
+# cobbles
+Your id: `cobbles`
+
+you own js/paint.js (runs in a worker, paints each 250 m tile's ground) and js/paving.glsl. Make the ground believable from the handlebars: asphalt with patches, seams, manhole covers and wear; granite kerb gutters; granite setts in fan pattern in the old town; big slabs on squares; Vals quartzite on Sechseläutenplatz (local x about 610, z about 800); tram tracks set in concrete or cobbles; Swiss road markings: yellow zebra crossings, yellow dashed cycle lanes with bicycle symbols, white centre lines that stop before junctions, stop lines, blue parking bays, bus lanes marked BUS; gravel paths, courtyards and garden ground instead of flat green. At present old town paving spreads too far (Limmatquai should be asphalt with tram tracks) and green patches show beside houses in dense streets. Keep one paint under about 80 ms at 2048 px. Check Bahnhofstrasse, Limmatquai, Niederdorf, Langstrasse, Paradeplatz and a suburb.
