@@ -1,7 +1,7 @@
 // Zurich's street lamps. `street_lamp`: 0 road mast with an LED head, 1 low round mast lamp for parks, paths and the lake,
 // 2 cast-iron candelabra with the square old-town lantern, 3 the same lantern on a wall bracket (wall at z=0, street towards +z).
 // `lamp` is the same set under a second name; `lamp_wire` is the flat round lamp on a cable, origin at the cable clamp.
-const STEEL='#8e9696',DARK='#2e3436',IRON='#22282a',WARM='#ffb868',Q=Math.PI/4;
+const STEEL='#8e9696',DARK='#2e3436',IRON='#22282a',WARM='#ffe0b4',Q=Math.PI/4;
 const lantern=(b,y,z)=>b.at(0,y,z,Q,()=>{           // square lantern, wider at the top; underside at y
  b.cyl(0,0,0,.1,.17,.05,IRON,'paint',4).cyl(0,.05,0,.155,.245,.42,WARM,'glow',4,true).cyl(0,.47,0,.285,.285,.035,IRON,'paint',4).cyl(0,.505,0,.27,.09,.16,IRON,'paint',4).cyl(0,.665,0,.09,.11,.05,IRON,'paint',4).cone(0,.715,0,.03,.1,IRON,'paint',4);
  for(let i=0;i<4;i++){const a=i*Math.PI/2,s=Math.sin(a),c=Math.cos(a);b.tube([[s*.16,.04,c*.16],[s*.25,.48,c*.25]],.013,IRON,'paint',3)}});

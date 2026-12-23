@@ -40,14 +40,14 @@ function frog(b,x,y,z,ry,s=1){const g='#5f9a3f',l='#cfdc9a';b.at(x,y,z,ry,()=>{e
 const cap=(b,x,y,z,ry=0,s=1,col='#23242b')=>b.at(x,y,z,ry,()=>b.cyl(0,0,0,.085,.075,.07,col,'matte',12).box(0,.07,0,.25,.014,.25,col).sphere(0,.09,0,.012,'#c9a23a','gold',6).tube([[0,.09,0],[.11,.088,.09],[.128,.075,.128],[.13,-.02,.132]],.005,'#c9a23a','gold',4).cyl(.13,-.06,.132,.014,.006,.05,'#c9a23a','gold',6),s);
 
 const finds=[
-{id:'hochschulen-suslowa',title:'Doctor, with frog',caption:'In 1867 Nadeschda Suslowa became the first woman to earn a doctorate at the University of Zurich. The subject was lymph hearts, and frogs have those.',hint:'South wall of the University. Someone green is wearing a very good hat.',x:834.75,z:-142,ry:.31,build(kit){const b=make(kit);
+{id:'hochschulen-suslowa',title:'Doctor, with frog',caption:'In 1867 Nadeschda Suslowa became the first woman to earn a doctorate at the University of Zurich. The subject was lymph hearts, and frogs have those.',hint:'In the university grounds between Schönberggasse and Rämistrasse. Someone green is wearing a very good hat.',x:910.44,z:-93.29,ry:.31,build(kit){const b=make(kit);
   b.box(0,.7,.55,1.7,.06,.75,'#6a4024','wood').box(0,.57,.55,1.6,.12,.66,'#5a351d','wood');for(const i of[-1,1])for(const j of[-1,1])b.cyl(i*.75,-.3,.55+j*.28,.03,.045,.9,'#5a351d','wood',8);b.box(0,.58,.895,.5,.09,.02,'#6f4527','wood').sphere(0,.625,.915,.014,'#c9a23a','gold',6);
   books(b,.02,.76,.52,3);frog(b,.02,.98,.52,-.05,1.15);cap(b,.02,1.38,.55,.35,1.15);
   // brass microscope
   b.at(-.52,.76,.6,.5,()=>{b.box(0,0,0,.17,.025,.22,'#2b2c2e','metal').box(0,.02,-.07,.035,.26,.035,'#c49a3c','gold').box(0,.12,.02,.13,.012,.13,'#2b2c2e','metal').cyl(0,.05,.03,.035,.035,.008,'#dfe9ec','paint',10);b.at(0,.17,.02,0,()=>b.cyl(0,0,0,.012,.018,.05,'#c49a3c','gold',8).cyl(0,.05,0,.026,.026,.16,'#c49a3c','gold',12).cyl(0,.21,0,.018,.018,.05,'#2b2c2e','metal',10),1,-.18)});
   b.cyl(.55,.76,.42,.03,.04,.06,'#24303c','paint',10).tube([[.55,.79,.42],[.61,.98,.4],[.68,1.1,.38]],.006,'#f4f1e6','matte',5,true);b.at(.52,.765,.68,.12,()=>b.box(0,0,0,.3,.006,.22,'#f6f0dd').box(-.02,.007,-.05,.2,.002,.01,'#4d4a45').box(-.02,.007,-.01,.22,.002,.01,'#4d4a45').box(-.04,.007,.03,.17,.002,.01,'#4d4a45'));
   // the diploma
-  b.box(0,1.62,.02,1.24,.86,.04,'#8f6b2d','gold').box(0,1.67,.045,1.14,.76,.012,'#f5edd4');b.text('UNIVERSITÄT ZÜRICH',0,2.3,.062,{size:.07,color:'#4a2a1a',font:'Georgia,serif'});b.text('DOCTOR MEDICINAE',0,2.12,.062,{size:.085,color:'#8a1f22',font:'Georgia,serif'});b.text('Nadeschda Suslowa\n1867',0,1.92,.062,{size:.075,color:'#33261c',font:'Georgia,serif'});b.cyl(.42,1.7,.07,.001,.001,.001,'#8a1f22');b.sphere(.44,1.79,.06,.045,'#a3262a','paint',10);
+  b.box(0,1.62,.02,1.24,.86,.04,'#8f6b2d','gold').box(0,1.67,.045,1.14,.76,.012,'#f5edd4');b.text('UNIVERSITÄT ZÜRICH',0,2.3,.062,{size:.07,color:'#4a2a1a',font:'Georgia,serif'});b.text('DOCTOR MEDICINAE',0,2.12,.062,{size:.066,color:'#8a1f22',font:'Georgia,serif'});b.text('Nadeschda Suslowa\n1867',0,1.92,.062,{size:.075,color:'#33261c',font:'Georgia,serif'});b.cyl(.42,1.7,.07,.001,.001,.001,'#8a1f22');b.sphere(.44,1.79,.06,.045,'#a3262a','paint',10);
   // trunk that came a long way, with coat and bag
   b.at(1.35,0,.5,-.2,()=>{b.box(0,-.2,0,.8,.68,.5,'#6b4a2f').box(0,.3,0,.83,.03,.53,'#3d2a1b');for(const s of[-1,1])b.box(s*.27,-.2,0,.06,.71,.53,'#3d2a1b');b.box(0,.22,.255,.1,.1,.02,'#c49a3c','gold');b.text('ST. PETERSBURG\nZÜRICH',0,.1,.262,{size:.055,color:'#3a2418',bg:'#e9dcb8'});b.box(.02,.48,0,.44,.24,.2,'#2c2523').torus(.02,.72,0,.1,.014,'#2c2523','matte',12).box(.02,.62,.102,.05,.05,.012,'#c49a3c','gold')});
   for(let i=0;i<14;i++){const a=i/14*PI*2+.2;b.at(-1.25+Math.cos(a)*.24,1.55+Math.sin(a)*.24,.05,0,()=>ell(b,0,0,0,.045,.085,.02,i%2?'#4c7a3a':'#5f8f45','matte',7),1,0,a)}b.box(-1.2,1.13,.05,.05,.2,.012,'#b3262e').box(-1.3,1.15,.055,.05,.18,.012,'#b3262e');return b}},
@@ -113,7 +113,7 @@ const finds=[
   const pot=(x,z)=>{b.box(x,-.2,z,.56,.66,.56,'#b98a5c','wood');for(const s of[-1,1])for(const t of[-1,1])b.box(x+s*.27,-.2,z+t*.27,.07,.72,.07,'#e9e4d6','paint').sphere(x+s*.27,.54,z+t*.27,.045,'#e9e4d6','paint',8);b.box(x,.42,z,.5,.05,.5,'#4a3524')};
   pot(-1.3,.55);b.cyl(-1.3,.46,.55,.03,.03,.25,'#5a4630','wood',7);tuft(-1.3,.92,.55,.3,38);tuft(-1.3,1.38,.55,.2,24);tuft(-1.3,1.7,.55,.12,14);
   // the snail
-  pot(.15,.55);b.cyl(.15,.46,.55,.05,.05,.12,'#5a4630','wood',7);b.at(.15,.5,.55,0,()=>{for(let i=0;i<11;i++)tuft(-.42+i*.085,.13+(i>8?(i-8)*.13:0),0,.12,6);for(let i=0;i<20;i++){const a=i*.55-1.2,R=.36-i*.0165;tuft(-.1+Math.cos(a)*R,.55+Math.sin(a)*R,.0+i*.004,.115-i*.002,5)}for(const s of[-1,1])b.tube([[.45,.6,s*.05],[.52,.82,s*.1]],.014,G[0],'matte',5).sphere(.52,.83,s*.1,.03,G[1],'matte',6)});
+  pot(.15,.55);b.cyl(.15,.46,.55,.05,.05,.12,'#5a4630','wood',7);b.at(.15,.5,.55,0,()=>{for(let i=0;i<11;i++)tuft(-.42+i*.085,.13+(i>8?(i-8)*.13:0),0,.12,6);for(let i=0;i<20;i++){const a=i*.55-1.2,R=.36-i*.0165;tuft(-.1+Math.cos(a)*R,.55+Math.sin(a)*R,.0+i*.004,.115-i*.002,5)}for(const s of[-1,1])b.tube([[.42,.4,s*.05],[.5,.7,s*.1]],.014,G[0],'matte',5).sphere(.5,.71,s*.1,.03,G[1],'matte',6)});
   // gardener on a stool, shears wide
   b.box(1.2,-.2,.5,.5,.5,.36,'#8d683f','wood');b.at(0,.3,0,0,()=>person(b,1.2,0,.5,-1.0,{coat:'#4c6b7a',legs:'#5b4a35',apron:'#35563a',hat:'felt',hatCol:'#d9bf7d',hair:'#a9a295',hands:[[-.16,1.22,.42],[.2,1.2,.36]]}));b.at(.86,1.56,.7,-1.0,()=>{for(const s of[-1,1]){b.tube([[s*.1,0,-.05],[0,.02,.16]],.013,'#7a4a28','wood',6);b.at(0,.02,.16,-s*.3,()=>b.box(0,0,.17,.03,.01,.34,'#c9ced1','metal'))}});
   for(let i=0;i<30;i++)b.sphere(-.5+r()*1.7,.012,.95+r()*.5,.02+r()*.014,G[i%3],'matte',4);b.at(-.55,0,1.1,.5,()=>{b.box(0,.14,0,.42,.22,.32,'#b08a52','wood').torus(0,.36,0,.17,.014,'#8d683f','wood',14,PI);tuft(0,.36,0,.13,14)});
@@ -128,12 +128,12 @@ const finds=[
   cat(b,.72,2.785,.3,.1,'#8b8d92');b.at(.72,2.785,.3,.1,()=>{cap(b,0,.4,.05,.2,.75);for(const s of[-1,1])b.torus(s*.028,.372,.118,.02,.004,'#c9a23a','gold',10)});
   cat(b,-1.0,2.035,.3,.45,'#c98241',{lie:1});cat(b,.98,1.085,.32,-.35,'#2f2d2f',{});
   b.at(-1.2,0,.75,.7,()=>{cat(b,0,0,0,0,'#d8b27a');b.at(.0,.0,-.12,0,()=>b.box(0,.16,-.03,.14,.16,.08,'#c0392b').box(0,.2,-.075,.09,.07,.02,'#8f2a20'))},.75);b.cyl(-.75,0,.6,.09,.075,.04,'#3f78b5','paint',14).cyl(-.75,.035,.6,.075,.075,.008,'#f4f1ea','paint',12);
-  b.text('Bitte nicht drängeln',-.1,.4,.06,{size:.1,color:'#3a2418',bg:'#f3e7bd'});return b}},
+  b.text('Bitte nicht drängeln',.95,.3,.06,{size:.1,color:'#3a2418',bg:'#f3e7bd'});return b}},
 
 {id:'hochschulen-fuchs',title:'Evening classes',caption:'Foxes are the city’s most regular night students. This one is behind on Roman law, but strong on leftovers.',hint:'By the Züri-Säcke near the corner of Freiestrasse and Zürichbergstrasse.',x:1120.55,z:-61.1,ry:.42,build(kit){const b=make(kit),O='#c9622a',W='#f2e8d8',D='#2b211d';
   const sack=(x,y,z,s,ry)=>b.at(x,y,z,ry,()=>{b.lathe(0,0,0,[[.14,0],[.24,.06],[.27,.24],[.22,.42],[.07,.52],[.05,.55],[.1,.63]],'#eef0ee','paint',12);b.text('Züri-Sack',0,.26,.275,{size:.075,color:'#1f5fa8'})},s);
   for(const x of[-1.1,-.42]){b.box(x,.0,.4,.58,.98,.6,x<-1?'#4b5358':'#3f6b45','paint');b.at(x,.98,.4,0,()=>b.box(0,0,.01,.62,.06,.66,x<-1?'#3c4347':'#35593a','paint'),1,x<-1?0:-.0);b.box(x,.86,.71,.4,.05,.04,'#2b2f31','paint');for(const s of[-1,1])b.at(x+s*.26,.09,.16,PI/2,()=>b.torus(0,0,0,.07,.025,'#1d1f21','matte',12))}
-  b.text('KEHRICHT',-1.1,.6,.706,{size:.09,color:'#fff'});b.text('ALTES WISSEN',-.42,.6,.706,{size:.07,color:'#fff'});sack(.28,0,.35,1,.1);sack(.8,0,.28,.92,-.3);sack(-.42,1.04,.4,.7,.3);
+  b.text('KEHRICHT',-1.1,.6,.706,{size:.07,color:'#fff'});b.text('ALTES\nWISSEN',-.42,.58,.706,{size:.07,color:'#fff'});sack(.28,0,.35,1,.1);sack(.8,0,.28,.92,-.3);sack(-.42,1.04,.4,.7,.3);
   // fox sitting at a desk of books
   b.at(.62,0,1.0,-.25,()=>{ell(b,0,.22,-.08,.15,.22,.2,O);ell(b,0,.38,.05,.115,.22,.115,O);ell(b,0,.38,.12,.075,.17,.06,W);for(const s of[-1,1]){b.cyl(s*.06,0,.13,.026,.034,.3,D,'matte',7);ell(b,s*.06,.02,.16,.035,.022,.05,D,'matte',6);ell(b,s*.13,.1,-.03,.06,.1,.13,O)}
    b.tube([[0,.08,-.24],[.2,.07,-.28],[.37,.1,-.1],[.38,.12,.1]],.075,O,'matte',8,true);ell(b,.38,.125,.15,.07,.07,.1,W);
@@ -155,7 +155,7 @@ const finds=[
 {id:'hochschulen-beweis',title:'Nearly proved',caption:'The proof ran out of blackboard at noon and has been going down the wall ever since. The audience is one pigeon and very patient.',hint:'Zürichbergstrasse, chalk dust and muttering.',x:1034.55,z:8.6,ry:-2.64,build(kit){const b=make(kit),X={font:'"Comic Sans MS",cursive',weight:400,color:'#eef2e6'};
   b.box(-.3,.75,.04,2.5,1.45,.05,'#24473c').box(-.3,.7,.1,2.6,.05,.14,'#8d683f','wood').box(-.3,2.2,.05,2.6,.05,.07,'#8d683f','wood');for(const s of[-1,1])b.box(-.3+s*1.27,.72,.05,.05,1.5,.07,'#8d683f','wood');
   b.text('Satz:  Es git immer no eis Kafi.',-.45,2.04,.08,{...X,size:.115,color:'#f2d36b'});b.text('n = 1:  klar.\nn → n+1:  eh klar.\n⇒  Σ Kafi → ∞',-.95,1.67,.08,{...X,size:.115});b.text('aber:\nMaschine\ndefekt?!',.6,1.62,.08,{...X,size:.11,color:'#f0a8a0'});b.text('∴ fast bewiesen  (s. Wand)',-.45,1.13,.08,{...X,size:.115});
-  b.text('…und somit',1.45,1.5,.03,{...X,size:.12,bg:'#3a4a46'});b.text('q. e. d.  (?)',1.62,.95,.03,{...X,size:.12,bg:'#3a4a46'});b.text('q. e. d.  !',1.55,.42,.03,{...X,size:.12,bg:'#3a4a46'});
+  b.text('…und somit',1.95,1.5,.03,{...X,size:.12,bg:'#3a4a46'});b.text('q. e. d.  (?)',2.12,.95,.03,{...X,size:.12,bg:'#3a4a46'});b.text('q. e. d.  !',2.05,.42,.03,{...X,size:.12,bg:'#3a4a46'});
   // arrows drawn round the little coffee cup
   person(b,.95,0,.62,2.6,{coat:'#8a6b4a',legs:'#3b3f48',hair:'#d8d4ca',beard:'#d8d4ca',scarf:'#a3262a',hands:[[-.42,1.55,.36],[.3,1.0,.2]]});b.at(.95,0,.62,2.6,()=>{b.cyl(-.42,1.56,.4,.01,.01,.09,'#fff','matte',6);for(const s of[-1,1])b.torus(s*.042,1.67,.118,.03,.005,'#2b2c2e','metal',10);cup(b,.3,1.05,.24)});
   // the audience in rows
@@ -177,7 +177,7 @@ const finds=[
   b.at(.36,.47,.42,-.15,()=>{b.box(0,0,0,.36,.28,.15,'#8a5a34').box(0,.1,.078,.37,.19,.015,'#f0e7d6');for(const[x,y,q]of[[-.1,.2,.05],[.06,.24,.04],[.11,.15,.045],[-.03,.14,.03]])ell(b,x,y,.087,q,q*.7,.006,'#6b3f24','matte',8);for(const s of[-1,1])b.box(s*.11,.06,.09,.03,.1,.012,'#4a2f1c').box(s*.11,.08,.098,.035,.03,.008,'#c9ced1','metal');b.torus(0,.29,0,.05,.01,'#4a2f1c','matte',10)});
   b.sphere(.64,.515,.42,.045,'#b5322b','paint',10).cyl(.64,.555,.42,.004,.004,.03,'#4a3524','matte',4);
   // clock and timetable
-  b.box(1.15,-.3,.3,.09,2.35,.09,'#3b4043','metal');b.at(1.15,1.95,.36,0,()=>b.clock(0,.12,.0,.24,{}));b.box(1.15,1.0,.36,.5,.62,.03,'#f4f1ea','paint');b.text('BIOLOGIE\n\nMo  8.10\nSkelett\nmitbringen',1.15,1.31,.385,{size:.07,color:'#23407a'});b.text('ALTE KANTONSSCHULE',-.1,1.62,.05,{size:.12,color:'#f4f1e6',bg:'#5a5347',font:'Georgia,serif'});return b}}
+  b.box(1.15,-.3,.3,.09,2.35,.09,'#3b4043','metal');b.at(1.15,1.95,.36,0,()=>b.clock(0,.12,.0,.24,{face:'#f4f1ea',mark:'#1d2330',hand:'#1d2330'}));b.box(1.15,1.0,.36,.5,.62,.03,'#f4f1ea','paint');b.text('BIOLOGIE\n\nMo  8.10\nSkelett\nmitbringen',1.15,1.31,.385,{size:.07,color:'#23407a'});b.text('ALTE KANTONSSCHULE',-.1,2.05,.05,{size:.12,color:'#f4f1e6',bg:'#5a5347',font:'Georgia,serif'});return b}}
 ];
 
 const S=(x,z,name,kind,color,text,o={})=>({x,z,name,kind,color,text:text||'#fff',...o});

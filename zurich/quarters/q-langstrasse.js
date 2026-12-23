@@ -1,8 +1,13 @@
 // Langstrasse: twelve small scenes of Kreis 4, its shop signs, and what people say there.
 // Every scene stands with its back to a wall (z=0) and looks to the street (+z). The figure helpers are the ones of q-rathaus.
 const PI=Math.PI;
-const ell=(b,x,y,z,rx,ry,rz,col,mat='matte',s=10)=>{const T=b.kitT;return b.geo(new T.SphereGeometry(1,s,Math.ceil(s*.7)),col,mat,new T.Matrix4().makeScale(rx,ry,rz).setPosition(x,y,z))};
-const make=kit=>{const b=new kit.Builder();b.kitT=kit.THREE;return b};
+const ell=(b,x,y,z,rx,ry,rz,col,mat='matte',s=10)=>{const T=b.kitT;s=Math.min(s<10?10:s,sides(Math.max(rx,ry,rz)*.8,s));return b.geo(new T.SphereGeometry(1,s,Math.ceil(s*.7)),col,mat,new T.Matrix4().makeScale(rx,ry,rz).setPosition(x,y,z))};
+/** a builder that spends its triangles by size: small round things get few sides */
+let Q=1;const sides=(r,n)=>Math.max(4,Math.round(Q*Math.min(n,r<.02?4:r<.045?5:r<.08?6:r<.13?8:r<.25?11:18)));
+const make=(kit,q=1)=>{Q=q;const b=new kit.Builder(),T=b.kitT=kit.THREE,{cyl,sphere,lathe,tube}=b;
+  b.cyl=(x,y,z,r0,r1,h,c,m,n=16,o)=>cyl.call(b,x,y,z,r0,r1,h,c,m,sides(Math.max(r0,r1),n),o);b.sphere=(x,y,z,r,c,m,n=14)=>sphere.call(b,x,y,z,r,c,m,sides(r*.9,n));
+  b.lathe=(x,y,z,p,c,m,n=20)=>lathe.call(b,x,y,z,p,c,m,sides(Math.max(...p.map(q=>q[0]))*1.2,n));b.tube=(p,r,c,m,n=6,s)=>tube.call(b,p,r,c,m,r<.012?3:Math.min(n,r<.03?4:6),s);
+  b.torus=(x,y,z,r,t,c,m,n=24)=>b.geo(new T.TorusGeometry(r,t,t<.03?4:6,Math.min(n,r<.1?10:20)),c,m,new T.Matrix4().setPosition(x,y,z));return b};
 const limb=(b,p,r,col)=>{b.tube(p,r,col,'matte',7);for(let i=1;i<p.length-1;i++)b.sphere(...p[i],r,col,'matte',7)};
 /** a person; o: sit, coat, legs, skin, hair, bald, hat, scarf, beard, apron, nod, hands [[x,y,z] left, right] */
 function person(b,x,y,z,ry,o={}){const{sit,coat='#3d5a73',legs='#2c3038',skin='#dba987',hair='#4b3524',shoe='#2a211c',nod=0}=o,H=sit?.5:.9;b.at(x,y,z,ry,()=>{
@@ -50,22 +55,22 @@ const finds=[
   b.cyl(-.15,.77,1.02,.1,.12,.015,'#f4f1ea','paint',14);for(let i=0;i<4;i++)ell(b,-.15+Math.cos(i*1.6)*.045,.8,1.02+Math.sin(i*1.6)*.045,.035,.022,.03,'#c98a45');
   b.at(1.75,0,.5,-.35,()=>{b.at(0,0,0,0,()=>b.box(0,.02,0,.66,1.1,.04,'#5a3a22','wood').box(0,.08,.025,.58,.98,.02,'#22302a').text('Heute:\nHimbeer\nMorgen:\nHimbeer',0,.6,.05,{size:.115,color:'#f4f1e6',font:'Georgia,serif',weight:400}),1,-.14);b.at(0,0,-.32,0,()=>b.box(0,.02,0,.6,1.06,.03,'#5a3a22','wood'),1,.14)});return b}},
 
-{id:'langstrasse-achttausend',title:'Number 8,501',caption:'About 8,500 cyclists a day ride through the Langstrasse underpass, says the city. Somebody finally brought a cake.',hint:'A finishing tape on the way to the railway underpass.',x:-756.6,z:-739.8,ry:1.2,build(kit){const b=make(kit),r=kit.rng('8501');
+{id:'langstrasse-achttausend',title:'Number 8,501',caption:'About 8,500 cyclists a day ride through the Langstrasse underpass, says the city. Somebody finally brought a cake.',hint:'A finishing tape on the way to the railway underpass.',x:-756.6,z:-739.8,ry:1.2,build(kit){const b=make(kit,.78),r=kit.rng('8501');
   for(const s of[-1,1]){b.cyl(s*1.75,-.1,.6,.035,.035,2.55,'#c9ced1','metal',10).cyl(s*1.75,0,.6,.22,.25,.08,'#4a4d50','stone',14)}
   b.box(0,1.98,.6,3.5,.5,.04,'#e23b32','paint').text('8501!  BRAVO!',0,2.23,.625,{size:.3,color:'#ffffff'});for(let i=0;i<14;i++)for(let j=0;j<2;j++)if((i+j)%2)b.box(-1.625+i*.25,1.74+j*.12,.6,.25,.12,.03,'#1d1d22','paint');else b.box(-1.625+i*.25,1.74+j*.12,.6,.25,.12,.03,'#f7f4ea','paint');
   velo(b,-.25,1.0,.12,'#f2b51d');person(b,-.35,0,.55,.1,{coat:'#2a7f9e',legs:'#26303c',hair:'#5a2f1c',hands:[[-.42,1.95,.05],[.42,1.95,.05]]});b.dome(-.35,1.7,.54,.135,'#e23b32','paint',12,.95);
   person(b,1.2,0,.95,-.4,{coat:'#e8e3d2',legs:'#7a4a6a',hair:'#d0cabb',apron:'#e58aa0',hands:[[-.18,1.12,.42],[.18,1.12,.42]]});
   b.at(1.2,1.12,.95,-.4,()=>{b.cyl(0,0,.45,.23,.23,.015,'#c9ced1','metal',18).cyl(0,.015,.45,.18,.18,.12,'#f6d9df','matte',20).cyl(0,.135,.45,.13,.13,.08,'#fbf3e4','matte',18);for(let i=0;i<8;i++)b.sphere(Math.cos(i*PI/4)*.155,.15,.45+Math.sin(i*PI/4)*.155,.018,'#c2253a','paint',6);for(let i=0;i<4;i++)b.cyl(-.06+i*.04,.215,.45,.006,.006,.07,'#3b7fc4','paint',5).sphere(-.06+i*.04,.295,.45,.01,'#ffb52e','light',5)});
-  for(let i=0;i<70;i++){const h=i<26?.004:.3+r()*1.9;b.at(-1.6+r()*3.2,h,.3+r()*1.6,r()*6,()=>b.box(0,0,0,.045,.004,.03,['#e23b32','#f2b51d','#2a7f9e','#4a9a55','#f7f4ea'][i%5]),1,h>.1?r()*2:0)}return b}},
+  for(let i=0;i<32;i++){const h=i<14?.004:.3+r()*1.9;b.at(-1.6+r()*3.2,h,.3+r()*1.6,r()*6,()=>b.box(0,0,0,.045,.004,.03,['#e23b32','#f2b51d','#2a7f9e','#4a9a55','#f7f4ea'][i%5]),1,h>.1?r()*2:0)}return b}},
 
-{id:'langstrasse-markt',title:'The pumpkins were up first',caption:'Helvetiaplatz has its farmers’ market on Tuesday and Friday mornings, from six. The farmer has been awake since three. Was.',hint:'Green stripes on Helvetiaplatz, and gentle snoring.',x:-769.2,z:-323.2,ry:.99,build(kit){const b=make(kit),r=kit.rng('markt');
+{id:'langstrasse-markt',title:'The pumpkins were up first',caption:'Helvetiaplatz has its farmers’ market on Tuesday and Friday mornings, from six. The farmer has been awake since three. Was.',hint:'Green stripes on Helvetiaplatz, and gentle snoring.',x:-769.2,z:-323.2,ry:.99,build(kit){const b=make(kit,.74),r=kit.rng('markt');
   for(const s of[-1,1])b.cyl(s*1.4,-.2,-.5,.03,.03,2.75,'#7d848a','metal',8).cyl(s*1.4,-.2,.75,.03,.03,2.4,'#7d848a','metal',8);
   for(let i=0;i<10;i++){const x=-1.5+i*.3,c=i%2?'#f3efe2':'#3f8a4a';b.face([[x,2.15,1.05],[x+.3,2.15,1.05],[x+.3,2.62,-.7],[x,2.62,-.7]],c).face([[x+.3,2.13,1.05],[x,2.13,1.05],[x,2.6,-.7],[x+.3,2.6,-.7]],c).box(x+.15,1.97,1.06,.3,.19,.015,c)}
   b.box(0,.62,.4,2.7,.05,.8,'#8d683f','wood').box(0,-.1,.78,2.6,.72,.02,'#3f8a4a','wood');for(const s of[-1,1])b.box(s*1.2,-.2,.35,.07,.84,.7,'#6f5030','wood');
-  const pump=(x,y,z,R,c)=>{for(let i=0;i<9;i++){const a=i*PI*2/9;ell(b,x+Math.cos(a)*R*.45,y+R*.72,z+Math.sin(a)*R*.45,R*.55,R*.72,R*.55,c,'paint',8)}b.cyl(x,y+R*1.3,z,R*.1,R*.16,R*.4,'#6d7a3a','matte',6)};
+  const pump=(x,y,z,R,c)=>{for(let i=0;i<7;i++){const a=i*PI*2/7;ell(b,x+Math.cos(a)*R*.42,y+R*.72,z+Math.sin(a)*R*.42,R*.6,R*.72,R*.55,c,'paint',8)}b.cyl(x,y+R*1.3,z,R*.1,R*.16,R*.4,'#6d7a3a','matte',6)};
   pump(-1.0,.67,.45,.2,'#e07a1f');pump(-.62,.67,.55,.15,'#d9601a');pump(-.75,.67,.22,.13,'#5f8a52');pump(-1.75,0,1.15,.33,'#e8871f');pump(-1.1,0,1.25,.24,'#e6a53a');
   crate(b,.55,.67,.55,.46,.14,.36);for(let i=0;i<14;i++)b.sphere(.38+(i%5)*.085,.79+(i>9?.06:0),.44+Math.floor(i/5)%3*.1,.05,i%3?'#c9392c':'#d9a83a','paint',7);
-  crate(b,1.08,.67,.55,.44,.14,.36,'#8a6a40');for(let i=0;i<5;i++){const x=.95+(i%3)*.13,z=.47+(i>2?.15:0);ell(b,x,.84,z,.075,.07,.075,'#6fa04a');for(let j=0;j<5;j++)ell(b,x+Math.cos(j*1.26)*.055,.84,z+Math.sin(j*1.26)*.055,.045,.06,.045,j%2?'#86b45c':'#548a3c','matte',6)}
+  crate(b,1.08,.67,.55,.44,.14,.36,'#8a6a40');for(let i=0;i<5;i++){const x=.95+(i%3)*.13,z=.47+(i>2?.15:0);ell(b,x,.84,z,.075,.07,.075,'#6fa04a');for(let j=0;j<3;j++)ell(b,x+Math.cos(j*2.1)*.055,.84,z+Math.sin(j*2.1)*.055,.045,.06,.045,j%2?'#86b45c':'#548a3c','matte',6)}
   // the farmer, head on his arms
   person(b,.02,0,-.08,0,{sit:1,coat:'#5d86a8',legs:'#4a3b2a',skin:'#d79a78',beard:'#cfc8b8',hat:'felt',hatCol:'#c9a65e',nod:.75,asleep:1,hands:[[-.16,.73,.52],[.16,.73,.52]]});chair(b,.02,-.1,0);
   ['z','z','Z'].forEach((c,i)=>b.text(c,.3+i*.13,1.42+i*.16,.4,{size:.12+i*.05,color:'#ffffff'}));
@@ -94,7 +99,7 @@ const finds=[
    for(const[x,z]of[[-.33,.72],[-.1,.6],[.64,.64]])b.at(x,.08,z,0,()=>b.cyl(0,-.06,0,.065,.065,.11,m,'matte',10),1,0,PI/2-.1);
    b.tube([[.9,.42,0],[1.08,.3,.12],[1.12,.08,.3],[1.0,.05,.5]],.06,m,'matte',8,true);});
   ell(b,-1.05,.14,1.05,.36,.12,.27,'#f7f3e8','matte',14);b.text('PSST',-1.05,.12,1.33,{size:.09,color:'#3c5f8a'});
-  b.at(1.62,0,.75,-.35,()=>{b.box(0,-.1,0,.05,1.2,.05,'#7a5233','wood').box(0,.76,.03,.98,.48,.03,'#f6efdc','wood').text('ICH BI KEN\nCHEIB.\nICH SCHLAF NUR.',0,1.0,.05,{size:.088,color:'#7a2a22'})});
+  b.at(1.62,0,.75,-.35,()=>{b.box(0,-.1,0,.05,1.2,.05,'#7a5233','wood').box(0,.76,.03,.98,.48,.03,'#f6efdc','wood').text('ICH BI KEN\nCHEIB.\nICH SCHLAF NUR.',0,1.0,.05,{size:.076,color:'#7a2a22'})});
   pigeon(b,.42,.79,.85,-.6);b.lathe(1.35,.02,1.45,[[0,0],[.13,0],[.16,.2],[.145,.2],[.12,.03]],'#8f979c','metal',14);ell(b,1.35,.17,1.45,.055,.05,.055,'#c9392c','paint',8);ell(b,1.42,.18,1.42,.05,.05,.05,'#7fae3f','paint',8);return b}},
 
 {id:'langstrasse-neinsager',title:'The one per cent',caption:'In 1891, 99 per cent of Aussersihl voted to become part of Zurich. We found the other one.',hint:'A ballot box is overflowing on Langstrasse. Someone is not amused.',x:-845.5,z:-501.2,ry:1.2,build(kit){const b=make(kit),r=kit.rng('1891');
@@ -139,8 +144,8 @@ const finds=[
   b.at(-.05,.02,1.6,.4,()=>b.box(0,0,0,.24,.008,.15,'#f6efdc').text('10. KEBAB GRATIS',0,.045,.08,{size:.028,color:'#a92b32',bg:'#f6efdc'}));
   b.at(1.45,-.04,.55,0,()=>{for(let i=0;i<3;i++)ell(b,i*.22-.2,.2+(i%2)*.05,(i%2)*.18,.2,.24,.18,['#e4e6e2','#d8dbd6','#e4e6e2'][i],'matte',9)});b.text('Züri-Sack',1.45,.2,.93,{size:.085,color:'#1f5fa8'});return b}},
 
-{id:'langstrasse-schach',title:'Pigeon to E4',caption:'She knocks over the pieces, walks across the board and coos as if she had won. He has asked for a rematch.',hint:'A very slow game at the edge of the Bäckeranlage park.',x:-976,z:-523.8,ry:2.61,build(kit){const b=make(kit);
-  table(b,0,.75,.75,.7,.74,'#8a6a45');b.box(0,.745,.75,.6,.025,.6,'#5a3a22','wood');for(let i=0;i<64;i++){const x=i%8,y=i>>3;b.box(-.2275+x*.065,.768,.5225+y*.065,.065,.008,.065,(x+y)%2?'#3a2a1e':'#eadcb8','wood')}
+{id:'langstrasse-schach',title:'Pigeon to E4',caption:'She knocks over the pieces, walks across the board and coos as if she had won. He has asked for a rematch.',hint:'A very slow game at the edge of the Bäckeranlage park.',x:-976,z:-523.8,ry:2.61,build(kit){const b=make(kit,.73);
+  table(b,0,.75,.75,.7,.74,'#8a6a45');b.box(0,.745,.75,.6,.025,.6,'#5a3a22','wood');b.box(0,.768,.75,.52,.005,.52,'#eadcb8','wood');for(let i=0;i<64;i++){const x=i%8,y=i>>3,u=-.2275+x*.065,v=.5225+y*.065,k=.0325;if((x+y)%2)b.face([[u-k,.777,v+k],[u+k,.777,v+k],[u+k,.777,v-k],[u-k,.777,v-k]],'#3a2a1e','wood')}
   const pc=(i,j,c,h,fall)=>b.at(-.2275+i*.065,.777,.5225+j*.065,fall||0,()=>{const f=()=>{b.lathe(0,0,0,[[0,0],[.022,0],[.02,.012],[.01,.025],[.008,h*.7],[.015,h*.75],[0,h*.8]],c,'paint',8);b.sphere(0,h*.85,0,.013,c,'paint',7)};fall?b.at(0,.018,0,0,f,1,PI/2):f()});
   for(let i=0;i<8;i++){pc(i,i===4?3:1,'#23201e',.06);pc(i,0,'#23201e',i===3||i===4?.12:.09);if(i<5)pc(i,6,'#f3ead2',.06,i%2?.7+i:0);pc(i,7,'#f3ead2',i===3||i===4?.12:.09,i===6?2.2:0)}
   // board runs across: he sits left, she stands right
@@ -150,8 +155,8 @@ const finds=[
   b.box(-.28,.745,1.03,.13,.09,.06,'#7a4a2a','wood');for(const s of[-1,1])b.at(-.28+s*.032,.795,1.062,0,()=>b.cyl(0,0,0,.022,.022,.006,'#f6efdc','paint',12),1,PI/2);
   b.at(-1.0,0,1.35,.4,()=>b.lathe(0,0,0,[[0,0],[.09,0],[.13,.18],[.1,.26],[.09,.26]],'#d9c394','matte',10));return b}},
 
-{id:'langstrasse-fondue',title:'Fondue, first floor, no heating',caption:'Whoever loses his bread in the pot pays the next round. The neighbour below collects the evidence.',hint:'Look up on Brauerstrasse when it smells of Gruyère.',x:-849.5,z:-538.1,ry:2.5,build(kit){const b=make(kit);
-  b.at(0,2.75,0,0,()=>{b.box(0,-.16,.7,3.0,.16,1.4,'#b9b2a4','stone');for(const s of[-1,1])b.box(s*1.1,-.5,.35,.14,.36,.7,'#b9b2a4','stone');b.box(0,.86,1.36,3.0,.04,.05,'#26302e','metal').box(0,.06,1.36,3.0,.03,.03,'#26302e','metal');for(let i=0;i<=22;i++)b.cyl(-1.47+i*.1336,0,1.36,.009,.009,.88,'#26302e','metal',5);for(const s of[-1,1]){b.box(s*1.47,.86,.7,.05,.04,1.34,'#26302e','metal');for(let i=0;i<9;i++)b.cyl(s*1.47,0,.05+i*.15,.009,.009,.88,'#26302e','metal',5)}
+{id:'langstrasse-fondue',title:'Fondue, first floor, no heating',caption:'Whoever loses his bread in the pot pays the next round. The neighbour below collects the evidence.',hint:'Look up on Brauerstrasse when it smells of Gruyère.',x:-849.5,z:-538.1,ry:2.5,build(kit){const b=make(kit,.64);
+  b.at(0,2.75,0,0,()=>{b.box(0,-.16,.7,3.0,.16,1.4,'#b9b2a4','stone');for(const s of[-1,1])b.box(s*1.1,-.5,.35,.14,.36,.7,'#b9b2a4','stone');b.box(0,.86,1.36,3.0,.04,.05,'#26302e','metal').box(0,.06,1.36,3.0,.03,.03,'#26302e','metal');for(let i=0;i<=16;i++)b.box(-1.47+i*.18375,0,1.36,.018,.88,.018,'#26302e','metal');for(const s of[-1,1]){b.box(s*1.47,.86,.7,.05,.04,1.34,'#26302e','metal');for(let i=0;i<7;i++)b.box(s*1.47,0,.1+i*.19,.018,.88,.018,'#26302e','metal')}
    b.box(0,0,.03,1.1,2.1,.05,'#e9e4d6','wood').box(0,.12,.05,.9,1.9,.03,'#ffd79a','glow').box(0,.12,.075,.04,1.9,.02,'#e9e4d6','wood');
    table(b,0,.75,.8,.6,.72);b.cyl(0,.72,.75,.1,.12,.05,'#3a3a3e','metal',12).cyl(0,.77,.75,.03,.05,.05,'#ff9a3c','light',8).lathe(0,.83,.75,[[.1,0],[.15,.02],[.16,.13],[.145,.13],[.13,.03]],'#b8322c','paint',18).cyl(0,.93,.75,.145,.145,.015,'#f3d67a','paint',18).at(.22,.9,.75,PI/2,()=>b.box(0,0,0,.03,.03,.14,'#b8322c','paint'));
    person(b,-.85,0,.75,PI/2-.0,{sit:1,coat:'#c2322b',legs:'#2c3038',hat:'wool',hatCol:'#2f5f8a',scarf:'#f1ece0',hands:[[-.12,1.12,.42],[.2,.78,.35]]});person(b,.85,0,.75,-PI/2,{sit:1,coat:'#2f6b5a',legs:'#4a3b52',hair:'#c98a3a',hat:'wool',hands:[[-.2,.78,.35],[.12,1.15,.42]]});chair(b,-.87,.75,PI/2);chair(b,.87,.75,-PI/2);
@@ -163,7 +168,7 @@ const finds=[
   person(b,.12,0,1.0,0,{coat:'#5a4a7a',legs:'#33383f',hair:'#5a5048',hands:[[-.13,1.77,.42],[.15,1.77,.42]],nod:-.35});b.box(.12,1.77,1.46,.24,.02,.18,'#c98a45');ell(b,.12,1.795,1.47,.05,.012,.04,'#f3d67a','paint',8);b.cyl(.12,1.745,1.46,.16,.17,.015,'#f4f1ea','paint',16);
   cat(b,.75,0,1.2,-1.0,'#3a3634');return b}},
 
-{id:'langstrasse-nonna',title:'Neighbourhood watch, since 1964',caption:'No camera on Brauerstrasse is as sharp. She saw you brake late at the corner, too.',hint:'A pillow on a window sill, and somebody on it.',x:-898.3,z:-574.7,ry:2.5,build(kit){const b=make(kit);
+{id:'langstrasse-nonna',title:'Neighbourhood watch, since 1964',caption:'No camera on Brauerstrasse is as sharp. She saw you brake late at the corner, too.',hint:'A pillow on a window sill, and somebody on it.',x:-898.3,z:-574.7,ry:2.5,build(kit){const b=make(kit,.89);
   b.box(0,.95,.06,1.5,1.55,.1,'#e9e4d6','wood').box(0,1.05,.115,1.26,1.35,.02,'#4a3226').box(0,.88,.2,1.7,.08,.36,'#d3ccbd','stone');for(const s of[-1,1])b.at(s*.76,1.0,.12,s*.35,()=>{b.box(s*.36,0,0,.7,1.46,.05,'#3f7a5a','wood');for(let i=0;i<11;i++)b.box(s*.36,.08+i*.123,.03,.58,.07,.03,'#4c8d69','wood')});
   for(const s of[-1,1])for(let i=0;i<4;i++)b.box(s*(.34+i*.08),1.1,.14+.02*(i%2),.075,1.28,.02,'#f7f1e6');
   ell(b,0,1.02,.24,.5,.085,.17,'#c94f5a','matte',14);for(let i=0;i<7;i++)ell(b,-.36+i*.12,1.095,.3-(i%2)*.06,.022,.014,.022,'#f7e3d6','matte',6);
@@ -178,9 +183,9 @@ const finds=[
 ];
 // shop signs: [wall x, wall z, wall heading, name, trade, board, letters, awning]; hung one metre in front so the right wall is found
 const C='#f7f0dc',S=[
-[-757.2,-740,1.2,'Gleis Null','Bar','#1d1d22','#4fd8e8'],[-743.2,-734.6,-1.94,'Döner Morgestund','Kebab','#a92b32',C,'#e9e3cf'],[-748.5,-752,1.2,'Velo Plattfuess','Velowerkstatt','#f2b51d','#1d1d22'],[-762.8,-684,-1.94,'Nudelhuus Glückskatze','Ramen','#8c1f2e','#ffd98a'],
+[-757.2,-740,1.2,'Gleis Null','Bar','#1d1d22','#4fd8e8'],[-743.2,-734.6,-1.94,'Döner Morgestund','Kebab','#a92b32',C,'#e9e3cf'],[-751.1,-755.9,1.2,'Velo Plattfuess','Velowerkstatt','#f2b51d','#1d1d22'],[-762.8,-684,-1.94,'Nudelhuus Glückskatze','Ramen','#8c1f2e','#ffd98a'],
 [-770.3,-714.7,1.2,'Kiosk Immeroffe','Kiosk','#1f5fa8','#ffffff','#f2b51d'],[-786.2,-656.6,1.2,'Copy Paste & Pasta','Copyshop','#e8e4d8','#a8322a'],[-790.9,-644.5,1.2,'Perlage','Weinbar','#3a2a5a','#f0c9d8'],[-805.2,-612.5,1.2,'Nachtfalter','Club','#17171a','#ff5fa8'],
-[-820.6,-567.7,1.2,'Pollo Contento','Pollo a la brasa','#d4622a','#fff3cf','#f3e2a8'],[-829,-512.9,-1.93,'Saigon Suppechuchi','Phở','#2f6b45',C,'#e9e3cf'],[-831.9,-520.5,-1.93,'Tattoo Tintefisch','Tattoo','#22343c','#e6c06a'],[-840.1,-517.2,1.2,'Beck Nachtschicht','Bäckerei','#e8c98a','#4a2d18','#e8c98a'],
+[-820.6,-567.7,1.2,'Pollo Contento','Pollo a la brasa','#d4622a','#fff3cf','#f3e2a8'],[-829,-512.9,-1.93,'Saigon Suppechuchi','Phở','#2f6b45',C,'#e9e3cf'],[-846.2,-501.4,1.2,'Tattoo Tintefisch','Tattoo','#22343c','#e6c06a'],[-840.1,-517.2,1.2,'Beck Nachtschicht','Bäckerei','#e8c98a','#4a2d18','#e8c98a'],
 [-842.7,-463.6,-.49,'Bar Sottovoce','Bar','#7a1f2b','#ffd98a'],[-871.5,-446.2,1.14,'Libreria Pagina Tre','Buchhandlung','#2d4a3e',C],[-862.4,-423.3,-2.01,'Kafi Chuchichaschte','Café','#d98a3a','#2a1a10','#f0e6d8'],[-886,-415.4,1.13,'Barbershop Istanbul Blau','Barbier','#1f6f9a','#ffffff'],
 [-869.8,-407.9,-2.01,'Gold & Gschwätz','Pfandleihe','#26282b','#e3b545'],[-879,-388,-2.01,'Brocki Zweitläbe','Brockenhaus','#7a5233',C],[-922.8,-336.6,1.13,'Addis Kaffeeduft','Restaurant','#3c6b35','#f4d64a','#c9493a'],[-943.4,-292.7,1.13,'Mercado La Yuca','Lebensmittel','#e2b12e','#7a2a22','#3f8a4a'],
 [-957.9,-261.8,1.13,'Schallplatte Chratz','Schallplatten','#1d1d22','#f08a3c'],[-975.4,-224.8,1.13,'Mamma Rosa','Pizzeria','#2f6b45',C,'#b8392c'],

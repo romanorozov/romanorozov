@@ -2,11 +2,11 @@
 // Outline, eaves, ridges and towers follow the official model; the decoration is modelled by hand.
 const S='#cfb68c',T='#dcc9a4',D='#a99470',GL='#34444c',DK='#25292b',ROOF='#6d7274',ZN='#8d9596',BR='#4c5a4b',GR='#8f8c86',PI=Math.PI;
 export default{id:'hauptbahnhof',name:'Zürich Hauptbahnhof',x:180.1,z:-469.5,y:2.08,rot:-.36335,radius:1300,
-hide:['A0FE4398','1EB38693','FCE29AAB','C10874FF','60C71C4B','18C3F0DA','4FEB1EA5','A2A33051','D369C96B','BAC8C881','5E3C3F12','2FE563C0','90231977','FFA48904','E3F15F76','3EC45F4B','AC795627','FCA9D994','961F99A7','DFE5A135','B0790E0F','9229FC2D','61687615'].map(id=>({id})),
+hide:['A0FE4398','1EB38693','FCE29AAB','C10874FF','60C71C4B','18C3F0DA','4FEB1EA5','A2A33051','D369C96B','BAC8C881','5E3C3F12','2FE563C0','90231977','FFA48904','E3F15F76','3EC45F4B','AC795627','FCA9D994','961F99A7','DFE5A135','B0790E0F','9229FC2D','61687615','B1201835','48B8CF62'].map(id=>({id})),
 clear:[{x:173.2,z:-451.4,r:7}],
 build(ctx,kit){const{THREE,MAT,patch}=kit;
  // warm floodlight from below after dark, blockwork by day
- const flood='{float hy=max(0.,wp.y-2.);totalEmissiveRadiance+=diffuseColor.rgb*vec3(1.,.7,.38)*uNight*(.10+.5*exp(-hy*.16))*step(-.3,wn.y);}';
+ const flood='{float hy=max(0.,wp.y-2.);totalEmissiveRadiance+=diffuseColor.rgb*vec3(1.,.7,.38)*uNight*(.035+.36*exp(-hy*.17)*(.62+.38*cos((wp.x*.9347+wp.z*.3554)*1.283)*exp(-hy*.09)))*(1.+.9*max(0.,-wn.y));}';
  const blocks=(h,l,k)=>`if(abs(wn.y)<.5){vec2 t=normalize(vec2(-wn.z,wn.x)+1e-5);vec2 q=vec2(dot(wp.xz,t)/${l},wp.y/${h});q.x+=.5*step(1.,mod(q.y,2.));vec2 f=abs(fract(q)-.5);float far=clamp(1.-length(wp-cameraPosition)/110.,0.,1.);diffuseColor.rgb*=.9+.16*h31(vec3(floor(q),2.));diffuseColor.rgb*=1.-${k}*far*max(smoothstep(${(.5-.03/h).toFixed(3)},.5,f.y),smoothstep(${(.5-.03/l).toFixed(3)},.5,f.x));}diffuseColor.rgb*=.88+.16*n3(wp*vec3(.7,.35,.7));`;
  const std=()=>new THREE.MeshStandardMaterial({vertexColors:true,roughness:.92});
  MAT.hbWall??=patch(std(),{color:blocks('.45','1.1','.32'),emit:flood});
@@ -126,7 +126,7 @@ build(ctx,kit){const{THREE,MAT,patch}=kit;
   b.box(x0,7.9,(zA+zB)/2,.7,.7,107,C,'stone');b.box(x1+.6,-2.5,(zA+zB)/2,.3,11,106,S,W);
   // south entrance: glass above, open below
   const top=arc.map(p=>[p[0],p[1]-.1]).reverse();b.slab([[x0,5.6],[x1,5.6],...top],zA+.05,.05,'#9fb3b8','pane');for(let i=0;i<=8;i++){const x=x0+.3+i*(x1-x0-.6)/8;b.box(x,i%4?5.6:-2.5,zA,i%4?.12:.7,(i%4?5:11)+(i===4?3:0),i%4?.14:.7,C,i%4?'matte':'stone')}b.box((x0+x1)/2,4.9,zA+.2,23.4,.75,.9,C,'stone').box((x0+x1)/2,4.6,zA+1.7,23.4,.16,3.6,'#a9adad','metal');b.box((x0+x1)/2,4.55,zA+1.7,20,.05,.2,'#fff0cf','light');
-  for(let i=0;i<5;i++)b.box(x1+.35,0,-18-i*17,7,3.6,.1,'#ffd08a','glow')}
+  for(let i=0;i<5;i++){const z=-18-i*17;b.box(x1+.38,0,z,.16,3.9,7.4,'#3b4042','metal').box(x1+.28,.5,z,.08,2.7,7,'#ffd08a','glow').box(x1+.22,.5,z,.05,2.7,7,GL,'glass');for(const q of[-2.3,0,2.3])b.box(x1+.17,.1,z+q,.06,3.2,.09,'#3b4042','metal')}}
  // ---- platform roofs: flat sheets hung between deep trough beams, a raised glass strip over each pair of tracks
  const PX0=-91,PX1=-313,PL=PX0-PX1,PC=(PX0+PX1)/2,tr=[-10.4,-28,-45.8,-63.4,-81.2,-98.8];
  tr.forEach((z,i)=>{b.box(PC,5.2,z,PL,.35,1.9,'#b9b7b0','matte');for(const s of[-1,1])b.box(PC,5.5,z+s*.85,PL,2.3,.18,'#c4c2bb','matte');for(let x=PX0-6;x>PX1;x-=12.2)b.cyl(x,-1,z,.24,.2,6.2,'#7d8688','metal',8);b.box(PC,5.12,z,PL-4,.07,.16,'#fff2d6','light');
@@ -150,6 +150,11 @@ build(ctx,kit){const{THREE,MAT,patch}=kit;
  // ---- tram stop roofs on Bahnhofplatz and the glazed lift beside the concourse
  for(const[z,l,m]of[[22,65,-44.5],[34,70,-47]]){b.box(m,3.62,z,l,.16,5.6,'#c3c6c4','matte').box(m,3.5,z,l+.1,.2,.3,'#6d7678','metal').box(m,3.44,z-1,l-4,.05,.12,'#fff2d6','light');for(const s of[-1,1])b.box(m,3.55,z+s*2.85,l+.1,.3,.1,'#6d7678','metal');for(let i=0;i<8;i++)b.cyl(m-l/2+4+i*(l-8)/7,-.5,z,.13,.11,4.1,'#6d7678','metal',10)}
  b.at(-85.8*.9347+16.9*.9347+(27.5-65.5)*.3554,0,-(-85.8+16.9)*.3554+(27.5-65.5)*.9347,0,()=>{b.box(0,-.3,0,4.7,3.5,3,'#9fb3b8','pane').box(0,3.2,0,5,.22,3.3,'#6d7678','metal');for(const x of[-2.35,0,2.35])for(const z of[-1.5,1.5])b.box(x,-.3,z,.1,3.5,.1,'#4d5557','metal')});
+ // ---- glazed stair pavilion down to the ShopVille, in front of the concourse
+ b.at(-77.8,0,3.05,0,()=>{const w=12,d=9,F='#4d5557';b.box(0,-.6,0,w-.3,.66,d-.3,'#23272a','stone');for(const s of[-1,1])b.box(s*(w/2-.15),-1,0,.3,1.95,d,GR,'stone').box(s*(w/2-.15),.95,0,.05,2.55,d-.3,'#9fb3b8','pane');b.box(0,-1,d/2-.15,w-.62,1.95,.3,GR,'stone').box(0,.95,d/2-.15,w-.62,2.55,.05,'#9fb3b8','pane');
+  for(let i=0;i<=5;i++)b.box((i/5-.5)*(w-.3),.95,d/2-.15,.09,2.55,.12,F,'metal');for(const s of[-1,1])for(let i=0;i<4;i++)b.box(s*(w/2-.15),.95,-d/2+.1+i*d/4,.12,2.55,.09,F,'metal');
+  b.box(0,3.5,0,w+1.2,.24,d+1.4,'#c3c6c4','matte').box(0,3.44,0,w-2,.05,.16,'#fff2d6','light');b.box(0,3.02,d/2+.06,5,.44,.1,'#2d327d','paint').text('ShopVille',0,3.24,d/2+.13,{size:.3,color:'#ffffff'});
+  for(const x of[-2.4,0,2.4])b.tube([[x,.05,-3.8],[x,1,-3.8],[x,1,2.5],[x,.05,2.5]],.03,'#b8bdbf','metal',6)});
  // ---- clocks: dials here, hands turn in update
  const dial=(x,y,z,r,sbb)=>{b.cyl(0,0,0,.001,.001,.001,T,M,3);b.at(x,y,z,0,()=>{b.at(0,0,0,0,()=>b.cyl(0,-.06,0,r*1.12,r*1.12,.12,sbb?'#30363a':D,'metal',32).cyl(0,.05,0,r,r,.05,'#ffffff',M,32),1,PI/2);b.torus(0,0,.06,r*1.08,r*.07,sbb?'#30363a':T,sbb?'metal':M,32);for(let i=0;i<60;i++){const h=i%5===0;if(!h&&!sbb)continue;b.at(0,0,.115,0,()=>b.box(0,h?r*.7:r*.86,0,r*(h?.085:.03),r*(h?.24:.08),.02,'#16181a','matte'),1,0,-i*PI/30)}})};
  const clocks=[[0,16.75,-1.12,1.25],[-86.4,7.4,-9.3,.95,1]];for(const c of clocks)dial(...c);

@@ -12,6 +12,9 @@ const ORD=[17,16,15,5,4,12,2,3,6,11,10,7,8,9,13,14,1,19,18];
 const OLD=[[[462,-440],[452,-330],[408,-57],[404,15],[418,209],[450,331],[474,436],[566,574],[640,566],[712,233],[744,29],[616,-178],[518,-396]],[[75,-80],[170,-145],[322,-140],[322,110],[305,210],[322,440],[150,390],[95,168]]];
 // squares that stand on piers above the river (world metres): paved after the water. Owner: rathaus.
 const PLAZA=[[[323,122.2],[373.2,119.4],[373.2,134.3],[390.3,134.3],[390.3,152.6],[374.8,155.4],[376.5,161],[365.2,161.9],[365.8,169.3],[343.1,170.7],[343.7,178],[327.4,178],[326.8,163.7],[337.6,162],[335.4,144],[325.2,145.6],[324.3,144.2]]];
+// the whole Rathausbrücke with the house on it: neither water nor separate decks belong inside
+const SQUARE=[[323,123.8],[376.5,120.4],[376.5,159.6],[363.7,160.5],[364.2,167.8],[341.6,169.2],[342.1,178],[326,178]];
+export const onSquare=(x,z)=>x>320&&x<378&&z>118&&z<179&&inP(SQUARE,x,z);
 // surveyed as parking, but closed to cars today: no blue bays there (x,z,r)
 const NOBAY=[[380.6,142.5,8]];
 const inP=(p,x,z)=>{let c=false;for(let i=0,j=p.length-1;i<p.length;j=i++)if((p[i][1]>z)!==(p[j][1]>z)&&x<(p[j][0]-p[i][0])*(z-p[i][1])/(p[j][1]-p[i][1])+p[i][0])c=!c;return c};
@@ -77,7 +80,6 @@ export function paint(h,ox,oz,size){const cv=new OffscreenCanvas(size,size),mk=n
  // around the houses: courtyards in the dense town, a narrow edge of gravel in the suburbs
  for(const pass of[0,1,2])for(const b of H){const d=b.dense>.3||b.old?2:b.dense>.19&&b.cl!==4?1:0;if(d!==pass)continue;const w=d===2?16:d===1?6:1.3,c=b.old?[FAN,M('fan')]:d?(b.dense>.42||b.x*7+b.z*3&3?['#8b8983',M('pave')]:[GRAV,M('gravel')]):['#96907f',M('gravel')];both(q=>{q.fill(b.p);q.lineWidth=w;q.stroke(b.p)},...c)}
  for(const c of ORD)for(const a of A)if(a.c===c)both(q=>q.fill(a.p,'evenodd'),a.quartz?'#8e918c':a.old?FAN:AC[c],a.quartz?M('quartz'):a.old?M('fan'):AM[c]);
- for(const P of PLAZA)if(P.some(p=>Math.abs(p[0]-h.cx*K-ox-T/2)<T&&Math.abs(p[1]-h.cz*K-oz-T/2)<T)){const q=pathOf(P.flatMap(p=>[p[0]-h.cx*K,p[1]-h.cz*K]));q.closePath();both(c=>c.fill(q),SLAB,M('slab'))}
  g.lineCap=m.lineCap='butt';
  const bhf=r=>r.n==='Bahnhofstrasse'&&!h.cx&&r.q[0]<260||r.n==='Bahnhofstrasse'&&h.cx===-1&&h.cz<1&&h.cz>-2;
  for(const r of R)if(r.c<8&&r.c>1)both(st(r,r.w+4.6),r.old?FAN:PAVE,M(r.old?'fan':'pave'));
@@ -92,6 +94,7 @@ export function paint(h,ox,oz,size){const cv=new OffscreenCanvas(size,size),mk=n
  if(fine)for(const r of R)if(r.c<9&&!r.old){const W=walk(r.q,1),q=rng(Math.round(r.q[0]*10)*31+Math.round(r.q[1]*10));
   g.globalAlpha=.16;g.strokeStyle='#2c2c2f';if(r.c<8)for(const s of[-1,1]){g.lineWidth=.55;g.stroke(pathOf(shift(r.q,s*r.w*.25+.75*s)));g.stroke(pathOf(shift(r.q,s*r.w*.25-.75*s)))}
   for(let i=4+q()*20|0;i<W.length;i+=9+q()*34|0){const p=W[i],l=1+q()*q()*9,w=.7+q()*1.3,o=(q()-.5)*(r.w-w);g.globalAlpha=.25+q()*.4;g.fillStyle=q()<.7?'#454649':'#7b7b7c';g.save();g.translate(p[0]-p[3]*o,p[1]+p[2]*o);g.rotate(Math.atan2(p[3],p[2]));g.fillRect(-l/2,-w/2,l,w);g.globalAlpha=.7;g.strokeStyle='#38383a';g.lineWidth=.07;g.strokeRect(-l/2,-w/2,l,w);g.restore()}g.globalAlpha=1}
+ for(const P of PLAZA)if(P.some(p=>Math.abs(p[0]-h.cx*K-ox-T/2)<T&&Math.abs(p[1]-h.cz*K-oz-T/2)<T)){const q=pathOf(P.flatMap(p=>[p[0]-h.cx*K,p[1]-h.cz*K]));q.closePath();both(c=>c.fill(q),SLAB,M('slab'))}
  const vg=fine?h.mk.gut.filter(vis):[];
  for(const e of vg)both(st(e,.34),'#8b8983',M('rows'));for(const e of vg){g.strokeStyle='#3c3c3d';g.lineWidth=.36;g.stroke(e.G)}
  // steps

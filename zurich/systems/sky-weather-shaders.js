@@ -54,9 +54,9 @@ export const domeFrag=`varying vec3 d;uniform vec3 sun,moon,hor,zen,glow,pink,su
 #define BASE 1100.
 #define TOP 1950.
 float dens(vec3 p,float lod){float y=(p.y-BASE)/(TOP-BASE);if(y<0.||y>1.)return 0.;float n=textureLod(noise,(p.xz+drift)/11000.,lod+2.2).r,m=(n-1.+cov)/max(cov,.05);if(m<=0.)return 0.;
- float g=textureLod(noise,(p.xz+drift*1.1+p.y*vec2(.14,-.1)+55.*vec2(sin(p.y*.0083),cos(p.y*.0061)))/3100.,lod+2.).g;float e=sqrt(m)*1.15-y-.42*(1.-g)*(.35+y);return smoothstep(0.,.75,e)*smoothstep(0.,.05+.12*g,y);}
+ float g=textureLod(noise,(p.xz+drift*1.1+p.y*vec2(.14,-.1)+55.*vec2(sin(p.y*.0083),cos(p.y*.0061)))/3100.,lod+2.).g;g=.5*g+.5*textureLod(noise,vec2(dot(p.xz+drift,vec2(.8,.6)),p.y*1.7)/2900.,lod+2.).g;g=clamp((g-.5)*1.3+.5,0.,1.);float e=sqrt(m)*1.15-y-.42*(1.-g)*(.35+y);return smoothstep(0.,.75,e)*smoothstep(0.,.05+.12*g,y);}
 vec4 clouds(vec3 v,vec3 haze){if(v.y<.018||cov<.02)return vec4(0.);float t0=BASE/v.y,t1=min(TOP/v.y,t0+7000.),dt=(t1-t0)/float(STEPS),lod=max(0.,log2(t0/7000.));
- float j=.3+.4*fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))));float T=1.,mu=max(dot(v,sun),0.);vec3 c=vec3(0.);float ph=.75+1.5*pow(mu,10.)+.5*mu*mu;float t=t0+dt*j;
+ float j=.42+.16*fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))));float T=1.,mu=max(dot(v,sun),0.);vec3 c=vec3(0.);float ph=.75+1.5*pow(mu,10.)+.5*mu*mu;float t=t0+dt*j;
  for(int i=0;i<STEPS;i++){vec3 p=v*t;float q=dens(p,lod);if(q>.01){float od=dens(p+sun*130.,lod+.5)*130.+dens(p+sun*380.,lod+1.)*330.;float L=exp(-od*.0075)*.8+.2*exp(-od*.0015);float a=1.-exp(-q*min(dt,160.)*.016),y=(p.y-BASE)/(TOP-BASE);
    c+=T*a*(sunC*L*ph*.3+cAmb*(.72+.5*y));T*=1.-a;if(T<.03)break;}t+=dt;}
  float al=1.-T;float hz=1.-exp(-t0/26000.);return vec4(mix(c,haze*al,hz),al)*smoothstep(.018,.07,v.y);}

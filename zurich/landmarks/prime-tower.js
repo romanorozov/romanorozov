@@ -4,7 +4,8 @@ const TOP=[[18.7,-21.2],[-1,-33.2],[-14.1,-12.7],[-12.5,8.8],[-17.6,25.6],[3.8,3
 const Y1=8,FH=3.42,NF=34,YT=125.2;                                                                              // lobby, storey height, storeys above it, top edge
 const TIERS=[{f:-1,in:[3.8,2.1,1.9,1.9,3.4,2.1,2.2,2]},{f:9,in:[3.8,2.1,1.9,0,1.6,2.1,.9,.9]},{f:16,in:[1.8,0,1.9,0,1.6,0,.9,.9]},{f:24,in:[0,0,0,0,0,0,0,0]}];
 const CUBUS=[[37.1,-21.7],[58.8,-55.7],[48.8,-62],[12.6,-48.6],[18.1,-33.8]];
-const HEAD=`varying vec4 vf;varying vec3 vg;
+const SUN={value:null};
+const HEAD=`uniform vec3 uSunD;varying vec4 vf;varying vec3 vg;
 float cov(float f,float hw,float w){float d=min(f,1.-f);return mix(clamp((hw-d)/max(w,1e-4)+.5,0.,1.),2.*hw,smoothstep(.25,.8,w));}`;
 // vf: panel number, storey number, seed, panel width in m. vg: storey height, slab share, kind (0 tower, 1 Cubus, 2 lobby)
 const COLOR=`
@@ -30,7 +31,10 @@ const EMIT=`{float fl=h31(vec3(pI.y,vf.z*.13,5.)),lit=step(mix(.8,.45,step(.72,f
 float nd=max(0.,-dot(gV,gN)),through=mix(.35,1.,smoothstep(.05,.6,nd))*(1.-slab)*(1.-jV)*(1.-jH);
 vec3 day=inner*vec3(.55,.78,.69)*.1*(1.-uNight);vec3 nig=inner*vec3(.95,1.,.92)*lit*uNight*(.7+.5*rs)+vec3(.006,.009,.01)*uNight;
 nig=mix(nig,vec3(.5,.46,.36)*lit*uNight*.7,bl);day=mix(day,vec3(.10,.125,.115)*(1.-uNight),bl);
-totalEmissiveRadiance+=(day+nig)*through+slab*vec3(.012,.026,.022)*(1.-uNight);}`;
+totalEmissiveRadiance+=(day+nig)*through+slab*vec3(.012,.026,.022)*(1.-uNight);
+// low sun: the panes that face it throw the light back in gold, each a little differently
+float low=smoothstep(.34,.08,uSunD.y)*smoothstep(-.05,.02,uSunD.y);vec2 sh=normalize(uSunD.xz+1e-4);float fac=smoothstep(-.05,.75,dot(gN.xz,sh)),mir=pow(max(0.,dot(normalize(rv.xz+1e-4),sh)),5.);
+totalEmissiveRadiance+=vec3(1.,.52,.17)*low*fac*(.16+.75*mir)*(.7+.6*pr*(1.-farK)+.3*farK)*sk*(1.-.7*max(jV,jH))*(1.-.35*slab);}`;
 const NORM=`{float a=h31(vec3(pI,vf.z+1.))-.5,c=h31(vec3(pI,vf.z+2.))-.5;vec3 nw=normalize(gN+(gT*a+vec3(0.,1.,0.)*c)*.022*(1.-.6*farK));normal=normalize((viewMatrix*vec4(nw,0.)).xyz);}`;
 
 const ccw=P=>{let a=0;P.forEach((p,i)=>{const q=P[(i+1)%P.length];a+=p[0]*-q[1]+q[0]*p[1]});return a>0?P:[...P].reverse()};
@@ -40,7 +44,8 @@ const edges=P=>P.map((p,i)=>edge(p,P[(i+1)%P.length]));
 const inset=(P,D)=>{const E=edges(P).map((e,i)=>({t:e.t,o:[e.p[0]-e.n[0]*D[i],e.p[1]-e.n[1]*D[i]]}));return E.map((e,i)=>{const a=E[(i+E.length-1)%E.length],k=a.t[0]*e.t[1]-a.t[1]*e.t[0],s=((e.o[0]-a.o[0])*e.t[1]-(e.o[1]-a.o[1])*e.t[0])/k;return[a.o[0]+a.t[0]*s,a.o[1]+a.t[1]*s]})};
 
 export default{id:'prime-tower',name:'Prime Tower',x:-1556,z:-1423,radius:2500,hide:[{id:'85D5F868'},{id:'A75F528B'},{id:'261EB7F1'}],clear:[],
-build(ctx,kit){const{THREE}=kit,b=new kit.Builder(),r=kit.rng('prime-tower'),A={p:[],n:[],f:[],g:[]};
+update(dt,ctx){if(ctx.sunDir)SUN.value=ctx.sunDir},
+build(ctx,kit){const{THREE}=kit,b=new kit.Builder(),r=kit.rng('prime-tower'),_=SUN.value=ctx.sunDir??new THREE.Vector3(0,1,0),A={p:[],n:[],f:[],g:[]};
  const FR='#5d6b67',SOF='#6f807a',DK='#46534f';
  const quad=(v,n,uv,seed,pw,fh,sl,kind)=>{for(const i of[0,1,2,0,2,3]){A.p.push(...v[i]);A.n.push(...n);A.f.push(uv[i][0],uv[i][1],seed,pw);A.g.push(fh,sl,kind)}};
  const wall=(e,y0,y1,f0,f1,seed,pitch,fh,sl,kind)=>{const n=Math.max(1,Math.round(e.l/pitch));quad([[e.p[0],y0,e.p[1]],[e.q[0],y0,e.q[1]],[e.q[0],y1,e.q[1]],[e.p[0],y1,e.p[1]]],[e.n[0],0,e.n[1]],[[0,f0],[n,f0],[n,f1],[0,f1]],seed,e.l/n,fh,sl,kind);return n};
@@ -101,6 +106,6 @@ build(ctx,kit){const{THREE}=kit,b=new kit.Builder(),r=kit.rng('prime-tower'),A={
   [['ZAHNRAD\nEin Musical','#c8472d','#fff3d8'],['Klang der\nFabrik','#1f5a63','#f6e3a1'],['Tanz im\nWerk 5','#e4b13a','#22211f'],['Lichter\nder Stadt','#33305e','#ffd2c4']].forEach(([t,c,k],i)=>{const x=[-11.2,-8.6,8.6,11.2][i];b.box(x,.75,.09,2,2.75,.14,'#2a2f30','metal').box(x,.85,.11,1.8,2.55,.13,c,'paint').text(t,x,2.45,.2,{size:.2,color:k}).cyl(x,1.15,.18,.42,.42,.01,k,'paint',20)})})}
 
  const g=new THREE.BufferGeometry();for(const[k,a,n]of[['position',A.p,3],['normal',A.n,3],['fac',A.f,4],['fag',A.g,3]])g.setAttribute(k,new THREE.BufferAttribute(new Float32Array(a),n));
- const m=kit.patch(new THREE.MeshStandardMaterial({color:'#fff',roughness:.08,metalness:.88,envMapIntensity:1.35}),{head:HEAD,vhead:'attribute vec4 fac;attribute vec3 fag;varying vec4 vf;varying vec3 vg;\n',vert:'vf=fac;vg=fag;',color:COLOR,emit:EMIT,rough:'roughnessFactor=mix(roughnessFactor,.35,max(jV,bl));'});
+ const m=kit.patch(new THREE.MeshStandardMaterial({color:'#fff',roughness:.08,metalness:.88,envMapIntensity:1.35}),{uniforms:{uSunD:SUN},head:HEAD,vhead:'attribute vec4 fac;attribute vec3 fag;varying vec4 vf;varying vec3 vg;\n',vert:'vf=fac;vg=fag;',color:COLOR,emit:EMIT,rough:'roughnessFactor=mix(roughnessFactor,.35,max(jV,bl));'});
  const pre=m.onBeforeCompile;m.onBeforeCompile=s=>{pre(s);s.fragmentShader=s.fragmentShader.replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\n'+NORM)};m.customProgramCacheKey=()=>'prime-tower-glass';
  const G=b.build(),M=new THREE.Mesh(g,m);M.castShadow=M.receiveShadow=true;G.add(M);return G}};

@@ -1,8 +1,14 @@
 // Seefeld: twelve small scenes between Kreuzstrasse and Tiefenbrunnen, the shop signs of Seefeldstrasse, and what people say there.
 // Every scene stands with its back to a wall (z=0) and looks to the street (+z).
 const PI=Math.PI;
-const ell=(b,x,y,z,rx,ry,rz,col,mat='matte',s=10)=>{const T=b.kitT;return b.geo(new T.SphereGeometry(1,s,Math.ceil(s*.7)),col,mat,new T.Matrix4().makeScale(rx,ry,rz).setPosition(x,y,z))};
-const make=kit=>{const b=new kit.Builder();b.kitT=kit.THREE;return b};
+const ell=(b,x,y,z,rx,ry,rz,col,mat='matte',s=10)=>{const T=b.kitT,q=Math.max(rx,ry,rz);s=Math.min(s,q<.04?5:q<.09?7:9);return b.geo(new T.SphereGeometry(1,s,Math.ceil(s*.7)),col,mat,new T.Matrix4().makeScale(rx,ry,rz).setPosition(x,y,z))};
+// Round things get only as many facets as their size deserves, so that a whole scene stays near 4,000 triangles.
+const make=kit=>{const b=new kit.Builder(),T=b.kitT=kit.THREE,cap=(r,n)=>Math.min(n,r<.03?5:r<.09?7:r<.2?10:16),{sphere,cyl,lathe,tube}=b;
+  b.sphere=(x,y,z,r,c,m,n=14)=>sphere.call(b,x,y,z,r,c,m,Math.min(n,r<.03?5:r<.09?6:9));
+  b.cyl=(x,y,z,r0,r1,h,c,m,n=16,o)=>cyl.call(b,x,y,z,r0,r1,h,c,m,cap(Math.max(r0,r1),n),o);
+  b.lathe=(x,y,z,p,c,m,n=20)=>lathe.call(b,x,y,z,p,c,m,cap(Math.max(...p.map(q=>q[0])),n));
+  b.tube=(p,r,c,m,n=6,s)=>tube.call(b,p,r,c,m,Math.min(n,r<.012?3:r<.03?4:6),s);
+  b.torus=(x,y,z,r,t,c,m,n=24,a=PI*2)=>b.geo(new T.TorusGeometry(r,t,t<.012?3:5,Math.min(n,r<.06?9:r<.15?12:20),a),c,m,new T.Matrix4().makeTranslation(x,y,z));return b};
 const limb=(b,p,r,col)=>{b.tube(p,r,col,'matte',7);for(let i=1;i<p.length-1;i++)b.sphere(...p[i],r,col,'matte',7)};
 /** a person; o: sit, coat, legs, skin, hair, bald, hat, scarf, beard, apron, nod, hands [[x,y,z] left, right] */
 function person(b,x,y,z,ry,o={}){const{sit,coat='#3d5a73',legs='#2c3038',skin='#dba987',hair='#4b3524',shoe='#2a211c',nod=0}=o,H=sit?.5:.9;b.at(x,y,z,ry,()=>{
@@ -47,7 +53,7 @@ const cup=(b,x,y,z,s=1,col='#f6f2e8')=>b.at(x,y,z,.5,()=>{b.cyl(0,0,0,.075,.085,
 const pot=(b,x,z,col='#b05f3a',h=.4)=>{b.cyl(x,-.1,z,.13,.17,h*.6+.1,col,'matte',12);for(let i=0;i<9;i++)b.at(x,h*.5,z,i*.7,()=>ell(b,0,.13+.05*(i%3),.08,.05,.13,.09,i%2?'#4e7d42':'#6a9a50','leaf',7))};
 const roundTable=(b,x,z,h=.74)=>b.cyl(x,-.03,z,.2,.18,.05,'#3a3f42','metal',14).cyl(x,0,z,.025,.025,h-.02,'#3a3f42','metal',8).cyl(x,h-.025,z,.32,.32,.03,'#e9e6de','stone',22);
 const chair=(b,x,z,ry,col='#a5392f')=>b.at(x,0,z,ry,()=>{for(const i of[-1,1])for(const j of[-1,1])b.box(i*.17,-.1,j*.17,.03,.54,.03,'#8a6a42','wood');b.box(0,.43,0,.42,.035,.42,col,'wood');for(const s of[-1,1])b.box(s*.17,.46,-.19,.03,.44,.03,'#8a6a42','wood');for(let i=0;i<3;i++)b.box(0,.56+i*.12,-.19,.34,.06,.018,col,'wood')});
-const board=(b,s,x,z,ry=0,o={})=>b.at(x,-.05,z,ry,()=>{for(const k of[-1,1])b.at(0,0,k*.2,0,()=>b.box(0,0,0,.6,.98,.03,'#7a5233','wood').box(0,.08,k*.018,.52,.82,.01,'#26302c'),1,-k*.2);b.at(0,0,.2,0,()=>b.text(s,0,.52,.05,{size:.062,color:'#f3efe2',font:'Georgia,serif',weight:500,...o}),1,-.2)});
+const board=(b,s,x,z,ry=0,o={})=>b.at(x,-.05,z,ry,()=>{for(const k of[-1,1])b.at(0,0,k*.2,0,()=>b.box(0,0,0,.6,.98,.03,'#7a5233','wood').box(0,.08,k*.018,.52,.82,.01,'#26302c'),1,-k*.2);b.at(0,0,.2,0,()=>b.text(s,0,.52,.05,{size:.047,color:'#f3efe2',font:'Georgia,serif',weight:500,...o}),1,-.2)});
 
 const finds=[
 {id:'seefeld-vermessung',title:'Please move the tram',caption:'Seefeldstrasse was laid out in the late 1830s, straight as a ruler. The surveyor is happy with it. He would only like the number 4 out of his picture.',hint:'A brass telescope on three legs looks down Seefeldstrasse.',x:1256.8,z:1611,ry:-1.03,build(kit){const b=make(kit);
@@ -89,7 +95,7 @@ const finds=[
   // a Davos sledge with his supplies
   b.at(1.15,.0,.95,-.35,()=>{for(const s of[-1,1]){b.tube([[s*.17,.03,-.5],[s*.17,.03,.4],[s*.17,.12,.56],[s*.17,.25,.58]],.018,'#c89a5c','wood',6);for(const k of[-.32,0,.3])b.box(s*.17,.03,k,.03,.22,.03,'#c89a5c','wood')}for(let i=0;i<5;i++)b.box(-.14+i*.07,.25,-.02,.045,.018,.96,'#d8ad6c','wood');b.tube([[-.17,.25,.58],[.17,.25,.58]],.016,'#c89a5c','wood',6);b.tube([[-.17,.25,.58],[-.1,.05,.82],[.15,.02,.8],[.17,.25,.58]],.008,'#b8322c','matte',4);
    b.at(0,.27,-.15,.2,()=>{b.box(0,0,0,.36,.07,.4,'#b8322c','matte');for(const s of[-1,1])b.box(s*.1,.0,0,.03,.072,.41,'#f3efe2')});b.cyl(.04,.34,-.12,.05,.05,.24,'#3f6f5a','paint',12).cyl(.04,.58,-.12,.04,.04,.06,'#d3d9dc','metal',12);cat(b,-.02,.27,.22,.2,'#e6e0d2',{lie:1})});
-  b.at(-1.4,0,.4,.15,()=>{b.box(0,-.1,0,.05,1.75,.05,'#7a5233','wood');b.box(0,1.12,.035,.86,.46,.025,'#f3efe2','wood').text('SEEGFRÖRNI\nletztmals 1963\nnächstes Mal: ?',0,1.35,.055,{size:.085,color:'#23407a'})});
+  b.at(-1.4,0,.4,.15,()=>{b.box(0,-.1,0,.05,1.75,.05,'#7a5233','wood');b.box(0,1.12,.035,.86,.46,.025,'#f3efe2','wood').text('SEEGFRÖRNI\nletztmals 1963\nnächstes Mal: ?',0,1.35,.055,{size:.066,color:'#23407a'})});
   b.at(-1.4,.5,.47,0,()=>{for(const s of[-1,1])b.at(s*.09,-s*.05,0,s*.2,()=>{b.lathe(0,.08,0,[[.05,0],[.055,.14],[.06,.16]],'#f3efe2','matte',9);ell(b,.05,.07,0,.12,.045,.045,'#f3efe2','matte',8);b.box(.03,-.02,0,.3,.035,.01,'#d3d9dc','metal')});b.tube([[-.09,.2,0],[0,.62,-.03],[.09,.14,0]],.006,'#b8322c','matte',4)});return b}},
 
 {id:'seefeld-heureka',title:'It works. Nobody asks what for',caption:'Tinguely built his Heureka for the 1964 Expo in Lausanne; it has been rattling at Zürichhorn since 1967. The neighbours’ daughter has had an idea.',hint:'Clanking, pans and bicycle wheels on Höschgasse.',x:1339.3,z:1680.1,ry:-2.74,build(kit){const b=make(kit),K='#2e2c2b',r=kit.rng('tinguely');
@@ -138,7 +144,7 @@ const finds=[
    for(let i=0;i<4;i++)b.at(.62,.97+i*.05,.24,0,()=>b.cone(0,.13,0,.045,-.13,'#d6a25c','matte',8))});
   person(b,.4,.06,.28,-.35,{coat:'#f6f2e8',hair:'#3a2418',apron:'#d9707c',hands:[[-.42,1.24,.5],[.3,1.06,.32]]});b.box(.4,1.77,.28,.23,.07,.23,'#d9707c');b.at(-.16,1.13,.88,0,()=>{b.cone(0,.17,0,.045,-.17,'#d6a25c','matte',9);b.sphere(0,.21,0,.06,'#9fc6d8','matte',10);b.at(.0,.27,0,0,()=>{ell(b,0,.05,0,.02,.07,.03,'#7f9aa5','paint',8);b.box(0,.1,0,.012,.05,.07,'#7f9aa5')})});
   swan(b,-1.05,0,1.25,PI/2-.2);b.at(-1.85,0,1.2,0,()=>person(b,0,0,0,PI/2-.2,{coat:'#d8a02c',legs:'#3f5f8a',hair:'#c99a4a',hands:[[-.2,1.0,.2],[.2,1.0,.2]]}),.68);
-  b.text('GELATERIA CIGNO',.35,.65,1.23,{size:.12,color:'#a8323f',bg:'#f6f2e8',font:'Georgia,serif'});b.at(-1.25,0,.3,0,()=>{b.box(0,-.1,0,.04,1.5,.04,'#7a5233','wood').box(0,1.22,.03,.62,.32,.02,'#f6f2e8','wood').text('Bitte hinten\nanstehen',0,1.38,.05,{size:.08,color:'#a8323f'})});for(let i=0;i<4;i++)b.at(-1.0-i*.18,.0,1.75+(i%2)*.1,PI/2,()=>b.box(0,.003,0,.09,.004,.11,'#8fa3a8'));return b}},
+  b.text('GELATERIA CIGNO',.35,.65,1.23,{size:.12,color:'#a8323f',bg:'#f6f2e8',font:'Georgia,serif'});b.at(-1.25,0,.3,0,()=>{b.box(0,-.1,0,.04,1.5,.04,'#7a5233','wood').box(0,1.22,.03,.62,.32,.02,'#f6f2e8','wood').text('Bitte hinten\nanstehen',0,1.38,.05,{size:.066,color:'#a8323f'})});for(let i=0;i<4;i++)b.at(-1.0-i*.18,.0,1.75+(i%2)*.1,PI/2,()=>b.box(0,.003,0,.09,.004,.11,'#8fa3a8'));return b}},
 
 {id:'seefeld-badi',title:'Back at one, still dripping',caption:'Lunch in Seefeld: twelve minutes to the lake, twenty in it, and a two o’clock meeting filmed strictly from the chest up.',hint:'On Dufourstrasse a very serious jacket is worn with very cheerful trunks.',x:895.3,z:1255.6,ry:2.07,build(kit){const b=make(kit),sk='#dba987';
   b.box(-.05,.4,.72,1.5,.06,.42,'#8d683f','wood');for(const s of[-1,1])b.box(-.05+s*.6,-.1,.72,.06,.5,.36,'#4a5054','metal');
@@ -162,7 +168,7 @@ const finds=[
 
 {id:'seefeld-wohnung',title:'Charming, compact, lake view if you jump',caption:'Flat viewing in Seefeld. The snail has brought its own home and is first in line; it still needs three payslips.',hint:'A short queue for a very short house on Mainaustrasse.',x:1063.9,z:1339,ry:-2.66,build(kit){const b=make(kit);
   b.at(-.85,0,.75,0,()=>{b.box(0,-.15,0,1.05,.85,.7,'#e9dcc0','stone').gable(0,.7,0,1.05,.42,.7,'#9a4a32','tile',.08,'#e9dcc0');for(const x of[-.32,.32])b.window(x,.3,.36,.2,.26,{frame:'#fff',shutters:'#3f6f5a',depth:.03});b.box(0,-.02,.36,.24,.46,.03,'#3f6f5a','wood').sphere(.08,.2,.385,.014,'#d9b155','gold',6).box(0,-.02,.42,.34,.04,.12,'#bdb6a6','stone');b.box(.3,.86,-.05,.1,.36,.1,'#a5482f','brick');for(const x of[-.32,.32])for(let i=0;i<4;i++)b.sphere(x-.08+i*.053,.3,.42,.028,i%2?'#d23a4c':'#f0a0b0','leaf',6);b.text('8',.18,.36,.37,{size:.06,color:'#fff',bg:'#23407a'})});
-  b.at(-.02,0,.3,0,()=>{b.box(0,-.1,0,.05,1.75,.05,'#e9e6de','wood');b.box(0,1.08,.035,.78,.56,.025,'#fff','paint').text('ZU VERMIETEN\n1/2 Zimmer\nCHF 3’480.–\nexkl. Dach',0,1.36,.055,{size:.08,color:'#b8322c'})});
+  b.at(-.02,0,.3,0,()=>{b.box(0,-.1,0,.05,1.75,.05,'#e9e6de','wood');b.box(0,1.08,.035,.78,.56,.025,'#fff','paint').text('ZU VERMIETEN\n1/2 Zimmer\nCHF 3’480.–\nexkl. Dach',0,1.36,.055,{size:.066,color:'#b8322c'})});
   // applicant number one
   b.at(-.1,0,1.15,-1.2,()=>{b.tube([[0,.04,-.3],[0,.045,0],[0,.06,.2],[0,.18,.27]],.05,'#c9a878','matte',9,true);ell(b,0,.2,.28,.05,.055,.06,'#c9a878');for(const s of[-1,1]){b.tube([[s*.02,.23,.29],[s*.05,.36,.32]],.01,'#c9a878','matte',5);b.sphere(s*.05,.37,.325,.018,'#2b1d14','paint',7)}for(let i=0;i<16;i++){const a=i*.62,q=.155*(1-i/18);b.at(0,.2,-.08,PI/2,()=>ell(b,Math.cos(a)*q,Math.sin(a)*q,0,.075*(1-i/22),.075*(1-i/22),.085-.002*i+.004*i,i%2?'#8a5530':'#b87a48','matte',9))}b.at(0,.13,.36,0,()=>b.box(0,0,0,.12,.15,.006,'#f6f2e8').text('DOSSIER',0,.11,.006,{size:.02,color:'#333'}),1,-.2)},1.25);
   person(b,.55,0,.95,-PI/2+.15,{coat:'#4a5a78',legs:'#2b2f38',hands:[[-.16,1.1,.3],[.16,1.1,.3]],nod:.25});b.box(.24,1.0,.98,.02,.3,.22,'#d8a02c');person(b,1.12,0,1.05,-PI/2,{coat:'#b85a48',legs:'#4a4238',hair:'#8a4a22',hands:[[-.16,1.1,.3],[.24,.9,.1]],scarf:'#f3efe2'});b.box(.81,1.0,1.05,.02,.3,.22,'#3f8f7a');person(b,1.72,0,.95,-PI/2-.2,{coat:'#5a7a4a',hair:'#22201e',hands:[[-.16,1.1,.3],[.16,1.1,.3]],hat:'wool',hatCol:'#7a4a8a'});b.box(1.42,1,.9,.02,.3,.22,'#c2322b');

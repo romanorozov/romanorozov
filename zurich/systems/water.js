@@ -2,7 +2,7 @@
 // The look of the surface is in js/water.glsl. For other modules: ctx.sys.water.wake(x,z,strength) leaves ripples (duck .1, swan .2, pedalo .4, ship 1); call it as often as you like.
 // ctx.sys.water.level(x,z) = height of the water next to a quay, or null.
 import * as THREE from 'three';
-const T=250,N=401,GS=2.5,FAR=14,key=(i,j)=>(i+512)*1024+j+512;
+const T=250,N=401,GS=2.5,K=1000,FAR=14,key=(i,j)=>(i+512)*1024+j+512;
 const LAMP=1,V2=THREE.Vector2;
 const inside=(p,x,z)=>{let c=false;for(let a=0,b=p.length-3;a<p.length;b=a,a+=3)if((p[a+2]>z)!==(p[b+2]>z)&&x<(p[b]-p[a])*(z-p[a+2])/(p[b+2]-p[a+2])+p[a])c=!c;return c};
 const blend=(p,x,z)=>{let s=0,w=0;for(let a=0;a<p.length;a+=3){const q=1/((p[a]-x)**2+(p[a+2]-z)**2+1e-4);s+=q*p[a+1];w+=q}return s/w};
@@ -28,14 +28,16 @@ export default{id:'water',order:12,
   for(let n=r(0);n--;){const i=r(0),j=r(0),t={i,j,cut:new Map(),q:[]};for(const s of['l','w']){let c=0,y=0;for(let m=r(0);m--;){c+=r(3);const p=[];for(let e=r(3);e--;){const x=r(4),z=r(4);y+=r(5);p.push(x/100+c%100*GS,y/100,z/100+(c/100|0)*GS)}let u=t.cut.get(c);u||t.cut.set(c,u={l:[],w:[]});u[s].push(p)}}
    for(let m=r(0);m--;){const p=[],l=[0,0,0,0,0,0];for(let e=r(6)*6,f=0;f<e;f++)p.push((l[f%6]+=r(6))/100);t.q.push(p)}this.T.set(key(i,j),t)}},
  /** level the water, cut the ground at the quay line, tell each point its bank and current */
- ground(t){const w=this.ctx.world,cx=Math.floor(t.i/4),cz=Math.floor(t.j/4),bk=cx+'_'+cz,H=w.H.get(bk);this.shade(t.mat);if(!H)return;const D=this.B.get(bk);if(D&&!this.seen.has(H)){this.seen.add(H);const[I,V]=D;for(let i=0;i<I.length;i++)H[I[i]]=V[i]}
+ ground(t){const w=this.ctx.world,cx=Math.floor(t.i/4),cz=Math.floor(t.j/4),bk=cx+'_'+cz,H=w.H.get(bk);this.shade(t.mat);if(!H)return;const D=this.B.get(bk);if(D&&!this.seen.has(H)){this.seen.add(H);const[I,V]=D;for(let i=0;i<I.length;i++)H[I[i]]=V[i];
+   // between the lake and the Platzspitz weir the Limmat stands level (the survey has a bump there)
+   if(cx===0&&(cz===0||cz===-1))for(let q=0;q<H.length;q++){const x=q%N*GS,z=cz*K+(q/N|0)*GS;if(x>230&&x<480&&z>-800&&z<680&&H[q]>-.36&&H[q]<.45)H[q]=-.31}}
   const W=this.T.get(key(t.i,t.j));if(!W&&!D)return;const n=101,s=103,ii=(t.i-cx*4)*100,jj=(t.j-cz*4)*100,ox=ii*GS,oz=jj*GS,h=(i,j)=>H[(jj+j)*N+ii+i],cut=W?.cut,isCut=(i,j)=>!!cut&&i>=0&&j>=0&&i<100&&j<100&&cut.has(j*100+i);
   // bank distance and current on the 2.5 m grid
   const dd=new Float32Array(n*n).fill(1e3),fx=new Float32Array(n*n),fz=new Float32Array(n*n),fw=new Float32Array(n*n);
   for(let a=-1;a<2;a++)for(let b=-1;b<2;b++){const Q=this.T.get(key(t.i+a,t.j+b));if(Q)for(const p of Q.q)for(let e=0;e+6<p.length;e+=6){const x0=p[e]+a*T,z0=p[e+1]+b*T,dx=p[e+6]-p[e],dz=p[e+7]-p[e+1],L=Math.hypot(dx,dz);if(L<.05)continue;
-    const lake=t.j*T+z0>680&&p[e+2]>-.37&&p[e+2]<-.23,R=lake?FAR:45,sg=dx*-.55+dz*-.83>0?1:-1,tx=dx/L*sg,tz=dz/L*sg,al=Math.max(.02,Math.abs(dx*-.55+dz*-.83)/L);
+    const lake=t.j*T+z0>680&&p[e+2]>-.37&&p[e+2]<-.23,R=lake?FAR:80,sg=dx*-.55+dz*-.83>0?1:-1,tx=dx/L*sg,tz=dz/L*sg,al=Math.max(.02,Math.abs(dx*-.55+dz*-.83)/L);
     const i0=Math.max(0,Math.ceil((Math.min(x0,x0+dx)-R)/GS)),i1=Math.min(100,Math.floor((Math.max(x0,x0+dx)+R)/GS)),j0=Math.max(0,Math.ceil((Math.min(z0,z0+dz)-R)/GS)),j1=Math.min(100,Math.floor((Math.max(z0,z0+dz)+R)/GS));
-    for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){const x=i*GS-x0,z=j*GS-z0,u=Math.max(0,Math.min(1,(x*dx+z*dz)/L/L)),d=Math.hypot(x-dx*u,z-dz*u),q=j*n+i;if(d<dd[q])dd[q]=d;if(d<R){const g=Math.min(L,12)/(d*d+60)*al;fw[q]+=g;if(!lake){fx[q]+=tx*g;fz[q]+=tz*g}}}}}
+    for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){const x=i*GS-x0,z=j*GS-z0,u=Math.max(0,Math.min(1,(x*dx+z*dz)/L/L)),d=Math.hypot(x-dx*u,z-dz*u),q=j*n+i;if(d<dd[q])dd[q]=d;if(d<R){const g=Math.min(L,12)/(d*d+60)*al*(1-d/R)**2;fw[q]+=g;if(!lake){fx[q]+=tx*g;fz[q]+=tz*g}}}}}
   const cells=cut?[...cut.values()]:[];let ex=0;for(const c of cells)for(const k of['l','w'])for(const p of c[k])ex+=p.length/3;
   // cells whose one corner is nipped by the line: a small piece of land over flat water, instead of a spike of water
   const nips=new Map();if(cut)for(const c0 of cut.keys())for(const d of[-101,-100,-99,-1,1,99,100,101]){const c=c0+d,i=c%100,j=c/100|0;if(c<0||c>9999||Math.abs(i-c0%100)>1||cut.has(c)||nips.has(c))continue;const K=[[i,j],[i+1,j],[i+1,j+1],[i,j+1]],y=K.map(k=>h(...k)),lo=Math.min(...y),hi=y.filter(v=>v>lo+.45);if(hi.length!==1||y.filter(v=>v<lo+.12).length!==3)continue;
@@ -43,7 +45,7 @@ export default{id:'water',order:12,
    nips.set(c,{i,j,lo,land:[[V[0]*GS,vy,V[1]*GS],on(K[(e+1)%4]),on(K[(e+3)%4])]})}
   t.nips=[...nips.values()];for(const k of t.nips){const x=k.i*GS,z=k.j*GS,w=[x,k.lo,z,x,k.lo,z+GS,x+GS,k.lo,z+GS,x+GS,k.lo,z];cells.push({l:[k.land.flat()],w:[w]});ex+=7}
   const M=s*s+ex,P=new Float32Array(M*3),Nn=new Int8Array(M*4),Q=new Float32Array(M*3),Bk=new Float32Array(M),I=[];
-  const field=(v,i,j,x,z)=>{const q=j*n+i,f=fw[q]||1,m=Math.min(1,Math.hypot(fx[q],fz[q])/f*1.3)/(Math.hypot(fx[q],fz[q])||1);Q[v*3+1]=fx[q]*m;Q[v*3+2]=fz[q]*m;Bk[v]=Math.max(0,1-dd[q]/12)};
+  const field=(v,i,j,x,z)=>{const q=j*n+i,f=fw[q]+2e-4,m=Math.min(1,Math.hypot(fx[q],fz[q])/f*1.3)/(Math.hypot(fx[q],fz[q])||1);Q[v*3+1]=fx[q]*m;Q[v*3+2]=fz[q]*m;Bk[v]=Math.max(0,1-dd[q]/12)};
   for(let j=0;j<s;j++)for(let i=0;i<s;i++){const a=Math.max(0,Math.min(100,i-1)),b=Math.max(0,Math.min(100,j-1)),v=j*s+i,y=h(a,b);P[v*3]=ox+a*GS;P[v*3+2]=oz+b*GS;P[v*3+1]=y-(a!==i-1||b!==j-1?6:0);
    // slope from the uncut side only, so quay edges don't look rounded
    const g=(di,dj)=>{let sum=0,c=0;for(const e of[-1,1]){const x=ii+a+di*e,z=jj+b+dj*e;if(x<0||z<0||x>=N||z>=N)continue;const l=di?isCut(e<0?a-1:a,b)||isCut(e<0?a-1:a,b-1):isCut(a,e<0?b-1:b)||isCut(a-1,e<0?b-1:b);if(l)continue;sum+=(H[z*N+x]-y)*e/GS;c++}return c?sum/c:0};
