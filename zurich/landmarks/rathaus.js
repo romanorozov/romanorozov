@@ -105,22 +105,22 @@ function lamp(b){b.lathe(0,-.2,0,[[.16,0],[.16,.5],[.07,.62],[.055,4]],'#3b4446'
 
 /** stone rim, side wall and railing of the bridge along world points; the river lies to the left of the line's direction */
 function rim(b,G,P,bottom,o={}){const Q=[];for(let i=1;i<P.length;i++){const a=P[i-1],c=P[i],l=Math.hypot(c[0]-a[0],c[1]-a[1]),n=Math.max(1,Math.round(l/2.5));for(let k=i>1?1:0;k<=n;k++)Q.push([a[0]+(c[0]-a[0])*k/n,a[1]+(c[1]-a[1])*k/n,k===n&&i<P.length-1?i:0,(c[0]-a[0])/l,(c[1]-a[1])/l])}
- const S=Q.map(q=>{let nx=q[4],nz=-q[3];if(q[2]){const a=P[q[2]],c=P[q[2]+1],l=Math.hypot(c[0]-a[0],c[1]-a[1]),mx=(c[1]-a[1])/l,mz=-(c[0]-a[0])/l,d=1+nx*mx+nz*mz;nx=(nx+mx)/d;nz=(nz+mz)/d}
+ const S=Q.map(q=>{let nx=-q[4],nz=q[3];if(q[2]){const a=P[q[2]],c=P[q[2]+1],l=Math.hypot(c[0]-a[0],c[1]-a[1]),mx=-(c[1]-a[1])/l,mz=(c[0]-a[0])/l,d=1+nx*mx+nz*mz;nx=(nx+mx)/d;nz=(nz+mz)/d}
   const y=G(q[0]-nx*2),at=(d,h)=>[q[0]+nx*d-X0,h,q[1]+nz*d-Z0];return{y:y+.07,at}});
  const sm=S.map((s,i)=>Math.max(s.y,((S[i-1]||s).y+s.y+(S[i+1]||s).y)/3));
- const E=2.2;for(let i=1;i<S.length;i++){const a=S[i-1],c=S[i],u=sm[i-1],v=sm[i],f=(d0,h0,d1,h1,col)=>b.face([a.at(d0,u+h0),c.at(d0,v+h0),c.at(d1,v+h1),a.at(d1,u+h1)].reverse(),col,'stone');
-  f(E,.05,E-.5,.05,'#b9b6ad');f(E-.5,.05,E-.5,0,'#9a978f');f(E-.5,0,-2.6,0,'#8d8a83');f(-2.6,0,-2.6,-1.2,'#8d8a83');f(E,-.55,E,.05,'#aaa79e');f(E-.5,-.55,E,-.55,'#6d6c68');
-  b.face([a.at(E-.5,bottom),c.at(E-.5,bottom),c.at(E-.5,v-.5),a.at(E-.5,u-.5)],'#8f8d86','stone');
+ const E=2.2;for(let i=1;i<S.length;i++){const a=S[i-1],c=S[i],u=sm[i-1],v=sm[i],f=(d0,h0,d1,h1,col)=>b.face([a.at(d0,u+h0),c.at(d0,v+h0),c.at(d1,v+h1),a.at(d1,u+h1)],col,'stone');
+  f(E,.05,E-.5,.05,'#b9b6ad');f(E-.5,.05,E-.5,0,'#9a978f');f(E-.5,0,-4.4,0,'#8d8a83');f(-4.4,0,-4.4,-1.2,'#8d8a83');f(E,-.55,E,.05,'#aaa79e');f(E-.5,-.55,E,-.55,'#6d6c68');
+  b.face([a.at(E-.5,bottom),c.at(E-.5,bottom),c.at(E-.5,v-.5),a.at(E-.5,u-.5)].reverse(),'#8f8d86','stone');
   if(i%3===1)b.at(...a.at(E-.35,bottom),Math.atan2(a.at(1,0)[0]-a.at(0,0)[0],a.at(1,0)[2]-a.at(0,0)[2]),()=>b.box(0,0,0,.7,u-.5-bottom,.7,'#9b988f','stone'));
   }
- const rail=S.map((s,i)=>s.at(E-.2,sm[i]));b.railing(rail,1.05,'#4a5357',1.25,4);
+ const rail=S.map((s,i)=>s.at(E-.2,sm[i]));b.railing(rail.slice(o.skip||0),1.05,'#4a5357',1.25,4);
  for(const i of o.lamps||[])if(S[i])b.at(...S[i].at(E-.75,sm[i]),0,()=>lamp(b))}
 
 export default{id:'rathaus',name:'Rathaus',x:X0,z:Z0,y:0,radius:900,hide:[{id:'40629ED1'}],clear:[{x:380.2,z:139.8,r:3}],
 build(ctx,kit){const b=new kit.Builder(),r=kit.rng('gmuesbrugg'),G=x=>2.5+(Math.max(326,x)-326)*.0096;   // the square rises evenly towards the town hall (survey)
  b.at(0,0,0,0,()=>{rathaus(b,kit);wache(b);
-  rim(b,G,[[371,120.1],[323.4,123.1]],-.5,{lamps:[2,7,12,17]});
-  rim(b,G,[[342.7,177.1],[342.2,169.8],[364.8,168.4],[364.3,161.1],[374.2,160.3]],-1.2,{lamps:[4,9]});
+  rim(b,G,[[372.4,120],[321.6,123.2]],-.5,{skip:1,lamps:[2,7,12,17]});
+  rim(b,G,[[331,177.6],[342.7,177.1],[342.2,169.8],[364.8,168.4],[364.3,161.1],[374.2,160.3]],-1.2,{lamps:[2,9,14]});
   const put=(x,z,ry,col)=>b.at(x-X0,G(x,z),z-Z0,ry,()=>stall(b,r,col));
   put(347.6,166.2,PI+.06,'#2f7a4a');put(353,165.9,PI+.06,'#b8322f');put(358.4,165.6,PI+.06,'#d99a2b');put(361,128.6,.06,'#2d5f95');put(366.6,128.2,.06,'#2f7a4a')});
  return b}};

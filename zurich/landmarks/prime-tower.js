@@ -26,15 +26,16 @@ float R=reflect(gV,gN).y;vec3 rv=reflect(gV,gN);float az=atan(rv.x,rv.z)*24.,sky
 vec3 gl=mix(vec3(.47,.655,.55),vec3(.35,.47,.43),cub);gl=mix(gl,vec3(.5,.62,.58),lob);
 gl*=.93+.14*pr*(1.-farK)+.07*h31(vec3(pI.y,vf.z,9.));
 gl=mix(gl,gl*vec3(.8,.9,.87),slab);gl=mix(gl,vec3(.62,.68,.65),bl*.5);
-diffuseColor.rgb=mix(gl*sk,vec3(.13,.17,.16),max(jV,jH)*mix(.85,.5,farK));`;
+diffuseColor.rgb=mix(gl*sk,vec3(.13,.17,.16),max(jV,jH)*mix(.85,.5,farK));
+float low=smoothstep(.34,.08,uSunD.y)*smoothstep(-.05,.02,uSunD.y);vec2 sh=normalize(uSunD.xz+1e-4);float fac=smoothstep(-.05,.75,dot(gN.xz,sh));diffuseColor.rgb*=mix(vec3(1.),vec3(1.05,.6,.3),low*fac);`;
 const EMIT=`{float fl=h31(vec3(pI.y,vf.z*.13,5.)),lit=step(mix(.8,.45,step(.72,fl)),rr);lit=max(lit,lob);lit=max(lit,step(32.5,pI.y)*step(pI.y,33.5)*step(vg.z,.5));
 float nd=max(0.,-dot(gV,gN)),through=mix(.35,1.,smoothstep(.05,.6,nd))*(1.-slab)*(1.-jV)*(1.-jH);
 vec3 day=inner*vec3(.55,.78,.69)*.1*(1.-uNight);vec3 nig=inner*vec3(.95,1.,.92)*lit*uNight*(.7+.5*rs)+vec3(.006,.009,.01)*uNight;
 nig=mix(nig,vec3(.5,.46,.36)*lit*uNight*.7,bl);day=mix(day,vec3(.10,.125,.115)*(1.-uNight),bl);
 totalEmissiveRadiance+=(day+nig)*through+slab*vec3(.012,.026,.022)*(1.-uNight);
 // low sun: the panes that face it throw the light back in gold, each a little differently
-float low=smoothstep(.34,.08,uSunD.y)*smoothstep(-.05,.02,uSunD.y);vec2 sh=normalize(uSunD.xz+1e-4);float fac=smoothstep(-.05,.75,dot(gN.xz,sh)),mir=pow(max(0.,dot(normalize(rv.xz+1e-4),sh)),5.);
-totalEmissiveRadiance+=vec3(1.,.52,.17)*low*fac*(.16+.75*mir)*(.7+.6*pr*(1.-farK)+.3*farK)*sk*(1.-.7*max(jV,jH))*(1.-.35*slab);}`;
+float mir=pow(max(0.,dot(normalize(rv.xz+1e-4),sh)),5.);
+totalEmissiveRadiance+=vec3(1.,.47,.12)*low*fac*(.16+.75*mir)*(.7+.6*pr*(1.-farK)+.3*farK)*sk*(1.-.7*max(jV,jH))*(1.-.35*slab);}`;
 const NORM=`{float a=h31(vec3(pI,vf.z+1.))-.5,c=h31(vec3(pI,vf.z+2.))-.5;vec3 nw=normalize(gN+(gT*a+vec3(0.,1.,0.)*c)*.022*(1.-.6*farK));normal=normalize((viewMatrix*vec4(nw,0.)).xyz);}`;
 
 const ccw=P=>{let a=0;P.forEach((p,i)=>{const q=P[(i+1)%P.length];a+=p[0]*-q[1]+q[0]*p[1]});return a>0?P:[...P].reverse()};

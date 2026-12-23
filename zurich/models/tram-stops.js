@@ -20,7 +20,7 @@ make(kit,name,v=0){const B=new kit.Builder();
  for(const s of[-1,1]){B.box(s*(W/2-.06),-.4,D/2-.3,.07,H+.4,.07,DARK,'metal').box(s*(W/2-.06),.28,-.14,.014,H-.5,D-.5,'#c6dcdd','pane').box(s*(W/2-.06),.2,-.12,.05,.05,D-.42,DARK,'metal')}
  B.box(0,.2,-D/2+.05,W-.12,.05,.05,DARK,'metal').box(0,H-.2,-D/2+.05,W-.12,.05,.05,DARK,'metal');
  for(const y of[1.05,1.5])for(let i=0;i<n*5;i++)B.box(-W/2+.2+(W-.4)*(i+.5)/(n*5),y,-D/2+.063,.1,.04,.006,'#eef2f2','matte'); // marks so that nobody walks into the glass
- B.box(0,H,.08,W+.3,.13,D+.4,'#3a4044','paint').box(0,H+.13,.08,W+.18,.03,D+.28,'#777c79','matte').box(0,H-.022,.08,W-.3,.03,.12,'#fff1d2','glow').box(0,H-.16,D/2+.2,Math.min(W-.3,2.5),.42,.05,BLUE,'paint');
+ B.box(0,H,.08,W+.3,.13,D+.4,'#3a4044','paint').box(0,H+.13,.08,W+.18,.03,D+.28,'#777c79','matte').box(0,H-.022,.08,W-.3,.03,.12,'#fff1d2','glow').box(0,H-.16,D/2+.31,Math.min(W-.3,2.5),.42,.05,BLUE,'paint');
  const L=W*.56,X=-W*.12;for(let i=0;i<4;i++)B.box(X,.46,-D/2+.2+i*.105,L,.035,.085,WOOD,'wood');for(let i=0;i<2;i++)B.box(X,.68+i*.13,-D/2+.15,L,.09,.03,WOOD,'wood');
  for(const s of[-1,0,1])B.box(X+s*(L/2-.2),0,-D/2+.34,.05,.46,.34,DARK,'metal');
  B.box(W/2-.62,.95,-D/2+.1,.7,1,.05,DARK,'paint').box(W/2-.62,.99,-D/2+.13,.62,.92,.012,'#f2f1ea','matte').box(W/2-.62,1.78,-D/2+.138,.62,.13,.01,BLUE,'matte');

@@ -10,3 +10,8 @@ For testers (collected by the lead):
 - Facts to verify: Seefeld 1963 lake freeze, Heureka 1964/1967; trolleybus streets in systems/overhead-wires.js; Helmhaus bays and Zwingli statue facing; q-lindenhof marroni prices and "never idle" chess caption.
 - q-seefeld scenes over 4,000 triangles: wohnung 5718, hund 4810, muehle 4686, schwan 4514.
 - From memory: Bellevue's Odeon and cinema fronts and the cinema's exact building; q-hochschulen: Suslowa's lymph-heart topic, Kantonsschule 1842. Bellevue: clock unlit at night, 22 meshes.
+- Terrain, Limmatstrasse: at the foot of the long wall around x -1061, z -1861 (roughly 40 m either way) the ground heaves up in lumps of about 0.5 m against the facade and on the pavement. Proposal: flatten terrain within about 6 m of streets and walls there. I moved a scene away from it.
+- Buildings: a large plain grey slab floats in the air above the facade when looking north-west from x -1395, z -1800 (Giessereistrasse); probably a roof part without walls. Similar dark panel roofs hang unsupported at x -1430, z -1725 (Schiffbaustrasse).
+- Bederstrasse at about x -510, z 921: the ground between street and shop fronts bulges up like a bank, so the pavement by the wall lies in a hollow, out of sight from the road.
+- Grütlistrasse at about x -520, z 1088: the footway surface lies clearly above the ground beside it and cuts into things standing there.
+- Lavaterstrasse: whole ground floors of residential houses (x -376 z 1196, x -359 z 1280) get café shop fronts; real street is mostly plain housing and offices.

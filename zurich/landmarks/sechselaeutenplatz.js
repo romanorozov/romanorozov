@@ -75,7 +75,7 @@ let MATS;const mats=kit=>MATS??=(()=>{const T=kit.THREE,lit=(roughness,color,e=.
  drop:kit.patch(new T.MeshStandardMaterial({color:'#f3fafc',roughness:.1}),{emit:'totalEmissiveRadiance+=vec3(.5,.65,.75)*(.15+.4*uNight);'})}})();
 
 function fill(ctx,kit,root){const T=kit.THREE,M=mats(kit),winter=ctx.time.season==='winter',w=ctx.world,by=root.position.y,Y=(x,z)=>w.terrain(CX+x,CZ+z)-by,b=new kit.Builder(),r=kit.rng('sechselaeuten'),S={blocks:[],chairs:[],jets:[]};
- const at=(x,z,ry,f,s)=>b.at(x,Y(x,z),z,ry,f,s),bulb=(x,y,z,q)=>b.geo(q>.045?new T.OctahedronGeometry(q,0):new T.TetrahedronGeometry(q*1.25,0),'#ffd38a','light',new T.Matrix4().makeTranslation(x,y,z));
+ const at=(x,z,ry,f,s)=>b.at(x,Y(x,z),z,ry,f,s),bulb=(x,y,z,q)=>b.geo(new T.OctahedronGeometry(q,0),'#ffd38a','light',new T.Matrix4().makeTranslation(x,y,z));
  // tree islands: gravel, a flat steel edge, timber benches looking out over the square
  const isles=[];for(const P of ISLES){const o=outline(P,1.4);isles.push(o);b.tube([...o.p,o.p[0]].map(([x,z])=>[x,Y(x,z)+.012,z]),.035,'#4c5151','metal',4);
   for(const k of[6,20,34]){const p=o.p[k],q=o.p[k+1],m=[(p[0]*.9+o.cx*.1),(p[1]*.9+o.cz*.1)];at(m[0],m[1],atan2(p[0]-o.cx,p[1]-o.cz),()=>{for(let i=0;i<4;i++)b.box(0,.42,-.21+i*.14,2.2,.05,.115,'#a07a52','wood');for(const s of[-1,1])b.box(s*.85,0,0,.07,.42,.46,'#4c5151','metal')});}}

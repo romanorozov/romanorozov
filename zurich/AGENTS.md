@@ -18,6 +18,8 @@ The city, its buildings, terrain, streets, trees and furniture positions come fr
 Metres. x = east, **z = south** (north is −z), y = up, 0 = lake level. Rotation about y: angle a turns a model's front from +z towards (sin a, cos a). Compass headings for `--heading`: 0 north, 90 east.
 `node tools/site.mjs x z radius` prints the official buildings there (ids, outlines, eaves, ridge points), streets and trees relative to x,z. **Landmarks: always start with it** and build on the real outline and heights.
 
+Official Swiss data is reachable for looking things up (WebSearch for the rest): `data.geo.admin.ch` (federal geodata, STAC API). Prefer such real positions to guesses. The official stops and platform edges are in /tmp/zurich-stops/x/.
+
 ## Building things: js/kit.js
 `new kit.Builder()` then chain. y is always the underside; x,z the centre. Colours are hex strings. Materials (last argument): `matte stone brick tile wood metal paint gold copper glass pane glow light leaf`. `glow` shines only at night, `light` always.
 `box(x,y,z,w,h,d,col,mat) cyl(x,y,z,r0,r1,h,col,mat,seg) cone sphere dome(x,y,z,r,col,mat,seg,sy) lathe(x,y,z,[[r,y]..],col,mat,seg) torus prism([[x,z]..],y,h,col,mat,holes) slab([[x,y]..],zFront,depth,col,mat,holes) tube(points,r,col,mat,seg,smooth) face(quad or triangles,col,mat) gable(x,y,z,w,h,d,col,mat,overhang,endCol) hip(...) spire(x,y,z,r,h,col,mat,n) window(x,y,z,w,h,{arch:'round'|'gothic',frame,sill,shutters,bars,glass}) windows(x,y,z,nx,ny,sx,sy,w,h,opts) arcade(x,y,z,n,bay,h,d,col,mat) column balustrade railing(points,h,col) steps(x,y,z,w,n,rise,run,col) clock(x,y,z,r,{face,mark,hand}) text(str,x,y,z,{size,color,bg,font,weight,glow})`

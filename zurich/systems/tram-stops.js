@@ -1,9 +1,9 @@
 // Tram and bus stops: raised platforms along the rails, shelters, ticket machines, signs with coloured line plates, and departure boards that count down.
 import * as THREE from 'three';
 import {patch,rng} from '../js/kit.js';
-import {STOPS,LINES,PLATFORMS} from './tram-stops-data.js';
+import {STOPS,LINES,PLATFORMS,BUSES} from './tram-stops-data.js';
 // line colours [ground, figure]
-const COL={2:['#e2231a','#fff'],3:['#009640','#fff'],4:['#10427f','#fff'],5:['#794d1f','#fff'],6:['#ca7d3c','#fff'],7:['#17171a','#fff'],8:['#8cc63e','#111'],9:['#48429a','#fff'],10:['#e0368c','#fff'],11:['#009f4d','#fff'],12:['#78d0e2','#111'],13:['#fed100','#111'],14:['#00a1df','#fff'],15:['#dc241f','#fff'],17:['#8e2246','#fff']};
+const COL={2:['#e2231a','#fff'],3:['#009640','#fff'],4:['#10427f','#fff'],5:['#794d1f','#fff'],6:['#ca7d3c','#fff'],7:['#17171a','#fff'],8:['#8cc63e','#111'],9:['#48429a','#fff'],10:['#e0368c','#fff'],11:['#009f4d','#fff'],12:['#78d0e2','#111'],13:['#fed100','#111'],14:['#00a1df','#fff'],15:['#dc241f','#fff'],17:['#8e2246','#fff'],20:['#5b6770','#fff']};
 // buses whose streets are certain: line -> streets, ends with their rough place
 const BUS={32:{s:['Langstrasse','Röschibachstrasse','Wehntalerstrasse'],e:[['Holzerhurd',-2400,-5600],['Strassenverkehrsamt',-1990,2250]]},33:{s:['Hardbrücke','Rosengartenstrasse'],e:[['Triemli',-3190,598],['Bahnhof Tiefenbrunnen',1740,2420]]},46:{s:['Nordstrasse','Rütihofstrasse'],e:[['Rütihof',-5000,-4300],['Bahnhofquai/HB',285,-530]]},69:{s:['Emil-Klöti-Strasse'],e:[['ETH Hönggerberg',-2600,-4000],['Milchbuck',480,-2700]]},72:{s:['Hardbrücke','Rosengartenstrasse','Schimmelstrasse'],e:[['Milchbuck',480,-2700],['Morgental',-340,3060]]},34:{s:['Witikonerstrasse'],e:[['Witikon',4500,1500],['Klusplatz',2180,920]]}};
 const SW=512,SH=340,NX=4,NY=6,TW=2048,TH=2048,F='"Helvetica Neue",Helvetica,Arial,sans-serif',{min,max,abs,hypot,floor,atan2}=Math;
@@ -23,11 +23,10 @@ async init(ctx){this.ctx=ctx;this.w=ctx.world;const R=ctx.registry;this.fleet={}
  for(const m of[this.sign,this.led,this.plat]){m.frustumCulled=false;m.visible=false;ctx.scene.add(m)}
  this.w.onTile((e,t)=>{const k=t.i+'_'+t.j;if(e==='add')this.tiles.set(k,{t,n:0});else this.tiles.delete(k);this.dirty=true})},
 // ---- bus stops of a tile, doubles merged, moved to the roadside ----
-bus(o){const w=this.w,P=o.t.pts,L=[];for(let i=0;i<P.length;i+=6){if(P[i]!==11&&P[i]!==24)continue;const x=P[i+1],z=P[i+3];const s=w.street(x,z,22,s=>s.c<=8);if(!s)continue;
+bus(o){const w=this.w,L=[];for(const[name,x,z]of BUSES){if(floor(x/250)!==o.t.i||floor(z/250)!==o.t.j)continue;const s=w.street(x,z,22,s=>s.c<=8);if(!s)continue;
   if(this.pl.some(q=>{if(abs(q.x-x)>45||abs(q.z-z)>45)return false;for(let k=0;k<q.p.length;k+=2)if(hypot(q.p[k]-x,q.p[k+1]-z)<11)return true}))continue; // the tram stop has its own sign
   let dx=s.dx,dz=s.dz;if((x-s.x)*-dz+(z-s.z)*dx<0){dx=-dx;dz=-dz}const off=max(s.d,s.w/2+.55),X=s.x-dz*off,Z=s.z+dx*off;
-  if(L.some(q=>hypot(q.x-X,q.z-Z)<26&&q.dx*dx+q.dz*dz>.6))continue;
-  const other=w.street(x,z,60,q=>q.c<=7&&q.name&&q.name!==s.name),name=other?.name||s.name;if(!name)continue;
+  if(L.some(q=>q.name===name&&hypot(q.x-X,q.z-Z)<26&&q.dx*dx+q.dz*dz>.6))continue;
   const lines=[];for(const n in BUS)if(BUS[n].s.includes(s.name)){const e=BUS[n].e.map(q=>[q[0],((q[1]-X)*dx+(q[2]-Z)*dz)/hypot(q[1]-X,q[2]-Z)]).sort((a,b)=>b[1]-a[1])[0];lines.push({n:+n,to:e[0],c:['#1d2226','#fff']})}
   L.push({x:X,z:Z,dx,dz,name,lines,bus:1,i:'b'+(x|0)+','+(z|0)})}
  return L},
@@ -38,27 +37,27 @@ rebuild(){const w=this.w,{x:fx,z:fz}=this.ctx.focus,skip=this.ctx.scatter?.skip|
  const TOP=[.36,.355,.335],KERB=[.56,.55,.52],LINE=[.86,.86,.83],T=250;
  for(const o of this.tiles.values()){(o.t.decks||(o.t.decks=[]));for(let i=o.t.decks.length;i--;)if(o.t.decks[i].stop)o.t.decks.splice(i,1)}
  for(const s of this.pl){if(hypot(s.x-fx,s.z-fz)>460)continue;const tile=this.tiles.get(floor(s.x/T)+'_'+floor(s.z/T));if(!tile)continue;
-  const p=s.p,n=p.length/2,R=[],W=s.w;
+  const p=s.p,n=p.length/2,R=[],W=s.w,up=s.isl===2?.02:.2;
   for(let i=0;i<n;i++){const a=max(0,i-1),b=min(n-1,i+1),l=hypot(p[b*2]-p[a*2],p[b*2+1]-p[a*2+1])||1,dx=(p[b*2]-p[a*2])/l,dz=(p[b*2+1]-p[a*2+1])/l,x=p[i*2],z=p[i*2+1],at=o=>[x-dz*o,z+dx*o];
-   const g=w.ground(x,z),o=at(W),go=w.ground(...o),y=g+.2;R.push({x,z,dx,dz,y,yo:max(y,min(go+.03,y+.5)),at,g,go})}
+   const g=w.ground(x,z),o=at(W),go=w.ground(...o),y=g+up;R.push({x,z,dx,dz,y,yo:max(y,min(go+.03,y+.5)),at,g,go})}
   // the ends slope down to the street
   const P=(r,o,dy=0)=>{const q=r.at(o);return[q[0],r.y+(r.yo-r.y)*o/W+dy,q[1]]},G=(r,o)=>{const q=r.at(o);return[q[0],min(r.g,r.go)-.4,q[1]]};
-  for(let i=1;i<n;i++){const a=R[i-1],b=R[i];quad(P(a,.3),P(a,W),P(b,W),P(b,.3),TOP);quad(P(a,0),P(a,.3),P(b,.3),P(b,0),KERB);quad(G(a,0),P(a,0),P(b,0),G(b,0),KERB);quad(P(a,W),G(a,W),G(b,W),P(b,W),KERB);
+  if(s.isl!==2)for(let i=1;i<n;i++){const a=R[i-1],b=R[i];quad(P(a,.3),P(a,W),P(b,W),P(b,.3),TOP);quad(P(a,0),P(a,.3),P(b,.3),P(b,0),KERB);quad(G(a,0),P(a,0),P(b,0),G(b,0),KERB);quad(P(a,W),G(a,W),G(b,W),P(b,W),KERB);
    quad(P(a,.5,.012),P(a,.62,.012),P(b,.62,.012),P(b,.5,.012),LINE);quad(P(a,.7,.012),P(a,.74,.012),P(b,.74,.012),P(b,.7,.012),LINE)}
-  for(const[r,k]of[[R[0],-1],[R[n-1],1]]){const E=o=>{const q=r.at(o),x=q[0]+r.dx*k*1.3,z=q[1]+r.dz*k*1.3;return[x,w.ground(x,z)-.03,z]},a=P(r,0),b=P(r,W),c=E(.1),d=E(W-.1);k>0?quad(a,b,d,c,TOP):quad(c,d,b,a,TOP);k>0?quad(a,c,G(r,0),G(r,0),KERB):quad(a,G(r,0),c,c,KERB);k>0?quad(b,G(r,W),d,d,KERB):quad(b,d,G(r,W),G(r,W),KERB)}
-  const dp=[],dy=[];for(const r of R){const m=r.at(W/2);dp.push(...m);dy.push((r.y+r.yo)/2)}s._d={p:dp,y:dy,w:W-.2,c:9,f:0,stop:1,x0:min(...dp.filter((v,i)=>!(i&1)))-W,x1:max(...dp.filter((v,i)=>!(i&1)))+W,z0:min(...dp.filter((v,i)=>i&1))-W,z1:max(...dp.filter((v,i)=>i&1))+W};s._t=tile.t;
+  if(s.isl!==2)for(const[r,k]of[[R[0],-1],[R[n-1],1]]){const E=o=>{const q=r.at(o),x=q[0]+r.dx*k*1.3,z=q[1]+r.dz*k*1.3;return[x,w.ground(x,z)-.03,z]},a=P(r,0),b=P(r,W),c=E(.1),d=E(W-.1);k>0?quad(a,b,d,c,TOP):quad(c,d,b,a,TOP);k>0?quad(a,c,G(r,0),G(r,0),KERB):quad(a,G(r,0),c,c,KERB);k>0?quad(b,G(r,W),d,d,KERB):quad(b,d,G(r,W),G(r,W),KERB)}
+  if(s.isl!==2){const dp=[],dy=[];for(const r of R){const m=r.at(W/2);dp.push(...m);dy.push((r.y+r.yo)/2)}s._d={p:dp,y:dy,w:W-.2,c:9,f:0,stop:1,x0:min(...dp.filter((v,i)=>!(i&1)))-W,x1:max(...dp.filter((v,i)=>!(i&1)))+W,z0:min(...dp.filter((v,i)=>i&1))-W,z1:max(...dp.filter((v,i)=>i&1))+W};s._t=tile.t}
   // furniture: s metres from the middle, o metres from the edge
   const len=(n-1)*3,spot=(q,o)=>{const u=max(0,min(n-1.001,q/3+(n-1)/2)),i=floor(u),f=u-i,a=P(R[i],o),b=P(R[i+1],o);return{x:a[0]+(b[0]-a[0])*f,y:a[1]+(b[1]-a[1])*f,z:a[2]+(b[2]-a[2])*f,dx:R[i].dx,dz:R[i].dz}};
   const face=q=>atan2(q.dz,-q.dx),ok=(q,r)=>{const h=w.wall(q.x,q.z,r);return!h};
   const pole=spot(len/2-1.2,W>2?.95:.62),e={...s,signs:[],boards:[],lab:[]};const ra=q=>atan2(-q.dx*1,-q.dz*1);// +x of the sign points away from the rails
   put('bus_stop',pole.x,pole.y,pole.z,ra(pole));e.signs.push([pole.x,pole.y,pole.z,ra(pole)]);
-  if(len>13){const q=spot(len/2-5.4,W>2?.8:.4);put('stop_board',q.x,q.y,q.z,ra(q));e.boards.push([q.x,q.y,q.z,ra(q)])}
-  const v=W<2?-1:W<2.4?2:len>24?0:1,D=[1.5,1.4,1.05][v];if(v>=0&&len>14&&s.name!=='Paradeplatz'&&s.name!=='Bellevue'){const q=spot(-len*.1,W-D/2-.08);if(free(q.x,q.z)&&ok(q,D/2+.25)){put('stop_shelter'+v,q.x,q.y,q.z,face(q));e.lab.push([q.x,q.y+2.47,q.z,face(q),D/2+.232])}}
+  if(len>13&&s.lines.length){const q=spot(len/2-5.4,W>2?.8:.4);put('stop_board',q.x,q.y,q.z,ra(q));e.boards.push([q.x,q.y,q.z,ra(q)])}
+  const v=W<2?-1:W<2.4?2:len>24?0:1,D=[1.5,1.4,1.05][v];if(v>=0&&len>14&&s.name!=='Paradeplatz'&&s.name!=='Bellevue'){const q=spot(-len*.1,W-D/2-.08);if(free(q.x,q.z)&&ok(q,D/2+.25)){put('stop_shelter'+v,q.x,q.y,q.z,face(q));e.lab.push([q.x,q.y+2.47,q.z,face(q),D/2+.342])}}
   if(W>=2&&len>17){const q=spot(-len*.1-[4.2,3.2,2.7][max(0,v)],W-.4);let own=false;const V2=tile.t.pts;for(let i=0;i<V2.length;i+=6)if(V2[i]===14&&hypot(V2[i+1]-s.x,V2[i+3]-s.z)<25)own=true;if(!own&&ok(q,.5))put('stop_ticket',q.x,q.y,q.z,face(q))}
   S.push(e)}
  for(const s of this.pl)if(s._d){if(this.tiles.get(s._t.i+'_'+s._t.j)?.t===s._t&&hypot(s.x-fx,s.z-fz)<=460)s._t.decks.push(s._d);s._d=null}
  for(const o of this.tiles.values()){if(hypot((o.t.i+.5)*T-fx,(o.t.j+.5)*T-fz)>620)continue;o.bus||=this.bus(o);for(const s of o.bus){const y=w.ground(s.x,s.z),ra=atan2(-s.dx,-s.dz),e={...s,signs:[[s.x,y,s.z,ra]],boards:[],lab:[]};put('bus_stop',s.x,y,s.z,ra);
-   if(hash(s.i)<.6)for(const v of[1,2]){const D=v>1?1.05:1.4,x=s.x-s.dx*5-s.dz*(1.15+D/2),z=s.z-s.dz*5+s.dx*(1.15+D/2),h=w.wall(x,z,2.4),r=w.street(x,z,12,q=>q.c<=8);if(h||r&&r.d<r.w/2+D/2+.3||!free(x,z))continue;const Y=w.ground(x,z),ry=atan2(s.dz,-s.dx);if(abs(Y-y)>.35)continue;put('stop_shelter'+v,x,Y,z,ry);e.lab.push([x,Y+2.47,z,ry,D/2+.232]);break}
+   if(hash(s.i)<.6)for(const v of[1,2]){const D=v>1?1.05:1.4,x=s.x-s.dx*5-s.dz*(1.15+D/2),z=s.z-s.dz*5+s.dx*(1.15+D/2),h=w.wall(x,z,2.4),r=w.street(x,z,12,q=>q.c<=8);if(h||r&&r.d<r.w/2+D/2+.3||!free(x,z))continue;const Y=w.ground(x,z),ry=atan2(s.dz,-s.dx);if(abs(Y-y)>.35)continue;put('stop_shelter'+v,x,Y,z,ry);e.lab.push([x,Y+2.47,z,ry,D/2+.342]);break}
    S.push(e)}}
  for(const n of PARTS)this.fleet[n]?.commit(N[n]);
  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(pos),3));g.setAttribute('normal',new THREE.BufferAttribute(new Float32Array(nor),3));g.setAttribute('color',new THREE.BufferAttribute(new Float32Array(col),3));this.plat.geometry.dispose();this.plat.geometry=g;this.plat.visible=pos.length>0},
@@ -66,7 +65,7 @@ rebuild(){const w=this.w,{x:fx,z:fz}=this.ctx.focus,skip=this.ctx.scatter?.skip|
 paint(i,s){const g=this.g,X=i%NX*SW,Y=floor(i/NX)*SH;g.save();g.beginPath();g.rect(X,Y,SW,SH);g.clip();g.translate(X,Y);
  g.fillStyle='#0a5fa8';g.fillRect(0,0,SW,150);g.fillStyle='#fff';g.textBaseline='middle';g.textAlign='left';let z=50;do g.font=`700 ${z}px ${F}`;while(g.measureText(s.name).width>SW-44&&--z>18);g.fillText(s.name,22,42);
  const n=s.lines.length,b=n?min(70,(SW-44)/n-8):0;s.lines.forEach((l,k)=>{const x=22+k*(b+8);g.fillStyle=l.c[0];g.fillRect(x,80,b,56);g.strokeStyle='#fff';g.lineWidth=2.5;g.strokeRect(x,80,b,56);g.fillStyle=l.c[1];g.textAlign='center';g.font=`700 ${min(44,b*.72)}px ${F}`;g.fillText(l.n,x+b/2,110)});
- if(!n){g.textAlign='left';g.font=`400 38px ${F}`;g.fillText('Bus',22,108)}
+ if(!n){g.textAlign='left';g.font=`400 38px ${F}`;g.fillText(s.bus?'Bus':'Tram',22,108)}
  // timetable
  g.fillStyle='#f4f3ec';g.fillRect(0,150,170,190);g.fillStyle='#0a5fa8';g.fillRect(0,150,170,26);g.fillStyle='#fff';g.textAlign='left';g.font=`700 14px ${F}`;g.fillText(s.name.slice(0,20),6,164);
  const r=rng(s.name);g.font=`400 8px ${F}`;for(let h=0;h<17;h++){const y=184+h*9;if(h&1){g.fillStyle='#dfe6ea';g.fillRect(4,y-4.5,162,9)}g.fillStyle='#22272a';g.fillText(String(h+5).padStart(2,'0'),7,y);let m=floor(r()*7);for(let k=0;k<8;k++){g.fillText(String(m+floor(k*7.5)).padStart(2,'0'),26+k*17,y)}}

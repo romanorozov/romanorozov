@@ -15,7 +15,7 @@ function atlas(kit){
  cell('man','#0f4f9a',()=>{g.fillStyle='#fff';for(const[x,sk]of[[38,0],[90,1]]){g.beginPath();g.arc(x,26,10,0,7);g.fill();if(sk){g.beginPath();g.moveTo(x,38);g.lineTo(x+22,84);g.lineTo(x-22,84);g.fill();r(x-9,84,7,28,'#fff');r(x+2,84,7,28,'#fff')}else{r(x-14,40,28,38,'#fff');r(x-11,78,9,34,'#fff');r(x+2,78,9,34,'#fff')}}});
  cell('post',YELLOW,()=>{t('DIE POST',128,66,50,'#111',800)});
  cell('times','#fff',()=>{t('Leerung',64,20,22,'#111');['Mo–Fr','Samstag','Sonntag'].forEach((s,i)=>{r(8,38+i*28,112,2,'#bbb');t(s,10,54+i*28,17,'#222',500,'left');r(88,49+i*28,28,9,i<2?'#555':'#ddd')})});
- cell('binA','#1a63ad',()=>{t('Merci, het preicht!',128,34,27,'#fff')});
+ cell('binA','#1a63ad',()=>{t('Merci, hesch troffe!',128,34,23,'#fff')});
  cell('binB','#f3f3ef',()=>{t('Stadt Zürich',128,34,32,'#1b2f52')});
  for(const[k,bg,fg,s]of[['white','#f4f4f0','#222','weiss'],['green','#1d7a43','#fff','grün'],['brown','#6d4226','#fff','braun']])cell(k,bg,()=>{t('Glas',64,42,40,fg);t(s,64,88,36,fg,500)});
  cell('metal','#5a7f9e',()=>{t('Metall',64,44,36,'#fff');t('Dosen',64,88,30,'#fff',500)});
@@ -61,7 +61,8 @@ export default{id:'benches-bins',
   const make={
    bench(){
     if(v===1){b.box(0,.36,0,1.9,.13,.5,'#b4b2ab','stone');for(const s of[-1,1])b.box(s*.62,-.1,0,.3,.46,.38,'#8d8c86','stone');b.box(0,.335,0,1.8,.025,.42,'#5f5e5a','stone');return}
-    if(v===2){ringSeat(.62,1.06,8);b.cyl(0,-.05,0,.58,.6,.6,GRANITE,'stone',12,true).cyl(0,.4,0,.57,.57,.1,'#4a3a2c','matte',12);b.geo(new T.IcosahedronGeometry(.52,1),'#3f6b2f','leaf',new T.Matrix4().makeTranslation(0,.93,0));return}
+    if(v===2){ringSeat(.62,1.06,8);b.cyl(0,-.05,0,.58,.6,.6,GRANITE,'stone',12,true).cyl(0,.4,0,.57,.57,.1,'#4a3a2c','matte',12);// clipped box, a little shaggy
+     {const r=.47,c='#35552a',o=4, g=new T.IcosahedronGeometry(r,2),p=g.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i),k=1+.075*Math.sin(x*23+o)*Math.sin(y*27+o)+.06*Math.sin(z*31+x*11+o);p.setXYZ(i,x*k,y*k*.86,z*k)}b.geo(g,c,'leaf',new T.Matrix4().makeRotationY(o).setPosition(0,.84,0))}return}
     if(v===3){ // long timber seat for looking at the lake
      const c='#a98a5f';[[.3,.4,.12],[.17,.41,.03],[.04,.4,-.06],[-.09,.385,-.1]].forEach(p=>beam(0,p[1],p[0],2.3,.04,.115,-p[2],c,'wood'));for(let i=0;i<4;i++){const q=i*.125;beam(0,.5+q,-.2-q*.34,2.3,.112,.035,-.33,c,'wood')}
      for(const s of[-.85,.85]){beam(s,.34,.09,.07,.06,.5,.08,IRON,'metal');beam(s,.6,-.255,.07,.62,.03,-.33,IRON,'metal');b.box(s,-.05,.05,.09,.38,.12,IRON,'metal');b.box(s,-.03,.05,.12,.05,.46,IRON,'metal')}return}
@@ -76,7 +77,8 @@ export default{id:'benches-bins',
     b.cyl(0,-.03,0,R*.86,R*.86,.08,'#2a2e30','matte',14,true);
     grid((u,w)=>{const t=A2(u);return P(t,R,.05+w*(lo(t)-.05))},n,1,col,mat);
     grid((u,w)=>{const t=A2(u);return P(t,R,hi(t)+w*(top(t)-hi(t)),.045*m(t)*(1-w*.35))},n,1,col,mat);
-    grid((u,w)=>{const t=A2(u),q=1-w;return P(t,R*q,1.17*k-.065*k*Math.cos(t)*q+.055*(1-q*q),.045*.65*m(t)*q)},n,3,col,mat);
+    grid((u,w)=>{const t=A2(u),q=1-w;return P(t,R*q,1.17*k-.065*k*Math.cos(t)*q+.055*(1-q*q),.045*.65*m(t)*q)},n,2,col,mat);
+    grid((u,w)=>P(-A2(u),R-.012,(.74+w*.33)*k),16,1,'#15181a','matte'); // dark inside wall
     grid((u,w)=>{const t=(u*2-1)*W;return P(t,R-w*.05,lo(t)-w*.035+.001)},12,1,'#8f979a',mat);
     grid((u,w)=>{const t=(u*2-1)*W;return P(t,R-.05*(1-w),hi(t)+.012*(1-w),.045*m(t))},12,1,'#6d7578',mat);
     b.cyl(0,.76*k,0,R*.72,R*.72,.32*k,'#0b0c0d','matte',12);

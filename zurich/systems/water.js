@@ -2,7 +2,7 @@
 // The look of the surface is in js/water.glsl. For other modules: ctx.sys.water.wake(x,z,strength) leaves ripples (duck .1, swan .2, pedalo .4, ship 1); call it as often as you like.
 // ctx.sys.water.level(x,z) = height of the water next to a quay, or null.
 import * as THREE from 'three';
-import {onSquare} from '../js/paint.js';
+import {onSquare,onBridge,bridgeLevel} from '../js/paint.js';
 const T=250,N=401,GS=2.5,K=1000,FAR=14,key=(i,j)=>(i+512)*1024+j+512;
 const LAMP=1,V2=THREE.Vector2;
 const inside=(p,x,z)=>{let c=false;for(let a=0,b=p.length-3;a<p.length;b=a,a+=3)if((p[a+2]>z)!==(p[b+2]>z)&&x<(p[b]-p[a])*(z-p[a+2])/(p[b+2]-p[a+2])+p[a])c=!c;return c};
@@ -22,7 +22,7 @@ export default{id:'water',order:12,
  if(k<3.){float y=h+(b-.5)*.16;c=mix(c,mix(vec3(.03,.045,.018),vec3(.075,.08,.045),a),(1.-smoothstep(.12,.42,y))*.88);c*=1.-.3*(1.-smoothstep(.3,.9,y));}
  diffuseColor.rgb=c;}`,rough:'if(floor(vW.z+.5)==3.)roughnessFactor=.45;else if(vW.y<.3)roughnessFactor=.4;'});
   const b=await new Response((await fetch(new URL('./water-data.bin',import.meta.url))).body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();this.decode(b);
-  const w=ctx.world,old=w.terrain.bind(w),S=this;w.terrain=function(x,z){const i=Math.floor(x/T),j=Math.floor(z/T),t=S.T.get(key(i,j));if(t){const a=x-i*T,b=z-j*T,c=t.cut.get(Math.min(99,b/GS|0)*100+Math.min(99,a/GS|0));if(c){for(const p of c.l)if(inside(p,a,b))return blend(p,a,b);if(c.w.length)return blend(c.w[0],a,b)}}return old(x,z)};
+  const w=ctx.world,old=w.terrain.bind(w),S=this;w.terrain=function(x,z){if(onBridge(x,z))return bridgeLevel(x);const i=Math.floor(x/T),j=Math.floor(z/T),t=S.T.get(key(i,j));if(t){const a=x-i*T,b=z-j*T,c=t.cut.get(Math.min(99,b/GS|0)*100+Math.min(99,a/GS|0));if(c){for(const p of c.l)if(inside(p,a,b))return blend(p,a,b);if(c.w.length)return blend(c.w[0],a,b)}}return old(x,z)};
   w.onTile((e,t)=>{if(e==='add'){this.ground(t);this.live.add(t)}else this.live.delete(t)})},
  decode(buf){const dv=new DataView(buf),P=[];let o=28;for(let i=0;i<7;i++){P.push(o);o+=dv.getUint32(i*4,true)}const a=new Uint8Array(buf),r=n=>{let v=0,m=1,b;do{b=a[P[n]++];v+=(b&127)*m;m*=128}while(b>127);return v&1?-(v+1)/2:v/2};
   for(let n=r(0);n--;){const k=r(0)+'_'+r(0),c=r(0),I=new Uint32Array(c),V=new Float32Array(c);let q=0,l=0;for(let i=0;i<c;i++){q+=r(1);l+=r(2);I[i]=q;V[i]=l/100}this.B.set(k,[I,V])}
@@ -35,7 +35,8 @@ export default{id:'water',order:12,
  ground(t){const w=this.ctx.world,cx=Math.floor(t.i/4),cz=Math.floor(t.j/4),bk=cx+'_'+cz,H=w.H.get(bk);this.shade(t.mat);if(!H)return;const D=this.B.get(bk);if(D&&!this.seen.has(H)){this.seen.add(H);const[I,V]=D;for(let i=0;i<I.length;i++)H[I[i]]=V[i];
    // between the lake and the Platzspitz weir the Limmat stands level (the survey has a bump there)
    if(cx===0&&(cz===0||cz===-1))for(let q=0;q<H.length;q++){const x=q%N*GS,z=cz*K+(q/N|0)*GS;if(x>230&&x<480&&z>-800&&z<680&&H[q]>-.36&&H[q]<.45)H[q]=-.31}}
-  const W=this.T.get(key(t.i,t.j));if(!W&&!D)return;const n=101,s=103,ii=(t.i-cx*4)*100,jj=(t.j-cz*4)*100,ox=ii*GS,oz=jj*GS,h=(i,j)=>H[(jj+j)*N+ii+i],cut=W?.cut,isCut=(i,j)=>!!cut&&i>=0&&j>=0&&i<100&&j<100&&cut.has(j*100+i);
+  const W=this.T.get(key(t.i,t.j));if(W&&t.i===1&&t.j===0&&!W.sq){W.sq=true;this.squareEdge(W,H)}
+  if(!W&&!D)return;const n=101,s=103,ii=(t.i-cx*4)*100,jj=(t.j-cz*4)*100,ox=ii*GS,oz=jj*GS,h=(i,j)=>H[(jj+j)*N+ii+i],cut=W?.cut,isCut=(i,j)=>!!cut&&i>=0&&j>=0&&i<100&&j<100&&cut.has(j*100+i);
   // bank distance and current on the 2.5 m grid
   const dd=new Float32Array(n*n).fill(1e3),fx=new Float32Array(n*n),fz=new Float32Array(n*n),fw=new Float32Array(n*n);
   for(let a=-1;a<2;a++)for(let b=-1;b<2;b++){const Q=this.T.get(key(t.i+a,t.j+b));if(Q)for(const p of Q.q)for(let e=0;e+6<p.length;e+=6){const x0=p[e]+a*T,z0=p[e+1]+b*T,dx=p[e+6]-p[e],dz=p[e+7]-p[e+1],L=Math.hypot(dx,dz);if(L<.05)continue;
@@ -64,6 +65,8 @@ export default{id:'water',order:12,
  shade(m){if(m.userData.water)return;m.userData.water=true;const o=m.onBeforeCompile,U=this.U;m.onBeforeCompile=(s,r)=>{o(s,r);Object.assign(s.uniforms,U);s.vertexShader='attribute vec3 wq;attribute float wb;varying vec4 vQ;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvQ=vec4(wq.x,wb,wq.yz);');
    s.fragmentShader='#define WATER_SYS\nvarying vec4 vQ;\n'+s.fragmentShader.replace('gK=texture2D(gMask,q);','gK=texture2D(gMask,q);gQ=vQ;if(vQ.x>.5)gK=vec4(1.,0.,0.,1.);else if(vQ.x<-.5&&gK.r>.02)gK.r=0.;').replace('#include <opaque_fragment>','if(gK.r>.02)waterLight(outgoingLight,normalize((vec4(normal,0.)*viewMatrix).xyz));\n#include <opaque_fragment>')};
   m.customProgramCacheKey=()=>'ground-water';m.needsUpdate=true},
+ /** Rathausbrücke: no sloping bank between the square and the river; flat water runs in under the rim built by landmarks/rathaus.js */
+ squareEdge(W,H){for(let j=46;j<73;j++)for(let i=29;i<51;i++){const c=j*100+i;if(W.cut.has(c)||j>66&&i<33)continue;const q=j*N+100+i,y=[H[q],H[q+1],H[q+N+1],H[q+N]],lo=Math.min(...y);if(lo>1||Math.max(...y)<1.6||![0,1].some(a=>[0,1].some(b=>onSquare(T+(i+a)*GS,(j+b)*GS))))continue;const x=i*GS,z=j*GS;W.cut.set(c,{l:[],w:[[x,lo,z,x,lo,z+GS,x+GS,lo,z+GS,x+GS,lo,z]]})}},
  /** quay walls of one tile */
  build(t){t.quay=true;const W=this.T.get(key(t.i,t.j));if(!W?.q.length)return;const w=this.ctx.world,ox=(t.i-Math.floor(t.i/4)*4)*T,oz=(t.j-Math.floor(t.j/4)*4)*T,X=t.i*T,Z=t.j*T,A={p:[],q:[],i:[]},R={p:[],q:[],i:[]};
   const box=(G,a,b,r,k=3)=>{const d=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],l=Math.hypot(...d);if(l<.01)return;const up=Math.abs(d[1])/l>.8;let sx=up?1:-d[2],sz=up?0:d[0];const m=Math.hypot(sx,sz);sx=sx/m*r;sz=sz/m*r;const ux=0,uy=up?0:r,uz=up?r:0,o=G.p.length/3;for(const e of[a,b])for(const[f,g]of[[-1,-1],[1,-1],[1,1],[-1,1]]){G.p.push(ox+e[0]+sx*f+ux*g,e[1]+uy*g,oz+e[2]+sz*f+uz*g);G.q.push(0,1,k,0)}for(let e=0;e<4;e++){const f=(e+1)%4;G.i.push(o+e,o+f,o+4+f,o+e,o+4+f,o+4+e)}};

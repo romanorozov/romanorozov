@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import * as kit from './kit.js';
 import {World} from './world.js';
 import {Registry,Scatter} from './registry.js';
+import {Batches} from './batch.js';
 import {Player} from './player.js';
 import {Quarters} from './quarters.js';
 const cfg=window.__cfg||={};
@@ -19,7 +20,7 @@ const ctx=window.ctx={THREE,kit,scene,camera,renderer,canvas,cfg,store,man,quali
  input:{keys:new Set(),pedal:0,steer:0,brake:0},mode:'ride',systems:[],sys:{},handlers:{},
  on(e,f){(this.handlers[e]??=[]).push(f);return()=>this.handlers[e]=this.handlers[e].filter(g=>g!==f)},emit(e,d){for(const f of this.handlers[e]||[])try{f(d)}catch(x){console.error(e,x)}},
  say(t,ms=3500){this.emit('say',{text:t,ms})}};
-const world=ctx.world=new World(ctx);const reg=ctx.registry=new Registry(ctx,man);
+ctx.batches=new Batches(ctx);const world=ctx.world=new World(ctx);const reg=ctx.registry=new Registry(ctx,man);
 for(const l of man.landmarks){for(const h of l.hide||[])world.hide.push(h)}
 const status=document.getElementById('status');const st=t=>status&&(status.textContent=t);
 st('Unrolling the map');await world.loadCity();
@@ -38,7 +39,7 @@ function step(dt){ctx.time.elapsed+=dt;kit.U.time.value=ctx.time.elapsed;if(ctx.
  if(!cfg.cam)player.update(dt);for(const s of ctx.systems)if(!s.bad||s.bad<5)try{s.update?.(dt,ctx)}catch(e){s.bad=(s.bad||0)+1;console.error('system',s.id,e)}
  if(cfg.cam){camera.position.set(...cfg.cam);camera.lookAt(...cfg.look)}
  const f=ctx.focus;if(!ctx.freeFocus){const p=cfg.cam?camera.position:player.pos;f.x=p.x;f.z=p.z}
- acc-=dt;if(acc<=0){acc=.2;world.update(f.x,f.z);reg.update();ctx.scatter.update();ctx.quarters.update()}reg.tick(dt);
+ acc-=dt;if(acc<=0){acc=.2;world.update(f.x,f.z);reg.update();ctx.scatter.update();ctx.quarters.update()}reg.tick(dt);ctx.batches.update(dt);
  ctx.render?ctx.render(dt):renderer.render(scene,camera);frames++;
  if(!ctx.started&&world.ready&&frames>3&&!reg.busy){ctx.started=true;ctx.emit('start');document.getElementById('cover')?.classList.add('gone');setTimeout(()=>document.getElementById('cover')?.remove(),900)}}
 ctx.step=step;ctx.stats=()=>({calls:renderer.info.render.calls,tris:renderer.info.render.triangles,geos:renderer.info.memory.geometries,tex:renderer.info.memory.textures,tiles:world.tiles.size});

@@ -11,10 +11,14 @@ const ORD=[17,16,15,5,4,12,2,3,6,11,10,7,8,9,13,14,1,19,18];
 // the old town: right bank inside Limmatquai and the Graben streets, left bank between Bahnhofstrasse and the river (world metres)
 const OLD=[[[462,-440],[452,-330],[408,-57],[404,15],[418,209],[450,331],[474,436],[566,574],[640,566],[712,233],[744,29],[616,-178],[518,-396]],[[75,-80],[170,-145],[322,-140],[322,110],[305,210],[322,440],[150,390],[95,168]]];
 // squares that stand on piers above the river (world metres): paved after the water. Owner: rathaus.
-const PLAZA=[[[323,122.2],[373.2,119.4],[373.2,134.3],[390.3,134.3],[390.3,152.6],[374.8,155.4],[376.5,161],[365.2,161.9],[365.8,169.3],[343.1,170.7],[343.7,178],[327.4,178],[326.8,163.7],[337.6,162],[335.4,144],[325.2,145.6],[324.3,144.2]]];
+const PLAZA=[[[323,122.2],[373.2,119.4],[373.2,134.3],[390.3,134.3],[390.3,152.6],[374.8,155.4],[376.5,161],[365.2,161.9],[365.8,169.3],[343.1,170.7],[343.7,178],[327.4,178],[324.3,144.2]]];
 // the whole Rathausbrücke with the house on it: neither water nor separate decks belong inside
 const SQUARE=[[323,123.8],[376.5,120.4],[376.5,159.6],[363.7,160.5],[364.2,167.8],[341.6,169.2],[342.1,178],[326,178]];
 export const onSquare=(x,z)=>x>320&&x<378&&z>118&&z<179&&inP(SQUARE,x,z);
+// its rim out to the railing, and the even rise of the paving towards the town hall
+const RIM=[[326,121],[371,118.2],[371,158.3],[366.3,158.7],[366.8,170.3],[344.2,171.8],[344.5,177],[340,177],[340,166],[330,140],[326,140]];
+export const onBridge=(x,z)=>x>326&&x<371&&z>118&&z<177&&inP(RIM,x,z);
+export const bridgeLevel=x=>2.5+(Math.max(326,x)-326)*.0096;
 // surveyed as parking, but closed to cars today: no blue bays there (x,z,r)
 const NOBAY=[[380.6,142.5,8]];
 const inP=(p,x,z)=>{let c=false;for(let i=0,j=p.length-1;i<p.length;j=i++)if((p[i][1]>z)!==(p[j][1]>z)&&x<(p[j][0]-p[i][0])*(z-p[i][1])/(p[j][1]-p[i][1])+p[i][0])c=!c;return c};
@@ -79,13 +83,13 @@ export function paint(h,ox,oz,size){const cv=new OffscreenCanvas(size,size),mk=n
  m.lineJoin=g.lineJoin='round';
  // around the houses: courtyards in the dense town, a narrow edge of gravel in the suburbs
  for(const pass of[0,1,2])for(const b of H){const d=b.dense>.3||b.old?2:b.dense>.19&&b.cl!==4?1:0;if(d!==pass)continue;const w=d===2?16:d===1?6:1.3,c=b.old?[FAN,M('fan')]:d?(b.dense>.42||b.x*7+b.z*3&3?['#8b8983',M('pave')]:[GRAV,M('gravel')]):['#96907f',M('gravel')];both(q=>{q.fill(b.p);q.lineWidth=w;q.stroke(b.p)},...c)}
- for(const c of ORD)for(const a of A)if(a.c===c)both(q=>q.fill(a.p,'evenodd'),a.quartz?'#8e918c':a.old?FAN:AC[c],a.quartz?M('quartz'):a.old?M('fan'):AM[c]);
+ for(const c of ORD)for(const a of A)if(a.c===c)both(q=>q.fill(a.p,'evenodd'),a.quartz?'#6f7370':a.old?FAN:AC[c],a.quartz?M('quartz'):a.old?M('fan'):AM[c]);
  g.lineCap=m.lineCap='butt';
  const bhf=r=>r.n==='Bahnhofstrasse'&&!h.cx&&r.q[0]<260||r.n==='Bahnhofstrasse'&&h.cx===-1&&h.cz<1&&h.cz>-2;
  for(const r of R)if(r.c<8&&r.c>1)both(st(r,r.w+4.6),r.old?FAN:PAVE,M(r.old?'fan':'pave'));
  for(const r of R)if(r.c<9&&bhf(r))both(st(r,r.w+13),SLAB,M('slab'));
  g.lineCap=m.lineCap='round';
- for(const r of R)if((r.c===11||r.c===12||r.c===14)&&!(r.f&8)){const un=r.sf==='gra'||r.sf==='unp'||r.sf==='dir'||r.c!==11&&!r.sf,side=r.f&4;if(side&&(r.old||h.cz>-2&&h.cx===0&&r.x0<230&&r.x1<260))continue;both(st(r,r.w),r.old?FAN:un?GRAV:PAVE,M(r.old?'fan':un?'gravel':'pave'))}
+ for(const r of R)if((r.c===11||r.c===12||r.c===14)&&!(r.f&8)){if(h.cx===0&&h.cz===0&&r.x0>585&&r.x1<705&&r.z0>748&&r.z1<890)continue;const un=r.sf==='gra'||r.sf==='unp'||r.sf==='dir'||r.c!==11&&!r.sf,side=r.f&4;if(side&&(r.old||h.cz>-2&&h.cx===0&&r.x0<230&&r.x1<260))continue;both(st(r,r.w),r.old?FAN:un?GRAV:PAVE,M(r.old?'fan':un?'gravel':'pave'))}
  for(const r of R)if(r.c===8||r.c===10)both(st(r,r.w),r.old?FAN:r.c===10?'#737375':'#6e6e70',M(r.old?'fan':'road'));
  for(const r of R)if(r.c===9||r.c===7&&r.old)both(st(r,r.w),r.old?FAN:SLAB,M(r.old?'fan':'slab'));
  for(let c=7;c>=0;c--)for(const r of R)if(r.c===c&&!(c===7&&r.old))both(st(r,r.w),c<6?ROAD:'#67686a',M('road'));

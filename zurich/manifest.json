@@ -1,11 +1,27 @@
 {
  "landmarks": [
   {
+   "id": "bahnhofstrasse-bahnhofplatz",
+   "file": "landmarks/bahnhofstrasse-bahnhofplatz.js",
+   "x": 150,
+   "z": -385,
+   "radius": 380,
+   "name": "Bahnhofstrasse, Bahnhofplatz"
+  },
+  {
+   "id": "bahnhofstrasse-glaspalast",
+   "file": "landmarks/bahnhofstrasse-glaspalast.js",
+   "x": -20,
+   "z": -140,
+   "radius": 380,
+   "name": "Glaspalast"
+  },
+  {
    "id": "bahnhofstrasse-nord",
    "file": "landmarks/bahnhofstrasse-nord.js",
-   "x": 135,
-   "z": -330,
-   "radius": 430,
+   "x": 125,
+   "z": -300,
+   "radius": 400,
    "clear": [
     {
      "x": 109.5,
@@ -247,6 +263,81 @@
    "name": "Opernhaus Zürich"
   },
   {
+   "id": "polybahn",
+   "file": "landmarks/polybahn.js",
+   "x": 569,
+   "z": -407,
+   "radius": 750,
+   "hide": [
+    {
+     "id": "88989253"
+    }
+   ],
+   "clear": [
+    {
+     "x": 530,
+     "z": -387,
+     "r": 3.2
+    },
+    {
+     "x": 545,
+     "z": -388,
+     "r": 3.2
+    },
+    {
+     "x": 556,
+     "z": -388,
+     "r": 3.2
+    },
+    {
+     "x": 566,
+     "z": -389,
+     "r": 3.2
+    },
+    {
+     "x": 577,
+     "z": -391,
+     "r": 3.2
+    },
+    {
+     "x": 587,
+     "z": -393,
+     "r": 3.2
+    },
+    {
+     "x": 597,
+     "z": -396,
+     "r": 3.2
+    },
+    {
+     "x": 606,
+     "z": -401,
+     "r": 3.2
+    },
+    {
+     "x": 616,
+     "z": -406,
+     "r": 3.2
+    },
+    {
+     "x": 627,
+     "z": -411,
+     "r": 3.2
+    },
+    {
+     "x": 638,
+     "z": -416,
+     "r": 3.2
+    },
+    {
+     "x": 653,
+     "z": -422,
+     "r": 3.2
+    }
+   ],
+   "name": "Polybahn"
+  },
+  {
    "id": "prime-tower",
    "file": "landmarks/prime-tower.js",
    "x": -1556,
@@ -420,6 +511,54 @@
    }
   },
   {
+   "id": "bus-trolley",
+   "file": "models/bus-trolley.js",
+   "provides": [
+    "bus_trolley_a",
+    "bus_trolley_b",
+    "bus_trolley_c",
+    "bus_city"
+   ],
+   "variants": {
+    "bus_trolley_a": 5,
+    "bus_trolley_b": 5,
+    "bus_trolley_c": 5,
+    "bus_city": 2
+   },
+   "sets": {
+    "bus_trolley": {
+     "sections": [
+      {
+       "model": "bus_trolley_a",
+       "length": 10.3
+      },
+      {
+       "model": "bus_trolley_b",
+       "length": 8.44
+      }
+     ],
+     "speed": 12
+    },
+    "bus_lightram": {
+     "sections": [
+      {
+       "model": "bus_trolley_a",
+       "length": 10.3
+      },
+      {
+       "model": "bus_trolley_c",
+       "length": 6
+      },
+      {
+       "model": "bus_trolley_b",
+       "length": 8.44
+      }
+     ],
+     "speed": 12
+    }
+   }
+  },
+  {
    "id": "cars",
    "file": "models/cars.js",
    "provides": [
@@ -457,6 +596,39 @@
     "street_lamp": 4,
     "lamp": 4,
     "lamp_wire": 1
+   }
+  },
+  {
+   "id": "tram-2000",
+   "file": "models/tram-2000.js",
+   "provides": [
+    "tram_2000_a",
+    "tram_2000_b",
+    "tram_2000_c"
+   ],
+   "variants": {
+    "tram_2000_a": 8,
+    "tram_2000_b": 8,
+    "tram_2000_c": 8
+   },
+   "sets": {
+    "tram_2000": {
+     "sections": [
+      {
+       "model": "tram_2000_a",
+       "length": 10.7
+      },
+      {
+       "model": "tram_2000_b",
+       "length": 10.7
+      },
+      {
+       "model": "tram_2000_c",
+       "length": 15.4
+      }
+     ],
+     "speed": 9
+    }
    }
   },
   {
@@ -606,9 +778,9 @@
      "id": "altwiedikon-katzentreppe",
      "title": "Priority from the right",
      "caption": "Many Zurich cats have their own staircase. None of them has a passing place.",
-     "hint": "Look up at the wall in Kehlhofstrasse. There is a traffic jam.",
-     "x": -1398.07,
-     "z": 444.83,
+     "hint": "Look up at a house wall in Zelgstrasse. There is a traffic jam.",
+     "x": -1172.62,
+     "z": 595.99,
      "r": 10
     },
     {
@@ -1582,6 +1754,123 @@
      "x": 1063.9,
      "z": 1339,
      "r": 10
+    }
+   ]
+  },
+  {
+   "id": "q-wipkingen",
+   "file": "quarters/q-wipkingen.js",
+   "x": -984,
+   "z": -2309,
+   "name": "Wipkingen",
+   "finds": [
+    {
+     "id": "wipkingen-letten",
+     "title": "A small correction",
+     "caption": "When the railway came in 1894, the station was named Letten, after a field. All Wipkingen was furious. One man still has paint left.",
+     "hint": "Where Wasserwerkstrasse runs above the old railway line, someone is up a ladder.",
+     "x": -702.93,
+     "z": -1878.1,
+     "r": 7
+    },
+    {
+     "id": "wipkingen-tramschlaufe",
+     "title": "Terminus. All children change here",
+     "caption": "Röschibachplatz began as a turning loop: from 1908 the tram came up Röschibachstrasse to the Nordbrücke. The new line is shorter.",
+     "hint": "On Röschibachplatz between the benches, listen for a very small bell.",
+     "x": -674.2,
+     "z": -2230.6,
+     "r": 7
+    },
+    {
+     "id": "wipkingen-roeschibach",
+     "title": "They are biting on Line 0",
+     "caption": "The Röschibach still runs under this quarter, in a pipe. Its name comes from Middle High German “rösch”: quick. Too quick, says the angler.",
+     "hint": "A lid is missing on Röschibachstrasse. Somebody has brought a folding stool.",
+     "x": -815.84,
+     "z": -2253.33,
+     "r": 7
+    },
+    {
+     "id": "wipkingen-faehre",
+     "title": "Next crossing: 1872",
+     "caption": "From 1844 a ferry carried Wipkingen over the Limmat. Then came the bridge, in 1872. Nobody has told the ferryman.",
+     "hint": "Down by the river near Wipkingerbrücke, a man waits with one oar and a bell.",
+     "x": -1076,
+     "z": -2144,
+     "r": 9
+    },
+    {
+     "id": "wipkingen-881",
+     "title": "Wibi… Wibichi… how many G’s?",
+     "caption": "Wipkingen first turns up in writing in 881, as “Wibichinga”. Spelling has improved slightly since.",
+     "hint": "On Dorfstrasse a monk is running out of parchment.",
+     "x": -1024.09,
+     "z": -2288.02,
+     "r": 7
+    },
+    {
+     "id": "wipkingen-eingemeindung",
+     "title": "Yes, yes, yes and Uncle Heiri",
+     "caption": "In 1891 Wipkingen voted to join the city of Zurich: 88 per cent said yes. The union came in 1893. The rest is still thinking about it.",
+     "hint": "At Wipkingerplatz a slate, an urn, and somebody with his arms down and his mind made up.",
+     "x": -1086.25,
+     "z": -2172.78,
+     "r": 7
+    },
+    {
+     "id": "wipkingen-wasserwerk",
+     "title": "One percent inspiration",
+     "caption": "The Letten waterworks of 1879 began making electricity in 1892. The inventor on this corner is at one bulb and rising.",
+     "hint": "On Wasserwerkstrasse, follow the splashing to the smallest power station in town.",
+     "x": -540.78,
+     "z": -1736.18,
+     "r": 7
+    },
+    {
+     "id": "wipkingen-badi",
+     "title": "Towels down at half past six",
+     "caption": "The Limmat has two river baths here, Unterer and Oberer Letten. The regulars reserve early and pay in bread.",
+     "hint": "By the footbridge down to the river, three towels are taken.",
+     "x": -775.87,
+     "z": -1927.47,
+     "r": 7
+    },
+    {
+     "id": "wipkingen-katzenleiter",
+     "title": "Lift out of order",
+     "caption": "The Zurich cat ladder: engineered by a tenant, approved by a landlord, inspected by the cat.",
+     "hint": "Look up on Nordstrasse, just before the bridge: rush hour on a very narrow staircase.",
+     "x": -715.05,
+     "z": -2280.41,
+     "r": 7
+    },
+    {
+     "id": "wipkingen-fondue",
+     "title": "Minus two, plus Gruyère",
+     "caption": "Whoever loses the bread buys the next bottle. The balcony has four rules and this is all of them.",
+     "hint": "On Nordstrasse, warm light and a cloud of cheese one floor up.",
+     "x": -748.45,
+     "z": -2295.51,
+     "r": 8
+    },
+    {
+     "id": "wipkingen-coiffeur",
+     "title": "He will be with you shortly",
+     "caption": "Salon Schlummer: walk-ins welcome, tiptoeing preferred. The customer left in autumn.",
+     "hint": "A red-white-blue pole on Landenbergstrasse, and somebody snoring under it.",
+     "x": -706.2,
+     "z": -2185.67,
+     "r": 7
+    },
+    {
+     "id": "wipkingen-fuchs",
+     "title": "Collection night",
+     "caption": "Zurich’s white Züri-Säcke cost money, so foxes read the date on the calendar and arrive the evening before.",
+     "hint": "On Hönggerstrasse, somebody orange is checking the rubbish for errors.",
+     "x": -799.52,
+     "z": -1939.1,
+     "r": 7
     }
    ]
   },
