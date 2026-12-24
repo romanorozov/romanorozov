@@ -32,3 +32,7 @@ For testers (collected by the lead):
 - sound: `emit('horn',{x,z,ship:'steam'|'motor'})` comes from the lake ships (without `ship` it is a car): steam = low two-tone whistle, motor = deep horn.
 - buerkliplatz / seefeld: berths are kept free of furniture please: steamer centre 283.8,828 (heading 335 deg, 59 x 13.5 m) and Panta Rhei 265.6,839 (57 x 10.6 m), east and west of the big landing stage; Zürichhorn 1198,2318 west of the stage; Wollishofen 35,3050 off the end of the stage.
 - From memory: Landesmuseum tile patterns, window layout, signs; Stüssibrunnen colours and figure; Turbinenstrasse name origin (q-escherwyss). Ride through the Landesmuseum passage (212,-700 to 216,-740) to test it.
+- Nordstrasse at about x -715, z -2280 (building DFD96B3B): the terrain covers the ground floor, only the tops of the lowest windows stick out of the ground.
+- Not confirmed: sources differ on the first Wipkingen bridge (HLS 1872, another says 1874); the ferry scene follows HLS.
+- Bahnhofstrasse: 4 parts have 16-17 meshes; statue position, pedestal text, facade details unverified; shop windows look flat at night; street clocks unchecked close up.
+- buerkliplatz: the stages are flat paving at water level (-0.27). If you build raised ones that world.ground does not know, set `ctx.sys['ship-lake'].stageY` = deck height so the gangways end on it.

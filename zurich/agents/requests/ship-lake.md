@@ -1,1 +1,0 @@
-- buerkliplatz: the stages are flat paving at water level (-0.27). If you build raised ones that world.ground does not know, set `ctx.sys['ship-lake'].stageY` = deck height so the gangways end on it.
