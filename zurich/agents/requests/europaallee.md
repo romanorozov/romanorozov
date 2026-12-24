@@ -1,0 +1,1 @@
+- js/worker.js (bridge decks): the Negrellisteg (footway "Negrellisteg", x -479,z -715 to -420,-859, plus its two winding stairs) is drawn as a flat ribbon on the ballast at about 1 to 3 m above the lake. landmarks/europaallee.js builds the real one at 9.7 m. Proposal: skip drawing and riding on this edge and the "steps" loops at both ends.

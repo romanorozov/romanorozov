@@ -111,7 +111,7 @@ async build(ctx,kit){
  for(const[s0,s1]of[[153.4,157.95],[314.45,319],[344,349]]){const g=g0(A,s0,SF)-1.5;a.slab([[s0,g],[s1,g],[s1,capL(s1)],[s0,capL(s0)]],MF-.01,MF-SF-.01,LIME,'stone')}
  path(a,153.4,525,SF+.1,MF+.02,s=>YL(s+2));edge(a,153.4,318.8,SF+.2,s=>YL(s+2),-1);edge(a,344.2,525,SF+.2,s=>YL(s+2),-1);
  truss(a,319,344,SF+.2,s=>YL(s+2)-.75,1.95,10,.16);truss(a,319,344,MF-.25,s=>YL(s+2)-.75,1.95,10,.16);for(let s=319;s<=344;s+=2.5)a.box(s,YL(s+2)-.82,-6,.2,.38,4.7,IRON,'paint');
- for(let s=168;s<515;s+=6.5+R()*9){if(s>316&&s<347)continue;const y=YL(s+2);for(let k=0;k<3;k++)a.sphere(s+R()*1.6,y+.12+R()*.1,MF-.3-R()*.15,.16+R()*.22,pick(['#5d7a3a','#7b8a45','#48662f','#8a9150']),'leaf',5)}
+ for(let s=168;s<515;s+=6.5+R()*9){if(s>316&&s<347)continue;const y=YL(s+2);for(let k=0;k<6;k++)a.cone(s+R()*1.8,y-.02,MF-.16-R()*.2,.09+R()*.1,.16+R()*.4,pick(['#5d7a3a','#7b8a45','#48662f','#8a9150']),'leaf',5)}
  for(const s of[186,232,288,372,410,466,500]){const y=YL(s+2);a.box(s,y+.42,MF-.62,1.7,.06,.42,'#8b6a43','wood').box(s,y+.62,MF-.36,1.7,.4,.05,'#8b6a43','wood');for(const e of[-.7,.7])a.box(s+e,y,MF-.6,.06,.44,.4,'#2d3231')}
  // where it swings away towards the Limmat it stands alone
  const yb=s=>YL(s),cb=s=>YL(s)-.12;{const N0=22,N1=108,nb=9,st=(N1-N0)/nb;for(let i=0;i<nb;i++){const s=N0+i*st,m=s+st/2,g=g0(B,m,0),cr=cb(m)-.75,rise=min(3.1,max(1.2,cr-g-2.2));masonry(b,s,s+st,m,7.6,g,cr-rise,rise,cb,-2.7,2.3,[[-2.7,-1],[2.3,1]])}

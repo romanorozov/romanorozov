@@ -195,6 +195,95 @@
    "name": "ETH Hauptgebäude"
   },
   {
+   "id": "europaallee",
+   "file": "landmarks/europaallee.js",
+   "x": -241,
+   "z": -529,
+   "radius": 900,
+   "hide": [
+    {
+     "id": "C89B04B3"
+    },
+    {
+     "id": "E0BA100F"
+    },
+    {
+     "id": "A18A79B5"
+    },
+    {
+     "id": "A88EC571"
+    },
+    {
+     "id": "1FA53769"
+    },
+    {
+     "id": "0DA3ECCD"
+    },
+    {
+     "id": "A3796BCC"
+    },
+    {
+     "id": "163E55B1"
+    },
+    {
+     "id": "3FE6A545"
+    },
+    {
+     "id": "16DB98D3"
+    },
+    {
+     "id": "AF3E9C29"
+    },
+    {
+     "id": "973F3E4D"
+    },
+    {
+     "id": "A8038C33"
+    },
+    {
+     "id": "CE450505"
+    }
+   ],
+   "clear": [
+    {
+     "x": -482.6,
+     "z": -713,
+     "r": 5.5
+    },
+    {
+     "x": -418.6,
+     "z": -860.2,
+     "r": 5.5
+    },
+    {
+     "x": -474,
+     "z": -646,
+     "r": 1.6
+    },
+    {
+     "x": -487,
+     "z": -655,
+     "r": 1.6
+    },
+    {
+     "x": -474,
+     "z": -663,
+     "r": 1.6
+    },
+    {
+     "x": -489,
+     "z": -672,
+     "r": 1.6
+    },
+    {
+     "x": -475,
+     "z": -681,
+     "r": 1.6
+    }
+   ],
+   "name": "Europaallee und Sihlpost"
+  },
+  {
    "id": "fountains",
    "file": "landmarks/fountains.js",
    "x": 462.9,
@@ -3757,6 +3846,11 @@
    "id": "tram-stops",
    "file": "systems/tram-stops.js",
    "order": 44
+  },
+  {
+   "id": "voices",
+   "file": "systems/voices.js",
+   "order": 78
   },
   {
    "id": "water",

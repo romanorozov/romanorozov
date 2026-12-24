@@ -123,7 +123,7 @@ function van(kit,s){const L=s.L,H=s.H,M=mesher(kit,L);M.T=kit.THREE;const{box,po
  seam(a0+.02,.34,.6);seam(a0+.02,.69,b);seam(z1,.34,yt);const sd=Math.min(z1+1.22,a1+.3);seam(sd,.79,yt+.05);lay(zz(z1,sd),yt+.05,yt+.062,'trim',DARK,.003);lay(zz(sd,L-.34),1.13,1.165,'trim',DARK,.006);
  for(const z of[z1-.17,z1+.17])box(S.X(1.02)+.014,1.02,z,.03,.032,.2,TRIM);for(const z of[z1+.35,L-.3])lay(zz(z,z+.07),.5,.53,'lamp',AMBER,.008);
  // tail: tall lamps, two doors, handle, step
- lay(r(.97,.86,.62),.8,1.36,'lamp',RED,.012);lay(r(.95,.86,.66),1.17,1.25,'lamp',AMBER,.018);lay(r(.95,.86,.66),1.05,1.13,'lamp','#e4e2dc',.018);
+ lay(r(.97,.86,.62),.8,1.36,'lamp',RED,.012);lay(r(.95,.86,.66),1.17,1.25,'off',AMBER,.018);lay(r(.95,.86,.66),1.05,1.13,'off','#e4e2dc',.018);
  lay([{r:.00006},{r:0}],.5,H-.12,'trim',DARK,.006);lay(r(.52,.5),.5,H-.14,'trim',DARK,.006);if(s.glass)lay(r(.46,.3,.08),1.3,wt,'off','#1a2126',.008);
  box(0,.42,L+.03,W*1.7,.09,.12,TRIM);box(.09,1.0,L+.012,.05,.2,.03,DARK,'trim',false);box(0,H-.11,L-.13,.34,.035,.05,RED,'lamp');
  // mirrors
@@ -143,7 +143,7 @@ function lorry(kit,s){const L=7.9,M=mesher(kit,L);M.T=kit.THREE;const{box,pod,ro
  const S=skin(M,{F,B:[[.36,back],[2.3,back],[2.52,back-.08]],X,Df:.27,Dr:.05,rows:[.36,.48,.72,.95,1.08,1.22,1.36,1.44,1.8,2.16,2.3,2.44,2.52],ax:[ax[0]],R,Ra:.5,st:[1.42,1.5],belt:1.35,back:1.62,paint:s.paint,aw:.07,cell:(p,q,y0,y1)=>{if(y1<=.49)return'trim';if(p.f!==undefined&&q.f!==undefined)return y0>=1.43&&y1<=2.17&&q.f<=.81?'glass':'paint';if(y0>=1.35&&y1<=2.17&&p.f===undefined&&q.z!==undefined&&q.z<=1.43)return'glass';return'paint'}});
  const{lay,seam,f,zz}=S;lay(f(0,.25,.45,.62,.8),1.36,1.445,'trim',DARK,.006);lay(f(.8,.9,1),1.4,2.16,'trim',DARK,.003);
  lay(f(0,.25,.5),.99,1.3,'trim',DARK,.008);for(const y of[1.05,1.14,1.23])lay(f(0,.25,.48),y,y+.025,'metal','#7d858a',.02);lay(f(0,.25,.42),.52,.66,'trim',DARK,.008);
- lay(f(.5,.62,.8,.92),.7,.93,'off','#20262b',.01);lay(f(.53,.62,.7),.74,.9,'lamp',LAMP,.018);lay(f(.73,.8),.76,.89,'lamp',LAMP,.018);lay(f(.84,.9),.74,.9,'lamp',AMBER,.018);
+ lay(f(.5,.62,.8,.92),.7,.93,'off','#20262b',.01);lay(f(.53,.62,.7),.74,.9,'lamp',LAMP,.018);lay(f(.73,.8),.76,.89,'lamp',LAMP,.018);lay(f(.84,.9),.74,.9,'off',AMBER,.018);
  seam(1.5,1.0,2.24);seam(.42,.6,2.2);box(W+.014,1.24,1.36,.03,.035,.18,DARK);box(W-.06,.44,.5,.16,.05,.34,DARK);
  for(const[y,h]of[[1.95,.42],[1.62,.2]]){box(W+.24,y,.27,.19,h,.08,TRIM);pod(W+.24,y,.235,.19,h*.98,.13,TRIM);box(W+.24,y,.315,.15,h*.76,.012,'#93a5af','metal')}box(W+.1,2.13,.3,.3,.03,.03,DARK);box(W+.1,1.75,.3,.3,.03,.03,DARK);
  S.wiper(-.45,0,1.46,1.53);S.wiper(.03,.5,1.46,1.53);
@@ -161,7 +161,7 @@ function lorry(kit,s){const L=7.9,M=mesher(kit,L);M.T=kit.THREE;const{box,pod,ro
  M.wheel(W-.02,ax[0],R,.24,{});M.wheel(w-.06,ax[1],R,.23,{twin:true});rod(0,R,ax[1],.07,1.7,'x','#1b1d1f','trim');rod(0,R,ax[1],.17,.4,'x','#1b1d1f','trim');
  M.add('trim','#17191b',(()=>{const G=Array.from({length:8},(_,k)=>{const a=(.08+.84*k/7)*PI,p=[M.Z(ax[1])-.5*Math.cos(a),R+.5*Math.sin(a)];return[[w-.03,p[1],p[0]],[w-.56,p[1],p[0]]]});return[...M.sheet(G),...M.sheet(G,true)]})());
  // tail lift folded under, bumper, lamps
- box(0,.72,L-.1,2.3,.13,.1,'#e9e9e6','paint');M.pic(0,.72,L-.045,2.1,.12,true,AT.stripe);for(const[x,c]of[[1.06,AMBER],[.93,RED],[.8,'#e4e2dc']])box(x,.9,L-.04,.12,.13,.06,c,'lamp');box(w-.09,y1-.06,L+.02,.09,.04,.03,RED,'lamp');box(.8,2.545,.86,.09,.05,.06,LAMP,'lamp');
+ box(0,.72,L-.1,2.3,.13,.1,'#e9e9e6','paint');M.pic(0,.72,L-.045,2.1,.12,true,AT.stripe);for(const[x,c]of[[1.06,AMBER],[.93,RED],[.8,'#e4e2dc']])box(x,.9,L-.04,.12,.13,.06,c,c===RED?'lamp':'off');box(w-.09,y1-.06,L+.02,.09,.04,.03,RED,'lamp');box(.8,2.545,.86,.09,.05,.06,LAMP,'lamp');
  M.plates(s.plate,.6,-.035,.54,L-.03);return M}
 
 /** refuse lorry: low-entry cab, three axles, white body, orange rear loader with bags in the hopper */
@@ -170,7 +170,7 @@ function bin(kit,s){const L=9.5,M=mesher(kit,L);M.T=kit.THREE;const{box,pod,rod,
  const S=skin(M,{F,B:[[.3,back],[2.6,back],[2.82,back-.08]],X,Df:.3,Dr:.05,rows:[.3,.42,.7,.9,1.0,1.12,1.2,1.56,2.0,2.4,2.56,2.72,2.82],ax:[ax[0]],R,Ra:.6,st:[1.0,1.08,1.3,2.0],belt:.99,back:2.2,paint:WHITE,aw:.08,cell:(p,q,y0,y1)=>{if(y1<=.43)return'trim';if(p.f!==undefined&&q.f!==undefined)return y0>=1.19&&y1<=2.41&&q.f<=.81?'glass':'paint';if(p.f===undefined&&q.z!==undefined&&y1<=2.41&&((y0>=.99&&q.z<=1.01)||(y0>=1.55&&p.z>=1.29&&q.z<=2.01)))return'glass';return'paint'}});
  const{lay,seam,f,zz}=S;lay(f(0,.25,.45,.62,.8),1.12,1.205,'trim',DARK,.006);lay(f(.8,.9,1),1.0,2.4,'trim',DARK,.003);lay(zz(1.0,1.08),1,2.4,'trim',DARK,.004);
  lay(f(0,.25,.45,.62,.8,.9,1),.9,1.0,'paint',ORANGE,.009);lay(f(0,.25,.45),.6,.82,'trim',DARK,.008);for(const y of[.66,.74])lay(f(0,.25,.43),y,y+.025,'metal','#8b9297',.016);
- lay(f(.52,.62,.8,.92),.56,.79,'off','#20262b',.01);lay(f(.55,.62,.71),.6,.76,'lamp',LAMP,.018);lay(f(.74,.8),.62,.75,'lamp',LAMP,.018);lay(f(.84,.9),.6,.76,'lamp',AMBER,.018);
+ lay(f(.52,.62,.8,.92),.56,.79,'off','#20262b',.01);lay(f(.55,.62,.71),.6,.76,'lamp',LAMP,.018);lay(f(.74,.8),.62,.75,'lamp',LAMP,.018);lay(f(.84,.9),.6,.76,'off',AMBER,.018);
  seam(1.09,.44,2.5);seam(.36,.44,2.5);box(W+.02,1.3,1.13,.03,.7,.03,'#e6b800','trim');
  for(const[y,h]of[[2.1,.46],[1.74,.2]]){box(W+.24,y,.235,.19,h,.08,TRIM);pod(W+.24,y,.2,.19,h*.98,.13,TRIM);box(W+.24,y,.28,.15,h*.76,.012,'#93a5af','metal')}box(W+.1,2.36,.27,.32,.035,.035,DARK);S.wiper(-.45,0,1.22,1.31);S.wiper(.03,.5,1.22,1.31);
  for(const x of[.72]){rod(x,2.92,.95,.075,.13,'y',ORANGE,'beacon',true,10);rod(x,2.85,.95,.09,.04,'y',DARK,'trim',true,10)}
@@ -195,7 +195,7 @@ function bin(kit,s){const L=9.5,M=mesher(kit,L);M.T=kit.THREE;const{box,pod,rod,
  for(const x of[.42,.95])box(x,1.12,9.47,.09,.5,.09,'#3a3f43');rod(0,1.3,9.5,.035,2.1,'x',STEEL);for(let i=0;i<9;i++)box(-.96+i*.24,1.35,9.5,.07,.07,.05,'#3a3f43','trim',false);
  rod(1.32,1.75,9.1,.02,.9,'y','#e6b800','trim');for(const y of[1.32,2.18])box(1.28,y,9.1,.1,.03,.03,'#e6b800');box(1.0,.47,9.4,.4,.04,.3,'#4a5054');for(const x of[.86,1.12])box(x,.58,9.27,.04,.24,.04,DARK);
  M.pic(0,1.0,9.41,1.2,.15,true,AT.stripe);for(const x of[1.0])M.pic(x,2.31,9.186,.3,.1,true,AT.stripe),M.pic(-x,2.31,9.186,.3,.1,true,AT.stripe);M.pic(0,2.31,9.186,1.36,.17,true,AT.city);
- for(const[x,c]of[[1.05,RED],[.92,AMBER],[.79,'#e4e2dc']])box(x,.78,9.37,.12,.12,.06,c,'lamp');for(const[y,c]of[[2.98,RED]])box(1.02,y,8.72,.12,.12,.06,c,'lamp');rod(1.0,3.36,8.0,.07,.13,'y',ORANGE,'beacon',true,10);
+ for(const[x,c]of[[1.05,RED],[.92,AMBER],[.79,'#e4e2dc']])box(x,.78,9.37,.12,.12,.06,c,c===RED?'lamp':'off');for(const[y,c]of[[2.98,RED]])box(1.02,y,8.72,.12,.12,.06,c,c===RED?'lamp':'off');rod(1.0,3.36,8.0,.07,.13,'y',ORANGE,'beacon',true,10);
  // chassis, tanks, side guard, axles
  box(.42,.86,5.4,.1,.26,6.4,'#1b1d1f');box(0,1.0,5.05,2.2,.06,4.9,'#26292b');rod(.86,.72,3.25,.27,1.1,'z',STEEL,'metal',true,14);box(.92,.7,4.25,.5,.42,.55,'#3a3f43');for(const y of[.5,.8])box(1.2,y,3.75,.03,.09,1.75,STEEL,'metal');for(const z of[2.9,4.6,6.05])box(1.262,1.09,z,.02,.045,.1,AMBER,'lamp');
  M.wheel(W-.02,ax[0],R,.29,{});for(const z of ax.slice(1)){M.wheel(W-.02,z,R,.27,{twin:true});rod(0,R,z,.08,1.6,'x','#1b1d1f','trim');const G=Array.from({length:7},(_,k)=>{const a=(.12+.76*k/6)*PI,p=[Z(z)-.6*Math.cos(a),R+.56*Math.sin(a)];return[[W,p[1],p[0]],[W-.6,p[1],p[0]]]});M.add('trim','#17191b',[...M.sheet(G),...M.sheet(G,true)])}

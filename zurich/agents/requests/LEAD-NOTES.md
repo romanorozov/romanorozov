@@ -65,3 +65,6 @@ For testers (collected by the lead):
 - Traffic: trams and cars now wait for cyclists (why 'cyclist'); check that no long jams form and that riders stop at red. Walkers wait for green (at most ~30 s).
 - js/facade.glsl or the building tiles: on Konradstrasse at x -358.7, z -1029.7 (wall facing south-west) house door no. 9 hangs about 1.5 m above the pavement, with no steps. Proposal: draw doors from the ground at the wall, or add steps below them.
 - Seen once, not again in two later runs: "computeBoundingSphere(): Computed radius is NaN" (1314 vertices) while loading near Limmatplatz. Source not found.
+- q-hard: Güterbahnhof dates (1897, 2013) from memory; only 5 of 34 shop signs seen.
+- Schiffbau: brick pattern, windows, gate design, deck and frame positions interpreted; decks and frames on Turbinenplatz have no collision.
+- Urania: window layout, colours, tower details, arcade shape estimated; Werdmühlestrasse arcades missing.
