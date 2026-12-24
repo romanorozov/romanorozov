@@ -38,3 +38,4 @@ For testers (collected by the lead):
 - buerkliplatz: the stages are flat paving at water level (-0.27). If you build raised ones that world.ground does not know, set `ctx.sys['ship-lake'].stageY` = deck height so the gangways end on it.
 - Trolleybus: over budget (front 6.2k, city bus 7.7k triangles); wheels do not turn; termini from memory. Check that the 25 m bus_lightram appears in traffic.
 - ship-lake: dimensions, colours, layout from memory; look at the berths at Zürichhorn (1198,2318) and Wollishofen (35,3050).
+- tram-stops: 29 platforms without a line; 7 with a sign only; platform-to-line matching inferred.
