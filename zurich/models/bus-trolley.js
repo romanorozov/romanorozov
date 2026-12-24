@@ -50,7 +50,7 @@ function flank(T,s,z0,z1,open,axles){const{B,patch,side,rod}=T,F=side(s),I=side(
   patch((t,q)=>{const a=AR-.035+q*.05,y=WR+a*Math.sin(t);return[s*(P(V(y))[0]+.012),y,c-a*Math.cos(t)]},0,Math.PI,12,0,1,1,'#0b0e10','matte');
   // wheel housing
   const g=new G3.CylinderGeometry(AR,AR,.62,10,1,true,-Math.PI/2,Math.PI).rotateX(-Math.PI/2).rotateY(Math.PI/2);const ix=g.index.array;for(let i=0;i<ix.length;i+=3){const t=ix[i];ix[i]=ix[i+1];ix[i+1]=t}g.computeVertexNormals();B.geo(g,'#0d1012','matte',new G3.Matrix4().makeTranslation(s*.94,WR,c));
-  B.box(s*.62,.2,c,.03,.9,AR*2,'#0d1012','matte').box(s*.88,1.07,c,.56,.03,AR*2+.06,'#7d8488','inside').box(s*.6,.36,c,.02,.73,AR*2+.06,'#7d8488','inside');wheel(B,s,c)}
+  B.box(s*.62,.2,c,.03,.9,AR*2,'#0d1012','matte').box(s*.88,1.07,c,.56,.03,AR*2+.06,'#7d8488','inside').box(s*.6,.36,c,.02,.73,AR*2+.06,'#7d8488','inside');for(const e of[-1,1])B.box(s*.93,.2,c+e*(AR+.012),.62,.3,.02,'#0d1012','matte');wheel(B,s,c)}
  for(const z of[z0,z1])for(const inn of[0,1])patch((u,v)=>{const p=P(v);return[s*Math.max(0,p[0]-u*.1),p[1],z]},0,1,1,0,TOP,5,'#15191c','matte',{in:inn})}
 
 function wheel(B,s,z){B.at(s*1.08,WR,z,s*Math.PI/2,()=>{const L=(prof,col,mat,n=16)=>B.geo(new G3.LatheGeometry(prof.map(p=>new G3.Vector2(...p)),n).rotateX(Math.PI/2),col,mat);
@@ -90,7 +90,7 @@ function nose(T,dir,zb,line,trolley){const{B,patch,rod}=T,front=dir<0,k=front?1:
   rod([N(.03)(-.1,V(1.42)),N(.03)(.18,V(1.6))],.012,'#0b0d0e','matte');
   if(trolley)for(const s of[-1,1]){const p=N(.07)(s*.42,V(1.02));B.box(p[0],.95,p[2],.2,.26,.13,'#2a2f33','paint');B.box(p[0],1.21,p[2],.05,.05,.05,STEEL,'metal')}
   B.box(0,.36,zb-.05,2.3,.42,.6,'#6d7478','inside');for(const x of[-.85,-.35,.35,.85])seat(T,x,.62,zb-.02);person(T,-.35,1.06,zb-.05,'#8c3b32','#b98262','#201a18')}}
-function seat(T,x,y,z,d=-1){const{B}=T;B.box(x,y+.05,z,.42,.39,.4,'#2b57a0','inside');B.at(x,y+.4,z-d*.2,0,()=>B.box(0,0,0,.42,.52,.04,'#2b57a0','inside'),1,d*.12)}
+function seat(T,x,y,z,d=-1){const{B}=T;const up=y===.74;B.box(x,y+(up?.345:.05),z,.42,up?.095:.39,.4,'#2b57a0','inside');B.at(x,y+.4,z-d*.2,0,()=>B.box(0,0,0,.42,.52,.04,'#2b57a0','inside'),1,d*.12)}
 function person(T,x,y,z,coat,skin,hair,drive,ry=0){const{B,rod}=T;B.at(x,y,z,ry,()=>{B.geo(new G3.CylinderGeometry(.13,.19,.54,6,1,true).scale(1,1,.72).translate(0,.27,0),coat,'inside').geo(new G3.SphereGeometry(.105,7,5).scale(.88,1.15,1).translate(0,.7,0),skin,'inside').geo(new G3.SphereGeometry(.112,7,3,0,7,0,1.55).scale(.95,1.1,1).rotateX(.55).translate(0,.72,.014),hair,'inside');
  for(const s of[-1,1]){rod([[s*.18,.46,0],[s*.23,.24,-.1],[s*.13,drive?.3:.12,-.42]],.045,coat,'inside');rod([[s*.09,.05,0],[s*.1,.04,-.42],[s*.1,-.4,-.45]],.065,'#2a2e38','inside')}})}
 

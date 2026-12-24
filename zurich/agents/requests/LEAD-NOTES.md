@@ -26,3 +26,5 @@ For testers (collected by the lead):
 - Vending machines / ticket boxes: a plain red box of about 2 m without any detail stands on the pavement, e.g. Ohmstrasse near 545,-4299 and Edisonstrasse near 490,-4150. Probably a furniture model with no front; file not traced.
 - Ground beside the tram depot (about 705,-4040): the terrain drops about 1.4 m within a few metres and the tracks lie on the slope. Proposed: a line in js/levels.js for the depot yard.
 - `--systems base-sky` in tools/shot.cjs renders everything black at 15:00. In that run and in one without the option, a MeshStandardMaterial failed to compile with "'vColor' : undeclared identifier" (material used on geometry without vertex colours). Not seen in the two latest runs.
+- Buildings: the Bethaus Wiedikon (0C263A8D) and most ground floors in Schlossgasse get a generic shop front; a plain wall would suit the Bethaus better.
+- Streets: nothing floating, blocked or wrongly bridged in the still views of Birmensdorferstrasse, Steinstrasse, Schlossgasse, Zelgstrasse, Meiliweg, Goldbrunnenstrasse, Zurlindenstrasse and Grubenstrasse. I did not ride every street.

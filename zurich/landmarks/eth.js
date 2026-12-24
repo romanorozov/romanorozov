@@ -106,9 +106,7 @@ function sgraffito(kit){const THREE=kit.THREE,c=document.createElement('canvas')
  const add=(z,y,w,h,k,off)=>{const[a,q,d,e]=UV[k],x=-(off+.5);const v=[[-w/2,0,a,q],[w/2,0,d,q],[w/2,h,d,e],[-w/2,0,a,q],[w/2,h,d,e],[-w/2,h,a,e]];for(const[p,r,U,V]of v){pos.push(x,y+r,z+p);uv.push(U,V);nor.push(-1,0,0)}};
  return{add,mesh(){const G=new THREE.BufferGeometry();G.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));G.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3));G.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));const m=new THREE.Mesh(G,new THREE.MeshStandardMaterial({map:t,roughness:.95}));m.rotation.y=RY;m.receiveShadow=true;return m}}}
 const ty=w=>w<66?-.3:w<78?-.3-(w-66)/30:-.72-(w-78)*.004;                         // terrace falls gently to the town
-function terrace(b,kit){const R=31.4,E=103.6,r=kit.rng('polyterrasse'),SG='#8f8d86';
- for(let w=58;w<=E;w+=5.7)b.box(0,ty(w)-.4,w,R*2,.44,.22,SG,'stone');
- for(let s=-28.5;s<=28.6;s+=5.7)for(let w=57;w<E-2;w+=3.8)b.at(s,(ty(w)+ty(w+3.8))/2-.4,w+1.9,0,()=>b.box(0,0,0,.22,.44,3.82,SG,'stone'),1,Math.atan2(ty(w)-ty(w+3.8),3.8),0);
+function terrace(b,kit){const R=31.4,E=103.6,r=kit.rng('polyterrasse');
  b.railing([[-R,ty(E),E],[R,ty(E),E]],1.1,'#4a5154',2.1,4);b.box(0,ty(E)+1.1,E,R*2,.05,.16,'#8a6a45','wood');
  for(const s of[-1,1]){b.box(s*(R+.35),-5.5,84,.4,4.95,40,CO,'stone');b.railing([[s*R,ty(66),66],[s*R,ty(78),78],[s*R,ty(E),E]],1.1,'#4a5154',2.1,4)}
  // the garden beside the terrace lies two metres higher: a wall holds it
@@ -117,6 +115,7 @@ function terrace(b,kit){const R=31.4,E=103.6,r=kit.rng('polyterrasse'),SG='#8f8d
  b.box(0,-1.9,E+1.25,R*2+1.2,1.35,2.1,CO,'stone').box(0,-.56,E+1.25,R*2+.6,.08,1.7,'#3d3226');
  for(let i=0;i<58;i++)b.at((i-28.5)*1.08,-.55,E+1.2+(r()-.5)*.6,r()*6,()=>b.sphere(0,.12,0,.42+r()*.22,['#5f7a43','#6d8448','#4f6b3c','#7a7f4a'][r()*4|0],'leaf',5));
  b.box(0,-14.5,E+1.7,R*2,12.6,.16,'#31434b','glass');for(let i=0;i<=26;i++)b.box((i-13)*2.41,-14.5,E+1.86,.12,12.6,.22,'#3b4144','metal');for(const y of[-13,-9.6,-5.8,-2.2])b.box(0,y,E+1.9,R*2+.2,.35,.4,'#5a5f60','metal');
+ b.box(0,-16,E+3.5,R*2+.8,6.9,3.2,CO,'stone').box(0,-9.1,E+3.5,R*2+1,.16,3.4,'#a5a39b','stone');   // plinth along the slope
  b.text('MENSA POLYTERRASSE',-19,-1.25,E+2.33,{size:.6,color:'#26303a'});
  // seats along the view and in the sun by the wall
  const seat=l=>{b.box(0,-.2,0,l,.55,.5,CO,'stone');for(let i=0;i<4;i++)b.box(0,.36,-.21+i*.14,l-.06,.06,.11,'#96734c','wood')};

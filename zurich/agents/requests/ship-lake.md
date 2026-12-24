@@ -1,0 +1,2 @@
+- sound: `emit('horn',{x,z,ship:'steam'|'motor'})` comes from the lake ships (without `ship` it is a car): steam = low two-tone whistle, motor = deep horn.
+- buerkliplatz / seefeld: berths are kept free of furniture please: steamer centre 283.8,828 (heading 335 deg, 59 x 13.5 m) and Panta Rhei 265.6,839 (57 x 10.6 m), east and west of the big landing stage; Zürichhorn 1198,2318 west of the stage; Wollishofen 35,3050 off the end of the stage.

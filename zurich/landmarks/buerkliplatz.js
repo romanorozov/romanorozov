@@ -23,7 +23,10 @@ function terrace(b,w){gravel(b,w,TERR,.045,'#c6b999');gravel(b,w,APSE,.055,'#c6b
  b.at(282.9,2.95,781.1,.25,()=>{b.box(0,-.3,0,2.5,.45,2.1,ST2,'stone').box(0,.15,0,1.95,.14,1.55,'#a9a496','stone').box(0,.29,0,1.7,1.35,1.3,'#b4ae9f','stone').box(0,1.64,0,1.85,.13,1.45,'#a9a496','stone');b.at(-.28,1.77,0,0,()=>{b.box(.27,0,0,1.35,.07,.85,'#4b5c50','copper');b.at(0,.07,0,0,()=>ganymed(b))},1.38);
   b.text('Ganymed\nHermann Hubacher, 1952',0,.95,.665,{size:.075,color:'#4a463d',weight:600,font:'Georgia,serif'});for(const s of[-1,1])b.box(s*1.05,.15,1,.16,.1,.12,'#ffd9a0','glow')})}
 /** broad steps down into the lake beside the terrace, where the swans come out */
-function swanSteps(b){b.at(299.6,0,779.6,.25,()=>{b.box(-6.3,-1.6,-1.1,4.6,3.3,4.6,ST2,'stone').box(-6.3,1.7,1.05,4.6,.14,.5,ST,'stone');for(let i=0;i<9;i++)b.box(0,-1.6,-.6+i*.36,7.4,3.32-i*.27,.4,i%2?ST:ST2,'stone');b.box(0,-1.6,-2.4,7.4,3.36,3.4,ST2,'stone');for(const s of[-1,1])b.box(s*3.95,-1.6,.55,.5,3.75,4.6,ST2,'stone').box(s*3.95,2.13,.55,.62,.14,4.74,ST,'stone')})}
+function swanSteps(b){
+ // the survey's quay line has two gaps at the ends of the round terrace: close them in stone
+ b.prism(cw([[290.2,783.6],[291.2,787],[294.2,785.6],[296.7,783.4],[296.4,778.4],[292.6,781]]),-1.6,3.3,ST2,'stone').prism(cw([[254.6,785],[254.8,788.4],[260.5,787.3],[260.3,783.8]]),-1.2,2.87,ST2,'stone');
+b.at(299.6,0,779.6,.25,()=>{for(let i=0;i<9;i++)b.box(0,-1.6,-.6+i*.36,7.4,3.32-i*.27,.4,i%2?ST:ST2,'stone');b.box(0,-1.6,-2.4,7.4,3.36,3.4,ST2,'stone');for(const s of[-1,1])b.box(s*3.95,-1.6,.55,.5,3.75,4.6,ST2,'stone').box(s*3.95,2.13,.55,.62,.14,4.74,ST,'stone')})}
 function pavilion(b){const R=5.35,a0=36*PI/180,A=PI/8,ap=R*Math.cos(A),side=2*R*Math.sin(A),G=2.2,F=G+1.05,E=7.54;
  b.at(255.4,0,669.8,()=>{const oct=(y,r0,r1,h,c,m='stone')=>b.at(0,0,0,a0,()=>b.cyl(0,y,0,r0,r1,h,c,m,8));
   oct(G-.8,4.95,4.95,1.0,ST2);oct(G+.2,4.8,4.8,.7,CON);oct(F-.15,5.02,5.02,.15,ST);
@@ -43,9 +46,9 @@ function pavilion(b){const R=5.35,a0=36*PI/180,A=PI/8,ap=R*Math.cos(A),side=2*R*
   // chairs and stands left from the last rehearsal
   b.ring(9,2.5,i=>{if(i===4||i===5)return;b.box(0,F+.42,0,.4,.04,.4,'#7a5533','wood').box(0,F+.5,.19,.4,.36,.03,'#7a5533','wood');for(const s of[-1,1])for(const t of[-1,1])b.box(s*.17,F,t*.17,.025,.42,.025,IRON,'metal')});
   b.at(0,0,0,a0+3.5*PI/4+PI,()=>b.text('Musikpavillon · 1908',0,G+.57,4.55,{size:.13,color:'#5b5546',weight:600,font:'Georgia,serif'}))})}
-function piers(b,w){for(const P of PIERS){const l=Math.hypot(P.b[0]-P.a[0],P.b[1]-P.a[1]),t=Math.atan2(P.b[0]-P.a[0],P.b[1]-P.a[1]),Y=P.y??1.6;b.at(P.a[0],0,P.a[1],t,()=>{const W=P.w;
+function piers(b,w){for(const P of PIERS){const l=Math.hypot(P.b[0]-P.a[0],P.b[1]-P.a[1]),t=Math.atan2(P.b[0]-P.a[0],P.b[1]-P.a[1]),Y=-.2;b.at(P.a[0],0,P.a[1],t,()=>{const W=P.w;
   // edge beams, tyres and gates where the ships lie
-  for(const s of[-1,1]){b.box(s*(W+.08),Y-.32,l/2,.2,.4,l,'#6b5741','wood');const gate=[.36,.76];let z=.4;for(const g of[...gate,1.08]){const e=Math.min(l-.3,g*l-1.4);b.railing([[s*(W-.08),Y,z],[s*(W-.08),Y,e]],1.05,IRON,2,2);z=g*l+1.4}
+  for(const s of[-1,1]){b.box(s*(W+.08),Y-.5,l/2,.24,.66,l,'#6b5741','wood');const gate=[.36,.76];let z=.4;for(const g of[...gate,1.08]){const e=Math.min(l-.3,g*l-1.4);b.railing([[s*(W-.08),Y,z],[s*(W-.08),Y,e]],1.05,IRON,2,2);z=g*l+1.4}
    for(const g of gate){for(const e of[-1,1]){b.box(s*(W-.08),Y,g*l+e*1.4,.12,1.2,.12,'#e9ebe8');b.cyl(s*(W-.5),Y,g*l+e*2.6,.15,.13,.34,IRON,'metal',10).cyl(s*(W-.5),Y+.34,g*l+e*2.6,.22,.2,.09,IRON,'metal',10)}for(const e of[-3.4,0,3.4])b.at(s*(W+.24),Y-.42,g*l+e,PI/2,()=>b.torus(0,0,0,.27,.1,'#1d1e1f','matte',12))
     // mooring piles: three trunks strapped together
     for(const e of[-8,8])b.at(s*(W+1.1),0,g*l+e,0,()=>b.ring(3,.2,()=>b.cyl(0,-2.2,0,.17,.14,4.9,'#5f4d3b','wood',8)).cyl(0,2.1,0,.42,.42,.12,IRON,'metal',10).cone(0,2.7,0,.4,.2,'#dfe3e0','matte',10))}}
@@ -57,7 +60,7 @@ function piers(b,w){for(const P of PIERS){const l=Math.hypot(P.b[0]-P.a[0],P.b[1
  // station sign and the timetable at the root of the big pier
  b.at(249.2,1.65,788.9,PI-.15,()=>{b.box(0,-.4,0,1.5,3.5,.18,'#14477f').box(0,-.4,0,1.56,.5,.24,'#3b4144');
   for(const s of[0,PI])b.at(0,0,0,s,()=>{b.slab([[-.42,2.62],[.4,2.62],[.52,2.8],[.2,2.8],[.2,2.93],[-.24,2.93],[-.24,2.8],[-.52,2.8]],.115,.02,'#f4f5f2').box(-.02,2.84,.1,.1,.2,.03,'#f4f5f2')});
-  b.text('Zürich\nBürkliplatz\n\nSchiffe nach\nThalwil · Rapperswil\nRundfahrten auf dem See',0,1.62,.1,{size:.115,color:'#fff',weight:600});b.box(0,3.1,0,1.5,.05,.2,'#ffe7bf','glow')})
+  b.text('Bürkliplatz',0,2.18,.1,{size:.19,color:'#fff'});b.text('Schiffe nach\nThalwil und Rapperswil\nRundfahrten\nauf dem Zürichsee',0,1.4,.1,{size:.085,color:'#fff',weight:600});b.box(0,3.1,0,1.5,.05,.2,'#ffe7bf','glow')})
  // ticket window on the lake side kiosk
  b.at(236.62,1.65,786.2,Math.atan2(.966,-.26),()=>{b.box(0,.95,.03,2.1,1.15,.06,'#2b3336').box(0,1.02,.07,1.95,1,.04,'#ffdca6','glow').box(0,.88,.2,2.3,.06,.42,'#8d9599','metal').box(0,1.02,.1,.05,1,.05,'#2b3336').box(0,2.2,.03,2.1,.42,.06,'#14477f');b.text('Schiffsbillette',0,2.41,.075,{size:.21,color:'#fff'})});
  flag(b,245.6,1.6,787.4,7.5,'zh',-.4);flag(b,241.8,1.6,788.5,7.5,'ch',-.4)}

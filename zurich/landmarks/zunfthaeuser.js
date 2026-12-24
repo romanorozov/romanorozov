@@ -7,7 +7,10 @@ const mix=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t],len=(a,b)=>Math.hypot
 const towards=(a,b,m)=>mix(a,b,m/len(a,b));
 export default{id:'zunfthaeuser',name:'Zunfthäuser',x:X,z:Z,y:0,radius:900,
 hide:['AFA58DCD','5756730C','3F0865A7','79622437','B88962EF'].map(id=>({id})),clear:[],
-build(ctx,kit){const B=new kit.Builder();
+build(ctx,kit){const B=new kit.Builder(),{THREE}=kit,UP=new THREE.Vector3(0,1,0),tube0=B.tube;
+// slimmer rods and rings than the kit's, as there are over a thousand here
+B.torus=(x,y,z,r,t,col,mat,seg=24,arc=Math.PI*2)=>B.geo(new THREE.TorusGeometry(r,t,4,Math.max(8,Math.round(seg*.7)),arc),col,mat,B._t(x,y,z));
+B.tube=(pts,r,col,mat,seg=6,smooth)=>{if(smooth)return tube0.call(B,pts,r,col,mat,Math.min(seg,4),true);for(let i=1;i<pts.length;i++){const a=new THREE.Vector3(...pts[i-1]),b=new THREE.Vector3(...pts[i]),d=b.clone().sub(a),l=d.length();if(l<1e-4)continue;B.geo(new THREE.CylinderGeometry(r,r,l,r<.03?3:4,1,r<.05),col,mat,new THREE.Matrix4().compose(a.add(b).multiplyScalar(.5),new THREE.Quaternion().setFromUnitVectors(UP,d.normalize()),new THREE.Vector3(1,1,1)))}return B};
 /** work on one wall: x along it, +z out of it, y above the lake */
 const wall=(a,b,fn)=>B.at((a[0]+b[0])/2,0,(a[1]+b[1])/2,Math.atan2(-(b[1]-a[1]),b[0]-a[0]),()=>fn(len(a,b)));
 const loft=(P,y0,Q,y1,col,mat)=>P.forEach((p,i)=>{const j=(i+1)%P.length;B.face([[p[0],y0,p[1]],[P[j][0],y0,P[j][1]],[Q[j][0],y1,Q[j][1]],[Q[i][0],y1,Q[i][1]]],col,mat)});
