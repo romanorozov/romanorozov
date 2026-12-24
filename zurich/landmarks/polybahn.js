@@ -135,7 +135,7 @@ function car(kit){const b=new kit.Builder(),HL=3.95,W=1.07,FL=.62;
   for(const[x,z,sit]of c?[[.95,-.55,1],[-.3,.42,0]]:[[.95,.5,1]]){const y=sit?-.42:0,q=coat[n%5];b.lathe(x,y,z,[[.13,sit?.45:.02],[.17,.8],[.24,1.32],[.09,1.48]],q,'paint',8).sphere(x,y+1.62,z,.12,skin[n%3],'paint',8).sphere(x+.02,y+1.67,z,.125,['#2a211b','#8a5b30','#c9c3b8'][n++%3],'paint',7)}});
  return b.build()}
 
-const M={t:3,on:null};
+const M={t:REST+24,on:null};
 /** the plain grey deck the map draws for this bridge gives way to the iron one */
 function clearDeck(t){const near=(x,z)=>{if(x<509||x>566)return false;const p=at(sOf(x));return Math.abs(z-p.z)<4};
  t.g?.traverse(o=>{const g=o.geometry,d=g?.attributes?.duv;if(!d||g.userData.poly)return;g.userData.poly=1;const p=g.attributes.position,I=g.index;o.updateWorldMatrix(true,false);const m=o.matrixWorld.elements,bad=i=>near(p.getX(i)*m[0]+m[12],p.getZ(i)*m[10]+m[14]);let n=0;for(let i=0;i<I.count;i+=3)if(bad(I.getX(i))&&bad(I.getX(i+1))&&bad(I.getX(i+2))){I.setX(i+1,I.getX(i));I.setX(i+2,I.getX(i));n++}if(n)I.needsUpdate=true});

@@ -25,8 +25,10 @@ build(ctx,kit){
  // is something of the building right in front of this point?
  const blocked=(q,n,far=3)=>T.some(t=>{const k=t.n[0]*n[0]+t.n[2]*n[2];if(Math.abs(k)<.05)return false;const s=(t.n[0]*(t.p[0][0]-q[0])+t.n[1]*(t.p[0][1]-q[1])+t.n[2]*(t.p[0][2]-q[2]))/k;if(s<.25||s>far)return false;const h=[q[0]+n[0]*s,q[1],q[2]+n[2]*s];let pos=0,neg=0;for(let i=0;i<3;i++){const a=t.p[i],c=t.p[(i+1)%3],e=[c[0]-a[0],c[1]-a[1],c[2]-a[2]],f=[h[0]-a[0],h[1]-a[1],h[2]-a[2]],d=(e[1]*f[2]-e[2]*f[1])*t.n[0]+(e[2]*f[0]-e[0]*f[2])*t.n[1]+(e[0]*f[1]-e[1]*f[0])*t.n[2];d>0?pos++:neg++}return!pos||!neg});
  // late Gothic window: n lights between stone posts, the middle one higher
- const win=(w,h,n,step)=>{const t=.16,lw=w/n;for(let i=0;i<n;i++){const x=-w/2+lw*(i+.5),H=h+(step&&i===(n-1)/2?.75:0);b.face([[x-lw/2,0,.03],[x+lw/2,0,.03],[x+lw/2,H,.03],[x-lw/2,H,.03]],'#39474e','glass').box(x,H,.08,lw+t,.2,.2,DRESS,'lmDress');if(H>1.9)b.box(x,H*.62,.06,lw,.1,.1,DRESS,'lmDress');b.box(x,H*.31,.05,lw,.035,.04,'#4a453d').box(x,0,.05,.035,H,.04,'#4a453d')}
-  for(let i=0;i<=n;i++){const H=h+(step&&n===3&&(i===1||i===2)?.75:0);b.box(-w/2+lw*i,0,.08,i%n?t*.8:t*1.3,H+.02,.18,DRESS,'lmDress')}b.box(0,-.2,.14,w+.5,.2,.34,DRESS,'lmDress')};
+ // stone bar without the faces nobody sees: s = also its two flanks, t = also its top and bottom; bars facing +z
+ const bar=(x,y,z,w,h,sd,tb,col=DRESS,mat='lmDress')=>{const a=x-w/2,c=x+w/2,d=y+h,Q=(...q)=>b.face(q,col,mat);Q([a,y,z],[c,y,z],[c,d,z],[a,d,z]);if(sd){Q([a,y,0],[a,y,z],[a,d,z],[a,d,0]);Q([c,y,z],[c,y,0],[c,d,0],[c,d,z])}if(tb){Q([a,d,z],[c,d,z],[c,d,0],[a,d,0]);Q([a,y,0],[c,y,0],[c,y,z],[a,y,z])}};
+ const win=(w,h,n,step)=>{const t=.16,lw=w/n;for(let i=0;i<n;i++){const x=-w/2+lw*(i+.5),H=h+(step&&i===(n-1)/2?.75:0);b.face([[x-lw/2,0,.03],[x+lw/2,0,.03],[x+lw/2,H,.03],[x-lw/2,H,.03]],'#39474e','glass');bar(x,H,.18,lw+t,.2,1,1);if(H>1.9)bar(x,H*.62,.11,lw,.1,0,1);bar(x,H*.31,.05,lw,.04,0,0,'#4a453d','matte');bar(x,0,.055,.04,H,0,0,'#4a453d','matte')}
+  for(let i=0;i<=n;i++){const H=h+(step&&n===3&&(i===1||i===2)?.75:0);bar(-w/2+lw*i,0,.17,i%n?t*.8:t*1.3,H+.02,1,0)}bar(0,-.2,.3,w+.5,.2,1,1)};
  const HALL=c=>c.a>300&&Math.abs(c.n[2])>.9&&c.y1>19&&c.at((c.u0+c.u1)/2,0)[0]<-20&&c.at((c.u0+c.u1)/2,0)[2]>15;
  const TOWER=c=>c.y1>39&&c.y1<40&&c.a>200;
  const put=(c,u,y,fn,dz=0)=>{const q=c.at(u,y);b.at(q[0]+c.n[0]*dz,y,q[2]+c.n[2]*dz,c.ry,fn)};
@@ -47,20 +49,20 @@ build(ctx,kit){
  const big=new Set(planes(RF).filter(c=>c.a>14).flatMap(c=>c.t));
  for(const e of E.values()){if(e.length!==2)continue;const[[t,a,c],[s]]=e,l=Math.hypot(c[0]-a[0],c[1]-a[1],c[2]-a[2]);if(l<.7)continue;const m=mid(s),conv=(m[0]-a[0])*t.n[0]+(m[1]-a[1])*t.n[1]+(m[2]-a[2])*t.n[2]<-.05,r1=t.n[1]>.2,r2=s.n[1]>.2;if(!conv)continue;
   if(r1&&r2&&t.n[0]*s.n[0]+t.n[1]*s.n[1]+t.n[2]*s.n[2]<.93)b.tube([a,c],.13,RIDGE,'matte',5);
-  else if(r1!==r2&&Math.abs(a[1]-c[1])<.15){const w=r1?s:t;if(!big.has(r1?t:s)||Math.abs(w.n[1])>.06)continue;b.at((a[0]+c[0])/2+w.n[0]*.18,a[1]-.32,(a[2]+c[2])/2+w.n[2]*.18,Math.atan2(w.n[0],w.n[2]),()=>b.box(0,0,0,l+.3,.3,.5,DRESS,'lmDress').box(0,.24,.27,l+.4,.13,.16,COPPER,'copper'))}}
+  else if(r1!==r2&&Math.abs(a[1]-c[1])<.15){const w=r1?s:t;if(!big.has(r1?t:s)||Math.abs(w.n[1])>.06)continue;b.at((a[0]+c[0])/2+w.n[0]*.18,a[1]-.32,(a[2]+c[2])/2+w.n[2]*.18,Math.atan2(w.n[0],w.n[2]),()=>b.box(0,0,0,l+.3,.3,.5,DRESS,'lmDress').box(0,.24,.27,l+.4,.13,.16,COPPER,'matte'))}}
  // dormers with steep little roofs
  for(const c of RP){if(c.a<60||c.n[1]>.82)continue;const y=c.y0+Math.min(3,(c.y1-c.y0)*.3),big=c.y0>30;for(const s of cut(c,y)){const L=s[1]-s[0];if(L<6)continue;const k=big?1:Math.max(1,Math.floor(L/6.5));for(let i=0;i<k;i++){const u=s[0]+L*(i+.5)/k;if(!cut(c,y+2).some(r=>r[0]<u-1&&r[1]>u+1))continue;const q=c.at(u,y),nn=[c.n[0]/c.h,0,c.n[2]/c.h];if(blocked([q[0],y+.8,q[2]],nn,4))continue;const d=1.6*c.n[1]/c.h+1.6;
-   b.at(q[0],y,q[2],c.ry,()=>{b.box(0,-.6,-d/2+.3,1.25,1.9,d,'#8d7f6a','wood').face([[-.42,.25,.33],[.42,.25,.33],[.42,1.15,.33],[-.42,1.15,.33]],'#39474e','glass').box(0,.2,.33,.06,1,.06,DRESS).box(0,.1,.35,1.1,.12,.14,DRESS).at(0,1.3,-d/2+.3,Math.PI/2,()=>b.gable(0,0,0,d+.5,1.35,1.25,ROOF,'tile',.18,'#8d7f6a')).cone(0,2.6,.6,.07,.6,COPPER,'copper',5)})}}}
+   b.at(q[0],y,q[2],c.ry,()=>{b.box(0,-.6,-d/2+.3,1.25,1.9,d,'#8d7f6a','matte').face([[-.42,.25,.33],[.42,.25,.33],[.42,1.15,.33],[-.42,1.15,.33]],'#39474e','glass').box(0,.2,.33,.06,1,.06,DRESS).box(0,.1,.35,1.1,.12,.14,DRESS).at(0,1.3,-d/2+.3,Math.PI/2,()=>b.gable(0,0,0,d+.5,1.35,1.25,ROOF,'tile',.18,'#8d7f6a')).cone(0,2.6,.6,.07,.6,COPPER,'matte',5)})}}}
  // finials: gilded balls on the round towers and stair turrets, vanes on the gate tower
- const fin=(x,y,z,s)=>b.at(x,y-.25,z,0,()=>b.cone(0,0,0,.3,.9,COPPER,'copper',8).cyl(0,.5,0,.05,.03,1.9,'#4c4a42','metal',6).sphere(0,1.1,0,.2,'#d9a93c','gold',10),s);
+ const fin=(x,y,z,s)=>b.at(x,y-.25,z,0,()=>b.cone(0,0,0,.3,.9,COPPER,'matte',8).cyl(0,.5,0,.05,.03,1.9,'#4c4a42','matte',6).sphere(0,1.1,0,.2,'#d9a93c','gold',10),s);
  for(const c of CONES){let t=null;for(const f of T)for(const q of f.p)if(Math.hypot(q[0]-c[0],q[2]-c[1])<1.2&&(!t||q[1]>t[1]))t=q;fin(...t,c[3]>5?1.3:.9)}
  for(const[x,z,k]of[[21.9,26.2,1],[23.7,21.5,-1]]){fin(x,48.4,z,1.5);b.at(x,51,z,.9*k,()=>b.slab([[.05,0],[1.1,.1],[.85,.32],[1.1,.55],[.05,.6]],.02,.04,'#d9a93c','gold'))}
  // quoins of the gate tower
  const tc=[[20.15,16.45],[29.65,20.1],[25.3,31.35],[15.75,27.6]];for(const[x,z]of tc)for(let i=0;i<43;i++)b.at(x,-.6+i*.9,z,-.366,()=>b.box(0,0,0,i%2?1.05:.6,.8,i%2?.6:1.05,DRESS,'lmDress'));
  // the gate passage: an arch at each mouth, lantern and shields
  for(const[x,z,ry]of GATE)b.at(x,0,z,ry,()=>{const r=2.05,O=[[-3.1,-2.5],[3.1,-2.5],[3.1,5.2],[-3.1,5.2]],H=[[r,-2.45]];for(let i=0;i<=16;i++){const a=i/16*Math.PI;H.push([Math.cos(a)*r,1.95+Math.sin(a)*r])}H.push([-r,-2.45]);b.slab(O,.42,.9,DRESS,'lmDress',[H.reverse()]).box(0,5.2,.1,6.6,.25,.95,DRESS,'lmDress');for(let i=0;i<=12;i++){const a=i/12*Math.PI;b.at(Math.cos(a)*(r+.3),1.95+Math.sin(a)*(r+.3),.44,0,()=>b.box(0,-.22,0,.5,.44,.14,i%2?WALL:DRESS,'lmDress'),1,0,a)}
-   for(const k of[-1,1])b.box(k*2.5,2.4,.75,.06,.06,.7,DARK,'metal').box(k*2.5,1.75,1.05,.3,.5,.3,'#ffcf87','glow').cone(k*2.5,2.25,1.05,.28,.25,DARK,'metal',4);
-   const sh=(x,A,B)=>b.at(x,6.1,.2,0,()=>b.slab([[-.55,.1],[0,-.45],[.55,.1],[.55,1.1],[-.55,1.1]],.14,.2,A,'paint'));sh(-.8,'#c8201c');b.box(-.8,6.2,.36,.22,.85,.05,'#f4f1e8').box(-.8,6.52,.36,.8,.22,.05,'#f4f1e8');sh(.8,'#f2efe6');b.face([[.25,7.2,.36],[.8,5.65,.36],[1.35,6.2,.36],[1.35,7.2,.36]].slice(0,0).concat([[.25,6.2,.36],[1.35,7.2,.36],[.25,7.2,.36]]),'#f2efe6','paint').face([[.27,6.2,.37],[.8,5.67,.37],[1.33,6.2,.37],[1.33,7.18,.37]],'#1f5fae','paint')});
+   for(const k of[-1,1])b.box(k*2.5,2.4,.75,.06,.06,.7,DARK,'matte').box(k*2.5,1.75,1.05,.3,.5,.3,'#ffcf87','glow').cone(k*2.5,2.25,1.05,.28,.25,DARK,'matte',4);
+   const sh=(x,A,B)=>b.at(x,6.1,.2,0,()=>b.slab([[-.55,.1],[0,-.45],[.55,.1],[.55,1.1],[-.55,1.1]],.14,.2,A,'matte'));sh(-.8,'#c8201c');b.box(-.8,6.2,.36,.22,.85,.05,'#f4f1e8').box(-.8,6.52,.36,.8,.22,.05,'#f4f1e8');sh(.8,'#f2efe6');b.face([[.25,7.2,.36],[.8,5.65,.36],[1.35,6.2,.36],[1.35,7.2,.36]].slice(0,0).concat([[.25,6.2,.36],[1.35,7.2,.36],[.25,7.2,.36]]),'#f2efe6','matte').face([[.27,6.2,.37],[.8,5.67,.37],[1.33,6.2,.37],[1.33,7.18,.37]],'#1f5fae','matte')});
  // ---- the new wing
  const N=tris(WING),NW=N.filter(t=>Math.abs(t.n[1])<.06),NP=planes(NW);b.face(N.flatMap(t=>t.p),CONC,'lmConc');
  const hole=(k,y)=>{const c=k?28:20,h=9.5-4*Math.max(0,y)/8.5;return[c-h,c+h]},on=(k,x)=>k?[x,-38.8-(x-8)*14.2/30]:[x,-20.5-(x+1)*12.2/40.6];

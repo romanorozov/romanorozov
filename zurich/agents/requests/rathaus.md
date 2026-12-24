@@ -1,4 +1,0 @@
-# House with a missing wall: 7980F09B, Weinplatz side of the Rathausbrücke (centre 319.7,146.5)
-File: js/worker.js, buildings(). Seen from `--cam 384,1.7,150 --look 350,3,140`.
-Cause: the official data winds part of its walls the wrong way. In the east front (x 335.4 to 337.7, z 144 to 162, y -0.9 to 18.9) about 190 m² of triangles face west into the house (normal -1,0,0.2) and about 170 m² face east; the wrong ones are culled. What stays looks like a thin tower and an empty roof outline.
-A majority vote per wall plane would choose the wrong side here. Proposed (not tried): for each wall triangle step 0.3 m from its centre along its normal and count how often a level ray from there crosses the building's own wall triangles, whichever way they face. Odd means the point is inside: swap two corners and turn the normal round. This probably repairs other houses with holes too.

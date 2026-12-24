@@ -90,6 +90,48 @@
    "name": "Bellevue"
   },
   {
+   "id": "buerkliplatz",
+   "file": "landmarks/buerkliplatz.js",
+   "x": 260,
+   "z": 720,
+   "radius": 900,
+   "hide": [
+    {
+     "id": "83DC1620"
+    },
+    {
+     "id": "03513E07"
+    }
+   ],
+   "name": "Bürkliplatz"
+  },
+  {
+   "id": "eth",
+   "file": "landmarks/eth.js",
+   "x": 761,
+   "z": -373,
+   "radius": 1800,
+   "hide": [],
+   "clear": [],
+   "name": "ETH Hauptgebäude"
+  },
+  {
+   "id": "fountains",
+   "file": "landmarks/fountains.js",
+   "x": 462.9,
+   "z": 61.1,
+   "radius": 420,
+   "hide": [],
+   "clear": [
+    {
+     "x": 462.9,
+     "z": 61.1,
+     "r": 3.4
+    }
+   ],
+   "name": "Stüssibrunnen"
+  },
+  {
    "id": "fraumuenster",
    "file": "landmarks/fraumuenster.js",
    "x": 278,
@@ -575,6 +617,18 @@
    }
   },
   {
+   "id": "fountains",
+   "file": "models/fountains.js",
+   "provides": [
+    "fountain",
+    "drinking_water"
+   ],
+   "variants": {
+    "fountain": 8,
+    "drinking_water": 6
+   }
+  },
+  {
    "id": "pedestrians",
    "file": "models/pedestrians.js",
    "provides": [
@@ -582,6 +636,20 @@
    ],
    "variants": {
     "person": 24
+   }
+  },
+  {
+   "id": "ship-lake",
+   "file": "models/ship-lake.js",
+   "provides": [
+    "ship_paddle",
+    "ship_paddle_wheel",
+    "ship_modern"
+   ],
+   "variants": {
+    "ship_paddle": 2,
+    "ship_paddle_wheel": 1,
+    "ship_modern": 2
    }
   },
   {
@@ -1524,6 +1592,123 @@
    ]
   },
   {
+   "id": "q-oerlikon",
+   "file": "quarters/q-oerlikon.js",
+   "x": 501,
+   "z": -4109,
+   "name": "Oerlikon",
+   "finds": [
+    {
+     "id": "oerlikon-haus-auf-reisen",
+     "title": "Moving house, literally",
+     "caption": "In May 2012 the brick head office of the Maschinenfabrik Oerlikon was pushed 60 metres west to make room for new tracks. It took about 19 hours, so a snail could have kept up.",
+     "hint": "Near the brick building that is not where it was built, somebody is still pushing.",
+     "x": 199.5,
+     "z": -4216.8,
+     "r": 10
+    },
+    {
+     "id": "oerlikon-rennbahn",
+     "title": "Lean left, moustache right",
+     "caption": "The open racing track of Oerlikon opened on 25 August 1912. Its concrete oval was built in half a year among fields and allotments, and cyclists still race on it.",
+     "hint": "On Wallisellenstrasse, on the way to the real track, the pavement gets steep.",
+     "x": 705.9,
+     "z": -4158.5,
+     "r": 10
+    },
+    {
+     "id": "oerlikon-kletterpark",
+     "title": "The building that is watered twice a week",
+     "caption": "The MFO-Park, opened in 2002, is a steel frame 100 metres long and 17 high, grown over by more than a thousand climbing plants. This one has started on a bicycle.",
+     "hint": "North of the tracks. Do not stand still for too long.",
+     "x": 244,
+     "z": -4242.9,
+     "r": 10
+    },
+    {
+     "id": "oerlikon-letzter-praesident",
+     "title": "He is not letting go",
+     "caption": "Oerlikon was its own municipality from 1872 until 1934, when Zurich took it in. The lion has brought a pen; the gentleman has brought both arms.",
+     "hint": "At Gubelplatz, near the old Gemeindehaus, someone is hugging a sign.",
+     "x": 617.3,
+     "z": -3827.3,
+     "r": 10
+    },
+    {
+     "id": "oerlikon-krokodil",
+     "title": "Family reunion",
+     "caption": "The famous Crocodile locomotives of the Gotthard railway had their electrical parts from the Maschinenfabrik Oerlikon. This visitor had expected more teeth.",
+     "hint": "By the station on Hofwiesenstrasse, two green noses meet.",
+     "x": 499.2,
+     "z": -4270.1,
+     "r": 10
+    },
+    {
+     "id": "oerlikon-maert",
+     "title": "A very low shopper",
+     "caption": "Marktplatz Oerlikon fills with vegetable, bread and cheese stalls on market mornings. The sausage dog considers the sausages a misunderstanding.",
+     "hint": "Cross the Marktplatz slowly and look below the counter.",
+     "x": 478,
+     "z": -4140,
+     "r": 10
+    },
+    {
+     "id": "oerlikon-karton-elf",
+     "title": "Line 11, cardboard depot",
+     "caption": "The real trams sleep in the Oerlikon depot behind this wall. Line 11 is short of staff today, so the driver is six and the inspector is a cat.",
+     "hint": "Beside the tram depot in Tramstrasse, listen for someone saying “ding ding”.",
+     "x": 705,
+     "z": -4040,
+     "r": 10
+    },
+    {
+     "id": "oerlikon-schach",
+     "title": "Pigeon to e4",
+     "caption": "She has knocked over the pieces, walked across the board and looks as if she had won. He is still considering his reply.",
+     "hint": "On Baumackerstrasse a game has been going on since breakfast.",
+     "x": 561.3,
+     "z": -3929.8,
+     "r": 10
+    },
+    {
+     "id": "oerlikon-fuchs",
+     "title": "Fee paid",
+     "caption": "Household rubbish in Zurich goes into the white Züri-Sack, and the price of the bag is the rubbish fee. The fox has read the rules and brought his own.",
+     "hint": "Down Gubelstrasse, by the containers, somebody orderly has a bushy tail.",
+     "x": 311.6,
+     "z": -3997.6,
+     "r": 10
+    },
+    {
+     "id": "oerlikon-katzenleiter",
+     "title": "Priority to the right",
+     "caption": "Zurich cats commute by ladder. This one is a single track with no passing place, and both have been waiting since noon.",
+     "hint": "Look up along Baumackerstrasse: a small wooden stair, twice occupied.",
+     "x": 524,
+     "z": -3928.8,
+     "r": 10
+    },
+    {
+     "id": "oerlikon-fondue",
+     "title": "One jacket, one fork, no regrets",
+     "caption": "It is too warm inside and too cold outside, so the fondue is on the balcony. A dropped piece of bread costs a round; the sparrow-hearted pay in Kirsch.",
+     "hint": "Follow the smell of cheese down Querstrasse and look at balcony height.",
+     "x": 526.9,
+     "z": -4110.2,
+     "r": 10
+    },
+    {
+     "id": "oerlikon-coiffeur",
+     "title": "Back in five minutes (1998)",
+     "caption": "The barber sat down for a moment to test the chair. The customer’s hair has been growing since, but nobody has the heart.",
+     "hint": "On Franklinstrasse, one shop window is snoring.",
+     "x": 464.8,
+     "z": -4052.5,
+     "r": 10
+    }
+   ]
+  },
+  {
    "id": "q-rathaus",
    "file": "quarters/q-rathaus.js",
    "x": 499,
@@ -1911,6 +2096,11 @@
    "order": 6
   },
   {
+   "id": "fountains",
+   "file": "systems/fountains.js",
+   "order": 60
+  },
+  {
    "id": "overhead-wires",
    "file": "systems/overhead-wires.js",
    "order": 45
@@ -1923,6 +2113,11 @@
   {
    "id": "roofs",
    "file": "systems/roofs.js",
+   "order": 40
+  },
+  {
+   "id": "ship-lake",
+   "file": "systems/ship-lake.js",
    "order": 40
   },
   {

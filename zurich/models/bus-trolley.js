@@ -50,13 +50,13 @@ function flank(T,s,z0,z1,open,axles){const{B,patch,side,rod}=T,F=side(s),I=side(
   patch((t,q)=>{const a=AR-.035+q*.05,y=WR+a*Math.sin(t);return[s*(P(V(y))[0]+.012),y,c-a*Math.cos(t)]},0,Math.PI,12,0,1,1,'#0b0e10','matte');
   // wheel housing
   const g=new G3.CylinderGeometry(AR,AR,.62,10,1,true,-Math.PI/2,Math.PI).rotateX(-Math.PI/2).rotateY(Math.PI/2);const ix=g.index.array;for(let i=0;i<ix.length;i+=3){const t=ix[i];ix[i]=ix[i+1];ix[i+1]=t}g.computeVertexNormals();B.geo(g,'#0d1012','matte',new G3.Matrix4().makeTranslation(s*.94,WR,c));
-  B.box(s*.62,.2,c,.03,.9,AR*2,'#0d1012','matte').box(s*.9,.36,c,.56,.72,AR*2+.06,'#7d8488','inside');wheel(B,s,c)}
+  B.box(s*.62,.2,c,.03,.9,AR*2,'#0d1012','matte').box(s*.88,1.07,c,.56,.03,AR*2+.06,'#7d8488','inside').box(s*.6,.36,c,.02,.73,AR*2+.06,'#7d8488','inside');wheel(B,s,c)}
  for(const z of[z0,z1])for(const inn of[0,1])patch((u,v)=>{const p=P(v);return[s*Math.max(0,p[0]-u*.1),p[1],z]},0,1,1,0,TOP,5,'#15191c','matte',{in:inn})}
 
 function wheel(B,s,z){B.at(s*1.08,WR,z,s*Math.PI/2,()=>{const L=(prof,col,mat,n=16)=>B.geo(new G3.LatheGeometry(prof.map(p=>new G3.Vector2(...p)),n).rotateX(Math.PI/2),col,mat);
  // profiles run outwards from the hub: [radius, how far out]
- L([[.485,-.14],[.485,.1],[.45,.135],[.31,.14],[.29,.1]].reverse(),'#17191a','matte',18);L([[.3,.11],[.275,.125],[.255,.03],[.17,-.01],[.155,.04],[.1,.05],[.09,.1],[.001,.105]].reverse(),'#aeb4b7','metal',16);
- for(let i=0;i<8;i++){const a=i/8*Math.PI*2;B.box(Math.cos(a)*.205,Math.sin(a)*.205-.014,.02,.028,.028,.03,'#596065','metal')}})}
+ L([[.48,-.12],[.48,.1],[.44,.135],[.29,.13]].reverse(),'#17191a','matte',16);L([[.3,.12],[.275,.125],[.25,.02],[.16,-.01],[.15,.045],[.09,.05],[.08,.1],[.001,.105]].reverse(),'#aeb4b7','metal',12);
+ L([[.137,.05],[.105,.052]].reverse(),'#596065','matte',12)})}
 
 /** front (dir -1) or back (dir 1) of the body; zb = where the flanks end */
 function nose(T,dir,zb,line,trolley){const{B,patch,rod}=T,front=dir<0,k=front?1:.5;
@@ -65,9 +65,9 @@ function nose(T,dir,zb,line,trolley){const{B,patch,rod}=T,front=dir<0,k=front?1:
   if(a<=.6){const q=a/.6;x=xs*q;z=d-b*q*q}else{const cz=d-b-r*Math.cos(a0),q=Math.min(1,(a-.6)/.3),h=a0+(Math.PI/2-a0)*q;x=xc+r*Math.sin(h);z=cz+r*Math.cos(h);if(a>.9)z=cz*(1-(a-.9)/.1)}
   return[g*x,p[1],zb+dir*z]};
  const F=N(),I=N(-.07),cz={cz:zb},lo=front?.98:1.35,gl=V(lo),dt=V(front?2.44:2.36),disp=V(2.82),A=.66,A2=.76;
- patch(F,-1,1,20,0,V(.34),1,DARK,'paint',cz);patch(F,-1,1,20,V(.34),gl,4,BLUE,'paint',cz);patch(I,-1,1,10,V(.36),gl,1,front?'#3c4146':'#c9ccc8','inside',{in:1,cz:zb});
- patch(F,-A,A,12,gl,dt,5,TINT,'pane',cz);for(const s of[-1,1]){patch(F,s*A,s*A2,1,gl,dt,4,BLACK,'paint',cz);patch(I,s*A,s*A2,1,gl,dt,1,'#444','inside',{in:1,cz:zb});patch(F,s*A2,s,3,gl,dt,4,front?TINT:BLACK,front?'pane':'paint',cz)}
- patch(F,-1,1,20,dt,disp,2,BLACK,'paint',cz);patch(F,-1,1,20,disp,TOP,6,WHITE,'paint',cz);patch(I,-1,1,10,dt,TOP,3,'#e8e8e2','inside',{in:1,cz:zb});
+ patch(F,-1,1,20,0,V(.34),1,DARK,'paint',cz);patch(F,-1,1,20,V(.34),gl,3,BLUE,'paint',cz);patch(I,-1,1,10,V(.36),gl,1,front?'#3c4146':'#c9ccc8','inside',{in:1,cz:zb});
+ patch(F,-A,A,12,gl,dt,3,TINT,'pane',cz);for(const s of[-1,1]){patch(F,s*A,s*A2,1,gl,dt,4,BLACK,'paint',cz);patch(I,s*A,s*A2,1,gl,dt,1,'#444','inside',{in:1,cz:zb});patch(F,s*A2,s,3,gl,dt,4,front?TINT:BLACK,front?'pane':'paint',cz)}
+ patch(F,-1,1,20,dt,disp,2,BLACK,'paint',cz);patch(F,-1,1,20,disp,TOP,5,WHITE,'paint',cz);patch(I,-1,1,10,dt,TOP,3,'#e8e8e2','inside',{in:1,cz:zb});
  const strip=(t0,t1,n,y0,y1,c,m,out=.006)=>patch(N(out),t0,t1,n,V(y0),V(y1),1,c,m,cz),deco=(t0,t1,y0,y1,uv,n=8)=>patch(N(.009),t0,t1,n,V(y0),V(y1),2,0,0,{uv,cz:zb,mirror:front});
  const lens=(t,y,r,c,m)=>{const p=N(.004)(t,V(y)),q=N(.004)(t+.004,V(y)),tx=q[0]-p[0],tz=q[2]-p[2];let nx=-tz,nz=tx;if(nz*dir<0&&Math.abs(nz)>1e-6||Math.abs(nz)<=1e-6&&nx*p[0]<0){nx=-nx;nz=-nz}B.at(...p,Math.atan2(nx,nz),()=>B.geo(new G3.SphereGeometry(r,10,2,0,7,0,Math.PI/2).rotateX(Math.PI/2).scale(1,1,.3),c,m))};
  strip(-1,1,18,lo-.045,lo,WHITE,'paint',.004);strip(-.3,.3,4,.36,.372,DEEP,'matte',.004);
@@ -90,19 +90,19 @@ function nose(T,dir,zb,line,trolley){const{B,patch,rod}=T,front=dir<0,k=front?1:
   rod([N(.03)(-.1,V(1.42)),N(.03)(.18,V(1.6))],.012,'#0b0d0e','matte');
   if(trolley)for(const s of[-1,1]){const p=N(.07)(s*.42,V(1.02));B.box(p[0],.95,p[2],.2,.26,.13,'#2a2f33','paint');B.box(p[0],1.21,p[2],.05,.05,.05,STEEL,'metal')}
   B.box(0,.36,zb-.05,2.3,.42,.6,'#6d7478','inside');for(const x of[-.85,-.35,.35,.85])seat(T,x,.62,zb-.02);person(T,-.35,1.06,zb-.05,'#8c3b32','#b98262','#201a18')}}
-function seat(T,x,y,z,d=-1){const{B}=T;B.box(x,y,z,.3,.34,.26,'#4a5054','inside').box(x,y+.34,z,.42,.1,.42,'#2b57a0','inside');B.at(x,y+.4,z-d*.2,0,()=>B.box(0,0,0,.42,.52,.04,'#2b57a0','inside').box(0,.44,0,.3,.06,.055,YEL,'inside'),1,d*.12)}
+function seat(T,x,y,z,d=-1){const{B}=T;B.box(x,y+.05,z,.42,.39,.4,'#2b57a0','inside');B.at(x,y+.4,z-d*.2,0,()=>B.box(0,0,0,.42,.52,.04,'#2b57a0','inside'),1,d*.12)}
 function person(T,x,y,z,coat,skin,hair,drive,ry=0){const{B,rod}=T;B.at(x,y,z,ry,()=>{B.geo(new G3.CylinderGeometry(.13,.19,.54,6,1,true).scale(1,1,.72).translate(0,.27,0),coat,'inside').geo(new G3.SphereGeometry(.105,7,5).scale(.88,1.15,1).translate(0,.7,0),skin,'inside').geo(new G3.SphereGeometry(.112,7,3,0,7,0,1.55).scale(.95,1.1,1).rotateX(.55).translate(0,.72,.014),hair,'inside');
  for(const s of[-1,1]){rod([[s*.18,.46,0],[s*.23,.24,-.1],[s*.13,drive?.3:.12,-.42]],.045,coat,'inside');rod([[s*.09,.05,0],[s*.1,.04,-.42],[s*.1,-.4,-.45]],.065,'#2a2e38','inside')}})}
 
 /** half of a folded joint, from z towards d */
-function bellows(T,z,d,len){const n=5,{patch,B}=T,st=len/n/2;for(let i=0;i<n*2;i++){const a=z+d*st*i,b=a+d*st,ia=i%2?-.03:-.11,ib=i%2?-.11:-.03;for(const s of[-1,1])patch((q,v)=>{const p=P(v),k=(q-a)/(b-a);return[s*Math.max(0,p[0]+(p[0]>.15?ia+(ib-ia)*k:0)),p[1]-.05,q]},a,b,1,V(.34),TOP,7,i%2?'#2a2f32':'#3b4246','matte')}
+function bellows(T,z,d,len){const n=4,{patch,B}=T,st=len/n/2;for(let i=0;i<n*2;i++){const a=z+d*st*i,b=a+d*st,ia=i%2?-.03:-.11,ib=i%2?-.11:-.03;for(const s of[-1,1])patch((q,v)=>{const p=P(v),k=(q-a)/(b-a);return[s*Math.max(0,p[0]+(p[0]>.15?ia+(ib-ia)*k:0)),p[1]-.05,q]},a,b,1,V(.34),TOP,6,i%2?'#2a2f32':'#3b4246','matte')}
  for(const s of[-1,1])patch((q,v)=>{const p=P(v);return[s*Math.max(0,p[0]-.13),p[1]-.1,q]},z,z+d*len,1,V(.34),TOP,4,'#6f7679','inside',{in:1});B.box(0,.31,z+d*len/2,2,.05,len,'#4c5256','inside').box(0,.2,z+d*len/2,1.5,.1,len,'#1a1d1f')}
 
 /** roof cover with sloping ends */
 function pod(T,z0,z1,w,h,col=WHITE,e=.3){const{patch}=T,y=2.98,c=(z0+z1)/2,p=[[w,0,0],[w-.03,h*.6,.6],[w-.13,h*.93,.93],[w-.3,h,1],[0,h+.01,1]],f=v=>{const i=Math.min(3,Math.floor(v)),t=v-i;return[0,1,2].map(k=>p[i][k]+(p[i+1][k]-p[i][k])*t)};
  for(const s of[-1,1]){patch((u,v)=>{const q=f(v),a=z0+e*q[2],b=z1-e*q[2];return[s*q[0],y+q[1],a+(b-a)*u]},0,1,1,0,4,4,col,'paint');
   for(const[z,d]of[[z0,1],[z1,-1]])patch((u,v)=>{const q=f(v);return[s*q[0]*u,y+q[1],z+d*e*q[2]]},0,1,1,0,4,4,col,'paint',{cz:c})}}
-function units(T,y,L){const{B}=T;for(const[z,w,d,k]of L){B.box(0,y,z,w,.05,d,k==='ac'?'#c9ced0':'#a4abaf','paint');if(k==='ac')for(const e of[-.26,.26])for(const x of[-.35,.35])B.cyl(x*w,y+.05,z+e*d*.95,.19,.19,.02,'#2d3234','matte',10);else for(let i=0;i<4;i++)B.box(0,y+.05,z-d*.33+i*d*.22,w*.85,.015,.05,'#767d81')}}
+function units(T,y,L){const{B}=T;for(const[z,w,d,k]of L){B.box(0,y,z,w,.05,d,k==='ac'?'#c9ced0':'#a4abaf','paint');if(k==='ac')for(const e of[-.26,.26])B.cyl(0,y+.05,z+e*d*.95,.24,.24,.02,'#2d3234','matte',10);else for(let i=0;i<3;i++)B.box(0,y+.05,z-d*.28+i*d*.28,w*.85,.015,.05,'#767d81')}}
 /** the two current-collector poles: base at z, shoes on the wire 5.5 m up, .6 m apart, trailing backwards */
 function poles(T,z,rear){const{B,rod}=T,y=3.42,tip=z+5.75;B.box(0,3.0,z+.1,1.3,.3,1.3,'#8b9296','paint').box(0,3.3,z,1.05,.1,.75,'#3a4044','paint');
  for(const s of[-1,1]){const x=s*.29,a=[x,y+.13,z],b=[s*.3,5.36,tip];B.cyl(x,3.4,z,.12,.09,.12,'#8c4a35','paint',8).box(x,y+.06,z,.13,.16,.34,'#a33227','paint');
@@ -148,7 +148,7 @@ function make(kit,name,variant=0){G3=kit.THREE;const city=name==='bus_city',w=ci
  // seats, standing poles, passengers
  const doors=Q.r.filter(o=>o[2]==='door'),near=(z,a)=>Q.ax.some(x=>Math.abs(x-z)<a);
  for(const s of[-1,1])for(let z=z0+(w==='a'||w==='s'?1.6:.5);z<z1-.5;z+=.82){if(s>0&&doors.some(d=>z>d[0]-.35&&z<d[1]+.35)||s<0&&!city&&w==='a'&&Math.abs(z-1)<.7)continue;const y=near(z,.75)?.74:.36,x=s*.95;seat(T,x,y,z);if(s<0&&!near(z,.75)&&R()<.7)seat(T,s*.5,y,z);
-  if(R()<.42)person(T,x,y+.44,z,['#7a2f36','#2f4d42','#c7b38a','#39404f','#6d6a75'][R()*5|0],['#d6a583','#8a5a3e','#c28e6c'][R()*3|0],['#2a201b','#6b4a2c','#b9b2a6'][R()*3|0])}
+  if(R()<.34)person(T,x,y+.44,z,['#7a2f36','#2f4d42','#c7b38a','#39404f','#6d6a75'][R()*5|0],['#d6a583','#8a5a3e','#c28e6c'][R()*3|0],['#2a201b','#6b4a2c','#b9b2a6'][R()*3|0])}
  for(const d of doors)rod([[.42,.36,d[1]-.1],[.42,2.6,d[1]-.1]],.018,YEL,'inside');
  // roof
  if(w==='a'){pod(T,-3.5,4.45,1.02,.42);units(T,3.4,[[-2.2,1.35,1.5,'ac'],[-.2,1.3,1.5],[1.6,1.3,1.5],[3.3,1.35,1.4,'ac']])}

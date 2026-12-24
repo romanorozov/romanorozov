@@ -20,7 +20,7 @@ export default{id:'bike-player',order:60,
    knit:M({roughness:1,sheen:.5,sheenRoughness:.8},'{vec2 q=vOp.xy*0.+vec2(atan(vOp.x,vOp.y)*0.+vOp.x,vOp.z+vOp.y*.6)*420.;float w=abs(sin(q.x+.6*sin(q.y)))*.6+abs(sin(q.y))*.4;float far=clamp(1.-length(vViewPosition)/2.5,0.,1.);diffuseColor.rgb*=mix(1.,.62+.6*w,far);}'),
    glow:kit.MAT.glow,light:kit.MAT.light};
   this.ghost=new THREE.MeshBasicMaterial({colorWrite:false,depthWrite:false});
-  const pack=this.pack=b=>{const G=new THREE.Group(),g=b.geometries();for(const k in g){const m=new THREE.Mesh(g[k],this.M[k]||this.M.matte);m.castShadow=k!=='light'&&k!=='glow';m.receiveShadow=true;m.frustumCulled=false;G.add(m)}for(const e of b.extra)if(e.type==='text'){const t=kit.textMesh(e.str,e);own(t.material);t.receiveShadow=true;e.m.decompose(t.position,t.quaternion,t.scale);G.add(t)}return G};
+  const pack=this.pack=b=>{const G=new THREE.Group(),g=b.geometries();for(const k in g){const m=new THREE.Mesh(g[k],this.M[k]||this.M.matte);m.castShadow=k!=='light'&&k!=='glow';m.receiveShadow=true;m.frustumCulled=false;G.add(m)}for(const e of b.extra)if(e.type==='text'){const t=kit.textMesh(e.str,e);own(t.material);t.receiveShadow=true;e.m.decompose(t.position,t.quaternion,t.scale);G.add(t)}return ctx.batches?.oneShadow(G)||G};
   const make=fn=>{const b=new kit.Builder();fn(b);return pack(b)},grp=(p,...c)=>{const g=new THREE.Group();g.add(...c);p.add(g);return g};
   const rig=this.rig=new THREE.Group();rig.rotation.order='YXZ';rig.name='player-bike';ctx.scene.add(rig);
   rig.add(make(b=>{P.frame(kit,b,true);const f={size:.085,color:'#fff',font:'"Avenir Next","Helvetica Neue",Arial,sans-serif',weight:800};b.at(.0402,.605,.50,PI/2,()=>b.text(NAME,0,0,0,f));b.at(-.0402,.605,.50,-PI/2,()=>b.text(NAME,0,0,0,f));

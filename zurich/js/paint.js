@@ -70,11 +70,13 @@ function marks(h){const Rd=h.rp.filter(r=>r.c<=7),grid=new Map(),C=8;
  const gut=[];for(const k of h.k){const q=k.map(v=>v/10);if(q.length<4)continue;const a=shift(q,.4),i=(q.length>>2)<<1,x=a[i],z=a[i+1],s=edge(x,z)[0]<edge(2*q[i]-x,2*q[i+1]-z)[0]?1:-1,g=shift(q,.25*s),G=new Path2D;for(const p of walk(shift(q,.42*s),1).filter((_,i)=>i%31===14)){const c=[p[0]-p[2]*.22,p[1]-p[3]*.22];G.moveTo(...c);G.lineTo(p[0]+p[2]*.22,p[1]+p[3]*.22)}gut.push(grow(box({p:pathOf(g),G},q),2))}
  return{out,gut,Rd}}
 function prep(h){
- h.ap=h.a.map(([c,rs])=>{const p=new Path2D,o={c,p};box(o,rs[0].map(v=>v/10));for(const r of rs){for(let i=0;i<r.length;i+=2)i?p.lineTo(r[i]/10,r[i+1]/10):p.moveTo(r[0]/10,r[1]/10);p.closePath()}
+ h.ap=h.a.filter(a=>!basin(h,a)).map(([c,rs])=>{const p=new Path2D,o={c,p};box(o,rs[0].map(v=>v/10));for(const r of rs){for(let i=0;i<r.length;i+=2)i?p.lineTo(r[i]/10,r[i+1]/10):p.moveTo(r[0]/10,r[1]/10);p.closePath()}
   const mx=(o.x0+o.x1)/2,mz=(o.z0+o.z1)/2,X=mx+h.cx*K,Z=mz+h.cz*K;if(c===10){if(X>585&&X<715&&Z>745&&Z<920)o.quartz=1;else if(old(h,mx,mz))o.old=1}return o});
  h.rp=h.r.filter(r=>!(r[3]&1)).map(r=>{const q=r[4],m=(q.length>>2)<<1;return grow(box({c:r[0],w:r[1],f:r[3],sf:r[6],n:r[2],p:pathOf(q),q,old:old(h,q[m],q[m+1])},q),9)})}
 const BIKE=c=>{c.lineWidth=.17;c.beginPath();c.arc(-.43,.38,.3,0,7);c.moveTo(.73,.38);c.arc(.43,.38,.3,0,7);c.moveTo(-.43,.38);c.lineTo(-.18,-.2);c.lineTo(.27,-.2);c.lineTo(0,.38);c.lineTo(-.43,.38);c.moveTo(0,.38);c.lineTo(-.24,-.38);c.moveTo(.43,.38);c.lineTo(.2,-.48);c.lineTo(.42,-.48);c.stroke()};
 // --- one tile ------------------------------------------------------------------------------------------------------
+// small fountain basins (under 60 m2, in the old town or with a mapped fountain in them) are not painted as water: models/fountains.js builds them. Garden pools stay.
+function basin(h,[c,rs]){if(c!==1)return false;const r=rs[0],n=r.length;let s=0,x=0,z=0;for(let i=0;i<n;i+=2){const j=(i+2)%n;s+=r[i]*r[j+1]-r[j]*r[i+1];x+=r[i]/n*2;z+=r[i+1]/n*2}if(Math.abs(s)/200>=60)return false;if(old(h,x/10,z/10))return true;for(let i=0;i<h.p.length;i+=5)if((h.p[i]===5||h.p[i]===6)&&Math.hypot(h.p[i+1]-x,h.p[i+2]-z)<40)return true;return false}
 export function paint(h,ox,oz,size){const cv=new OffscreenCanvas(size,size),mk=new OffscreenCanvas(Math.max(1,size>>1),Math.max(1,size>>1)),g=cv.getContext('2d',{alpha:false}),m=mk.getContext('2d',{alpha:false});
  if(!h.ap)prep(h);if(size>=256&&!h.hs){h.hs=houses(h);h.mk=marks(h)}
  const k=size/T,fine=size>=1024;g.setTransform(k,0,0,k,-ox*k,-oz*k);m.setTransform(k/2,0,0,k/2,-ox*k/2,-oz*k/2);g.fillStyle='#74804f';g.fillRect(ox,oz,T,T);m.fillStyle='#00c800';m.fillRect(ox,oz,T,T);if(size<256)return[cv.transferToImageBitmap(),mk.transferToImageBitmap()];

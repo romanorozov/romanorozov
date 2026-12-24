@@ -17,3 +17,7 @@ For testers (collected by the lead):
 - Lavaterstrasse: whole ground floors of residential houses (x -376 z 1196, x -359 z 1280) get café shop fronts; real street is mostly plain housing and offices.
 - Clouds still show jagged comb-like edges in every view (systems/sky-weather*): high priority for the picture tester.
 - From memory: Abfallhai proportions, hydrant colours, ZüriWC cabin (models/benches-bins.js).
+- (-45,-200) looking at (-52,5,-222): yellow house has a large windowless area in the middle of its street front, though ground floor windows continue below it: facade grouping in js/worker.js buildings() or facade.glsl.
+- Rathausbrücke: sky-coloured gaps at its south-west and north-east ends; Rathaus lions black at night.
+- Bethaus Wiedikon (0C263A8D) gets a shop front with books: should be a plain wall.
+- Credits page (systems/display.js): add "Bundesamt für Verkehr BAV: stops".
