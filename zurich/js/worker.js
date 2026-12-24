@@ -54,7 +54,16 @@ function liftBridges(h){if(h.lifted)return;h.lifted=true;for(const r of h.r)if(r
  const seen=new Set();const reach=v=>{const st=[v];while(st.length){const q=st.pop();if(seen.has(q))continue;seen.add(q);for(const[o]of q.e)st.push(o)}};for(const v of N.values())if(v.up)reach(v);
  for(const r of B){let p=r[4],y=r[5],n=p.length/2;const a=N.get(key(p,0)),b=N.get(key(p,n-1));if(!seen.has(a))continue;const D=[0];for(let i=1;i<n;i++)D.push(D[i-1]+Math.hypot(p[i*2]-p[i*2-2],p[i*2+1]-p[i*2-1]));r[5]=y=y.map((v,i)=>Math.max(v,a.y+(b.y-a.y)*D[i]/(D[n-1]||1)));
   if(a.out){r[4]=p=[...a.out,...p];r[5]=y=[a.y,...y]}if(b.out){r[4]=[...p,...b.out];r[5]=[...y,b.y]}}}
-function decks(h,ox,oz){liftBridges(h);const P=[],I=[],U=[],L=[];for(const[c,w,name,fl,p,y,sf,lv]of h.r){if(!(fl&1)||c===17)continue;const n=p.length/2,m=(n>>1)*2;if(p[m]<ox||p[m]>=ox+T||p[m+1]<oz||p[m+1]>=oz+T)continue;
+// Footways out over the lake (landing stages) become wooden decks 1.2 m above the water; the part on land stays as it is.
+const STAGE=1.2;
+function stages(h){if(h.staged)return;h.staged=true;const out=[];for(const r of h.r){const p=r[4];if(r[0]<9||r[0]>13||r[3]&5){out.push(r);continue}
+  const q=[];for(let i=0;i<p.length;i+=2){if(i){const l=Math.hypot(p[i]-p[i-2],p[i+1]-p[i-1]),m=Math.max(1,Math.ceil(l/3));for(let e=1;e<m;e++)q.push([p[i-2]+(p[i]-p[i-2])*e/m,p[i-1]+(p[i+1]-p[i-1])*e/m])}q.push([p[i],p[i+1]])}
+  const g=q.map(c=>hs(h.H,c[0],c[1])),wet=g.map((v,i)=>Math.abs(v+.27)<.12&&q[i][1]+h.cz*K>740);let n=0,a=-1,A=0,B=0;for(let i=0;i<=q.length;i++){if(i<q.length&&wet[i]){if(a<0)a=i}else if(a>=0){if(i-a>n){n=i-a;A=a;B=i-1}a=-1}}
+  if(n<6||A>0&&B<q.length-1){out.push(r);continue}
+  const a0=Math.max(0,A-1),b0=Math.min(q.length-1,B+1),w=q.slice(a0,b0+1),y=w.map((c,i)=>wet[a0+i]?STAGE:Math.max(STAGE,g[a0+i]));
+  const land=A>0?q.slice(0,a0+1):q.slice(b0);if(land.length>1){const l=r.slice();l[4]=land.flat();out.push(l)}
+  const d=r.slice();d[1]=Math.max(3,r[1]);d[3]|=1;d[4]=w.flat();d[5]=y;out.push(d)}h.r=out}
+function decks(h,ox,oz){const P=[],I=[],U=[],L=[];for(const[c,w,name,fl,p,y,sf,lv]of h.r){if(!(fl&1)||c===17)continue;const n=p.length/2,m=(n>>1)*2;if(p[m]<ox||p[m]>=ox+T||p[m+1]<oz||p[m+1]>=oz+T)continue;
   const lift=c>=15?.03:c>=9&&c<=13?.05:c*.002,car=c<9,rail=c>=15,ww=rail?w:car&&w>5?w+3.6:w+.3,th=rail||c>8?.35:.9;let d=0;const q0=P.length/3;
   for(let i=0;i<n;i++){const x=p[i*2],z=p[i*2+1],a=Math.max(0,i-1),b=Math.min(n-1,i+1);let dx=p[b*2]-p[a*2],dz=p[b*2+1]-p[a*2+1];const l=Math.hypot(dx,dz)||1;dx/=l;dz/=l;if(i)d+=Math.hypot(x-p[i*2-2],z-p[i*2-1]);const Y=y[i]+lift,e=ww/2;
    for(const[s,t]of[[-1,0],[1,0],[1,0],[1,-th],[1,-th],[-1,-th],[-1,-th],[-1,0]]){P.push(x-dz*e*s,Y+t,z+dx*e*s);U.push(s*e,d,w,t<0?-1:c)}
@@ -64,6 +73,7 @@ function decks(h,ox,oz){liftBridges(h);const P=[],I=[],U=[],L=[];for(const[c,w,n
 onmessage=async({data:d})=>{if(d.base!=null){base=d.base;return}
  const cx=Math.floor(d.i/4),cz=Math.floor(d.j/4);let h;try{h=await load(cx,cz)}catch(e){h=null}if(!h){postMessage({id:d.id,none:true});return}
  const ox=(d.i-cx*4)*T,oz=(d.j-cz*4)*T;
+ liftBridges(h);stages(h);
  if(d.op==='paint'){const[a,m]=paint(h,ox,oz,d.size);postMessage({id:d.id,a,m},[a,m]);return}
  const t=terrain(h,ox,oz),b=buildings(h,ox,oz,d.hide||[]),k=kerbs(h,ox,oz),q=decks(h,ox,oz),pts=[],sh=[];
  for(let i=0;i<h.p.length;i+=5){const x=h.p[i+1]/10,z=h.p[i+2]/10;if(x>=ox&&x<ox+T&&z>=oz&&z<oz+T)pts.push(h.p[i],x,hs(h.H,x,z),z,h.p[i+3]/127*Math.PI,h.p[i+4])}

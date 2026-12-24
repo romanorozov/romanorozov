@@ -305,6 +305,26 @@
    "name": "Opernhaus Zürich"
   },
   {
+   "id": "paradeplatz",
+   "file": "landmarks/paradeplatz.js",
+   "x": 107,
+   "z": 372,
+   "radius": 700,
+   "hide": [
+    {
+     "id": "B6CC975B"
+    }
+   ],
+   "clear": [
+    {
+     "x": 104.9,
+     "z": 377.6,
+     "r": 5.6
+    }
+   ],
+   "name": "Paradeplatz"
+  },
+  {
    "id": "polybahn",
    "file": "landmarks/polybahn.js",
    "x": 569,
@@ -385,6 +405,22 @@
    "name": "Polybahn"
   },
   {
+   "id": "predigerkirche",
+   "file": "landmarks/predigerkirche.js",
+   "x": 593,
+   "z": -96,
+   "radius": 1800,
+   "hide": [
+    {
+     "id": "464C6B1E"
+    },
+    {
+     "id": "95EF36B0"
+    }
+   ],
+   "name": "Predigerkirche"
+  },
+  {
    "id": "prime-tower",
    "file": "landmarks/prime-tower.js",
    "x": -1556,
@@ -461,6 +497,22 @@
     }
    ],
    "name": "St. Peter"
+  },
+  {
+   "id": "uzh",
+   "file": "landmarks/uzh.js",
+   "x": 836,
+   "z": -166,
+   "radius": 1800,
+   "hide": [],
+   "clear": [
+    {
+     "x": 801,
+     "z": -171,
+     "r": 4
+    }
+   ],
+   "name": "Universität Zürich"
   },
   {
    "id": "wasserkirche",
@@ -695,6 +747,111 @@
     "street_lamp": 4,
     "lamp": 4,
     "lamp_wire": 1
+   }
+  },
+  {
+   "id": "train-sbahn",
+   "file": "models/train-sbahn.js",
+   "provides": [
+    "train_sbahn_a",
+    "train_sbahn_b",
+    "train_sbahn_c",
+    "train_ic_a",
+    "train_ic_b",
+    "train_ic_c",
+    "train_ic_d",
+    "train_szu_a",
+    "train_szu_b",
+    "train_szu_c"
+   ],
+   "variants": {
+    "train_sbahn_a": 4,
+    "train_sbahn_b": 4,
+    "train_sbahn_c": 4,
+    "train_ic_a": 3,
+    "train_ic_b": 3,
+    "train_ic_c": 3,
+    "train_ic_d": 3,
+    "train_szu_a": 2,
+    "train_szu_b": 2,
+    "train_szu_c": 2
+   },
+   "sets": {
+    "train_sbahn": {
+     "sections": [
+      {
+       "model": "train_sbahn_a",
+       "length": 25
+      },
+      {
+       "model": "train_sbahn_b",
+       "length": 25
+      },
+      {
+       "model": "train_sbahn_b",
+       "length": 25
+      },
+      {
+       "model": "train_sbahn_c",
+       "length": 25
+      }
+     ],
+     "speed": 20
+    },
+    "train_ic": {
+     "sections": [
+      {
+       "model": "train_ic_a",
+       "length": 25
+      },
+      {
+       "model": "train_ic_b",
+       "length": 25
+      },
+      {
+       "model": "train_ic_b",
+       "length": 25
+      },
+      {
+       "model": "train_ic_d",
+       "length": 25
+      },
+      {
+       "model": "train_ic_d",
+       "length": 25
+      },
+      {
+       "model": "train_ic_b",
+       "length": 25
+      },
+      {
+       "model": "train_ic_b",
+       "length": 25
+      },
+      {
+       "model": "train_ic_c",
+       "length": 25
+      }
+     ],
+     "speed": 24
+    },
+    "train_szu": {
+     "sections": [
+      {
+       "model": "train_szu_a",
+       "length": 17.6
+      },
+      {
+       "model": "train_szu_b",
+       "length": 14.8
+      },
+      {
+       "model": "train_szu_c",
+       "length": 17.6
+      }
+     ],
+     "speed": 13
+    }
    }
   },
   {
@@ -2137,8 +2294,8 @@
      "title": "Seven legs in single file",
      "caption": "On the way to kindergarten, Swiss children wear a bright orange triangle. The dog insisted.",
      "hint": "Near the Aemtler school, follow the orange triangles.",
-     "x": -1919,
-     "z": 31.1,
+     "x": -1919.1,
+     "z": 37,
      "r": 10
     }
    ]

@@ -6,7 +6,7 @@ const PI=Math.PI,X=260,Z=720,ST='#c9c2b1',ST2='#b9b2a1',CON='#e4decd',IRON='#2e3
 // centre line of the terrace wall, west end to east end
 const WALL=[[252.05,772],[255.9,784.6],[267.45,780.95],[270.95,783.85],[274.35,785.8],[277.95,786.7],[281.2,786.8],[284.75,786.3],[288.45,784.65],[291.8,782.4],[293.75,779.8],[295.65,776.45],[296.75,773.55],[307.3,770.7],[308.9,770],[305.7,757.1]];
 const PARK=[[219.5,651],[284.5,653],[292,694],[291,703],[240,717],[236.5,712]],TERR=[[252.6,767],[256,760.5],[303.6,747.5],[305.7,757],[308.7,770.1],[256.1,784.4]],APSE=[[267.5,781],[271.1,783.7],[274.5,785.6],[278,786.5],[281.2,786.6],[284.7,786.1],[288.3,784.5],[291.6,782.3],[293.5,779.7],[295.5,776.3],[296.6,773]];
-const PIERS=[{a:[255.2,793.6],b:[287,859.8],w:2.75,n:'1'},{a:[311,778.8],b:[337.7,824.9],w:1.25,n:'2'}];
+const PIERS=[{a:[255.2,793.6],b:[287,859.8],w:1.5,n:'1'},{a:[311,778.8],b:[337.7,824.9],w:1.5,n:'2'}];
 const cw=P=>P.reduce((s,p,i)=>{const q=P[(i+1)%P.length];return s+p[0]*q[1]-q[0]*p[1]},0)>0?P:[...P].reverse();
 /** gravel that lies on the ground: the terrain's own triangles cut to a convex outline */
 function gravel(b,w,P0,up,col){const P=cw(P0),S=2.5,x0=Math.floor(Math.min(...P.map(p=>p[0]))/S)*S,x1=Math.max(...P.map(p=>p[0])),z0=Math.floor(Math.min(...P.map(p=>p[1]))/S)*S,z1=Math.max(...P.map(p=>p[1]));const H=(x,z)=>w.terrain(x,z)+up;
@@ -46,7 +46,7 @@ function pavilion(b){const R=5.35,a0=36*PI/180,A=PI/8,ap=R*Math.cos(A),side=2*R*
   // chairs and stands left from the last rehearsal
   b.ring(9,2.5,i=>{if(i===4||i===5)return;b.box(0,F+.42,0,.4,.04,.4,'#7a5533','wood').box(0,F+.5,.19,.4,.36,.03,'#7a5533','wood');for(const s of[-1,1])for(const t of[-1,1])b.box(s*.17,F,t*.17,.025,.42,.025,IRON,'metal')});
   b.at(0,0,0,a0+3.5*PI/4+PI,()=>b.text('Musikpavillon · 1908',0,G+.57,4.55,{size:.13,color:'#5b5546',weight:600,font:'Georgia,serif'}))})}
-function piers(b,w){for(const P of PIERS){const l=Math.hypot(P.b[0]-P.a[0],P.b[1]-P.a[1]),t=Math.atan2(P.b[0]-P.a[0],P.b[1]-P.a[1]),Y=-.2;b.at(P.a[0],0,P.a[1],t,()=>{const W=P.w;
+function piers(b,w){for(const P of PIERS){const l=Math.hypot(P.b[0]-P.a[0],P.b[1]-P.a[1]),t=Math.atan2(P.b[0]-P.a[0],P.b[1]-P.a[1]),Y=1.2;b.at(P.a[0],0,P.a[1],t,()=>{const W=P.w;
   // edge beams, tyres and gates where the ships lie
   for(const s of[-1,1]){b.box(s*(W+.08),Y-.5,l/2,.24,.66,l,'#6b5741','wood');const gate=[.36,.76];let z=.4;for(const g of[...gate,1.08]){const e=Math.min(l-.3,g*l-1.4);b.railing([[s*(W-.08),Y,z],[s*(W-.08),Y,e]],1.05,IRON,2,2);z=g*l+1.4}
    for(const g of gate){for(const e of[-1,1]){b.box(s*(W-.08),Y,g*l+e*1.4,.12,1.2,.12,'#e9ebe8');b.cyl(s*(W-.5),Y,g*l+e*2.6,.15,.13,.34,IRON,'metal',10).cyl(s*(W-.5),Y+.34,g*l+e*2.6,.22,.2,.09,IRON,'metal',10)}for(const e of[-3.4,0,3.4])b.at(s*(W+.24),Y-.42,g*l+e,PI/2,()=>b.torus(0,0,0,.27,.1,'#1d1e1f','matte',12))

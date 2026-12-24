@@ -49,7 +49,7 @@ class Still{
   this.snap=null;if(!this.all.length)return false;const a=A.length>1?A:[],only=S.filter(e=>!a.includes(e)),add=(g,mat)=>{const m=new THREE.Mesh(g,mat);m.userData.lod=1;m.matrixAutoUpdate=false;this.obj.add(m);m.updateMatrixWorld(true);this.own.push(m);return m};
   if(a.length){a.sort((x,y)=>S.includes(x)-S.includes(y));const g=merge(a);g.computeBoundingSphere();this.one=add(g,UBER);this.one.receiveShadow=true;for(const e of a){e.one=true;e.m.layers.mask=0;e.geometry.dispose()}}
   if(S.length>1){const L=[],cast=a.filter(e=>S.includes(e));if(cast.length){const g=new THREE.BufferGeometry(),p=this.one.geometry.attributes.position,n=cast.reduce((s,e)=>s+(e.geometry.index||e.geometry.attributes.position).count,0);g.setAttribute('position',p);g.setDrawRange(p.count-n,n);g.boundingSphere=this.one.geometry.boundingSphere;L.push(add(g,SHADE))}if(only.length){const g=merge(only,false);g.computeBoundingSphere();L.push(add(g,only.some(e=>e.mat.side===THREE.DoubleSide)?SHADE2:SHADE))}for(const m of L){m.castShadow=true;m.visible=false}for(const e of S)e.m.castShadow=false;this.sh=L}
-  this.nodes=[...nodes].map(n=>[n,this.sum(n)]);const bb=new THREE.Box3();for(const e of this.all)bb.expandByPoint(V.copy(e.c).addScalar(e.r)).expandByPoint(V.copy(e.c).addScalar(-e.r));bb.getBoundingSphere(SP);this.c=SP.center.clone();this.r=0;for(const e of this.all)this.r=Math.max(this.r,e.c.distanceTo(this.c)+e.r);return true}
+  this.lone=S.length===1?S[0].m:null;this.nodes=[...nodes].map(n=>[n,this.sum(n)]);const bb=new THREE.Box3();for(const e of this.all)bb.expandByPoint(V.copy(e.c).addScalar(e.r)).expandByPoint(V.copy(e.c).addScalar(-e.r));bb.getBoundingSphere(SP);this.c=SP.center.clone();this.r=0;for(const e of this.all)this.r=Math.max(this.r,e.c.distanceTo(this.c)+e.r);return true}
  sum(n){const p=n.position,q=n.quaternion,s=n.scale;return p.x*3.1+p.y*5.3+p.z*7.7+q.x*11+q.y*13+q.z*17+q.w*19+s.x*23+s.y*29+s.z*31+(n.visible?1e4:0)}
  /** back to the separate parts */
  undo(){for(const m of this.own){this.obj.remove(m);m.geometry.dispose()}for(const e of this.all){e.m.layers.mask=e.mask;e.m.castShadow=e.cast}this.one=this.sh=null}
@@ -57,7 +57,7 @@ class Still{
  cull(cam){let ok=this.own.every(m=>m.parent===this.obj)&&this.all.every(e=>e.m.parent);for(const[n,s]of this.nodes)if(Math.abs(this.sum(n)-s)>1e-4){this.moving.add(n);ok=false}for(const e of this.all)if(e.one&&e.m.material!==e.mat){this.moving.add(e.m);ok=false}if(!ok){this.undo();this.t=0;this.look();return false}
   const c=V.copy(cam).applyMatrix4(this.inv.copy(this.obj.matrixWorld).invert()),d=Math.max(0,c.distanceTo(this.c)-this.r);
   for(const e of this.all){if(e.one)continue;const q=c.distanceTo(e.c)-e.r,k=q>60&&(e.w<q*.0045||e.r<q*.004)?0:e.mask;if(e.m.layers.mask!==k)e.m.layers.mask=k}
-  if(this.one)this.one.visible=this.r>d*.004;this.shade=d<Math.min(170,60+this.r*8);return true}
+  if(this.one)this.one.visible=this.r>d*.004;this.shade=d<Math.min(170,45+this.r*8);if(this.lone)this.lone.castShadow=this.shade;return true}
 }
 export class Batches{
  constructor(ctx){this.ctx=ctx;this.list=new Set();this.still=new Map();this.queue=[];this.casters=new Set();this.F=new Float32Array(24);this.last=new Float32Array(9);this.pv=new THREE.Matrix4();this.t=0;
