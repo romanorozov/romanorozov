@@ -28,3 +28,7 @@ For testers (collected by the lead):
 - `--systems base-sky` in tools/shot.cjs renders everything black at 15:00. In that run and in one without the option, a MeshStandardMaterial failed to compile with "'vColor' : undeclared identifier" (material used on geometry without vertex colours). Not seen in the two latest runs.
 - Buildings: the Bethaus Wiedikon (0C263A8D) and most ground floors in Schlossgasse get a generic shop front; a plain wall would suit the Bethaus better.
 - Streets: nothing floating, blocked or wrongly bridged in the still views of Birmensdorferstrasse, Steinstrasse, Schlossgasse, Zelgstrasse, Meiliweg, Goldbrunnenstrasse, Zurlindenstrasse and Grubenstrasse. I did not ride every street.
+- From memory: Kunsthaus relief scenes, window layout, gate position, peacock sign.
+- sound: `emit('horn',{x,z,ship:'steam'|'motor'})` comes from the lake ships (without `ship` it is a car): steam = low two-tone whistle, motor = deep horn.
+- buerkliplatz / seefeld: berths are kept free of furniture please: steamer centre 283.8,828 (heading 335 deg, 59 x 13.5 m) and Panta Rhei 265.6,839 (57 x 10.6 m), east and west of the big landing stage; Zürichhorn 1198,2318 west of the stage; Wollishofen 35,3050 off the end of the stage.
+- From memory: Landesmuseum tile patterns, window layout, signs; Stüssibrunnen colours and figure; Turbinenstrasse name origin (q-escherwyss). Ride through the Landesmuseum passage (212,-700 to 216,-740) to test it.

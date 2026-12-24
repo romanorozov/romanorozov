@@ -13,7 +13,7 @@ const cut=(c,v,ax=1)=>{const S=[];for(const f of c.f){const h=[];for(let i=0;i<3
 const inside=(c,u,y,w,h,m=.3)=>[y-m,y+h/2,y+h+m].every(v=>cut(c,v).some(s=>s[0]<=u-w/2-m&&s[1]>=u+w/2+m));
 const NIGHT=(k,h)=>`totalEmissiveRadiance+=diffuseColor.rgb*vec3(1.,.7,.4)*uNight*(${k}*exp(-max(0.,wp.y-1.8)/${h})+.05)*step(wn.y,.5);`;
 
-export default {id:'landesmuseum',name:'Landesmuseum',x:X,z:Z,radius:1500,hide:[{id:'305B53F2'},{id:'8FD96C09'}],
+export default {id:'landesmuseum',name:'Landesmuseum',x:X,z:Z,radius:1500,hide:[{id:'305B53F2'},{id:'8FD96C09'}],open:[[207.5,-705,216,-738,8]],
 build(ctx,kit){
  const b=new kit.Builder(),R=kit.rng('landesmuseum'),g0=ctx.world.terrain(X,Z),gr=(x,z)=>ctx.world.terrain(X+x,Z+z)-g0;
  const T=tris(OLD),W=T.filter(t=>Math.abs(t.n[1])<.06),RF=T.filter(t=>Math.abs(t.n[1])>=.06);

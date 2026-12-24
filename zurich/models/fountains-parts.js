@@ -15,7 +15,7 @@ vec2 fC(){return gV.rg*6.-3.;}`,
  k=mix(k,vec3(.82,.88,.88),clamp(f,0.,1.)*.8);${ice?'float fr=smoothstep(.28,.62,d+.3*n3(vec3(p*4.,1.)));k=mix(k,mix(vec3(.55,.64,.68),vec3(.80,.86,.88),n3(vec3(lp.xz*9.,2.))),fr*.85);':''}
  diffuseColor.rgb=k;}`,
  emit:`{vec2 p=fP(),c=fC();float e=.012,t=uTime,far=clamp(1.-length(wp-cameraPosition)/40.,0.,1.)${ice?'*(1.-smoothstep(.28,.62,distance(p,c)+.15))':''};float h=fH(p,c,t);vec2 g=vec2(fH(p+vec2(e,0.),c,t)-h,fH(p+vec2(0.,e),c,t)-h)/e*far;
- normal=normalize(normal+(viewMatrix*vec4(-g.x,0.,-g.y,0.)).xyz*1.3);}`});
+ normal=normalize(normal+(viewMatrix*vec4(-g.x,0.,-g.y,0.)).xyz*.8);}`});
 // colour of a jet: r = way along it, g = around it
 const jetMat=patch(new THREE.MeshStandardMaterial({vertexColors:true,roughness:.04,transparent:true,depthWrite:false,envMapIntensity:1.8}),{vert:'transformed.xz+=color.r*.007*vec2(sin(uTime*23.+color.r*19.),cos(uTime*19.+color.r*15.));transformed+=normal*.003*sin(color.r*55.-uTime*38.);',
  color:`{float a=vColor.r,b=vColor.g,s=n3(vec3(b*7.,a*15.-uTime*7.,1.)),w=n3(vec3(b*3.+5.,a*42.-uTime*17.,2.));diffuseColor.rgb=mix(vec3(.55,.66,.70),vec3(1.),s);diffuseColor.a=clamp(.30+.5*smoothstep(.4,.75,s)+.35*a*w,0.,.92);}`,

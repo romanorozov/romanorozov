@@ -17,8 +17,8 @@ async init(ctx){this.ctx=ctx;this.w=ctx.world;const R=ctx.registry;this.fleet={}
  this.pl=PLATFORMS.map((q,i)=>{const p=q[4],m=(p.length>>2)*2;return{i,name:STOPS[q[0]],w:q[1],isl:q[2],p,x:p[m],z:p[m+1],lines:q[3].map(([l,e])=>({n:l,to:LINES[l][e],c:COL[l]}))}});
  const c=this.cv=document.createElement('canvas');c.width=TW;c.height=TH;this.g=c.getContext('2d');this.g.fillStyle='#0a5fa8';this.g.fillRect(0,0,TW,TH);
  const t=this.tex=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;
- this.sign=new THREE.Mesh(new THREE.BufferGeometry(),patch(new THREE.MeshStandardMaterial({map:t,roughness:.45}),{emit:'totalEmissiveRadiance+=diffuseColor.rgb*uNight*.4;'}));
- this.led=new THREE.Mesh(new THREE.BufferGeometry(),patch(new THREE.MeshStandardMaterial({map:t,roughness:.35}),{emit:'totalEmissiveRadiance+=diffuseColor.rgb*1.5;'}));
+ this.sign=new THREE.Mesh(new THREE.BufferGeometry(),patch(new THREE.MeshStandardMaterial({map:t,roughness:1,envMapIntensity:.6}),{emit:'totalEmissiveRadiance+=diffuseColor.rgb*uNight*.4;'}));
+ this.led=new THREE.Mesh(new THREE.BufferGeometry(),patch(new THREE.MeshStandardMaterial({map:t,roughness:.9,envMapIntensity:.4}),{emit:'totalEmissiveRadiance+=diffuseColor.rgb*1.5;'}));
  this.plat=new THREE.Mesh(new THREE.BufferGeometry(),patch(new THREE.MeshStandardMaterial({vertexColors:true,roughness:.92}),{color:'diffuseColor.rgb*=.8+.2*n3(wp*vec3(.8,1.,.8))+.14*n3(wp*9.);'}));this.plat.receiveShadow=true;
  for(const m of[this.sign,this.led,this.plat]){m.frustumCulled=false;m.visible=false;ctx.scene.add(m)}
  this.w.onTile((e,t)=>{const k=t.i+'_'+t.j;if(e==='add')this.tiles.set(k,{t,n:0});else this.tiles.delete(k);this.dirty=true})},

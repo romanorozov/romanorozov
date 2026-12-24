@@ -46,7 +46,7 @@ const finds=[
    for(const s of[0,3])b.tube(sec.map(v=>v[s]),.03,'#2f6b45','paint',6);for(const z of[-.75,.1,.85])b.box(0,.34,z,.92,.04,.22,W,'wood');b.box(0,-.25,-.6,.7,.3,.12,'#5d4028','wood').box(0,-.25,.7,.7,.3,.12,'#5d4028','wood');
    b.at(-.15,.42,.1,.12,()=>{b.box(0,0,0,.04,.035,2.1,'#b08a55','wood').box(0,0,1.25,.15,.025,.5,'#b08a55','wood')});b.at(.15,.38,-.75,-PI/2,()=>cat(b,0,0,0,0,'#c98241',{lie:true}))});
   person(b,1.15,0,.75,.15,{coat:'#2b4358',legs:'#4a3f33',hat:'felt',hatCol:'#3a3128',beard:'#e4dfd2',hair:'#e4dfd2',hands:[[-.3,.92,.12],[.34,1.28,.14]]});b.box(1.49,0,.89,.04,2.1,.04,'#b08a55','wood').box(1.49,2.05,.89,.16,.48,.03,'#b08a55','wood');
-  b.box(-1.55,-.4,-.5,.12,2.5,.12,W,'wood').box(-1.15,1.98,-.5,.9,.09,.1,W,'wood');b.box(-1.0,1.35,-.5,.88,.5,.04,'#efe6cd','wood');b.text('FÄHRE\nWIPKINGEN\n1844–1872',-1.0,1.6,-.475,{size:.125,color:'#1b2f42',bg:'#efe6cd',weight:700});b.lathe(-.75,1.72,-.5,[[.0,.2],[.05,.19],[.07,.1],[.11,.02]].reverse(),'#c79a3a','gold',14).tube([[-.75,1.78,-.45],[-.72,1.3,-.38]],.008,'#d9cfb4','matte',4);
+  b.box(-1.55,-.4,-.5,.12,2.5,.12,W,'wood').box(-.93,1.98,-.5,1.34,.09,.1,W,'wood');b.box(-1.0,1.35,-.5,.88,.5,.04,'#efe6cd','wood');b.text('FÄHRE\nWIPKINGEN\n1844–1872',-1.0,1.6,-.475,{size:.125,color:'#1b2f42',bg:'#efe6cd',weight:700});b.lathe(-.4,1.72,-.5,[[.0,.2],[.05,.19],[.07,.1],[.11,.02]].reverse(),'#c79a3a','gold',14).tube([[-.4,1.78,-.45],[-.37,1.3,-.38]],.008,'#d9cfb4','matte',4);
   b.at(1.9,0,-.2,-.5,()=>{b.cyl(0,-.2,0,.17,.19,.62,'#6b4c30','wood',12);b.at(0,.44,0,0,()=>b.torus(0,0,0,.13,.03,'#cbb586','matte',16),1,PI/2);b.at(0,.49,0,0,()=>b.torus(0,0,0,.11,.03,'#cbb586','matte',16),1,PI/2)});duck(b,.55,0,1.65,1.1,'#8a7a66',{head:'#2f6b45',wing:'#b7ada0'});return b}},
 
 {id:'wipkingen-881',title:'Wibi… Wibichi… how many G’s?',caption:'Wipkingen first turns up in writing in 881, as “Wibichinga”. Spelling has improved slightly since.',hint:'On Dorfstrasse a monk is running out of parchment.',...at(-1022.9,-2290.1,-.52,2.4),r:7,build(kit){const b=make(kit);
@@ -55,8 +55,8 @@ const finds=[
   b.at(.22,.98,.62,0,()=>b.cyl(0,0,0,.004,.006,.12,'#efe9dc').box(.0,.1,0,.05,.24,.008,'#f6f2e8'),1,.3,-.35);b.cyl(.45,.67,.72,.04,.05,.08,'#1c1a22','paint',10);
   b.cyl(-.5,.67,.72,.035,.04,.16,'#efe6cd','matte',10).cyl(-.5,.83,.72,.008,.004,.04,'#ffce62','light',6);
   // the attempts, hung up to dry
-  for(const s of[-1,1])b.box(s*1.75,-.6,.05,.07,2.75,.07,'#6d4a2d','wood');b.tube([[-1.75,2.05,.05],[-.9,1.98,.05],[0,1.96,.05],[.9,1.98,.05],[1.75,2.05,.05]],.008,'#8d7a56','matte',4);
-  ['Wipchinka','Wibikinna','Wippgingen','Wibichinga'].forEach((t,i)=>b.at(-1.26+i*.84,1.6+(i%2)*.02,.07,(i-1.5)*.04,()=>{b.box(0,-.04,0,.8,.44,.01,'#efe0b8');b.text(t,0,.18,.014,{size:.145,color:i===3?'#8c1a12':'#2a1c10',bg:'#efe0b8',font:'Georgia',weight:700});if(i<3)b.at(0,.18,.018,0,()=>b.box(0,-.03,0,.7,.014,.006,'#8c2a22'),1,0,.2*(i%2?-1:1))}));
+  for(const s of[-1,1])b.box(s*1.75,-.6,.05,.07,3.03,.07,'#6d4a2d','wood');b.tube([[-1.75,2.33,.05],[-.9,2.27,.05],[0,2.25,.05],[.9,2.27,.05],[1.75,2.33,.05]],.008,'#8d7a56','matte',4);
+  ['Wipchinka','Wibikinna','Wippgingen','Wibichinga'].forEach((t,i)=>b.at(-1.26+i*.84,1.88+(i%2)*.02,.07,(i-1.5)*.04,()=>{b.box(0,-.04,0,.8,.44,.01,'#efe0b8');b.text(t,0,.18,.014,{size:.112,color:i===3?'#8c1a12':'#2a1c10',bg:'#efe0b8',font:'Georgia',weight:700});if(i<3)b.at(0,.18,.018,0,()=>b.box(0,-.03,0,.7,.014,.006,'#8c2a22'),1,0,.2*(i%2?-1:1))}));
   for(let i=0;i<9;i++)ell(b,-.95+Math.sin(i*2.3)*.32,.05,.95+Math.cos(i*1.7)*.35,.06,.05,.055,i%2?'#e9d9ae':'#efe0b8','matte',5);b.text('881',0,.25,1.012,{size:.3,color:'#e3c98a',font:'Georgia',weight:700});cat(b,1.15,0,.85,-.35,'#3d3a3a');return b}},
 
 {id:'wipkingen-eingemeindung',title:'Yes, yes, yes and Uncle Heiri',caption:'In 1891 Wipkingen voted to join the city of Zurich: 88 per cent said yes. The union came in 1893. The rest is still thinking about it.',hint:'At Wipkingerplatz a slate, an urn, and somebody with his arms down and his mind made up.',...at(-1085.8,-2174.1,-.33,1.4),r:7,build(kit){const b=make(kit);
@@ -95,7 +95,7 @@ const finds=[
   run(1.7,.05,-1.3,1.45,.12);run(-1.3,1.45,1.25,2.75,.12);for(const[x,y]of[[-1.45,1.42],[1.4,2.74]]){b.box(x,y,.24,.42,.035,.42,'#6d4a2d','wood');b.at(x,y-.2,.12,0,()=>b.box(0,0,0,.04,.28,.04,'#4b5358','metal'),1,.7)}
   b.window(1.4,2.95,.04,.85,1.05,{shutters:'#3f6b4c',sill:'#d8d2c0'});b.at(1.4,2.775,.24,-.2,()=>cat(b,0,0,0,0,'#3d3a3a'));b.at(-1.45,1.455,.24,.35,()=>cat(b,0,0,0,0,'#c98241'));cat(b,1.85,0,.45,-.9,'#8f8a82');
   b.box(-.75,-.3,.22,.5,.62,.3,'#b5663f','brick').box(-.75,.32,.22,.44,.02,.24,'#3a2a1d');for(let i=0;i<7;i++)ell(b,-.93+i*.06,.42+(i%2)*.05,.22+(i%3-1)*.06,.06,.08,.06,i%2?'#5f8a45':'#c2322b','leaf',6);
-  b.text('Mäxli bitte\nnicht füttern.\nEr lügt.',.35,.62,.03,{size:.1,color:'#3a2a1d',bg:'#f3ecd6'});return b}},
+  b.text('Mäxli bitte\nnicht füttern.\nEr lügt.',-1.75,.5,.03,{size:.1,color:'#3a2a1d',bg:'#f3ecd6'});return b}},
 
 {id:'wipkingen-fondue',title:'Minus two, plus Gruyère',caption:'Whoever loses the bread buys the next bottle. The balcony has four rules and this is all of them.',hint:'On Nordstrasse, warm light and a cloud of cheese one floor up.',...at(-748.5,-2295.4,2.69),r:8,build(kit){const b=make(kit),y=2.55;
   b.box(0,y-.14,.75,3.1,.14,1.5,'#cfc8b8','stone');for(const s of[-1,1])b.at(s*1.2,y-.62,.12,0,()=>b.box(0,0,0,.09,.8,.08,'#4b5358','metal'),1,.75);
@@ -124,7 +124,7 @@ const finds=[
 
 {id:'wipkingen-fuchs',title:'Collection night',caption:'Zurich’s white Züri-Säcke cost money, so foxes read the date on the calendar and arrive the evening before.',hint:'On Hönggerstrasse, somebody orange is checking the rubbish for errors.',...at(-799.9,-1938.4,2.64,.8),r:7,build(kit){const b=make(kit),F='#c8622a',w='#f3ece0';
   const bag=(x,y,z,s,t)=>b.at(x,y,z,t,()=>{b.lathe(0,0,0,[[.0,0],[.2,.02],[.27,.14],[.26,.3],[.17,.44],[.05,.52],[.09,.6],[.04,.6]],'#f1f2f0','paint',12);b.at(0,.515,0,0,()=>b.torus(0,0,0,.05,.016,'#2461a8','paint',10),1,PI/2);b.text('Züri-Sack',0,.25,.275,{size:.09,color:'#2461a8',weight:700})},s);
-  bag(-.95,0,.35,1.05,.2);bag(-.4,0,.25,1,-.2);bag(-.68,.42,.3,.88,.05);b.at(-1.7,.24,.55,.4,()=>{b.at(0,0,0,0,()=>bag(0,0,0,.95,0),1,1.25)});
+  bag(-.95,0,.35,1.05,.2);bag(-.4,0,.25,1,-.2);bag(-.68,.42,.3,.88,.05);b.at(-1.65,0,.5,.5,()=>bag(0,0,0,.9,0),1,0,.1);
   b.box(1.35,.06,.2,.62,.95,.62,'#3f6b4c','paint');b.at(1.35,1.02,-.06,0,()=>b.box(0,0,.3,.68,.05,.7,'#345a40','paint'),1,-.55);for(const s of[-1,1])b.at(1.35+s*.27,.1,-.1,0,()=>b.cyl(0,-.03,0,.1,.1,.06,'#22262a','matte',14),1,0,PI/2);b.text('BIO',1.35,.6,.515,{size:.17,color:'#f3ece0',weight:700});
   // fox, standing, nose in business
   b.at(.35,0,1.25,-1.15,()=>{ell(b,0,.38,0,.115,.125,.29,F);ell(b,0,.33,.1,.09,.1,.17,w);ell(b,0,.45,.27,.075,.1,.1,F);ell(b,0,.55,.37,.085,.075,.09,F);ell(b,0,.52,.4,.075,.045,.08,w);b.at(0,.525,.43,0,()=>b.cone(0,0,0,.045,.15,F,'matte',8),1,PI/2+.1);b.sphere(0,.515,.575,.018,'#15110f','paint',7);

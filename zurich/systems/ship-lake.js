@@ -48,7 +48,8 @@ export default{id:'ship-lake',order:40,
    this.gang(S,q,at,d);if(S.puffs.length)this.smoke(S,q,at,dt,d)}},
  /** gangway laid out while the ship lies at the stage */
  gang(S,q,at,d){const l=S.r.legs[q.leg],on=q.docked&&q.left>7&&d<400&&q.into>l.T+3;if(!on){S.plank.visible=false;S.g0=null;return}if(S.g0===q.leg)return;S.g0=q.leg;const w=this.ctx.world,a=at(l.side*S.r.edge,S.r.plank),ya=LEVEL+1.36;let b=null;
-  for(let e=.6;e<7;e+=.3){const c=at(l.side*(S.r.edge+e),S.r.plank),y=w.ground(c[0],c[1]);if(y>LEVEL+.35){b=[...at(l.side*(S.r.edge+e+.7),S.r.plank),y+.06];break}}if(!b)return;
+  for(let e=.6;e<7;e+=.3){const c=at(l.side*(S.r.edge+e),S.r.plank),y=w.ground(c[0],c[1]);if(y>LEVEL+.35){b=[...at(l.side*(S.r.edge+e+.7),S.r.plank),y+.06];break}}b??=[...at(l.side*(S.r.edge+3.1),S.r.plank),(this.stageY??LEVEL+.06)+.06];   // the stages are only drawn on the water for now
+  
   const L=Math.hypot(b[0]-a[0],b[1]-a[1],b[2]-ya);S.plank.position.set((a[0]+b[0])/2,(ya+b[2])/2,(a[1]+b[1])/2);S.plank.lookAt(b[0],b[2],b[1]);S.plank.scale.set(1,1,L);S.plank.visible=true},
  smoke(S,q,at,dt,d){S.blow=Math.max(0,S.blow-dt);S.pt-=dt;const w=.6+this.ctx.kit.U.wind.value*1.6,white=S.blow>0;if(S.pt<=0&&d<900){S.pt=white?.09:q.docked?1.1:.42;const p=S.puffs.find(p=>p.userData.a>p.userData.l||p.userData.a===99);if(p){const c=white?at(0,.6):at(0,1.8);p.position.set(c[0],LEVEL+(white?9.7:11.1),c[1]);Object.assign(p.userData,{a:0,l:white?1.8:7,w:white});p.visible=true}}
   const day=.25+.75*(this.ctx.day??1);for(const p of S.puffs){const u=p.userData;if(!p.visible)continue;u.a+=dt;const k=u.a/u.l;if(k>=1){p.visible=false;u.a=99;continue}p.position.x+=dt*w;p.position.z-=dt*w*.35;p.position.y+=dt*(u.w?1.9:1.3)*(1-k*.6);p.scale.setScalar((u.w?.5:.9)+k*(u.w?2.2:4.2));p.material.opacity=(u.w?.75:.2)*(1-k)*Math.min(1,k*8);p.material.color.setScalar((u.w?1:.42)*day)}}};

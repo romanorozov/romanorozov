@@ -116,22 +116,6 @@
    "name": "ETH Hauptgebäude"
   },
   {
-   "id": "fountains-demo",
-   "file": "landmarks/fountains-demo.js",
-   "x": 650,
-   "z": 830,
-   "radius": 300,
-   "hide": [],
-   "clear": [
-    {
-     "x": 650,
-     "z": 830,
-     "r": 30
-    }
-   ],
-   "name": "demo"
-  },
-  {
    "id": "fountains",
    "file": "landmarks/fountains.js",
    "x": 462.9,
@@ -2039,6 +2023,240 @@
      "x": 1063.9,
      "z": 1339,
      "r": 10
+    }
+   ]
+  },
+  {
+   "id": "q-sihlfeld",
+   "file": "quarters/q-sihlfeld.js",
+   "x": -1934,
+   "z": -17,
+   "name": "Sihlfeld",
+   "finds": [
+    {
+     "id": "sihlfeld-lastwagen",
+     "title": "The last lorry on Weststrasse",
+     "caption": "For decades transit traffic roared through here. On 2 August 2010 it was shut out for good. Only this one still gets through.",
+     "hint": "On Weststrasse, look for something on a string.",
+     "x": -1478.2,
+     "z": -72.2,
+     "r": 10
+    },
+    {
+     "id": "sihlfeld-brupbacher",
+     "title": "Yours, mine, our square",
+     "caption": "Brupbacherplatz comes in two halves: one for the workers’ doctor Fritz Brupbacher, one for Paulette, his wife and comrade. The table took it literally.",
+     "hint": "Where Weststrasse meets Sihlfeldstrasse: a table that can’t agree with itself.",
+     "x": -1572.8,
+     "z": -157.8,
+     "r": 10
+    },
+    {
+     "id": "sihlfeld-geiss",
+     "title": "A visit from the Alp",
+     "caption": "Johanna Spyri, who invented Heidi, is buried in Friedhof Sihlfeld. Some of her characters still bring flowers.",
+     "hint": "By the pavilion at the cemetery gate. Listen for a small bell.",
+     "x": -2025.2,
+     "z": -249.7,
+     "r": 10
+    },
+    {
+     "id": "sihlfeld-lazarett",
+     "title": "Field hospital, teddy ward",
+     "caption": "Henry Dunant, founder of the Red Cross and first winner of the Nobel Peace Prize, rests across the road. The idea still catches on young.",
+     "hint": "On Aemtlerstrasse, somebody small is wearing bandages.",
+     "x": -1902.2,
+     "z": -165.5,
+     "r": 10
+    },
+    {
+     "id": "sihlfeld-eichhoernli",
+     "title": "Withdrawal of deposits",
+     "caption": "Opened in 1877, this was Zurich’s first cemetery for every faith and none, and in 1889 it built Switzerland’s first crematorium. Bulbs planted: many. Bulbs left: ask the squirrel.",
+     "hint": "Near the cemetery entrance on Aemtlerstrasse, beside a wheelbarrow.",
+     "x": -2028,
+     "z": -262.1,
+     "r": 10
+    },
+    {
+     "id": "sihlfeld-raebeliechtli",
+     "title": "Turnips, lit",
+     "caption": "In November Zurich’s children carve turnips into lanterns and sing them through dark streets. The Räbeliechtli smells of cabbage and wonder.",
+     "hint": "On Bertastrasse towards Idaplatz. Loveliest after dusk.",
+     "x": -1704.9,
+     "z": -146.2,
+     "r": 10
+    },
+    {
+     "id": "sihlfeld-zuerisack",
+     "title": "Certified by the fox",
+     "caption": "Zurich pays for rubbish by the bag, so every Züri-Sack is packed like a suitcase. Quality control works nights.",
+     "hint": "On Gertrudstrasse, somebody is asleep on the job.",
+     "x": -1770,
+     "z": 62,
+     "r": 10
+    },
+    {
+     "id": "sihlfeld-boules",
+     "title": "The jack has gone to sleep",
+     "caption": "House rule at Idaplatz: if the cat lies on the Cochonnet, the round goes to the cat.",
+     "hint": "Idaplatz. Four steel balls and one that purrs.",
+     "x": -1700.1,
+     "z": -84.9,
+     "r": 10
+    },
+    {
+     "id": "sihlfeld-schach",
+     "title": "His move. Since Tuesday",
+     "caption": "The opponent hasn’t blinked in three days. He suspects a trap.",
+     "hint": "By Bullingerplatz, one of the players is rather short.",
+     "x": -1636.7,
+     "z": -408.7,
+     "r": 10
+    },
+    {
+     "id": "sihlfeld-velo",
+     "title": "Ready by Tuesday",
+     "caption": "He didn’t say which Tuesday. Sihlfeldstrasse is a cycle route now, and business is lying down.",
+     "hint": "On Sihlfeldstrasse, a bicycle stands on its head.",
+     "x": -1615.6,
+     "z": -380.6,
+     "r": 10
+    },
+    {
+     "id": "sihlfeld-planschbecken",
+     "title": "Lake view, by appointment",
+     "caption": "The lake is three kilometres away. The hose reaches exactly this far.",
+     "hint": "On Zurlindenstrasse, look for a straw hat at pavement level.",
+     "x": -1842.6,
+     "z": -219.9,
+     "r": 10
+    },
+    {
+     "id": "sihlfeld-schuelerlotse",
+     "title": "Seven legs in single file",
+     "caption": "On the way to kindergarten, Swiss children wear a bright orange triangle. The dog insisted.",
+     "hint": "Near the Aemtler school, follow the orange triangles.",
+     "x": -1919,
+     "z": 31.1,
+     "r": 10
+    }
+   ]
+  },
+  {
+   "id": "q-werd",
+   "file": "quarters/q-werd.js",
+   "x": -912,
+   "z": 158,
+   "name": "Werd",
+   "finds": [
+    {
+     "id": "werd-insel",
+     "title": "Werd, population 1",
+     "caption": "“Werd” is an old word for a river island. One resident is still waiting for the tide.",
+     "hint": "A palm tree on Werdstrasse. Yes, a palm tree.",
+     "x": -891.5,
+     "z": 193.25,
+     "r": 8
+    },
+    {
+     "id": "werd-turm",
+     "title": "Now serving: number 12",
+     "caption": "The two Werd towers have housed the city’s finance and social departments since 2004. Please take a number.",
+     "hint": "By the towers on Morgartenstrasse, someone has become part of the queue.",
+     "x": -766.56,
+     "z": 188.79,
+     "r": 8
+    },
+    {
+     "id": "werd-morgarten",
+     "title": "Morgarten, second leg",
+     "caption": "In 1315 the Confederates surprised the Habsburg knights at Morgarten with rocks and logs. The rematch is over at supper time.",
+     "hint": "Something is about to roll on Morgartenstrasse.",
+     "x": -823.72,
+     "z": 189.96,
+     "r": 8
+    },
+    {
+     "id": "werd-stauffacher",
+     "title": "He only wanted to swear an oath",
+     "caption": "Stauffacherstrasse was named in 1893 after Werner Stauffacher, one of the three men of the Rütli legend. Raise a hand here and a tram will stop.",
+     "hint": "On Stauffacherstrasse a man in a tunic has three fingers in the air.",
+     "x": -647.96,
+     "z": 15.84,
+     "r": 8
+    },
+    {
+     "id": "werd-kirche",
+     "title": "Gargoyle, self-portrait",
+     "caption": "St. Peter und Paul, finished in 1874, was the first Catholic church built in Zurich since the Reformation. The mason had waited a while.",
+     "hint": "Tap, tap, tap across from the pointed windows in Werdstrasse.",
+     "x": -780.53,
+     "z": 75.54,
+     "r": 8
+    },
+    {
+     "id": "werd-bahn",
+     "title": "The last train was in 1927",
+     "caption": "Trains once ran through here at street level. They were sunk into the cutting, opened in 1927. Nobody told the gatekeeper.",
+     "hint": "A red-and-white barrier with no railway, near the Zweierstrasse bridge.",
+     "x": -1064.76,
+     "z": 109.9,
+     "r": 8
+    },
+    {
+     "id": "werd-conzett",
+     "title": "Proof read by the cat",
+     "caption": "Verena-Conzett-Strasse honours a paper-mill supervisor’s daughter who led Swiss women workers, then rescued a failing print shop.",
+     "hint": "Fresh ink on Verena-Conzett-Strasse, and paw prints.",
+     "x": -807.19,
+     "z": 269.74,
+     "r": 8
+    },
+    {
+     "id": "werd-gnome",
+     "title": "Eight-hour garden!",
+     "caption": "The garden gnomes of Gartenhofstrasse demand shorter shifts, softer lawns and an end to the wheelbarrow.",
+     "hint": "Look down on Gartenhofstrasse. The crowd is forty centimetres tall, but loud.",
+     "x": -905.03,
+     "z": 88,
+     "r": 8
+    },
+    {
+     "id": "werd-waschtag",
+     "title": "Laundry day is Thursday",
+     "caption": "In a Swiss block the washing plan is law. It is Wednesday.",
+     "hint": "A small domestic crisis in Grüngasse, spinning at 1400.",
+     "x": -859.06,
+     "z": 62.29,
+     "r": 8
+    },
+    {
+     "id": "werd-jass",
+     "title": "Four players, one tail",
+     "caption": "Jass needs four. Bello follows suit, but his face gives everything away.",
+     "hint": "A card table in Freyastrasse. Nobody will look up.",
+     "x": -979.2,
+     "z": 180.74,
+     "r": 8
+    },
+    {
+     "id": "werd-chatzeleiterli",
+     "title": "Third floor, no lift",
+     "caption": "Cat ladders zigzag up house fronts all over Swiss cities. This tenant is stuck behind slower traffic.",
+     "hint": "Look up a wall in Hallwylstrasse: rush hour on eight centimetres.",
+     "x": -667.7,
+     "z": 185.95,
+     "r": 8
+    },
+    {
+     "id": "werd-zuegle",
+     "title": "Grandmother rides free",
+     "caption": "The usual moving days are the first of April and October. By cargo bike you save on the van, though not on the chiropractor.",
+     "hint": "In Zweierstrasse a living room is waiting for green.",
+     "x": -960.42,
+     "z": 61.14,
+     "r": 8
     }
    ]
   },

@@ -25,7 +25,7 @@ function terrace(b,w){gravel(b,w,TERR,.045,'#c6b999');gravel(b,w,APSE,.055,'#c6b
 /** broad steps down into the lake beside the terrace, where the swans come out */
 function swanSteps(b){
  // the survey's quay line has two gaps at the ends of the round terrace: close them in stone
- b.prism(cw([[290.2,783.6],[291.2,787],[294.2,785.6],[296.7,783.4],[296.4,778.4],[292.6,781]]),-1.6,3.3,ST2,'stone').prism(cw([[254.6,785],[254.8,788.4],[260.5,787.3],[260.3,783.8]]),-1.2,2.87,ST2,'stone');
+ b.prism(cw([[289.6,783.8],[290.7,787.15],[294.2,785.6],[296.7,783.4],[296.4,778.4],[292.6,781]]),-1.6,3.42,ST2,'stone').prism(cw([[254.6,785],[254.8,788.4],[260.5,787.3],[260.3,783.8]]),-1.2,3.02,ST2,'stone');
 b.at(299.6,0,779.6,.25,()=>{for(let i=0;i<9;i++)b.box(0,-1.6,-.6+i*.36,7.4,3.32-i*.27,.4,i%2?ST:ST2,'stone');b.box(0,-1.6,-2.4,7.4,3.36,3.4,ST2,'stone');for(const s of[-1,1])b.box(s*3.95,-1.6,.55,.5,3.75,4.6,ST2,'stone').box(s*3.95,2.13,.55,.62,.14,4.74,ST,'stone')})}
 function pavilion(b){const R=5.35,a0=36*PI/180,A=PI/8,ap=R*Math.cos(A),side=2*R*Math.sin(A),G=2.2,F=G+1.05,E=7.54;
  b.at(255.4,0,669.8,()=>{const oct=(y,r0,r1,h,c,m='stone')=>b.at(0,0,0,a0,()=>b.cyl(0,y,0,r0,r1,h,c,m,8));

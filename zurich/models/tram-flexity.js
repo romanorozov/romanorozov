@@ -5,7 +5,7 @@
 // Origin of a section = its middle on the rail top; front towards -z. Variant = line: use the same variant for a whole tram.
 const LINES=[['2','Klusplatz',4007],['4','Bahnhof Altstetten Nord',4019],['11','Auzelg',4032],['13','Frankental',4041],['14','Seebach',4056],['17','Werdhölzli',4063],['7','Bahnhof Stettbach',4070],['2','Schlieren Geissweid',4024]];
 const LEN={a:7.5,b:6.5,c:4.2,e:4.2,d:7.5};
-const BLUE='#0a50a6',WHITE='#f3f5f5',BLACK='#0d1115',DARK='#22272b',TINT='#1a2830',WOOD='#b07a42',GREY='#9aa1a5',YEL='#e3b52a';
+const BLUE='#0f4c98',WHITE='#f3f5f5',BLACK='#0d1115',DARK='#22272b',TINT='#1a2830',WOOD='#a08362',GREY='#9aa1a5',YEL='#e3b52a';
 // half cross-section: [half width, height, reach of the rounded end]
 const K=[[1.07,.17,1.34],[1.15,.34,1.49],[1.19,.68,1.56],[1.2,1,1.5],[1.2,1.5,1.34],[1.19,2,1.17],[1.165,2.5,.99],[1.13,2.9,.83],[1.075,3.2,.68],[1.0,3.4,.53],[.9,3.5,.4]],TOP=K.length-1;
 const P=v=>{v=Math.min(TOP-1e-6,Math.max(0,v));const i=Math.floor(v),f=v-i,g=j=>K[Math.min(TOP,Math.max(0,j))];return[0,1,2].map(k=>{const a=g(i-1)[k],b=g(i)[k],c=g(i+1)[k],d=g(i+2)[k];return b+.5*f*(c-a+f*(2*a-5*b+4*c-d+f*(3*(b-c)+d-a)))})};
@@ -55,14 +55,14 @@ function nose(T,dir,zb){const{B,patch,rod}=T,front=dir<0,H=Math.PI/2,E=.64,pw=(a
   on(s*.6,.07,front?'#fff4dc':'#c91010','light');on(s*.8,.055,front?'#fff4dc':'#8b0d0d',front?'light':'paint');on(s*.97,.038,'#c06a12','glow')}
  patch((t,k)=>{const p=N()(t,TOP);return[p[0]*(1-k),3.5+.05*Math.sin(k*H),zb+(p[2]-zb)*(1-k)]},-H,H,14,0,.999,2,WHITE,'paint',cz);
  patch(N(.004),-A,A,14,gl-.05,gl,1,WHITE,'paint',cz);patch(N(.004),-.42,.42,6,V(.42),V(.43),1,'#06306a','paint',cz);for(const s of[-1,1])patch(N(.004),s*.42,s*.43,1,V(.2),V(.43),1,'#06306a','paint',cz);
- const pl=[];for(let i=0;i<=10;i++){const p=N(-.09)(-H+Math.PI*i/10,Y.skirt);pl.push([p[0],p[2]])}B.prism(front?pl.reverse():pl,.22,.13,'#4d555a','inside');
- const deco=(t0,t1,y0,y1,uv)=>patch(N(.01),t0,t1,10,V(y0),V(y1),2,0,0,{uv,cz:zb,mirror:front});deco(-.2,.2,.62,.86,[0,320,256,150]);
- if(front){deco(-.72,.72,2.66,2.88,[0,0,1024,150]);
+ for(const[v,y,h,c]of[[Y.skirt,.22,.13,'#4d555a'],[dt,2.64,.04,'#d5d7d3']]){const pl=[];for(let i=0;i<=10;i++){const p=N(-.05)(-H+Math.PI*i/10,v);pl.push([p[0],p[2]])}B.prism(front?pl.reverse():pl,y,h,c,'inside')}
+ const deco=(t0,t1,y0,y1,uv)=>patch((x,v)=>N(.012)(Math.asin(Math.abs(x)**(1/E))*Math.sign(x),v),t0,t1,12,V(y0),V(y1),2,0,0,{uv,cz:zb,mirror:front});deco(-.18,.18,.6,.86,[0,320,256,150]);
+ if(front){deco(-.68,.68,2.66,2.89,[0,0,1024,150]);
   for(const s of[-1,1]){let q;for(let i=0;i<=3;i++){const p=N(.03)(s*(.06+.55*i/3),V(1+.5*i/3));if(q)rod(q,p,.012,'#0b0d0e','paint');q=p}const m=N()(s*1.3,V(2.6));rod(m,[m[0]+s*.2,2.62,m[2]-.1],.02,WHITE,'paint');B.box(m[0]+s*.2,2.42,m[2]-.11,.09,.24,.13,BLACK,'paint')}
   // driver's place
   B.box(0,.36,zb-1,1.6,.56,.4,'#33383c','inside').box(0,.92,zb-.95,1.75,.05,.55,'#262a2d','inside').box(.38,.97,zb-1.05,.32,.2,.05,'#1a2024','inside').box(.38,.99,zb-1.02,.27,.15,.01,'#5ba6d8','light').box(0,.36,zb-.2,.5,.48,.46,'#23364f','inside').box(0,.86,zb+.02,.46,.72,.09,'#23364f','inside');
   person(T,0,.86,zb-.2,'#1d3560','#c99676','#3a2a20',true);B.box(-.62,.36,zb+.13,1,.8,.04,WOOD,'inside').box(-.62,1.16,zb+.13,1,1.3,.02,TINT,'pane')}
- else{deco(-.17,.17,2.65,2.89,[0,160,160,150]);B.box(0,.36,zb+.4,1.9,.14,.8,'#6d7478','inside');for(const x of[-.72,-.24,.24,.72])seat(T,x,.44,zb+.55,1);person(T,-.24,.93,zb+.5,'#8c3b32','#b98262','#201a18',false,Math.PI)}}
+ else{deco(-.115,.115,2.65,2.9,[0,160,160,150]);B.box(0,.36,zb+.4,1.9,.14,.8,'#6d7478','inside');for(const x of[-.72,-.24,.24,.72])seat(T,x,.44,zb+.55,1);person(T,-.24,.93,zb+.5,'#8c3b32','#b98262','#201a18',false,Math.PI)}}
 
 /** wooden shell seat: bent back and seat on a slim foot */
 function seat({B},x,y,z,d=-1){B.box(x,y,z,.1,.38,.2,'#4a5054','inside').box(x,y+.38,z,.42,.04,.42,WOOD,'inside').at(x,y+.42,z-d*.2,0,()=>B.box(0,0,0,.42,.52,.035,WOOD,'inside'),1,d*.14)}

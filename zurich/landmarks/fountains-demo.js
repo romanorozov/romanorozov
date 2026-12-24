@@ -1,1 +1,0 @@
-export default{id:'fountains-demo',name:'demo',x:650,z:830,radius:300,hide:[],clear:[{x:650,z:830,r:30}],async build(ctx,kit){const G=new kit.THREE.Group();for(let i=0;i<14;i++){const o=await ctx.registry.object(i<8?'fountain':'drinking_water',i<8?i:i-8);o.position.set(i<8?(i%4-1.5)*5:(i-10.5)*1.7,0,i<4?-6:i<8?0:5);G.add(o)}return G}};
