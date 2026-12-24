@@ -1,6 +1,29 @@
 {
  "landmarks": [
   {
+   "id": "altstadt-bridges-nord",
+   "file": "landmarks/altstadt-bridges-nord.js",
+   "x": 368,
+   "z": -370,
+   "radius": 900,
+   "name": "Limmatbrücken"
+  },
+  {
+   "id": "altstadt-bridges",
+   "file": "landmarks/altstadt-bridges.js",
+   "x": 368,
+   "z": 352,
+   "radius": 900,
+   "clear": [
+    {
+     "x": 341.6,
+     "z": 345.4,
+     "r": 2.2
+    }
+   ],
+   "name": "Münsterbrücke"
+  },
+  {
    "id": "bahnhofstrasse-bahnhofplatz",
    "file": "landmarks/bahnhofstrasse-bahnhofplatz.js",
    "x": 150,
@@ -292,6 +315,37 @@
    "name": "Landesmuseum"
   },
   {
+   "id": "lindenhof",
+   "file": "landmarks/lindenhof.js",
+   "x": 242,
+   "z": 9,
+   "radius": 500,
+   "hide": [],
+   "clear": [
+    {
+     "x": 275.4,
+     "z": 17.1,
+     "r": 2.6
+    },
+    {
+     "x": 252.4,
+     "z": 3.8,
+     "r": 4.6
+    },
+    {
+     "x": 251.8,
+     "z": 14.6,
+     "r": 4.6
+    },
+    {
+     "x": 267,
+     "z": 35,
+     "r": 2
+    }
+   ],
+   "name": "Lindenhof"
+  },
+  {
    "id": "opernhaus",
    "file": "landmarks/opernhaus.js",
    "x": 711,
@@ -418,6 +472,13 @@
      "id": "95EF36B0"
     }
    ],
+   "clear": [
+    {
+     "x": 577.6,
+     "z": -64.3,
+     "r": 1
+    }
+   ],
    "name": "Predigerkirche"
   },
   {
@@ -439,6 +500,14 @@
    ],
    "clear": [],
    "name": "Prime Tower"
+  },
+  {
+   "id": "quaibruecke",
+   "file": "landmarks/quaibruecke.js",
+   "x": 418,
+   "z": 696,
+   "radius": 900,
+   "name": "Quaibrücke"
   },
   {
    "id": "rathaus",
@@ -499,6 +568,22 @@
    "name": "St. Peter"
   },
   {
+   "id": "urania",
+   "file": "landmarks/urania.js",
+   "x": 149,
+   "z": -145,
+   "radius": 1800,
+   "hide": [
+    {
+     "id": "8394BA15"
+    },
+    {
+     "id": "36E6E781"
+    }
+   ],
+   "name": "Urania-Sternwarte"
+  },
+  {
    "id": "uzh",
    "file": "landmarks/uzh.js",
    "x": 836,
@@ -507,8 +592,8 @@
    "hide": [],
    "clear": [
     {
-     "x": 801,
-     "z": -171,
+     "x": 790,
+     "z": -184,
      "r": 4
     }
    ],
@@ -636,6 +721,28 @@
    }
   },
   {
+   "id": "boat-limmat",
+   "file": "models/boat-limmat.js",
+   "provides": [
+    "boat_limmat",
+    "boat_pedalo",
+    "boat_sail",
+    "boat_row",
+    "boat_motor",
+    "boat_buoy",
+    "boat_pile"
+   ],
+   "variants": {
+    "boat_limmat": 3,
+    "boat_pedalo": 3,
+    "boat_sail": 4,
+    "boat_row": 4,
+    "boat_motor": 1,
+    "boat_buoy": 1,
+    "boat_pile": 1
+   }
+  },
+  {
    "id": "bus-trolley",
    "file": "models/bus-trolley.js",
    "provides": [
@@ -700,6 +807,18 @@
    }
   },
   {
+   "id": "cyclists",
+   "file": "models/cyclists.js",
+   "provides": [
+    "cyclist",
+    "cargo_bike"
+   ],
+   "variants": {
+    "cyclist": 14,
+    "cargo_bike": 3
+   }
+  },
+  {
    "id": "fountains",
    "file": "models/fountains.js",
    "provides": [
@@ -747,6 +866,24 @@
     "street_lamp": 4,
     "lamp": 4,
     "lamp_wire": 1
+   }
+  },
+  {
+   "id": "traffic-lights",
+   "file": "models/traffic-lights.js",
+   "provides": [
+    "signal_pole",
+    "signal_head",
+    "signal_push",
+    "crossing_sign",
+    "signal_lit"
+   ],
+   "variants": {
+    "signal_pole": 3,
+    "signal_head": 4,
+    "signal_push": 1,
+    "crossing_sign": 2,
+    "signal_lit": 10
    }
   },
   {
@@ -1478,6 +1615,123 @@
      "x": -1437.24,
      "z": -2086.97,
      "r": 10
+    }
+   ]
+  },
+  {
+   "id": "q-hard",
+   "file": "quarters/q-hard.js",
+   "x": -2174,
+   "z": -1047,
+   "name": "Hard",
+   "finds": [
+    {
+     "id": "hard-rennbahn",
+     "title": "Last lap since 1912",
+     "caption": "From 1892 to 1912 Zurich’s cyclists raced on a track at the Hardau, near today’s Albisriederplatz. One of them never heard the bell.",
+     "hint": "A steep bit of wooden track in Norastrasse, by the Hardau towers.",
+     "x": -2172.1,
+     "z": -899.4,
+     "r": 7
+    },
+    {
+     "id": "hard-kuh",
+     "title": "One way, please",
+     "caption": "Zurich’s Schlachthof opened in 1909 and is listed as Switzerland’s first industrial slaughterhouse. Bruna has read the brochure and is taking the bus.",
+     "hint": "A lady with a bell and a suitcase in Herdernstrasse.",
+     "x": -2300.5,
+     "z": -1223.9,
+     "r": 7
+    },
+    {
+     "id": "hard-rathaus",
+     "title": "The honourable pigeon has the floor",
+     "caption": "While the Rathaus is being renovated, canton and city parliaments debate here, in the Bullingerkirche. It is officially called Rathaus Hard.",
+     "hint": "Someone is practising a speech outside the church in Bullingerstrasse.",
+     "x": -1700,
+     "z": -727.1,
+     "r": 7
+    },
+    {
+     "id": "hard-wasser",
+     "title": "Notes of granite, long finish",
+     "caption": "The Hard quarter counts 25 fountains, and nine run on spring water. The sommelier recommends the one on the left.",
+     "hint": "A water tasting near Bullingerplatz, on Sihlfeldstrasse.",
+     "x": -1643.8,
+     "z": -757.7,
+     "r": 7
+    },
+    {
+     "id": "hard-tuerme",
+     "title": "Planning permission pending",
+     "caption": "The four Hardau towers were built from 1976 to 1978 and reach up to 93 metres. This version took one afternoon and all the removal boxes.",
+     "hint": "Four more towers, right below the real ones, in Bullingerstrasse.",
+     "x": -2103.6,
+     "z": -899.7,
+     "r": 7
+    },
+    {
+     "id": "hard-gueterzug",
+     "title": "Nobody told the 14:07",
+     "caption": "The goods station here worked from 1897 and was pulled down in 2013 for the Polizei- und Justizzentrum. One goods train still runs.",
+     "hint": "Listen for a tiny whistle in Güterstrasse.",
+     "x": -1655.1,
+     "z": -1125,
+     "r": 7
+    },
+    {
+     "id": "hard-sofa",
+     "title": "Gratis, slightly used",
+     "caption": "What Zurich no longer wants goes on the pavement with a note saying “gratis”. This sofa has already found somebody.",
+     "hint": "A green sofa on the pavement of Hirzelstrasse.",
+     "x": -1741.5,
+     "z": -921.8,
+     "r": 7
+    },
+    {
+     "id": "hard-fuchs",
+     "title": "Collection day",
+     "caption": "Foxes have lived in the city of Zurich for decades. This one sorts better than most tenants.",
+     "hint": "Something red moves by the bins in Eichbühlstrasse.",
+     "x": -2066.9,
+     "z": -1079.9,
+     "r": 7
+    },
+    {
+     "id": "hard-katzenleiter",
+     "title": "Rush hour on the cat ladder",
+     "caption": "Cat ladders climb house walls all over Zurich. Priority to those coming down, in theory.",
+     "hint": "Look up the wall in Eichbühlstrasse.",
+     "x": -2194.5,
+     "z": -1134.3,
+     "r": 7
+    },
+    {
+     "id": "hard-coiffeur",
+     "title": "Closed eyes, open salon",
+     "caption": "Monday is the coiffeur’s day off in much of Zurich. Nobody told him it is Thursday.",
+     "hint": "A very quiet salon window on Hohlstrasse.",
+     "x": -1641.8,
+     "z": -957.9,
+     "r": 7
+    },
+    {
+     "id": "hard-schach",
+     "title": "Pigeon takes queen",
+     "caption": "Two old friends have played in the Bullingerhof every day for years. Today a third player joined, and he does not know the rules.",
+     "hint": "A chess table by the green courtyard of the Bullingerhof.",
+     "x": -1927.9,
+     "z": -708.8,
+     "r": 7
+    },
+    {
+     "id": "hard-fondue",
+     "title": "Whoever drops the bread, washes up",
+     "caption": "Lose your bread in the fondue and you owe the table a forfeit. That is the custom, and there is already a pile of plates.",
+     "hint": "It smells of cheese in Gugolzstrasse.",
+     "x": -1862.7,
+     "z": -1016.4,
+     "r": 7
     }
    ]
   },
@@ -2291,7 +2545,7 @@
     },
     {
      "id": "sihlfeld-schuelerlotse",
-     "title": "Seven legs in single file",
+     "title": "Eight legs in single file",
      "caption": "On the way to kindergarten, Swiss children wear a bright orange triangle. The dog insisted.",
      "hint": "Near the Aemtler school, follow the orange triangles.",
      "x": -1919.1,
@@ -2384,8 +2638,8 @@
      "title": "Laundry day is Thursday",
      "caption": "In a Swiss block the washing plan is law. It is Wednesday.",
      "hint": "A small domestic crisis in Grüngasse, spinning at 1400.",
-     "x": -859.06,
-     "z": 62.29,
+     "x": -867.73,
+     "z": 72.12,
      "r": 8
     },
     {
@@ -2402,8 +2656,8 @@
      "title": "Third floor, no lift",
      "caption": "Cat ladders zigzag up house fronts all over Swiss cities. This tenant is stuck behind slower traffic.",
      "hint": "Look up a wall in Hallwylstrasse: rush hour on eight centimetres.",
-     "x": -667.7,
-     "z": 185.95,
+     "x": -668.68,
+     "z": 187.21,
      "r": 8
     },
     {
@@ -2560,10 +2814,20 @@
    "order": 60
   },
   {
+   "id": "boat-limmat",
+   "file": "systems/boat-limmat.js",
+   "order": 41
+  },
+  {
    "id": "city-map",
    "file": "systems/city-map.js",
    "order": 80,
    "name": "City map"
+  },
+  {
+   "id": "cyclists",
+   "file": "systems/cyclists.js",
+   "order": 34
   },
   {
    "id": "display",
@@ -2612,6 +2876,11 @@
    "id": "traffic-brain",
    "file": "systems/traffic-brain.js",
    "order": 30
+  },
+  {
+   "id": "traffic-lights",
+   "file": "systems/traffic-lights.js",
+   "order": 29
   },
   {
    "id": "tram-stops",

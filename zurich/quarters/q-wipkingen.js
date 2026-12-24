@@ -20,23 +20,23 @@ const finds=[
 
 {id:'wipkingen-tramschlaufe',title:'Terminus. All children change here',caption:'Röschibachplatz began as a turning loop: from 1908 the tram came up Röschibachstrasse to the Nordbrücke. The new line is shorter.',hint:'On Röschibachplatz between the benches, listen for a very small bell.',x:-674.2,z:-2230.6,ry:.5,r:7,build(kit){const b=make(kit),R=1.15;
   b.cyl(0,-.4,0,1.5,1.5,.44,'#8d8579','stone',40).cyl(0,.03,0,.78,.8,.06,'#5f8a45','leaf',28);
-  for(const r of[R-.09,R+.09])b.at(0,.062,0,0,()=>b.torus(0,0,0,r,.013,'#8d9499','metal',56),1,PI/2);
-  for(let i=0;i<40;i++){const a=i/40*PI*2;b.at(Math.sin(a)*R,.035,Math.cos(a)*R,a,()=>b.box(0,0,0,.05,.02,.27,'#5d4028','wood'))}
+  for(const r of[R-.09,R+.09])b.lathe(0,.05,0,[[r+.012,0],[r+.012,.024],[r-.012,.024],[r-.012,0]],'#8d9499','metal',32);
+  for(let i=0;i<20;i++){const a=i/20*PI*2;b.at(Math.sin(a)*R,.035,Math.cos(a)*R,a,()=>b.box(0,0,0,.05,.02,.27,'#5d4028','wood'))}
   const car=(a,motor)=>b.at(Math.sin(a)*R,.075,Math.cos(a)*R,a+PI/2,()=>{b.box(0,.05,0,.24,.13,.54,'#2461a8','paint').box(0,.18,0,.235,.14,.5,'#cfdde2','glass').box(0,.18,0,.245,.02,.55,'#f3f0e4','paint').box(0,.32,0,.27,.03,.6,'#ece7d8','paint').box(0,.35,0,.16,.03,.42,'#d8d2c0','paint');
-   for(const s of[-1,1]){for(let j=-2;j<3;j++)b.box(s*.12,.19,j*.12,.012,.13,.022,'#f3f0e4','paint');for(const t of[-1,1]){b.box(s*.115,.18,t*.262,.02,.15,.02,'#f3f0e4');b.at(s*.09,.035,t*.15,0,()=>b.cyl(0,-.015,0,.04,.04,.03,'#33373a','metal',12),1,0,PI/2)}b.box(0,.02,s*.29,.2,.05,.03,'#33373a','metal')}
+   for(const s of[-1,1]){for(let j=-1;j<2;j++)b.box(s*.12,.19,j*.17,.012,.13,.022,'#f3f0e4','paint');for(const t of[-1,1]){b.box(s*.115,.18,t*.262,.02,.15,.02,'#f3f0e4');b.at(s*.09,.035,t*.15,0,()=>b.cyl(0,-.015,0,.04,.04,.03,'#33373a','metal',7),1,0,PI/2)}b.box(0,.02,s*.29,.2,.05,.03,'#33373a','metal')}
    if(motor){b.sphere(0,.12,.28,.025,'#ffe2a0','light',8);b.tube([[-.07,.38,0],[-.05,.52,-.06],[.05,.52,-.06],[.07,.38,0]],.008,'#33373a','metal',5);b.text('RÖSCHIBACHPLATZ',0,.335,.31,{size:.035,color:'#fff',bg:'#1d2430'})}});
   car(.35,true);car(-.2,false);
-  b.cyl(-.25,.07,-.1,.02,.02,.85,'#4b5358','metal',8).box(-.25,.74,-.1,.36,.2,.02,'#2461a8','paint');b.text('Endstation\nseit 1908',-.25,.84,-.085,{size:.062,color:'#fff'});
+  b.cyl(-.25,.07,-.1,.02,.02,.85,'#4b5358','metal',8).box(-.25,.72,-.1,.46,.24,.02,'#2461a8','paint');b.text('Endstation\nseit 1908',-.25,.84,-.085,{size:.055,color:'#fff'});
   // the driver, on the island, and one very serious passenger with a ticket
   b.at(.22,.08,.05,.3,()=>person(b,0,0,0,0,{sit:true,coat:'#2d3b66',legs:'#2d3b66',hat:'felt',hatCol:'#1d2743',hair:'#8a5a2c',hands:[[-.2,.62,.3],[.25,.95,.25]]}),.62);b.cyl(.22,.05,.05,.14,.16,.24,'#a9814f','wood',12);b.at(.4,.68,.17,0,()=>b.cone(0,0,0,.05,.07,'#d8a52e','gold',10));
-  b.at(1.6,0,.95,-2.2,()=>person(b,0,0,0,0,{coat:'#d4472f',legs:'#35578a',hat:'wool',hatCol:'#2f7a4a',hands:[[-.25,.8,.08],[.2,1.35,.3]]}),.64);b.box(1.35,.9,.93,.05,.09,.006,'#f6e9b8');duck(b,-1.45,0,.95,2.2,'#8a7a66',{head:'#2f6b45',wing:'#b7ada0'});return b}},
+  b.at(1.6,0,.95,-2.2,()=>person(b,0,0,0,0,{coat:'#d4472f',legs:'#35578a',hat:'wool',hatCol:'#2f7a4a',hands:[[-.25,.8,.08],[.2,1.35,.3]]}),.64);b.box(1.35,.9,.93,.05,.09,.006,'#f6e9b8');return b}},
 
 {id:'wipkingen-roeschibach',title:'They are biting on Line 0',caption:'The Röschibach still runs under this quarter, in a pipe. Its name comes from Middle High German “rösch”: quick. Too quick, says the angler.',hint:'A lid is missing on Röschibachstrasse. Somebody has brought a folding stool.',...at(-814.8,-2257.4,-.25,4.2),r:7,build(kit){const b=make(kit);
-  b.lathe(.55,.0,.75,[[.52,-.2],[.52,.05],[.4,.05],[.4,.012],[0,.012]],'#6d7073','metal',28).cyl(.55,.018,.75,.385,.385,.012,'#16313a','paint',28);for(const r of[.14,.27])b.at(.55,.034,.75,0,()=>b.torus(0,0,0,r,.008,'#7fb0b8','paint',24),1,PI/2);
+  b.lathe(.55,.0,.75,[[.52,-.2],[.52,.05],[.4,.05],[.4,.012],[0,.012]],'#6d7073','metal',28).cyl(.55,.018,.75,.385,.385,.012,'#16313a','paint',28);for(const r of[.14,.27])b.at(.55,.034,.75,0,()=>b.torus(0,0,0,r,.008,'#7fb0b8','paint',14),1,PI/2);
   b.at(1.35,.07,.35,0,()=>{b.cyl(0,0,0,.4,.4,.05,'#565a5d','metal',24);for(let i=-3;i<4;i++)b.box(i*.1,.045,0,.03,.02,Math.sqrt(.14-i*i*.01)*1.8,'#777c80','metal')},1,0,.13);
   b.box(-.75,.38,0,.44,.03,.36,'#c2622b');for(const s of[-1,1])for(const t of[-1,1])b.at(-.75+s*.18,-.05,t*.14,0,()=>b.box(0,0,0,.025,.45,.025,'#7b8286','metal'),1,-t*.12);
   person(b,-.75,-.02,0,.75,{sit:true,coat:'#5b6b3c',legs:'#6b5a3f',hat:'felt',hatCol:'#59603a',beard:'#a9a196',hair:'#a9a196',nod:.12,hands:[[-.05,.72,.36],[.13,.78,.42]]});
-  b.tube([[-.5,.72,.25],[0,1.25,.5],[.38,1.62,.68],[.56,1.66,.76]],.012,'#7a4a22','wood',6,true).tube([[.56,1.66,.76],[.55,.03,.75]],.004,'#e9eef0','matte',4);b.sphere(.55,.09,.75,.035,'#c2322b','paint',8).sphere(.55,.125,.75,.025,'#f3f0e4','paint',8);
+  b.tube([[-.5,.72,.25],[0,1.25,.5],[.38,1.62,.68],[.56,1.66,.76]],.012,'#7a4a22','wood',4).tube([[.56,1.66,.76],[.55,.03,.75]],.004,'#e9eef0','matte',4);b.sphere(.55,.09,.75,.035,'#c2322b','paint',8).sphere(.55,.125,.75,.025,'#f3f0e4','paint',8);
   b.lathe(-.15,0,-.25,[[.13,0],[.16,.3],[.15,.3],[.12,.03]],'#3f6fa4','paint',16);b.at(-.13,.3,-.25,0,()=>{ell(b,0,.02,0,.035,.12,.055,'#9fb4b8','paint');b.at(0,.13,0,0,()=>b.cone(0,0,0,.055,.1,'#7d959b','paint',5))},1,.15,.25);
   b.box(-1.55,-.2,.1,.05,1.5,.05,'#7a5233','wood').box(-1.55,.92,.14,.62,.4,.03,'#efe6cd','wood');b.text('BITTE RUHE\ner schloft nöd,\ner fischet',-1.55,1.12,.16,{size:.09,color:'#2a1c10',bg:'#efe6cd',weight:700});cat(b,.0,0,1.15,.7,'#5b5650');return b}},
 
@@ -62,7 +62,7 @@ const finds=[
 {id:'wipkingen-eingemeindung',title:'Yes, yes, yes and Uncle Heiri',caption:'In 1891 Wipkingen voted to join the city of Zurich: 88 per cent said yes. The union came in 1893. The rest is still thinking about it.',hint:'At Wipkingerplatz a slate, an urn, and somebody with his arms down and his mind made up.',...at(-1085.8,-2174.1,-.33,1.4),r:7,build(kit){const b=make(kit);
   table(b,-.2,.75,1.7,.7,.76);b.box(-.2,.62,1.11,1.72,.14,.02,'#f3f0e4').box(-.2,.4,1.105,1.7,.24,.02,'#2461a8');
   b.box(-.2,.76,.75,.42,.4,.34,'#8a5c36','wood').box(-.2,1.16,.75,.46,.035,.38,'#6d4a2d','wood').box(-.2,1.196,.75,.18,.008,.03,'#15110f');b.text('URNE',-.2,.96,.925,{size:.11,color:'#f3e3b8',weight:700});b.at(-.2,1.2,.75,0,()=>b.box(0,0,0,.13,.12,.006,'#f6f1e2'),1,0,.12);
-  for(let i=0;i<22;i++)b.at(-.82+Math.sin(i)*.012,.765+i*.011,.75,Math.sin(i*3)*.12,()=>b.box(0,0,0,.2,.009,.15,i%2?'#f6f1e2':'#e8e0c8'));for(let i=0;i<3;i++)b.box(.43,.765+i*.011,.75,.2,.009,.15,'#e8e0c8');b.text('JA',-.82,1.1,.75,{size:.14,color:'#2f7a4a',weight:700}).text('NEI',.43,.92,.75,{size:.12,color:'#a3241f',weight:700});
+  for(let i=0;i<12;i++)b.at(-.82+Math.sin(i)*.012,.765+i*.02,.75,Math.sin(i*3)*.12,()=>b.box(0,0,0,.2,.017,.15,i%2?'#f6f1e2':'#e8e0c8'));for(let i=0;i<3;i++)b.box(.43,.765+i*.011,.75,.2,.009,.15,'#e8e0c8');b.text('JA',-.82,1.1,.75,{size:.14,color:'#2f7a4a',weight:700}).text('NEI',.43,.92,.75,{size:.12,color:'#a3241f',weight:700});
   b.at(1.35,0,.25,-.2,()=>{for(const s of[-1,1])b.box(s*.42,-.3,0,.05,2.05,.05,'#8a5c36','wood');b.box(0,.85,.03,.95,.85,.04,'#8a5c36','wood').box(0,.89,.052,.87,.77,.01,'#26332d');b.text('Zu Züri?\nJA  88 %\nNEI  12 %',0,1.28,.062,{size:.17,color:'#eef0e6'})});
   person(b,-.65,0,.2,.1,{coat:'#22262e',legs:'#22262e',hat:'felt',hatCol:'#15171c',beard:'#6b4a30',hands:[[-.22,.92,.42],[.24,1.45,.3]]});b.box(-.4,1.43,.52,.13,.12,.006,'#f6f1e2');person(b,.12,0,.18,-.1,{coat:'#6b3a32',legs:'#3a3128',hair:'#caa15c',hands:[[-.2,.9,.42],[.2,.9,.42]]});
   b.box(-2,-.3,1.15,.42,.72,.4,'#a9814f','wood');person(b,-2,-.04,1.1,.9,{sit:true,coat:'#5b6b3c',legs:'#4a3f33',hat:'felt',hatCol:'#4a3f33',beard:'#c9c3b6',hair:'#c9c3b6',nod:.32,hands:[[-.08,.72,.2],[.08,.78,.2]]});
@@ -70,7 +70,7 @@ const finds=[
 
 {id:'wipkingen-wasserwerk',title:'One percent inspiration',caption:'The Letten waterworks of 1879 began making electricity in 1892. The inventor on this corner is at one bulb and rising.',hint:'On Wasserwerkstrasse, follow the splashing to the smallest power station in town.',...at(-541.6,-1735.3,2.39,1.2),r:7,build(kit){const b=make(kit);
   b.box(-.5,-.4,.6,2.1,.62,.62,'#8a8e8c','stone').box(-.5,.2,.6,1.95,.03,.48,'#4f97a8','paint');
-  b.at(-.5,.72,.6,0,()=>{for(const s of[-1,1])b.at(0,0,s*.15,0,()=>b.torus(0,0,0,.52,.03,'#7a5233','wood',30));for(let i=0;i<12;i++)b.at(0,0,0,0,()=>b.box(0,.4,0,.03,.2,.3,'#a67a4b','wood'),1,0,i*PI/6);for(let i=0;i<4;i++)b.at(0,0,0,0,()=>b.box(0,-.5,.15,.035,1,.03,'#6d4a2d','wood'),1,0,i*PI/4);b.at(0,0,-.3,0,()=>b.cyl(0,0,0,.035,.035,.66,'#6d7073','metal',10),1,PI/2)});
+  b.at(-.5,.72,.6,0,()=>{for(const s of[-1,1])b.at(0,0,s*.15,0,()=>b.torus(0,0,0,.52,.03,'#7a5233','wood',18));for(let i=0;i<12;i++)b.at(0,0,0,0,()=>b.box(0,.4,0,.03,.2,.3,'#a67a4b','wood'),1,0,i*PI/6);for(let i=0;i<4;i++)b.at(0,0,0,0,()=>b.box(0,-.5,.15,.035,1,.03,'#6d4a2d','wood'),1,0,i*PI/4);b.at(0,0,-.3,0,()=>b.cyl(0,0,0,.035,.035,.66,'#6d7073','metal',10),1,PI/2)});
   for(const s of[-1,1])b.box(-.5,.18,.6+s*.27,.09,.58,.05,'#5d3d25','wood');
   b.box(-1.25,1.36,.6,1.1,.03,.24,'#8d9499','metal').box(-1.25,1.39,.49,1.1,.07,.02,'#8d9499','metal').box(-1.25,1.39,.71,1.1,.07,.02,'#8d9499','metal').box(-1.25,1.392,.6,1.08,.02,.2,'#7fc0cf','paint').box(-1.62,-.4,.6,.08,1.76,.08,'#6d4a2d','wood');b.tube([[-.7,1.4,.6],[-.6,1.37,.6],[-.57,1.1,.6]],.06,'#9fd2dc','paint',7,true);
   const r=kit.rng('letten');for(let i=0;i<16;i++)b.sphere(-.5+(r()-.5)*1.5,.24+r()*.22,.86+r()*.12,.012+r()*.016,'#d6eff3','paint',5);
@@ -94,21 +94,21 @@ const finds=[
   const run=(x0,y0,x1,y1,z)=>{const n=Math.round(Math.abs(x1-x0)/.13);b.tube([[x0,y0,z],[x1,y1,z]],.018,'#6d4a2d','wood',5);b.tube([[x0,y0,z+.2],[x1,y1,z+.2]],.018,'#6d4a2d','wood',5);for(let i=0;i<=n;i++)b.box(x0+(x1-x0)*i/n,y0+(y1-y0)*i/n+.01,z+.1,.07,.02,.26,i%2?W:'#b98c5b','wood')};
   run(1.7,.05,-1.3,1.45,.12);run(-1.3,1.45,1.25,2.75,.12);for(const[x,y]of[[-1.45,1.42],[1.4,2.74]]){b.box(x,y,.24,.42,.035,.42,'#6d4a2d','wood');b.at(x,y-.2,.12,0,()=>b.box(0,0,0,.04,.28,.04,'#4b5358','metal'),1,.7)}
   b.window(1.4,2.95,.04,.85,1.05,{shutters:'#3f6b4c',sill:'#d8d2c0'});b.at(1.4,2.775,.24,-.2,()=>cat(b,0,0,0,0,'#3d3a3a'));b.at(-1.45,1.455,.24,.35,()=>cat(b,0,0,0,0,'#c98241'));cat(b,1.85,0,.45,-.9,'#8f8a82');
-  b.box(-.75,-.3,.22,.5,.62,.3,'#b5663f','brick').box(-.75,.32,.22,.44,.02,.24,'#3a2a1d');for(let i=0;i<7;i++)ell(b,-.93+i*.06,.42+(i%2)*.05,.22+(i%3-1)*.06,.06,.08,.06,i%2?'#5f8a45':'#c2322b','leaf',6);
+  b.box(-.75,-.3,.22,.5,.62,.3,'#b5663f','brick').box(-.75,.32,.22,.44,.02,.24,'#3a2a1d');for(let i=0;i<5;i++)ell(b,-.9+i*.075,.42+(i%2)*.05,.22+(i%3-1)*.06,.06,.08,.06,i%2?'#5f8a45':'#c2322b','leaf',6);
   b.text('Mäxli bitte\nnicht füttern.\nEr lügt.',-1.75,.5,.03,{size:.1,color:'#3a2a1d',bg:'#f3ecd6'});return b}},
 
 {id:'wipkingen-fondue',title:'Minus two, plus Gruyère',caption:'Whoever loses the bread buys the next bottle. The balcony has four rules and this is all of them.',hint:'On Nordstrasse, warm light and a cloud of cheese one floor up.',...at(-748.5,-2295.4,2.69),r:8,build(kit){const b=make(kit),y=2.55;
   b.box(0,y-.14,.75,3.1,.14,1.5,'#cfc8b8','stone');for(const s of[-1,1])b.at(s*1.2,y-.62,.12,0,()=>b.box(0,0,0,.09,.8,.08,'#4b5358','metal'),1,.75);
   b.box(0,y,.04,1.0,2.05,.04,'#ffd79a','light');for(const s of[-1,0,1])b.box(s*.5,y,.07,.07,2.08,.06,'#f3f0e4','wood');
-  for(let i=0;i<=22;i++)b.box(-1.5+i*3/22,y,1.44,.018,.92,.018,'#2f3a3f','metal');for(const s of[-1,1]){for(let i=0;i<9;i++)b.box(s*1.5,y,.1+i*.16,.018,.92,.018,'#2f3a3f','metal');b.box(s*1.5,y+.92,.72,.05,.04,1.46,'#2f3a3f','metal')}b.box(0,y+.92,1.44,3.05,.04,.05,'#2f3a3f','metal');
+  for(let i=0;i<=16;i++)b.box(-1.5+i*3/16,y,1.44,.018,.92,.018,'#2f3a3f','metal');for(const s of[-1,1]){for(let i=0;i<6;i++)b.box(s*1.5,y,.1+i*.24,.018,.92,.018,'#2f3a3f','metal');b.box(s*1.5,y+.92,.72,.05,.04,1.46,'#2f3a3f','metal')}b.box(0,y+.92,1.44,3.05,.04,.05,'#2f3a3f','metal');
   b.cyl(0,y,.82,.34,.34,.03,'#4b5358','metal',16).cyl(0,y,.82,.03,.03,.9,'#4b5358','metal',8).cyl(0,y+.9,.82,.48,.48,.035,'#8a5c36','wood',24);
   b.cyl(0,y+.935,.82,.07,.09,.07,'#33373a','metal',12).cyl(0,y+.96,.82,.035,.03,.05,'#ffb23c','light',8).lathe(0,y+1.02,.82,[[.1,0],[.16,.05],[.17,.13],[.155,.13],[.14,.06]],'#b8322c','paint',20).cyl(0,y+1.1,.82,.15,.15,.02,'#f2cf62','paint',18);b.tube([[.16,y+1.1,.82],[.3,y+1.13,.82]],.02,'#b8322c','paint',6);
   person(b,-.85,y,.75,PI/2,{coat:'#a92b32',hat:'wool',hatCol:'#2461a8',scarf:'#f3f0e4',hands:[[-.18,1.12,.42],[.18,1.2,.5]]});person(b,.85,y,.75,-PI/2,{coat:'#2f6b45',hat:'wool',hatCol:'#e8b93a',scarf:'#a92b32',hair:'#caa15c',hands:[[-.18,1.12,.42],[.18,1.2,.5]]});
   for(const s of[-1,1]){b.tube([[s*.34,y+1.21,.82+s*.17],[s*.05,y+1.12,.82]],.007,'#c9ced0','metal',4);glass(b,s*.28,y+.935,.98)}b.box(.06,y+1.12,.8,.05,.05,.05,'#d9ab6a');b.box(-.22,y+.935,.62,.2,.1,.13,'#b27a3c');
   
-  for(let i=0;i<12;i++)b.sphere(-1.45+i*.264,y+.86-Math.sin(i*PI/2.2)**2*.09,1.485,.026,['#ffd27a','#ff9d5c','#ffe9b8'][i%3],'light',6);
+  for(let i=0;i<9;i++)b.sphere(-1.45+i*.36,y+.86-Math.sin(i*PI/2.2)**2*.09,1.485,.026,['#ffd27a','#ff9d5c','#ffe9b8'][i%3],'light',5);
   // the lost bread, and who found it
-  pigeon(b,.45,0,1.75,-1.9);pigeon(b,-.1,0,1.9,1.4,'#9a948c');b.box(.2,.0,1.82,.07,.06,.07,'#d9ab6a').box(.2,.055,1.82,.075,.02,.075,'#f2cf62','paint');return b}},
+  pigeon(b,.45,0,1.75,-1.9);b.box(.2,.0,1.82,.07,.06,.07,'#d9ab6a').box(.2,.055,1.82,.075,.02,.075,'#f2cf62','paint');return b}},
 
 {id:'wipkingen-coiffeur',title:'He will be with you shortly',caption:'Salon Schlummer: walk-ins welcome, tiptoeing preferred. The customer left in autumn.',hint:'A red-white-blue pole on Landenbergstrasse, and somebody snoring under it.',...at(-706.1,-2185.6,-2.17),r:7,build(kit){const b=make(kit);
   bay(b,2.5,1.9,1.35,.35,'#3f5a66','#e9dcc0',()=>{
@@ -119,7 +119,7 @@ const finds=[
    cat(b,-.7,.03,.95,.4,'#c98241',{lie:true})});
   b.text('SALON SCHLUMMER',0,2.42,1.43,{size:.17,color:'#f3e3b8',bg:'#2c4048',weight:700});b.text('Bin grad zrugg',-.68,.62,1.37,{size:.075,color:'#3a2a1d',bg:'#f3ecd6'});
   b.box(1.45,1.25,.1,.05,.05,.2,'#4b5358','metal').cyl(1.45,.8,.22,.085,.085,.8,'#f3f0e4','paint',18).dome(1.45,1.6,.22,.1,'#c79a3a','gold',14).cyl(1.45,.74,.22,.1,.09,.07,'#c79a3a','gold',14);
-  for(const[c,o]of[['#c2322b',0],['#2461a8',PI]])b.tube(Array.from({length:25},(_,i)=>[1.45+Math.cos(o+i*.52)*.078,.84+i*.031,.22+Math.sin(o+i*.52)*.078]),.024,c,'paint',5,true);
+  for(const[c,o]of[['#c2322b',0],['#2461a8',PI]])b.tube(Array.from({length:17},(_,i)=>[1.45+Math.cos(o+i*.78)*.078,.84+i*.0465,.22+Math.sin(o+i*.78)*.078]),.024,c,'paint',4);
   [['z',.95,2.62,.16],['Z',1.12,2.8,.22],['Z',1.34,3.02,.3]].forEach(([t,x,y,s])=>b.text(t,x,y,1.2,{size:s,color:'#3f5a66',weight:700}));return b}},
 
 {id:'wipkingen-fuchs',title:'Collection night',caption:'Zurich’s white Züri-Säcke cost money, so foxes read the date on the calendar and arrive the evening before.',hint:'On Hönggerstrasse, somebody orange is checking the rubbish for errors.',...at(-799.9,-1938.4,2.64,.8),r:7,build(kit){const b=make(kit),F='#c8622a',w='#f3ece0';

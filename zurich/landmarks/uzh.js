@@ -35,21 +35,20 @@ function college(b,L,n){storey(b,L,n,{y0:3.7,y1:8.7,w:1.75,h:2.9,y:4.9,lintel:1}
  storey(b,L,n,{y0:8.7,y1:13.7,w:1.7,h:3.05,y:9.9});storey(b,L,n,{y0:13.7,y1:18.4,w:1.7,h:2.5,y:14.9,apron:1.35});lesenes(b,L,n,8.92,18.1);cornice(b,L,18.9)}
 function bio(b,L,n,o={}){storey(b,L,n,{y0:.9,y1:5.5,w:1.65,h:2.75,y:2.1,lintel:1,...o});b.box(0,5.4,T+.04,L+.16,.3,.42,LT,'stone');
  storey(b,L,n,{y0:5.5,y1:9.9,w:1.6,h:2.75,y:6.5});storey(b,L,n,{y0:9.9,y1:13.8,w:1.6,h:2.1,y:10.9,apron:1.1});lesenes(b,L,n,5.7,13.45,.66);cornice(b,L,14.2)}
-/** entrance on Künstlergasse, cut into the terrace beside the tower's foot */
-function portalWest(b){const G=-4,F=-3.25,z=1.5,w=7.7;
- b.slab([[-w/2,G-1],[w/2,G-1],[w/2,2.5],[-w/2,2.5]],z,z,RU,'uzhRust',[arch(0,F,3.4,5.05,14)]);
- for(const s of[-1,1]){b.box(s*(w/2-.06),G-1,z/2,.14,7.5,z,RU,'uzhRust')}
- voussoirs(b,0,F,3.4,5.05,z+.12,.5,.2,LT,14);b.box(0,1.5,z+.16,.6,.95,.4,LT,'stone');
- for(const s of[-1,1])for(const x of[2.35,3.4])b.at(s*x,F,z+.46,0,()=>b.box(0,-1.2,-.05,.92,1.5,.86,LT,'stone').cyl(0,.3,0,.36,.31,4.7,LT,'stone',14).lathe(0,4.95,0,[[.31,0],[.36,.08],[.32,.16],[.44,.42]],LT,'stone',12).box(0,5.37,0,.94,.22,.9,LT,'stone'));
- b.box(0,2.5,z/2+.35,w+.2,.3,z+.8,LT,'stone').box(0,2.8,z/2+.3,w,.85,z+.6,ST,'stone').box(0,3.65,z/2+.45,w+.5,.16,z+1.1,LT,'stone').box(0,3.81,z/2+.55,w+.8,.16,z+1.36,LT,'stone');
- b.text('DURCH DEN WILLEN DES VOLKES',0,3.22,z+.63,{size:.3,color:'#4a412e',font:'Georgia,serif',weight:600});
- // oak doors under a fanlight
- quad(b,-1.8,.0,1.8,1.9,.42,GL,'glass');b.box(0,-.05,.5,3.4,.2,.2,WD,'stone');for(let i=1;i<6;i++){const a=i*PI/6;b.tube([[0,.15,.47],[Math.cos(a)*1.68,.15+Math.sin(a)*1.64,.47]],.04,WD,'stone',4)}
- for(const s of[-1,1]){b.box(s*.86,F,.4,1.66,3.2,.12,WD,'stone');quad(b,s*.86-.5,F+1.2,s*.86+.5,F+2.85,.48,GL,'glass');for(const y of[1.75,2.3])b.box(s*.86,F+y,.49,1,.05,.05,WD,'stone');b.box(s*.86,F+.25,.48,1.05,.7,.06,'#6d5034','stone').box(s*.14,F+1.1,.55,.05,.7,.07,'#b08d45','stone')}
- for(let i=0;i<5;i++)b.box(0,G-1,z+.35+(4-i)*.19-.7,w+.5+(4-i)*.5,1+.15*(i+1),2.9+(4-i)*.38,'#aba38f','stone');
- for(const s of[-1,1])lantern(b,s*2.87,-.6,z)}
+/** entrance on Künstlergasse: the survey shows a flat canopy 11 m wide and 4 m deep at the tower's foot; here it rests on columns */
+function portalWest(b){const F=-3.3,w=10.7,z=.82,o=3.75;
+ for(const x of[-3.35,0,3.35]){b.slab([[x-1.67,F],[x+1.67,F],[x+1.67,2.7],[x-1.67,2.7]],z+.3,.3,RU,'uzhRust',[arch(x,F,2.2,4.7,12)]);voussoirs(b,x,F,2.2,4.7,z+.42,.38,.18,LT,12);b.box(x,1.2,z+.44,.46,.75,.28,LT,'stone');
+  quad(b,x-1.12,.1,x+1.12,1.42,z+.06,GL,'glass');b.box(x,0,z+.12,2.2,.18,.18,WD,'stone');for(let i=1;i<5;i++){const a=i*PI/5;b.tube([[x,.25,z+.1],[x+Math.cos(a)*1.08,.25+Math.sin(a)*1.08,z+.1]],.035,WD,'stone',4)}
+  for(const s of[-1,1]){b.box(x+s*.555,F,z+.04,1.08,3.32,.1,WD,'stone');quad(b,x+s*.555-.34,F+1.25,x+s*.555+.34,F+3,z+.1,GL,'glass');b.box(x+s*.555,F+2.2,z+.11,.7,.05,.05,WD,'stone').box(x+s*.555,F+.25,z+.1,.72,.72,.05,'#6d5034','stone').box(x+s*.11,F+1.15,z+.15,.05,.6,.07,'#b08d45','stone')}}
+ for(const x of[-4.85,-1.68,1.68,4.85]){b.at(x,F,o,0,()=>b.box(0,-.1,0,1,.5,1,LT,'stone').cyl(0,.4,0,.43,.37,4.9,LT,'stone',16).lathe(0,5.3,0,[[.37,0],[.43,.08],[.38,.17],[.52,.5]],LT,'stone',14).box(0,5.78,0,1.06,.24,1.06,LT,'stone'));b.box(x,F,z+.36,.8,6,.36,LT,'stone')}
+ for(const x of[-1.68,1.68])lantern(b,x,-.6,z+.54);
+ b.box(0,2.7,(z+o)/2+.2,w,.22,o-z+.4+.4,LT,'stone').box(0,2.92,(z+o)/2+.15,w-.1,.68,o-z+.7,ST,'stone').box(0,3.6,(z+o)/2+.3,w+.1,.16,o-z+1.1,LT,'stone');
+ for(const x of[-3.3,0,3.3])b.box(x,2.6,2.4,.5,.1,.5,'#ffe0a8','glow');
+ b.text('UNIVERSITÄT ZÜRICH',0,3.26,o+.52,{size:.4,color:'#4a412e',font:'Georgia,serif',weight:600});
+ b.at(0,0,0,0,()=>parapet(b,w-.1,3.76,o+.3,.95,3.4));
+ for(let i=0;i<4;i++)b.box(0,-5.5,(z+o)/2+.3+(3-i)*.17,w,1.6+.15*(i+1),o-z+1+(3-i)*.34,'#aba38f','stone')}
 /** the round front on Rämistrasse with the doors to the park */
-function rotunda(b){const r=9.42,L=2*(r+.4)*Math.tan(10*D);
+function rotunda(b){const r=9.75,L=2*(r+.4)*Math.tan(10*D);
  for(let k=-4;k<=4;k++)b.at(0,0,0,k*20*D,()=>b.at(0,0,r-.05,0,()=>{const door=Math.abs(k)<2;
   b.lean=1;b.box(0,0,.28,L,3.1,.62,RU,'uzhRust');
   if(door){b.slab([[-L/2,3.1],[L/2,3.1],[L/2,7.7],[-L/2,7.7]],T,T,RU,'uzhRust',[arch(0,3.1,2.1,3.7,10)]);voussoirs(b,0,3.1,2.1,3.7,T+.12,.36,.16,LT,10);quad(b,-1.1,5.5,1.1,6.85,.1,GL,'glass');b.box(0,5.4,.16,2.1,.16,.14,WD,'stone');
@@ -69,7 +68,7 @@ function tower(b){
  const side=(fn,hx,hz,cx,cz)=>{for(const[a,h,l]of[[0,hz,hx],[PI/2,hx,hz],[PI,hz,hx],[-PI/2,hx,hz]])b.at(cx,0,cz,a,()=>b.at(0,0,h,0,()=>{b.lean=1;fn(2*l,a);b.lean=0}))};
  // shaft: five tall strips of windows between broad corner piers
  side((L,a)=>{const low=a===0?-5.2:a===PI/2?-5.2:14,in_=L-5.2,n=5,M=L+2*T;
-  if(low<0){b.slab([[-M/2,low],[M/2,low],[M/2,4.2],[-M/2,4.2]],T+.12,T+.12,RU,'uzhRust',a?[]:[-7,0,7].map(x=>arch(x,-1.9,1.7,3.6)));if(!a)for(const x of[-7,0,7]){quad(b,x-.9,-1.95,x+.9,1.75,.2,GL,'glass');for(const e of[-.8,0,.8])quad(b,x+e-.05,-1.9,x+e+.05,e?.85:1.7,.26,WF);quad(b,x-.85,.8,x+.85,.9,.27,WF);voussoirs(b,x,-1.9,1.7,3.6,T+.24,.36,.16,LT)}
+  if(low<0){b.slab([[-M/2,low],[M/2,low],[M/2,4.2],[-M/2,4.2]],T+.12,T+.12,RU,'uzhRust',[]);
    b.box(0,4.2,T/2+.1,M+.36,.34,T+.4,LT,'stone')}
   const y0=low<0?4.2:low;for(const s of[-1,1])b.box(s*(M/2-1.53),y0,T/2,3.06,29.6-y0,T,ST,'uzhStone');
   const fl=[];for(let i=0;i<5;i++)fl.push(5+i*4.75);for(const y of fl)if(y+4.75>y0)storey(b,in_,n,{y0:y===fl[0]?y0:y-.4,y1:y+4.35,w:1.7,h:y>23?3.4:2.9,y:y+.4,z:.24,only:null,apron:y>5.1&&y<23?1.2:0});
@@ -95,8 +94,8 @@ function cap(b){const T3=b.T3,P=[[8.95,46.6],[8.6,46.85],[7.95,47.35],[7.4,48],[
    b.tube(p.map(o=>[o.x*q,o.y+.03,o.x*q]),.17,CD,'uzhCopper',6);
    b.box(0,46.5,8.7,17.6,.22,.35,CD,'uzhCopper');
    for(const x of[-2.9,0,2.9]){b.at(x,48.35,6.75,0,()=>{b.slab(arch(0,0,1.25,1.5),.62,1.6,CD,'uzhCopper').slab(arch(0,.16,.8,1.15),.65,.04,GL,'glass')})}})})}
-const stele=(b,x,y,z,ry,t)=>b.at(x,y,z,ry,()=>{b.box(0,-.4,0,.95,2.5,.14,'#f1f1ee','stone');b.text(t,0,1.45,.085,{size:.085,color:'#1c2f7a',pad:.2})});
-export default{id:'uzh',name:'Universität Zürich',x:836,z:-166,y:40.68,radius:1800,hide:[],clear:[{x:801,z:-171,r:4}],
+const stele=(b,x,y,z,ry,t)=>b.at(x,y,z,ry,()=>{b.box(0,-.4,0,1.5,2.4,.14,'#d9d8d2','stone');b.text(t,0,1.45,.085,{size:.1,color:'#1c2f7a',pad:.2})});
+export default{id:'uzh',name:'Universität Zürich',x:836,z:-166,y:40.68,radius:1800,hide:[],clear:[{x:790,z:-184,r:4}],
  build(ctx,kit){materials(kit);const b=new kit.Builder();b.T3=kit.THREE;
   const geo=b.geo;b.geo=function(g,c,m,l){if(this.lean){g=g.index?g.toNonIndexed():g;const P=g.attributes.position.array,A=g.attributes.normal?.array;if(A){const p=[],q=[];for(let i=0;i<P.length;i+=9)if(A[i+2]>-.9)for(let e=0;e<9;e++){p.push(P[i+e]);q.push(A[i+e])}
    g=new kit.THREE.BufferGeometry();g.setAttribute('position',new kit.THREE.Float32BufferAttribute(p,3));g.setAttribute('normal',new kit.THREE.Float32BufferAttribute(q,3))}}return geo.call(this,g,c,m,l)};
@@ -104,9 +103,9 @@ export default{id:'uzh',name:'Universität Zürich',x:836,z:-166,y:40.68,radius:
   const F=(a,s0,s1,d,fn,lean=1)=>{const s=(s0+s1)/2,si=Math.sin(a),co=Math.cos(a);b.at(si*d+co*s,0,co*d-si*s,a,()=>{b.lean=lean;fn(s1-s0,s);b.lean=0})};
   // college wing
   F(W,-25.3,27.9,31.25,L=>college(b,L,15));
-  F(W,-17.5,28.8,34.1,L=>{b.box(0,-5.2,.36,L,2,.72,SH,'uzhRust');storey(b,L,13,{y0:-3.3,y1:3.4,w:1.95,h:4.1,y:-2.3,round:1,col:RU,mat:'uzhRust'});b.box(0,3.4,.3,L+.2,.36,.95,LT,'stone')});
-  F(W,-17.5,28.8,34.1,L=>parapet(b,L,3.76,.25,1),0);F(S,-34.5,-31.8,28.3,L=>parapet(b,L,3.76,.25,1),0);
-  F(W,-21.35,-21.35,34.1,()=>portalWest(b),0);
+  F(W,-25.2,28.8,34.1,L=>{b.box(0,-5.2,.36,L,2,.72,SH,'uzhRust');storey(b,L,15,{y0:-3.3,y1:3.4,w:1.95,h:4.1,y:-2.3,round:1,col:RU,mat:'uzhRust'});b.box(0,3.4,.3,L+.2,.36,.95,LT,'stone')});
+  F(W,-25.2,28.8,34.1,L=>parapet(b,L,3.76,.25,1),0);F(S,-34.5,-31.8,28.3,L=>parapet(b,L,3.76,.25,1),0);
+  F(W,-32.75,-32.75,34.1,()=>portalWest(b),0);
   F(S,-31.7,22.2,28.3,L=>college(b,L,15));
   F(S,-34.8,22.4,28.3,(L,s)=>{b.box(0,-5.5,.36,L,2.3,.72,SH,'uzhRust');storey(b,L,16,{y0:-3.3,y1:3.4,w:1.6,h:2.4,y:-.6,col:RU,mat:'uzhRust',only:x=>x+s<-1});b.box(0,3.4,.3,L+.2,.36,.95,LT,'stone')});
   for(const[s0,s1]of[[-28.7,-3.7],[14.9,39.9]])F(E,s0,s1,21.8,L=>{b.box(0,-.5,.34,L,4,.68,RU,'uzhRust').box(0,3.4,.3,L+.1,.34,.9,LT,'stone');college(b,L,7)});
@@ -116,10 +115,14 @@ export default{id:'uzh',name:'Universität Zürich',x:836,z:-166,y:40.68,radius:
   F(W,-104.7,-37.2,55.1,(L,s)=>{b.box(0,-6.5,.36,L,3.7,.72,SH,'uzhRust');storey(b,L,19,{y0:-2.9,y1:.8,w:1.5,h:1.6,y:-1.4,col:RU,mat:'uzhRust',only:x=>x+s>-82});b.box(0,.7,.3,L+.16,.28,.86,LT,'stone');bio(b,L,19)});
   F(S,-55.4,-34.6,-38.6,L=>{b.box(0,-5.5,.36,L,2.7,.72,SH,'uzhRust');storey(b,L,6,{y0:-2.9,y1:.8,w:1.5,h:1.6,y:-1.4,col:RU,mat:'uzhRust'});b.box(0,.7,.3,L+.16,.28,.86,LT,'stone');bio(b,L,6)});
   for(const[s0,s1,n]of[[-3.2,20.6,7],[33,55.5,6]])F(N,s0,s1,105,L=>{b.box(0,-2,.34,L,3,.68,RU,'uzhRust');bio(b,L,n,{y0:.9,y1:5.5,y:s0<0?3.2:2.1,h:s0<0?1.7:2.75})});
-  F(N,20.6,33,105.55,L=>{b.box(0,-1,.34,L,4.4,.68,RU,'uzhRust').box(0,3.4,.3,L+.1,.3,.9,LT,'stone');storey(b,L,3,{y0:3.6,y1:15.6,w:2.2,h:9,y:4.9,round:1});lesenes(b,L,3,3.7,15.2,1.1);cornice(b,L,16.3)});
+  F(N,20.6,33,105.55,L=>{const w=5.6,h=3.9,q=(k,n=20)=>Array.from({length:n+1},(_,i)=>[-.3+Math.cos(i/n*PI)*(w+k),13.8+Math.sin(i/n*PI)*(h+k)]),ax=[[-3.8,7.6],[-.3,9.4],[3.2,7.6]];   // round gable in front of the surveyed barrel roof
+   b.box(0,-1,.42,L,4.4,.84,RU,'uzhRust').box(0,3.4,.4,L+.1,.3,1.1,LT,'stone');
+   b.slab([[-L/2,3.6],[L/2,3.6],[L/2,13.8],...q(0),[-L/2,13.8]],.7,.7,ST,'uzhStone',ax.map(([x,h])=>arch(x,4.9,2.1,h,10)));
+   for(const[x,h]of ax){quad(b,x-1.1,4.85,x+1.1,4.95+h,.12,GL,'glass');voussoirs(b,x,4.9,2.1,h,.82,.32,.14,LT,10);b.box(x,4.66,.7,2.6,.22,.4,LT,'stone');quad(b,x-.05,4.9,x+.05,4.85+h,.2,WF);for(let y=6.6;y<4+h;y+=1.9)quad(b,x-1.05,y-.05,x+1.05,y+.05,.21,WF)}
+   b.slab([...q(.35),...q(-.15).reverse()],1.1,1.3,LT,'stone');for(const s of[-1,1])b.box(s*(L/2-.35),3.7,.75,.7,10.1,.3,LT,'uzhStone').box(-.3+s*5.75,13.55,.75,1,.4,.9,LT,'stone')});
   F(E,87,105.4,2.8,L=>{b.box(0,0,.34,L,1.2,.68,RU,'uzhRust');bio(b,L,5,{y:3.2,h:1.7})});
   F(E,43.4,86.6,2.4,L=>{b.box(0,1,.3,L,2.2,.6,RU,'uzhRust');storey(b,L,11,{y0:3.2,y1:6.5,w:2.5,h:2.2,y:3.7,z:.4,lintel:1});b.box(0,6.45,.35,L+.2,.4,.9,LT,'stone')});
   b.at(-34,0,-29,W,()=>tower(b));
   // signs at both approaches
-  stele(b,-50.6,-4.05,-14.2,W,'Universität Zürich\nHauptgebäude\nKünstlergasse 16');stele(b,37.2,2.3,-14.6,E,'Universität Zürich\nHauptgebäude\nRämistrasse 71');
+  stele(b,-45.8,-4,-11.4,W,'Universität Zürich\nHauptgebäude\nKünstlergasse 16');stele(b,37.2,2.3,-14.6,E,'Universität Zürich\nHauptgebäude\nRämistrasse 71');
   return b}};

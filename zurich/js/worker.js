@@ -60,9 +60,13 @@ function stages(h){if(h.staged)return;h.staged=true;const out=[];for(const r of 
   const q=[];for(let i=0;i<p.length;i+=2){if(i){const l=Math.hypot(p[i]-p[i-2],p[i+1]-p[i-1]),m=Math.max(1,Math.ceil(l/3));for(let e=1;e<m;e++)q.push([p[i-2]+(p[i]-p[i-2])*e/m,p[i-1]+(p[i+1]-p[i-1])*e/m])}q.push([p[i],p[i+1]])}
   const g=q.map(c=>hs(h.H,c[0],c[1])),wet=g.map((v,i)=>Math.abs(v+.27)<.12&&q[i][1]+h.cz*K>740);let n=0,a=-1,A=0,B=0;for(let i=0;i<=q.length;i++){if(i<q.length&&wet[i]){if(a<0)a=i}else if(a>=0){if(i-a>n){n=i-a;A=a;B=i-1}a=-1}}
   if(n<6||A>0&&B<q.length-1){out.push(r);continue}
-  const a0=Math.max(0,A-1),b0=Math.min(q.length-1,B+1),w=q.slice(a0,b0+1),y=w.map((c,i)=>wet[a0+i]?STAGE:Math.max(STAGE,g[a0+i]));
-  const land=A>0?q.slice(0,a0+1):q.slice(b0);if(land.length>1){const l=r.slice();l[4]=land.flat();out.push(l)}
-  const d=r.slice();d[1]=Math.max(3,r[1]);d[3]|=1;d[4]=w.flat();d[5]=y;out.push(d)}h.r=out}
+  // the deck starts a few metres inland, on the quay, and slopes down to its height over the water
+  const a0=A>0?Math.max(0,A-3):0,b0=B<q.length-1?Math.min(q.length-1,B+3):B,w=q.slice(a0,b0+1),y=w.map((c,i)=>wet[a0+i]?STAGE:Math.max(STAGE,g[a0+i]+.02));
+  if(A===0||A===1){const [u,v]=[w[0],w[1]],l=Math.hypot(v[0]-u[0],v[1]-u[1])||1,c=[u[0]-(v[0]-u[0])/l*3,u[1]-(v[1]-u[1])/l*3],e=hs(h.H,c[0],c[1]);if(e>.5){w.unshift(c);y.unshift(Math.max(STAGE,e+.02))}}
+  const land=A>0?q.slice(0,a0+1):B<q.length-1?q.slice(b0):[];if(land.length>1){const l=r.slice();l[4]=land.flat();out.push(l)}
+  const d=r.slice();d[1]=Math.max(3,r[1]);d[3]|=1;d[4]=w.flat();d[5]=y;out.push(d)}h.r=out;
+ // paving drawn on the lake bed under them goes
+ h.a=h.a.filter(a=>{if(![10,11,17,18,19].includes(a[0]))return true;const p=a[1][0];let n=0,m=0;for(let i=0,j=p.length-2;i<p.length;j=i,i+=2)for(let e=0;e<8;e++){const x=(p[j]+(p[i]-p[j])*e/8)/10,z=(p[j+1]+(p[i+1]-p[j+1])*e/8)/10;m++;if(z+h.cz*K>740&&hs(h.H,x,z)<.1)n++}return n<m*.6})}
 function decks(h,ox,oz){const P=[],I=[],U=[],L=[];for(const[c,w,name,fl,p,y,sf,lv]of h.r){if(!(fl&1)||c===17)continue;const n=p.length/2,m=(n>>1)*2;if(p[m]<ox||p[m]>=ox+T||p[m+1]<oz||p[m+1]>=oz+T)continue;
   const lift=c>=15?.03:c>=9&&c<=13?.05:c*.002,car=c<9,rail=c>=15,ww=rail?w:car&&w>5?w+3.6:w+.3,th=rail||c>8?.35:.9;let d=0;const q0=P.length/3;
   for(let i=0;i<n;i++){const x=p[i*2],z=p[i*2+1],a=Math.max(0,i-1),b=Math.min(n-1,i+1);let dx=p[b*2]-p[a*2],dz=p[b*2+1]-p[a*2+1];const l=Math.hypot(dx,dz)||1;dx/=l;dz/=l;if(i)d+=Math.hypot(x-p[i*2-2],z-p[i*2-1]);const Y=y[i]+lift,e=ww/2;

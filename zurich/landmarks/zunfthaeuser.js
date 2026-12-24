@@ -81,8 +81,8 @@ B.at(-X,0,-Z,0,()=>{
    const top=16.1;ring(R,y1+.25,top-y1-.25,ST);for(const y of[y1+.22,y2,ye-.25,top-.1])ring(R+.12,y,.2,SAND2);
    for(let i=0;i<3;i++){const a=H[i],b=H[i+1],n=i===1?2:1;wall(a,b,l=>{for(const[y,q]of[[y1+1.12,1.95],[y2+1.1,1.95],[ye+.65,1.75]]){for(let j=0;j<n;j++)B.window((j-(n-1)/2)*l/n,y,0,Math.min(.86,l/n*.72),q,{frame:'#d8cfb8',depth:.09});if(y!==ye+.65){B.box(0,y-.78,.03,l*.82,.52,.08,'#cbbfa4','stone');if(i!==1)B.torus(0,y-.52,.08,.15,.03,GOLD,'gold',14)}}for(const s of[-1,1])B.cyl(s*(l/2-.04),y1+.45,.03,.085,.085,top-y1-.6,SAND,'stone',8)})}
    wall(H[1],H[2],l=>{B.at(0,y2+.62,.1,0,()=>eagle(.3));B.at(0,y1+.63,.09,0,()=>{B.tube([[-.4,-.2,0],[.4,.2,0]],.035,GOLD,'gold',6);poly([[.2,.02],[.46,.16],[.36,.32],[.1,.18]],GOLD)})});
-   B.at(0,top+.08,.55,0,()=>B.lathe(0,0,0,[[2.1,0],[2.08,.25],[1.9,.95],[1.5,1.65],[.95,2.15],[.55,2.7],[.26,3.5],[.07,4.5]],'#5f8f7c','matte',8).tube([[0,4.3,0],[0,5.5,0]],.035,GOLD,'gold',6).sphere(0,4.6,0,.17,GOLD,'gold',10));B.at(.32,top+5.25,.55,0,()=>poly([[-.3,-.16],[.35,-.12],[.22,0],[.35,.14],[-.3,.16]],GOLD,'gold',.03))});
-  sign(-6.05,y1+2.75,'eagle');flag(4.25,y2+1.5,0);name('ZUNFTHAUS ZUR',-4.2,y1+.42,.03,.27,'#7a2a1d');name('ZIMMERLEUTEN',4.2,y1+.42,.03,.27,'#7a2a1d')});
+   B.at(0,top+.08,.55,0,()=>B.cyl(0,-.06,0,2.1,2.1,.1,SAND2,'stone',8).lathe(0,0,0,[[2.1,0],[2.08,.25],[1.9,.95],[1.5,1.65],[.95,2.15],[.55,2.7],[.26,3.5],[.07,4.5]],'#5f8f7c','matte',8).tube([[0,4.3,0],[0,5.5,0]],.035,GOLD,'gold',6).sphere(0,4.6,0,.17,GOLD,'gold',10));B.at(.32,top+5.25,.55,0,()=>poly([[-.3,-.16],[.35,-.12],[.22,0],[.35,.14],[-.3,.16]],GOLD,'gold',.03))});
+  sign(-6.05,y1+2.75,'eagle');flag(4.25,y2+1.5,0);name('ZUR ZIMMERLEUTEN',-4.15,y1+.46,.05,.29,'#7a2a1d')});
  for(const[a,b,n]of[[P[1],P[2],8],[P[3],P[0],8]])wall(a,b,L=>{quoins(L,y1+.3,ye-.5,ST);B.windows(0,y1+.8,0,n,2,L/n,3.45,1.05,1.75,o).windows(-L*.0,g+1,0,n-2,1,L/n,1,1.05,1.7,o);for(let i=0;i<5;i++)dormer((i-2)*4.2,14.35,-1.55)});
  wall([452.4,273],[459.1,272.7],()=>B.windows(0,4,0,2,4,3,3.2,1.05,1.7,o));wall([459.1,272.7],[458.6,263.8],()=>B.windows(0,4,0,3,4,2.7,3.2,1.05,1.7,o));wall([458.6,263.8],[451.7,263],()=>B.windows(0,4,0,2,4,3,3.2,1.05,1.7,o));
  roof([P[3],P[0],P[1],P[2]],ye,yr,.01,5.2,'#75564a');roof([[451.7,263],[452.4,273],[459.1,272.7],[458.6,263.8]],16.8,19.8,0.01,.01,'#75564a',{over:.4});chimney(438,270,17)}
@@ -93,7 +93,7 @@ B.at(-X,0,-Z,0,()=>{
   for(const x of[-L/2+.3,-b*1.5,b*1.5,L/2-.3])B.box(x,y1+.28,.03,.46,ye-y1-.75,.16,ST,'stone').box(x,y1+.28,.05,.62,.35,.22,ST,'stone').box(x,ye-.95,.06,.64,.4,.24,ST,'stone').box(x,ye-.78,.19,.34,.08,.06,GOLD,'gold');
   // cartouche over the middle, balcony with gilded iron, signs
   B.box(0,y1+.2,.5,3.4,.2,1,ST,'stone');for(const x of[-1.3,1.3])B.box(x,y1-.25,.35,.24,.46,.7,ST,'stone');const r=[[-1.6,0],[-1.6,.92],[1.6,.92],[1.6,0]];for(let i=0;i<3;i++)B.tube([[r[i][0],y1+1.35,r[i][1]],[r[i+1][0],y1+1.35,r[i+1][1]]],.035,IRON,'matte',5).tube([[r[i][0],y1+.5,r[i][1]],[r[i+1][0],y1+.5,r[i+1][1]]],.02,IRON,'matte',5);for(let i=0;i<=16;i++)B.tube([[-1.6+i*.2,y1+.4,.92],[-1.6+i*.2,y1+1.35,.92]],.013,IRON,'matte',4);for(let i=0;i<4;i++)B.torus(-1.2+i*.8,y1+.92,.95,.2,.022,GOLD,'gold',14);
-  sign(-5.95,y1+2.85,'crocus',1.3);sign(5.95,y1+2.85,'crocus',1.3);flag(-b*1.02-.98,y1+4.6,0);flag(b*1.02+.98,y1+4.6,0);name('ZUNFTHAUS ZUR SAFFRAN',0,y1-.14,.2,.32,'#7a4d10');
+  sign(-5.95,y1+2.85,'crocus',1.3);sign(5.95,y1+2.85,'crocus',1.3);flag(-b*1.02-.98,y1+4.6,0);flag(b*1.02+.98,y1+4.6,0);name('ZUR SAFFRAN',4.1,y1+.13,.2,.27,'#5f3a0c');
   for(let i=0;i<5;i++)dormer((i-2)*2.5,16.1,-1.6,1.15,1.2,W)});
  for(const[a,b]of[[P[1],P[2]],[P[3],P[0]]])wall(a,b,L=>B.windows(0,y1+.8,0,4,3,2.6,2.75,1,1.6,{frame:ST}));
  for(const i of[0,1,2,3])wall(Q[i],Q[(i+1)%4],L=>B.windows(0,i===2?4:17.4,0,i%2?3:4,i===2?5:1,2.7,2.85,1,1.6,{frame:ST}));
@@ -104,14 +104,14 @@ B.at(-X,0,-Z,0,()=>{
  const G=(a,b,fn)=>gableEnd(a,b,ye,yr,W,fn),op={frame:ST,shutters:'#3f5b46'};
  wall(P[0],P[1],L=>{quoins(L,y1+.3,ye,ST);for(let j=0;j<3;j++)for(const x of j<2?[-4.3,-2.45,2.45,4.3]:[-4.2,-1.4,1.4,4.2])B.window(x,y1+.85+j*s,0,.86,1.6,op);
   B.at(0,0,0,0,()=>{for(let i=0;i<4;i++)B.box(0,y1-.3+i*.18,.1+i*.09,1.5+i*.22,.19,.4+i*.22,i%2?SAND2:ST,'stone');B.box(0,y1+.4,.42,2.2,s*2-.35,1,ST,'stone');for(const y of[y1+1.15,y1+1.15+s])for(const x of[-.5,.5])B.window(x,y,.92,.76,1.6,{frame:'#d5cbb2',depth:.09});B.box(0,y1+s+.3,.45,2.35,.18,1.1,SAND2,'stone').hip(0,y1+s*2+.04,.42,2.2,1,1,'#745343','tile',.22,1);B.at(0,y1+s+.8,.94,0,()=>emblem('hoe'),.42)});
-  sign(-5.35,y1+2.75,'hoe',1.25);flag(1.75,y1+s*2+.3,0);name('ZUNFTHAUS ZUR HAUE',0,y1-.16,.14,.32,'#7a4d10')});
+  sign(-5.35,y1+2.75,'hoe',1.25);flag(1.75,y1+s*2+.3,0);name('ZUR HAUE',3.5,y1+.42,.05,.32,'#5f3a0c')});
  G(P[0],P[1],L=>{B.windows(0,ye+.75,0,3,1,2.4,1,.82,1.45,op).window(0,ye+3.6,0,.75,1.15,op);B.box(0,ye-.05,.04,L,.14,.12,ST,'stone').box(0,yr-1.35,.4,.16,.18,1.4,DARK).torus(0,yr-1.6,1,.14,.03,IRON,'matte',12)});G(P[2],P[4]);
  wall(P[1],P[2],()=>B.windows(0,y1+.85,0,5,3,2.7,s,.9,1.5,op));wall(P[4],P[0],()=>B.windows(0,y1+.85,0,5,3,2.7,s,.9,1.5,op));wall([436.6,186.2],[432.7,175.8],()=>B.windows(0,5,0,4,4,2.4,2.8,.95,1.5,{frame:ST}));wall([432.7,175.8],[425.4,178.3],()=>B.windows(0,5,0,3,4,2.4,2.8,.95,1.5,{frame:ST}));
  // ridge runs away from the river
  roof([F[3],F[0],F[1],F[2]],ye,yr,0,0,'#7a5645',{over:.55});roof([[425.4,178.3],[428,189.2],[436.6,186.2],[432.7,175.8]],16,20,2.5,2.5,'#705648',{over:.4});chimney(420,184.6,21.6)}
 // ---------- Zunfthaus zur Meisen: rococo palace (David Morf, 1752-57), court of honour behind an iron gate, balcony to the Limmat
 {const P=[[303.2,317],[303.2,327.6],[312,327.6],[311.6,339.4],[302.4,339.2],[302.4,347.2],[326,348],[327.1,317]],g=2.1,W='#e9e1cc',ST='#b8ae93',ye=14.9,yA=6.55,yB=11.15;
- B.prism(P,-2.5,ye+.1,W,'matte').prism(grow(P,.14),-2.5,5.15,ST,'stone');course(P,yA,.26,.14,ST);course(P,yB,.18,.1,ST);course(P,ye-.5,.2,.16,ST);course(P,ye-.3,.32,.42,ST);
+ B.prism(P,-2.5,ye+2.5,W,'matte').prism(grow(P,.14),-2.5,5.15,ST,'stone');course(P,yA,.26,.14,ST);course(P,yB,.18,.1,ST);course(P,ye-.5,.2,.16,ST);course(P,ye-.3,.2,.4,ST);course(P,ye-.11,.15,.57,ST);
  const E=grow(P,.55),M=grow(P,-1.9),N=grow(P,-3.85);loft(E,ye+.04,M,19,'#6f5546','tile');loft(M,19,N,21.2,'#775c4b','tile');B.prism(N,21,.2,'#775c4b','tile');
  const pil=(x,w=.62)=>{for(let y=g+.6,i=0;y<yA-.2;y+=.6,i++)B.box(x,y+.03,.06,w+.12,.54,.22,ST,'stone');B.box(x,yA+.26,.05,w,ye-yA-.95,.2,ST,'stone').box(x,yA+.26,.08,w+.16,.4,.26,ST,'stone').box(x,ye-.95,.09,w+.18,.42,.28,ST,'stone').box(x,ye-.85,.24,w*.6,.1,.05,GOLD,'gold')};
  const ax=(x,skip)=>{if(!skip)B.window(x,g+1.2,.0,1.2,2.45,{arch:'round',frame:ST,depth:.24});else door(x,g+.02,1.7,3,'#4c3423');B.window(x,yA+.85,0,1.25,2.7,{frame:ST,bars:1,depth:.16}).slab([[-.95,0],[.95,0],[.95,.12],[.5,.22],[0,.42],[-.5,.22],[-.95,.12]].map(p=>[p[0]+x,p[1]+yA+3.7]),.26,.28,ST,'stone').box(x,yA+.62,.08,1.65,.16,.3,ST,'stone').window(x,yB+.75,0,1.2,1.75,{frame:ST,depth:.16}).box(x,yB+.55,.06,1.55,.13,.24,ST,'stone');B.sphere(x,yA+3.86,.27,.11,ST,'stone',8);
@@ -121,7 +121,7 @@ B.at(-X,0,-Z,0,()=>{
  const ped=(w,y,z)=>B.slab([[-w/2,y],[w/2,y],[0,y+w*.24]],z,z+4,W,'matte').at(0,0,z,0,()=>{B.box(0,y-.12,.1,w+.5,.24,.5,ST,'stone');for(const s of[-1,1])B.face((p=>s>0?p:p.map(v=>[-v[0],v[1],v[2]]).reverse())([[w/2+.3,y+.02,.3],[w/2+.3,y+.02,-4],[0,y+w*.24+.2,-4],[0,y+w*.24+.2,.3]]),'#6f5546','tile').tube([[s*(w/2+.2),y+.05,.12],[0,y+w*.24+.1,.12]],.14,ST,'matte',6);B.torus(0,y+w*.09,.06,w*.065,.06,GOLD,'gold',20).at(0,y+w*.09,.05,0,()=>emblem('tit'),w*.085)});
  const facade=(i,n,o={})=>wall(P[i],P[(i+1)%8],L=>{pil(-L/2+.42);pil(L/2-.42);const b=(L-1.7)/n;for(let k=0;k<n;k++)ax((k-(n-1)/2)*b,o.door===k);if(o.mid){pil(-b*o.mid/2,.5);pil(b*o.mid/2,.5);ped(b*o.mid+.5,ye+.05,.25);balcony(0,b*o.mid-.6,o.deep??1.2)}for(const x of o.dorm??[])dormer(x,15.95,-.02,1.3,1.6,ST,'#6f5546');o.fn?.(L,b)});
  facade(0,3,{dorm:[-2.2,2.2]});facade(1,2);facade(2,5,{door:2,mid:1.6,deep:.9,fn:()=>{lamp(-1.45,g+2.2,.12);lamp(1.45,g+2.2,.12);B.steps(0,g-.1,.9,3,2,.1,.4,ST)}});facade(3,2);facade(4,2,{dorm:[0],fn:L=>sign(0,yA+2.55,'tit',1.2)});
- facade(5,7,{door:3,dorm:[-9,-6,-3,0,3,6,9],fn:(L,b)=>{lamp(-1.5,g+2.3,.12);lamp(1.5,g+2.3,.12);flag(-b*1.5,yB+.6,0,1.1,3);flag(b*1.5,yB+.6,0,1.1,3);name('ZUNFTHAUS ZUR MEISEN',0,yA-.28,.16,.34,'#6b4710')}});
+ facade(5,7,{door:3,dorm:[-9,-6,-3,0,3,6,9],fn:(L,b)=>{lamp(-1.5,g+2.3,.12);lamp(1.5,g+2.3,.12);flag(-b*1.5,yB+.6,0,1.1,3);flag(b*1.5,yB+.6,0,1.1,3);name('ZUNFTHAUS ZUR MEISEN',0,yA-.32,.16,.42,'#4a2f0a')}});
  facade(6,9,{mid:3,deep:1.5,dorm:[-13,-10,-7,7,10,13]});facade(7,7,{dorm:[-8,-4,0,4,8]});
  // court: paving, low wall, vases, wrought-iron gate
  B.prism([[302.6,327.6],[302.6,339.2],[311.8,339.4],[312,327.6]],g-1.5,1.56,'#a9a292','stone');

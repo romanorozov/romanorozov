@@ -1,0 +1,33 @@
+// Signals as they stand in Zurich: black heads on black boards with a white edge, small bicycle lights, walkers' lights with three lamps, the yellow push box, and the blue sign at zebra crossings.
+// All parts face +z. signal_lit are the shining lamps alone (0-2 round red, yellow, green · 3-5 bicycle · 6-8 walker · 9 the yellow flashing light); systems/traffic-lights.js puts them in front of the dark lenses.
+const {sin,cos,PI}=Math,DARK=['#35100d','#3a2b0b','#0b2c20'],LIT=['#f50c04','#f58a00','#00d070'],BLK='#17191a',GREY='#8d9396';
+const circle=(r,n=16,x=0,y=0)=>Array.from({length:n},(_,i)=>[x+cos(i/n*2*PI)*r,y+sin(i/n*2*PI)*r]);
+const round=(w,h,r)=>[[w/2-r,-h/2+r,-PI/2],[w/2-r,h/2-r,0],[-w/2+r,h/2-r,PI/2],[-w/2+r,-h/2+r,PI]].flatMap(([x,y,a])=>[0,1,2,3].map(i=>[x+cos(a+i*PI/6)*r,y+sin(a+i*PI/6)*r]));
+const limb=(b,x0,y0,x1,y1,w,z,d,col,mat)=>{const l=Math.hypot(x1-x0,y1-y0)||1,nx=-(y1-y0)/l*w/2,ny=(x1-x0)/l*w/2;b.slab([[x0+nx,y0+ny],[x0-nx,y0-ny],[x1-nx,y1-ny],[x1+nx,y1+ny]],z,d,col,mat)};
+/** a little figure one unit tall, feet at 0 */
+function man(b,walk,col,mat,z=0,d=.03){b.slab(circle(.105,12,walk?.03:0,.885),z,d,col,mat);
+ if(!walk){b.slab([[-.13,.42],[.13,.42],[.17,.75],[-.17,.75]],z,d,col,mat);for(const s of[-1,1]){limb(b,s*.075,.43,s*.075,0,.12,z,d,col,mat);limb(b,s*.19,.74,s*.22,.4,.075,z,d,col,mat)}}
+ else{b.slab([[-.1,.42],[.1,.42],[.15,.75],[-.1,.75]],z,d,col,mat);limb(b,.04,.46,.17,.22,.125,z,d,col,mat);limb(b,.17,.25,.2,0,.1,z,d,col,mat);limb(b,-.03,.46,-.12,.22,.125,z,d,col,mat);limb(b,-.12,.25,-.29,.03,.1,z,d,col,mat);limb(b,.12,.72,.27,.5,.07,z,d,col,mat);limb(b,-.07,.72,-.22,.47,.07,z,d,col,mat)}}
+/** a bicycle one unit long, centred */
+function velo(b,col,mat,z=0){const d=.03,ring=x=>b.slab(circle(.225,14,x,-.12),z,d,col,mat,[circle(.165,14,x,-.12).reverse()]),l=(a,c,e,f,w=.055)=>limb(b,a,c,e,f,w,z+.002,d,col,mat);ring(-.275);ring(.275);l(-.275,-.12,-.03,-.12);l(-.03,-.12,-.13,.2);l(-.275,-.12,-.11,.12);l(-.11,.12,.18,.14);l(-.03,-.12,.19,.12);l(.275,-.12,.17,.26);l(.17,.25,.27,.27);l(-.21,.21,-.06,.21,.07)}
+const visor=(b,y,r,z,len)=>{const n=8,a=i=>-.25+i/n*(PI+.5),o=[];for(let i=0;i<=n;i++)o.push([cos(a(i))*(r+.012),y+sin(a(i))*(r+.012)]);for(let i=n;i>=0;i--)o.push([cos(a(i))*r,y+sin(a(i))*r]);b.slab(o,z+len,len,BLK,'matte')};
+const pole=(b,h,r=.057)=>{b.cyl(0,-.6,0,r,r,h+.6,GREY,'metal',10).cyl(0,h,0,r+.006,r*.5,.035,'#55595b','matte',10).cyl(0,0,0,r+.035,r+.02,.09,'#6f7578','metal',10).box(0,.62,-r,.075,.26,.03,'#7c8285','paint')};
+export default {id:'traffic-lights',provides:['signal_pole','signal_head','signal_push','crossing_sign','signal_lit'],variants:{signal_pole:3,signal_head:4,signal_push:1,crossing_sign:2,signal_lit:10},
+make(kit,name,v){const b=new kit.Builder();
+ if(name==='signal_pole'){if(!v)pole(b,3.42);else{const L=v===1?2.9:4.5; // whip mast with an arm over the lane
+   b.cyl(0,-.6,0,.1,.075,5.9,GREY,'metal',12).cyl(0,0,0,.16,.15,.05,'#6f7578','metal',12).box(0,.65,-.085,.11,.36,.04,'#7c8285','paint');b.tube([[0,5.25,0],[-.05,5.55,0],[-.35,5.72,0],[-L*.6,5.8,0],[-L-.1,5.82,0]],.05,GREY,'metal',8,true);b.tube([[-L,5.83,0],[-L,4.85,0]],.028,GREY,'metal',6)}}
+ else if(name==='signal_head'){ // origin: middle of the lowest lamp's housing, against the pole; lamps .3 (car), .15 (bicycle), .22 (walker) apart
+  if(v===0){b.at(0,.3,.07,0,()=>{b.slab(round(.66,1.28,.1),0,.02,'#f2f3f1','paint');b.slab(round(.55,1.17,.06),.008,.02,BLK,'matte');b.slab(round(.33,.95,.04),.13,.13,BLK,'matte')});for(let i=0;i<3;i++){const y=.6-i*.3;b.slab(circle(.121,18),.212,.02,DARK[i],'paint');b.p.paint.at(-1).translate(0,y,0);visor(b,y,.132,.2,.17)}for(const y of[-.02,.62])b.box(0,y-.02,.02,.1,.04,.08,GREY,'metal')}
+  else if(v===1){b.slab(round(.17,.5,.03).map(p=>[p[0],p[1]+.15]),.14,.09,BLK,'matte');for(let i=0;i<3;i++){const y=.3-i*.15;b.slab(circle(.058,14,0,y),.147,.02,'#0c0d0d','paint');b.at(0,y,0,0,()=>velo(b,DARK[i],'matte',.1505/.092),.092);visor(b,y,.066,.14,.07)}b.box(0,.02,.03,.05,.04,.06,GREY,'metal').box(0,.26,.03,.05,.04,.06,GREY,'metal')}
+  else if(v===2){b.slab(round(.27,.72,.04).map(p=>[p[0],p[1]+.22]),.19,.13,BLK,'matte');for(let i=0;i<3;i++){const y=.44-i*.22;b.slab(circle(.093,16,0,y),.197,.02,'#0b0c0c','paint');b.at(0,y-.075,0,0,()=>man(b,i===2,DARK[i],'matte',.201/.15,.02),.15);visor(b,y,.102,.19,.1)}b.box(0,.04,.05,.07,.04,.09,GREY,'metal').box(0,.38,.05,.07,.04,.09,GREY,'metal')}
+  else{b.slab(round(.3,.2,.02),.085,.012,'#111','paint');b.at(-.045,.0,0,0,()=>velo(b,'#f6c500','paint',.088/.16),.16);limb(b,.05,-.05,.05,.02,.018,.089,.004,'#f6c500','paint');limb(b,.042,.02,.095,.02,.018,.089,.004,'#f6c500','paint');b.slab([[.09,-.012],[.128,.02],[.09,.052]],.089,.004,'#f6c500','paint');b.box(0,-.03,.05,.04,.05,.05,GREY,'metal')}} // turn right on red, for bicycles
+ else if(name==='signal_push'){b.at(0,.13,.062,0,()=>{b.slab(round(.115,.26,.025),.075,.075,'#f3c300','paint');b.slab(round(.086,.12,.015).map(p=>[p[0],p[1]-.045]),.08,.02,'#1a1c1d','matte');b.slab(round(.075,.045,.01).map(p=>[p[0],p[1]+.075]),.08,.02,'#57110d','paint');
+   // the hand
+   b.slab([[-.02,-.09],[.016,-.09],[.022,-.05],[-.022,-.05]],.084,.005,'#f4f4f0','matte');for(let i=0;i<4;i++)limb(b,-.0165+i*.0115,-.052,-.018+i*.0125,[-.022,-.012,-.01,-.02][i],.0085,.084,.005,'#f4f4f0','matte');limb(b,.018,-.075,.034,-.047,.0085,.084,.005,'#f4f4f0','matte')});for(const y of[.03,.2])b.cyl(0,y,0,.066,.066,.018,'#55595b','metal',10)}
+ else if(name==='crossing_sign'){const flash=v===1;pole(b,flash?3.18:2.92,.032);b.at(0,2.58,.045,0,()=>{b.slab(round(.62,.62,.04),0,.012,'#f4f5f3','paint');b.slab(round(.592,.592,.03),.004,.01,'#0b50a0','paint');b.slab([[-.255,-.215],[.255,-.215],[0,.24]],.008,.008,'#f7f8f6','paint');
+   b.at(-.005,-.165,.012,0,()=>man(b,1,'#141414','paint',0,.012),.285);for(let i=0;i<5;i++){const x=-.172+i*.086;b.slab([[x-.026,-.202],[x+.02,-.202],[x+.026,-.176],[x-.014,-.176]],.0105,.005,'#141414','paint')}});b.at(0,2.58,.02,0,()=>b.slab(round(.61,.61,.04),0,.006,'#8b9092','metal'));
+   if(flash)b.at(0,3.08,.05,0,()=>{b.slab(circle(.15,18),.08,.09,BLK,'matte');b.slab(circle(.108,18),.086,.02,DARK[1],'paint');visor(b,0,.118,.08,.13)})}
+ else{const c=LIT[v%3],Q=()=>b.face([[0,-1.2,-.1],[0,-1.2,-.1],[0,-1.2,-.1]],c,'light'); // the far point keeps small lamps visible from a distance
+  if(v===9){b.slab(circle(.106,18),.004,.004,LIT[1],'light');b.face([[0,-1.2,0],[0,-1.2,0],[0,-1.2,0]],LIT[1],'light');return b}
+  if(v<3)b.slab(circle(.12,18),.004,.004,c,'light');else if(v<6)b.at(0,0,0,0,()=>velo(b,c,'light',.02),.1);else b.at(0,-.078,0,0,()=>man(b,v===8,c,'light',.02,.02),.156);Q()}
+ return b}};

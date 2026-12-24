@@ -82,7 +82,7 @@ export default{id:'water',order:12,
    if(!urban)continue;
    // iron railing on the coping, and now and then a ladder down to the water
    let last=null,cnt=0;for(let i=0;i<seg.length;i++){const a=pt[i],b=pt[i+1],s=seg[i],m=Math.max(1,Math.round(s.l/1.9));for(let k=i?1:0;k<=m;k++){if(k%5===4)yield;const f=k/m,x=a.x+(b.x-a.x)*f+s.nx*.17,z=a.z+(b.z-a.z)*f+s.nz*.17,y=a.y+(b.y-a.y)*f+.13,wy=a.w,gx=X+x,gz=Z+z,S=y-wy>1.05&&w.street(gx,gz,12,s=>s.c<14);
-     const ok=S&&!w.wall(gx,gz,1.6)&&w.ground(gx,gz)<y+.45;if(!ok){last=null;continue}const p=[x,y,z];box(R,p,[x,y+1.02,z],.024);
+     const deck=()=>{for(const[ex,ez]of[[0,0],[-s.nz*1.2,s.nx*1.2],[s.nz*1.2,-s.nx*1.2]])if(w.ground(gx+ex-s.nx*2.4,gz+ez-s.nz*2.4,y+1)>wy+.9)return true;return false},ok=S&&gz>740&&deck()?false:S&&!w.wall(gx,gz,1.6)&&w.ground(gx,gz)<y+.45;if(!ok){last=null;continue}const p=[x,y,z];box(R,p,[x,y+1.02,z],.024);
      if(last&&Math.hypot(x-last[0],z-last[2])<3)for(const[h,r]of[[1.02,.03],[.7,.013],[.4,.013],[.12,.013]])box(R,[last[0],last[1]+h,last[2]],[x,y+h,z],r);last=p;
      if(++cnt%34===17&&k<m){const tx=(b.x-a.x)/s.l*.2,tz=(b.z-a.z)/s.l*.2,lx=x-s.nx*.29,lz=z-s.nz*.29;for(const e of[-1,1])box(R,[lx+tx*e,wy-.8,lz+tz*e],[lx+tx*e,y+.02,lz+tz*e],.022);for(let h=wy-.5;h<y;h+=.3)box(R,[lx-tx,h,lz-tz],[lx+tx,h,lz+tz],.014)}}}}
   for(const k of t.nips||[]){const[,a,b]=k.land,o=A.p.length/3;for(const p of[a,b])for(const y of[p[1],k.lo-1])A.p.push(ox+p[0],y,oz+p[2]),A.q.push(p[0]+p[2],y-k.lo,0,0);A.i.push(o,o+1,o+2,o+2,o+1,o+3)}

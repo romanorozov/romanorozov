@@ -39,3 +39,13 @@ For testers (collected by the lead):
 - Trolleybus: over budget (front 6.2k, city bus 7.7k triangles); wheels do not turn; termini from memory. Check that the 25 m bus_lightram appears in traffic.
 - ship-lake: dimensions, colours, layout from memory; look at the berths at Zürichhorn (1198,2318) and Wollishofen (35,3050).
 - tram-stops: 29 platforms without a line; 7 with a sign only; platform-to-line matching inferred.
+- tram-flexity: nose, livery, section lengths, doors and lines from memory; not seen moving or in curves.
+- tools/shot.cjs --systems base-sky gives a black picture: repair or drop from AGENTS.md.
+- From memory: ETH window layout, dome colour, sgraffito, attic lettering; Predigerkirche tower tip (survey 86 m above base, web 96 to 97 m), doors, clock, fountain; Bürkliplatz pavilion ornament, Ganymed pose; q-werd moving-day dates.
+- Landing stages: check collision and riding out and back on both at Bürkliplatz, and boats' gangways.
+- systems/water.js or terrain, river path near x -1028..-1024, z -2041 (upstream of Wipkingerbrücke): patches of river water show through the bank on the land side of the new railing, next to the ferry scene. Proposal: clip the water at the quay line, or raise the bank there.
+- To verify: sources differ on the first Wipkingen bridge (HLS 1872, another 1874). The ferry scene follows the HLS.
+- From memory: guild house windows, colours, emblems; Lindenhof chessboard and boules positions, fountain, lodge door; Paradeplatz facade details, statues, kiosk interior.
+- LOOK UP: did the lodge on the Lindenhof burn in January 2026? If so, show it as it is now.
+- Heavy: paradeplatz 95k triangles and 20 meshes (budget 60k, 12); zunfthaeuser 65.6k; lindenhof 19 meshes.
+- Speed: 420 and 391 calls in the two test views, 549 at night in the old town, 573 from the air; target 350. See agents/SPEED.md.

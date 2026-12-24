@@ -63,7 +63,7 @@ function centre(b){const W=24,z=.6,ax=[-7.3,0,7.3],pr=[-10.95,-3.65,3.65,10.95];
  b.box(0,20.9,z/2+.42,W+.7,.75,z+1.3,ST,'stone').box(0,21.65,z/2+.44,W+.8,.22,z+1.5,LT,'stone');for(let i=0;i<30;i++)b.box((i-14.5)*.81,21.87,z+1.02,.36,.3,.5,LT,'stone');b.box(0,22.17,z/2+.6,W+1.7,.3,z+2,LT,'stone');
  // attic with the name
  b.box(0,22.47,z/2+.1,W+.2,3.1,z+.2,ST,'ethStone');for(const x of pr)b.box(x,22.47,z+.22,2.5,3.1,.5,LT,'stone');b.box(0,25.57,z/2+.3,W+1,.35,z+1,LT,'stone').box(0,25.92,z/2+.2,W+.5,.25,z+.7,ST,'stone');
- ax.forEach((x,i)=>b.sg.text(b,'w'+i,x,24.05,z+.24,.46));
+ ax.forEach((x,i)=>b.sg.text(b,'w'+i,x,24.05,z+.24,.33));
  for(let i=0;i<4;i++)b.box(0,-.75,z+1.1+(3-i)*.17,W-1+(3-i)*.3,.45+.14*i-.0,1.1+(3-i)*.36,'#a9a497','stone')}
 function dome(b){const P=[[13.62,31.2],[13.3,32.4],[12.35,34.3],[10.15,37.2],[7.25,39.25],[3.95,40.6],[2.2,40.95]],BR='#97705c',RB='#b9a084';
  b.at(DX,0,DZ,12*PI/180,()=>{
@@ -119,7 +119,7 @@ function terrace(b,kit){const R=31.4,E=103.6,r=kit.rng('polyterrasse');
  for(const s of[-1,1])b.box(s*32,-1.5,57.5,1.1,3.55,17,'#b9ae93','ethRust').box(s*32,2.05,57.5,1.35,.18,17.3,LT,'stone');
  // planted edge above the glass front of the Mensa
  b.box(0,-1.9,E+1.25,R*2+1.2,1.35,2.1,CO,'stone').box(0,-.56,E+1.25,R*2+.6,.08,1.7,'#3d3226');
- for(let i=0;i<44;i++)b.at((i-21.5)*1.42,-.55,E+1.2+(r()-.5)*.6,r()*6,()=>b.sphere(0,.12,0,.5+r()*.24,['#5f7a43','#6d8448','#4f6b3c','#7a7f4a'][r()*4|0],'leaf',5));
+ for(let i=0;i<36;i++)b.at((i-17.5)*1.73,-.55,E+1.2+(r()-.5)*.6,r()*6,()=>b.sphere(0,.12,0,.6+r()*.28,['#5f7a43','#6d8448','#4f6b3c','#7a7f4a'][r()*4|0],'leaf',5));
  b.box(0,-14.5,E+1.7,R*2,12.6,.16,'#31434b','ethOn');for(let i=0;i<=26;i++)b.box((i-13)*2.41,-14.5,E+1.86,.12,12.6,.22,'#3b4144','metal');for(const y of[-13,-9.6,-5.8,-2.2])b.box(0,y,E+1.9,R*2+.2,.35,.4,'#5a5f60','metal');
  b.box(0,-16,E+3.5,R*2+.8,6.9,3.2,CO,'stone').box(0,-9.1,E+3.5,R*2+1,.16,3.4,'#a5a39b','stone');   // plinth along the slope
  b.sg.text(b,'mensa',-19,-1.25,E+2.33,.6);
@@ -127,7 +127,7 @@ function terrace(b,kit){const R=31.4,E=103.6,r=kit.rng('polyterrasse');
  const seat=l=>{b.box(0,-.2,0,l,.55,.5,CO,'stone');for(let i=0;i<4;i++)b.box(0,.36,-.21+i*.14,l-.06,.06,.11,'#96734c','stone')};
  for(let i=0;i<7;i++)b.at((i-3)*8.6,ty(E-3),E-3,0,()=>seat(4.2));for(const s of[-1,1])for(let i=0;i<2;i++)b.at(s*(18.5+i*7),ty(58),59.6,0,()=>seat(4.2));
  for(const s of[-1,1])for(let i=0;i<4;i++){const w=68+i*8.6;b.at(s*27.6,ty(w),w,0,()=>{b.box(0,-.3,0,2.6,.9,2.6,CO,'stone').box(0,.56,0,2.3,.09,2.3,'#3d3226');b.box(-s*1.65,-.2,0,.6,.62,2.6,'#96734c','stone');
-   for(let k=0;k<9;k++){const a=r()*7,q=r()*.9;b.sphere(Math.sin(a)*q,.75+r()*.45,Math.cos(a)*q,.46+r()*.25,['#5d7c40','#6f8a49','#486a38'][r()*3|0],'leaf',5)}})}
+   for(let k=0;k<7;k++){const a=r()*7,q=r()*.9;b.sphere(Math.sin(a)*q,.75+r()*.45,Math.cos(a)*q,.46+r()*.25,['#5d7c40','#6f8a49','#486a38'][r()*3|0],'leaf',5)}})}
  for(const s of[-1,1])for(const w of[64,82,98])b.at(s*22.5,ty(w),w,0,()=>b.cyl(0,-.2,0,.07,.05,4.2,'#3e4649','metal',8).cyl(0,3.95,0,.3,.3,.1,'#3e4649','metal',12).cyl(0,3.8,0,.22,.26,.16,'#ffe2b0','glow',12));
  // panorama table: names in their true order, left is south
  b.at(9,ty(E-.7),E-.75,PI,()=>{for(const s of[-1,1])b.box(s*1.1,0,0,.08,.95,.08,'#4a5154','metal');b.at(0,1,0,0,()=>{b.box(0,-.03,0,2.7,.05,.6,'#cfd2cf','metal');b.at(0,.035,0,0,()=>b.sg.text(b,'view',0,0,0,.075),1,-PI/2)},1,.5)});
@@ -135,7 +135,7 @@ function terrace(b,kit){const R=31.4,E=103.6,r=kit.rng('polyterrasse');
 export default{id:'eth',name:'ETH Hauptgebäude',x:761,z:-373,radius:1800,hide:[],clear:[],
  build(ctx,kit){pane=0;materials(kit);const b=new kit.Builder(),sg=sgraffito(kit);b.sg=sg;
   // fronts lie on the surveyed walls, so faces turned to the wall are left out
-  const geo=b.geo;b.geo=function(g,c,m,l){if(b.lean){g=g.index?g.toNonIndexed():g;const P=g.attributes.position.array,N=g.attributes.normal?.array;if(N){const p=[],q=[];for(let i=0;i<P.length;i+=9)if(N[i+2]>-.9)for(let e=0;e<9;e++){p.push(P[i+e]);q.push(N[i+e])}g=new kit.THREE.BufferGeometry();g.setAttribute('position',new kit.THREE.Float32BufferAttribute(p,3));g.setAttribute('normal',new kit.THREE.Float32BufferAttribute(q,3))}}return geo.call(this,g,c,m,l)};
+  const geo=b.geo;b.geo=function(g,c,m='stone',l){m=m==='matte'?'stone':m==='glass'?'ethOff':m;if(b.lean){g=g.index?g.toNonIndexed():g;const P=g.attributes.position.array,N=g.attributes.normal?.array;if(N){const p=[],q=[];for(let i=0;i<P.length;i+=9)if(N[i+2]>-.9)for(let e=0;e<9;e++){p.push(P[i+e]);q.push(N[i+e])}g=new kit.THREE.BufferGeometry();g.setAttribute('position',new kit.THREE.Float32BufferAttribute(p,3));g.setAttribute('normal',new kit.THREE.Float32BufferAttribute(q,3))}}return geo.call(this,g,c,m,l)};
   // F(angle, along, out, ...) puts a front on a surveyed wall: west 0, south 90, east 180, north -90
   const F=(ry,x,z,L,n,o)=>b.at(x,0,z,ry,()=>front(b,L,n,o)),S=PI/2;
   b.at(0,0,0,RY,()=>{
@@ -143,13 +143,13 @@ export default{id:'eth',name:'ETH Hauptgebäude',x:761,z:-373,radius:1800,hide:[
    for(const s of[-1,1]){
     F(0,s*32.4-.2,47.6,34.4,8,{quoins:false});F(0,s*57+(s<0?-.1:-.2),53.05,15.1,3,{});
     b.at(s*49.6-.2,0,50.3,-s*S,()=>{b.box(0,-3,.1,5.6,9.9,.2,RU,'ethRust').box(0,6.9,.1,5.6,6.4,.18,'#c4b99d','ethRust').box(0,13.3,.1,5.6,6.5,.2,ST,'ethStone');cornice(b,5.4,19.75,.2,0)});
-    const e=s<0?64.05:63.6;F(s*S,s*e,38.6,28.7,6,{quoins:false});F(s*S,s*e,-9.6,28.6,6,{quoins:false,low:3.6});
+    const e=s<0?64.05:63.6;F(s*S,s*e,38.6,28.7,6,{quoins:false});F(s*S,s*(s<0?64.6:e),-9.6,28.6,6,{quoins:false,low:3.6});
     b.at(s*(e+1.45),0,14.5,s*S,()=>{front(b,19.4,4,{low:2.9});b.box(0,21.2,-.6,19.2,3.6,1.8,ST,'ethStone').box(0,24.8,-.6,20,.4,2.6,LT,'stone')});
     F(s*S,s*59.75,-30.2,12.2,3,{quoins:false,low:3.6});F(s*S,s*75.8,-47.6,21.4,4,{low:4});F(0,s*69.6,-35.8,11,2,{quoins:false,low:3.6});F(PI,s*69.3,-58.6,11.6,2,{low:4.2});
     F(PI,s*52.9,-64.1,21.9,5,{low:4});F(-s*S,s*41.55,-48.5,30.6,7,{low:4});F(PI,s*28.9,-33.1,25.6,6,{low:4,attic:1,quoins:false});
     b.box(s*63.8,-1,-61.4,.4,21,5.2,ST,'ethStone')}
    dome(b);rotunda(b);terrace(b,kit)});
   // north front, both long stretches and the middle
-  for(const[c,L,n,o]of[[38.6,28.7,6,64.05+T],[-9.6,28.6,6,64.05+T],[14.5,19.4,4,65.5+T]]){const s=L/n;for(let i=0;i<n;i++){const z=c+(i-(n-1)/2)*s;sg.add(z,13.72,s-.12,.62,'f',o-.4);if(i<n-1)sg.add(z+s/2,14.85,s-2.75,3.6,'p',o-.46)}}
+  for(const[c,L,n,o]of[[38.6,28.7,6,64.05+T],[-9.6,28.6,6,64.6+T],[14.5,19.4,4,65.5+T]]){const s=L/n;for(let i=0;i<n;i++){const z=c+(i-(n-1)/2)*s;sg.add(z,13.72,s-.12,.62,'f',o-.4);if(i<n-1)sg.add(z+s/2,14.85,s-2.75,3.6,'p',o-.46)}}
   sg.add(14.5,21.75,7.2,2.6,'m',65.5+.32-.46);
   const G=b.build();G.add(sg.mesh());return G}};

@@ -47,6 +47,8 @@ function pavilion(b){const R=5.35,a0=36*PI/180,A=PI/8,ap=R*Math.cos(A),side=2*R*
   b.ring(9,2.5,i=>{if(i===4||i===5)return;b.box(0,F+.42,0,.4,.04,.4,'#7a5533','wood').box(0,F+.5,.19,.4,.36,.03,'#7a5533','wood');for(const s of[-1,1])for(const t of[-1,1])b.box(s*.17,F,t*.17,.025,.42,.025,IRON,'metal')});
   b.at(0,0,0,a0+3.5*PI/4+PI,()=>b.text('Musikpavillon · 1908',0,G+.57,4.55,{size:.13,color:'#5b5546',weight:600,font:'Georgia,serif'}))})}
 function piers(b,w){for(const P of PIERS){const l=Math.hypot(P.b[0]-P.a[0],P.b[1]-P.a[1]),t=Math.atan2(P.b[0]-P.a[0],P.b[1]-P.a[1]),Y=1.2;b.at(P.a[0],0,P.a[1],t,()=>{const W=P.w;
+  // sloping gangway from the quay to the deck
+  {const q=1.7,e=1.27,z0=-3.7,z1=.25,h=W+.1;b.face([[-h,q,z0],[-h,e,z1],[h,e,z1],[h,q,z0]],'#8f887a','stone');for(const s of[-1,1]){const g=[[s*h,q,z0],[s*h,q-.4,z0],[s*h,e-.4,z1],[s*h,e,z1]];b.face(s>0?[...g].reverse():g,'#6b5741','wood');b.railing([[s*(W-.05),q,z0+1.1],[s*(W-.05),e,.4]],1.05,IRON,2,2)}}
   // edge beams, tyres and gates where the ships lie
   for(const s of[-1,1]){b.box(s*(W+.08),Y-.5,l/2,.24,.66,l,'#6b5741','wood');const gate=[.36,.76];let z=.4;for(const g of[...gate,1.08]){const e=Math.min(l-.3,g*l-1.4);b.railing([[s*(W-.08),Y,z],[s*(W-.08),Y,e]],1.05,IRON,2,2);z=g*l+1.4}
    for(const g of gate){for(const e of[-1,1]){b.box(s*(W-.08),Y,g*l+e*1.4,.12,1.2,.12,'#e9ebe8');b.cyl(s*(W-.5),Y,g*l+e*2.6,.15,.13,.34,IRON,'metal',10).cyl(s*(W-.5),Y+.34,g*l+e*2.6,.22,.2,.09,IRON,'metal',10)}for(const e of[-3.4,0,3.4])b.at(s*(W+.24),Y-.42,g*l+e,PI/2,()=>b.torus(0,0,0,.27,.1,'#1d1e1f','matte',12))
@@ -56,7 +58,7 @@ function piers(b,w){for(const P of PIERS){const l=Math.hypot(P.b[0]-P.a[0],P.b[1
   for(let z=3;z<l;z+=6)for(const s of[-1,1])b.cyl(s*(W-.35),-3,z,.16,.16,Y+2.7,'#7a7568','stone',8);
   // life ring and the number of the stage
   b.at(-W+.12,Y,l-1,PI/2,()=>{b.box(0,0,-.05,.08,1.5,.06,IRON,'metal').torus(0,1.25,.05,.27,.065,'#e4572e','matte',18);for(let i=0;i<4;i++)b.at(Math.cos(i*PI/2)*.27,1.25+Math.sin(i*PI/2)*.27,.05,0,()=>b.box(0,-.07,0,.14,.14,.145,'#f3f3ee'))});
-  b.at(-W+.35,Y,.5,PI,()=>{b.cyl(0,0,0,.05,.05,2.5,'#d9dcdc','paint',8).box(0,1.95,0,.72,.72,.07,'#14477f');b.text(P.n,0,2,.045,{size:.42,color:'#fff'})})})}
+  b.at(-W+.35,Y,.5,PI,()=>{b.cyl(0,0,-.1,.05,.05,2.5,'#d9dcdc','paint',8).box(0,1.95,0,.72,.72,.07,'#14477f');b.text(P.n,0,2.31,.045,{size:.42,color:'#fff'})})})}
  // station sign and the timetable at the root of the big pier
  b.at(249.2,1.65,788.9,PI-.15,()=>{b.box(0,-.4,0,1.5,3.5,.18,'#14477f').box(0,-.4,0,1.56,.5,.24,'#3b4144');
   for(const s of[0,PI])b.at(0,0,0,s,()=>{b.slab([[-.42,2.62],[.4,2.62],[.52,2.8],[.2,2.8],[.2,2.93],[-.24,2.93],[-.24,2.8],[-.52,2.8]],.115,.02,'#f4f5f2').box(-.02,2.84,.1,.1,.2,.03,'#f4f5f2')});

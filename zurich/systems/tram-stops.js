@@ -31,12 +31,11 @@ bus(o){const w=this.w,L=[];for(const[name,x,z]of BUSES){if(floor(x/250)!==o.t.i|
   L.push({x:X,z:Z,dx,dz,name,lines,bus:1,i:'b'+(x|0)+','+(z|0)})}
  return L},
 // ---- everything that stands still ----
-rebuild(){const w=this.w,{x:fx,z:fz}=this.ctx.focus,skip=this.ctx.scatter?.skip||[],N={},pos=[],nor=[],col=[],S=this.stops=[];for(const n of PARTS)N[n]=0;
- const put=(n,x,y,z,ry)=>{const f=this.fleet[n];if(f&&N[n]<f.max)f.set(N[n]++,x,y,z,ry)},free=(x,z)=>!skip.some(s=>hypot(s.x-x,s.z-z)<s.r);
+*rebuild(){const w=this.w,{x:fx,z:fz}=this.ctx.focus,skip=this.ctx.scatter?.skip||[],N={},pos=[],nor=[],col=[],S=[],put_=[];for(const n of PARTS)N[n]=0;
+ const put=(n,x,y,z,ry)=>{const f=this.fleet[n];if(f&&N[n]<f.max)put_.push([f,N[n]++,x,y,z,ry])},free=(x,z)=>!skip.some(s=>hypot(s.x-x,s.z-z)<s.r);
  const V=new THREE.Vector3(),A=new THREE.Vector3(),quad=(a,b,c,d,k)=>{V.set(b[0]-a[0],b[1]-a[1],b[2]-a[2]);A.set(c[0]-a[0],c[1]-a[1],c[2]-a[2]);V.cross(A).normalize();for(const q of[a,b,c,a,c,d]){pos.push(...q);nor.push(V.x,V.y,V.z);col.push(...k)}};
  const TOP=[.36,.355,.335],KERB=[.56,.55,.52],LINE=[.86,.86,.83],T=250;
- for(const o of this.tiles.values()){(o.t.decks||(o.t.decks=[]));for(let i=o.t.decks.length;i--;)if(o.t.decks[i].stop)o.t.decks.splice(i,1)}
- for(const s of this.pl){if(hypot(s.x-fx,s.z-fz)>460)continue;const tile=this.tiles.get(floor(s.x/T)+'_'+floor(s.z/T));if(!tile)continue;
+ for(const s of this.pl){if(hypot(s.x-fx,s.z-fz)>460)continue;const tile=this.tiles.get(floor(s.x/T)+'_'+floor(s.z/T));if(!tile)continue;yield;
   const p=s.p,n=p.length/2,R=[],W=s.w,up=s.isl===2?.02:.2;
   for(let i=0;i<n;i++){const a=max(0,i-1),b=min(n-1,i+1),l=hypot(p[b*2]-p[a*2],p[b*2+1]-p[a*2+1])||1,dx=(p[b*2]-p[a*2])/l,dz=(p[b*2+1]-p[a*2+1])/l,x=p[i*2],z=p[i*2+1],at=o=>[x-dz*o,z+dx*o];
    const g=w.ground(x,z),o=at(W),go=w.ground(...o),y=g+up;R.push({x,z,dx,dz,y,yo:max(y,min(go+.03,y+.5)),at,g,go})}
@@ -55,11 +54,11 @@ rebuild(){const w=this.w,{x:fx,z:fz}=this.ctx.focus,skip=this.ctx.scatter?.skip|
   const v=W<2?-1:W<2.4?2:len>24?0:1,D=[1.5,1.4,1.05][v];if(v>=0&&len>14&&s.name!=='Paradeplatz'&&s.name!=='Bellevue'){const q=spot(-len*.1,W-D/2-.08);if(free(q.x,q.z)&&ok(q,D/2+.25)){put('stop_shelter'+v,q.x,q.y,q.z,face(q));e.lab.push([q.x,q.y+2.47,q.z,face(q),D/2+.342])}}
   if(W>=2&&len>17){const q=spot(-len*.1-[4.2,3.2,2.7][max(0,v)],W-.4);let own=false;const V2=tile.t.pts;for(let i=0;i<V2.length;i+=6)if(V2[i]===14&&hypot(V2[i+1]-s.x,V2[i+3]-s.z)<25)own=true;if(!own&&ok(q,.5))put('stop_ticket',q.x,q.y,q.z,face(q))}
   S.push(e)}
- for(const s of this.pl)if(s._d){if(this.tiles.get(s._t.i+'_'+s._t.j)?.t===s._t&&hypot(s.x-fx,s.z-fz)<=460)s._t.decks.push(s._d);s._d=null}
- for(const o of this.tiles.values()){if(hypot((o.t.i+.5)*T-fx,(o.t.j+.5)*T-fz)>620)continue;o.bus||=this.bus(o);for(const s of o.bus){const y=w.ground(s.x,s.z),ra=atan2(-s.dx,-s.dz),e={...s,signs:[[s.x,y,s.z,ra]],boards:[],lab:[]};put('bus_stop',s.x,y,s.z,ra);
+ const fresh=[];for(const s of this.pl)if(s._d){if(this.tiles.get(s._t.i+'_'+s._t.j)?.t===s._t&&hypot(s.x-fx,s.z-fz)<=460)fresh.push([s._t,s._d]);s._d=null}
+ for(const o of this.tiles.values()){if(hypot((o.t.i+.5)*T-fx,(o.t.j+.5)*T-fz)>620)continue;yield;o.bus||=this.bus(o);for(const s of o.bus){yield;const y=w.ground(s.x,s.z),ra=atan2(-s.dx,-s.dz),e={...s,signs:[[s.x,y,s.z,ra]],boards:[],lab:[]};put('bus_stop',s.x,y,s.z,ra);
    if(hash(s.i)<.6)for(const v of[1,2]){const D=v>1?1.05:1.4,x=s.x-s.dx*5-s.dz*(1.15+D/2),z=s.z-s.dz*5+s.dx*(1.15+D/2),h=w.wall(x,z,2.4),r=w.street(x,z,12,q=>q.c<=8);if(h||r&&r.d<r.w/2+D/2+.3||!free(x,z))continue;const Y=w.ground(x,z),ry=atan2(s.dz,-s.dx);if(abs(Y-y)>.35)continue;put('stop_shelter'+v,x,Y,z,ry);e.lab.push([x,Y+2.47,z,ry,D/2+.342]);break}
    S.push(e)}}
- for(const n of PARTS)this.fleet[n]?.commit(N[n]);
+ for(const[t,d]of fresh)(t.decks||(t.decks=[])).push(d);for(const[f,...a]of put_)f.set(...a);this.stops=S;for(const n of PARTS)this.fleet[n]?.commit(N[n]);
  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(pos),3));g.setAttribute('normal',new THREE.BufferAttribute(new Float32Array(nor),3));g.setAttribute('color',new THREE.BufferAttribute(new Float32Array(col),3));this.plat.geometry.dispose();this.plat.geometry=g;this.plat.visible=pos.length>0},
 // ---- lettering of the nearest stops ----
 paint(i,s){const g=this.g,X=i%NX*SW,Y=floor(i/NX)*SH;g.save();g.beginPath();g.rect(X,Y,SW,SH);g.clip();g.translate(X,Y);
@@ -85,7 +84,10 @@ letter(){const{x:fx,z:fz}=this.ctx.focus,L=this.stops.map(s=>[hypot(s.signs[0][0
  mk(this.sign,(s,k,q)=>{for(const o of s.signs){const I=1.5;q(k,o,.07,1.09,2.43,2.925,.03,I,I,SW-I,150-I);q(k,o,1.09,.07,2.43,2.925,-.03,I,I,SW-I,150-I);q(k,o,.08,.72,1.05,1.85,.042,I,150+I,170-I,SH-I);q(k,o,.72,.08,1.05,1.85,-.042,I,150+I,170-I,SH-I)}
   for(const o of s.lab)q(k,[o[0],o[1],o[2],o[3]],-1.2,1.2,-.19,.186,o[4],2,2,SW-2,78)});
  mk(this.led,(s,k,q)=>{for(const o of s.boards){q(k,o,.14,1.7,2.68,3.545,.105,171,151,SW-1,SH-1);q(k,o,1.7,.14,2.68,3.545,-.105,171,151,SW-1,SH-1)}})},
+/** takes the platforms off the ground while it is measured, and returns them */
+bare(){const L=[];for(const{t}of this.tiles.values()){const D=t.decks||(t.decks=[]);for(let i=D.length;i--;)if(D[i].stop)L.push([t,...D.splice(i,1)])}return L},
 update(dt){const{x,z}=this.ctx.focus;this.t+=dt;const d=hypot(x-this.lx,z-this.lz);
- if((this.dirty&&this.t>1)||d>110){this.dirty=false;this.t=0;this.lx=x;this.lz=z;this.rebuild();this.sx=null}
+ if((this.dirty&&this.t>1)||d>110){this.dirty=false;this.t=0;this.lx=x;this.lz=z;this.job=this.rebuild()}
+ if(this.job){const t0=performance.now(),old=this.bare();let q;do q=this.job.next();while(!q.done&&performance.now()-t0<4);if(q.done){this.job=null;this.sx=null}else for(const[t,d]of old)t.decks.push(d)}
  if(this.sx==null||hypot(x-this.sx,z-this.sz)>14){this.sx=x;this.sz=z;this.letter()}
  this.c=(this.c||0)+dt;if(this.c>2){this.c=0;let ch=false;this.slots.forEach((s,k)=>{if(s&&s.boards.length&&this.board(k,s))ch=true});if(ch)this.tex.needsUpdate=true}}};

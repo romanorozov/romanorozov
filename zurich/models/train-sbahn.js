@@ -29,25 +29,28 @@ function skin(kit,K){const B=new kit.Builder(),acc={},dec={pos:[],nor:[],uv:[]},
  const uvq=([x,y,w,h])=>[[x,y+h],[x+w,y+h],[x+w,y],[x,y]].map(q=>[q[0]/1024,1-q[1]/1024]);
  const label=(s,y0,y1,z0,z1,r,out=.012)=>{const[l,e]=s>0?[z1,z0]:[z0,z1];quad(F(s,y0,l,out),F(s,y0,e,out),F(s,y1,e,out),F(s,y1,l,out),0,0,false,uvq(r))};
  const flush=()=>{for(const k in acc){const[c,m]=k.split('|'),g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(acc[k].pos,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(acc[k].nor,3));B.geo(g,c,m);delete acc[k]}};
- return{B,P,V,F,wall,quad,label,uvq,dec,flush,V3}}
+ return{B,P,V,F,wall,quad,tri,label,uvq,dec,flush,V3}}
 
 const PEOPLE=[['#7a2f36','#d6a583','#2a201b'],['#2f4d42','#8a5a3e','#1a1614'],['#c7b38a','#c28e6c','#6b4a2c'],['#39404f','#e0b594','#b9b2a6'],['#59708c','#a97452','#3a2a20'],['#b8862f','#dcae8c','#8a5b30']];
-function person(B,x,y,z,k,dir){const[c,s,h]=PEOPLE[k%6];B.at(x,y,z,dir>0?Math.PI:0,()=>{B.geo(new THREE.CylinderGeometry(.13,.2,.54,6,1,true).scale(1,1,.7).translate(0,.27,0),c,'inside').geo(new THREE.SphereGeometry(.105,6,4).scale(.9,1.15,1).translate(0,.68,0),s,'inside').geo(new THREE.SphereGeometry(.115,6,2,0,7,0,1.5).scale(.95,1.1,1).rotateX(.5).translate(0,.71,.015),h,'inside').box(0,-.04,-.24,.34,.13,.44,'#2a2e38','inside')})}
+function person(B,x,y,z,k,dir){const[c,s,h]=PEOPLE[k%6];B.at(x,y,z,dir>0?Math.PI:0,()=>{B.geo(new THREE.CylinderGeometry(.13,.2,.54,5,1,true).scale(1,1,.7).translate(0,.27,0),c,'inside').geo(new THREE.SphereGeometry(.105,6,3).scale(.9,1.15,1).translate(0,.68,0),s,'inside').geo(new THREE.SphereGeometry(.115,5,2,0,7,0,1.5).scale(.95,1.1,1).rotateX(.5).translate(0,.71,.015),h,'inside').box(0,-.04,-.24,.34,.13,.44,'#2a2e38','inside')})}
 /** two-seat bench; dir -1 looks forward */
-function seat(B,x,y,z,dir,col){B.box(x,y+.2,z,.94,.22,.42,col,'inside').box(x,y+.42,z-dir*.22,.94,.66,.09,col,'inside')}
+function seat(B,x,y,z,dir,col){const a=x-.47,b=x+.47,q=(y0,z0,y1,z1)=>{const p=[[a,y0,z0],[b,y0,z0],[b,y1,z1],[a,y1,z1]];B.face(dir>0?p:p.reverse(),col,'inside')};
+ const e=z+dir*.22,k=z-dir*.18,o=z-dir*.27;q(y+.18,e,y+.43,e);q(y+.43,e,y+.41,k);q(y+.41,k,y+1.1,o+dir*.04);q(y+1.1,o+dir*.04,y+1.1,o);q(y+1.1,o,y+.18,o)}
 
 /** one flank. cols: [z0,z1,type,cut]; types dd, mid, door, cab, solid */
 function flank(T,D,s,cols,head){const{wall,B}=T,top=T.P(99)[1],[w0,w1]=D.row;
  const paint=(y,z)=>z<head&&y>.5?D.head:D.body.filter(b=>b[0]<=y).pop()[1];
  for(const[z0,z1,type,cut]of cols){const m=(z0+z1)/2,bot=cut?1:.25,win=[],hd=m<head;
   if(type==='dd')win.push([w0,w1],[3.04,3.8]);else if(type==='win')win.push([w0,w1]);else if(type==='mid')win.push([1.72,2.5]);else if(type==='cab')win.push(D.dd?[2.3,3.05]:[1.6,2.4]);
-  const door=type==='door',dy=[.52,2.42];const br=[bot,...D.body.map(b=>b[0]),...win.flat(),...(door?dy:[]),3.3,3.6,4.12,4.35,top-.12,top].filter(y=>y>=bot&&y<=top).sort((a,b)=>a-b).filter((y,i,a)=>!i||y-a[i-1]>.004);
+  const door=type==='door',dy=[.52,2.42];const br=[bot,...D.body.map(b=>b[0]),...win.flat(),...(door?dy:[]),...(z1-z0<.3?[]:[3.3,3.6]),4.12,4.35,top-.12,top].filter(y=>y>=bot&&y<=top).sort((a,b)=>a-b).filter((y,i,a)=>!i||y-a[i-1]>.004);
   for(let i=1;i<br.length;i++){const a=br[i-1],b=br[i],c=(a+b)/2;if(door&&c>dy[0]&&c<dy[1])continue;if(win.some(w=>c>w[0]&&c<w[1]))continue;
    let col=paint(c,m);if(D.post&&!hd&&col===BLACK&&!['dd','win'].includes(type))col=D.body[1][1];if(D.post&&type==='mid'&&c>1.6&&c<2.6)col=BLACK;
-   wall(s,a,b,z0,z1,col);if(c>.5)wall(s,a,b,z0,z1,'#dcddd8','inside',-.08,true)}
-  for(const[a,b]of win){const f=.045,g=.11;for(const q of[[a,a+f,z0,z1],[b-f,b,z0,z1],[a+f,b-f,z0,z0+f],[a+f,b-f,z1-f,z1]])wall(s,...q,BLACK);
-   wall(s,a+f,b-f,z0+f,z1-f,TINT,'pane',-.008);
-   for(const[y,e]of[[a+f,1],[b-f,-1]])for(const[z,d]of[[z0+f,1],[z1-f,-1]]){const A=T.F(s,y,z),C=T.F(s,y+e*g,z),E=T.F(s,y,z+d*g);T.quad(A,C,{p:C.p.clone().lerp(E.p,.5).lerp(A.p,.22),n:A.n},E,BLACK,'paint')}}
+   wall(s,a,b,z0,z1,col)}
+  // lining: coarse, only where there is wall
+  const li=[Math.max(bot,.5),...win.flat(),...(door?dy:[]),D.dd?3.9:2.9,top-.25].sort((a,b)=>a-b);for(let i=1;i<li.length;i++){const a=li[i-1],b=li[i],c=(a+b)/2;if(b-a>.02&&!(door&&c>dy[0]&&c<dy[1])&&!win.some(w=>c>w[0]&&c<w[1]))wall(s,a,b,z0,z1,'#dcddd8','inside',-.08,true)}
+  for(const[a,b]of win){const f=.045,g=.075,h=D.post?0:f;for(const q of[[a,a+f,z0,z1],[b-f,b,z0,z1],...(h?[[a+f,b-f,z0,z0+f],[a+f,b-f,z1-f,z1]]:[])])wall(s,...q,BLACK);
+   wall(s,a+f,b-f,z0+h,z1-h,TINT,'pane',-.008);
+   for(const[y,e]of[[a+f,1],[b-f,-1]])for(const[z,d]of[[z0+h,1],[z1-h,-1]]){const A=T.F(s,y,z),C=T.F(s,y+e*g,z),E=T.F(s,y,z+d*g);T.tri([A,C,E],BLACK,'paint')}}
   if(door){for(const[p,q]of[[z0+.02,m-.008],[m+.008,z1-.02]]){const o=-.04,a=1.12,b=2.24;wall(s,dy[0],a,p,q,D.door,'paint',o);wall(s,b,dy[1],p,q,D.door,'paint',o);wall(s,a,b,p,p+.12,D.door,'paint',o);wall(s,a,b,q-.12,q,D.door,'paint',o);wall(s,a,b,p+.12,q-.12,TINT,'pane',o);wall(s,dy[0],a,p,q,'#b9bdbb','inside',-.09,true)}
    const e=T.F(s,1.3,m).p.x;B.box(e-s*.02,.44,m,.16,.05,z1-z0-.04,'#c3c8ca','metal').box(e-s*.03,1.32,m+.09,.03,.13,.07,'#20262a','paint').box(e-s*.012,1.36,m+.09,.012,.05,.05,'#43d676','light');
    for(const z of[z0,z1])wall(s,dy[0],dy[1],z-.012,z+.012,BLACK,'paint',.003);wall(s,dy[1],dy[1]+.03,z0,z1,BLACK,'paint',.003);
@@ -74,15 +77,15 @@ function nose(T,D,zb,rear){const{B,P,V,quad,V3}=T,H=Math.PI/2,dd=D.dd,top=P(99)[
  // line and destination behind the glass above the windscreen
  {const y0=w1+.05,y1=d1-.05,n=8,a=.5;for(let i=0;i<n;i++){const u=k=>a-2*a*k/n,r=T.uvq([1024*i/n,0,1024/n,128]);quad(N(u(i),y0,.012),N(u(i+1),y0,.012),N(u(i+1),y1,.012),N(u(i),y1,.012),0,0,false,r)}}
  // number or emblem on the red front
- {const a=dd?.3:.26,y0=dd?1.02:.7,y1=dd?1.2:.88,r=T.uvq([0,388,400,120]),Q=(t,y)=>N(t,y,.01);quad(Q(a,y0),Q(-a,y0),Q(-a,y1),Q(a,y1),0,0,false,r)}
+ {const a=.78,b=.36,y0=dd?1.0:.68,y1=dd?1.17:.85,r=T.uvq([0,388,400,120]),Q=(t,y)=>N(t,y,.01);quad(Q(a,y0),Q(b,y0),Q(b,y1),Q(a,y1),0,0,false,r)}
  for(const s of[-1,1])B.tube([0,1,2,3].map(i=>{const p=N(s*(.1+.13*i),w0+.02+.26*i,.025).p;return[p.x,p.y,p.z]}),.012,'#0a0c0d','matte',4);
  // coupling, snow plough, rail guards
- const zf=zb-P(V(.5))[2];B.box(0,.82,zf-.2,.3,.34,.62,'#1c2023','metal').box(0,.78,zf-.5,.42,.42,.1,'#3a4146','metal').box(0,.16,zf+.22,2.2,.3,.1,'#1f2428','matte');for(const s of[-1,1])B.box(s*.76,.06,zf+.34,.08,.3,.06,'#d9b21f','paint');
+ const zf=zb-P(V(.5))[2];B.box(0,.7,zf-.12,.24,.26,.5,'#1c2023','metal').box(0,.66,zf-.4,.34,.34,.08,'#3a4146','metal').box(0,.14,zf+.42,1.7,.3,.1,'#1f2428','matte');for(const s of[-1,1])B.box(s*.76,.06,zf+.6,.08,.3,.06,'#8d8a3a','paint');
  // cab: desk, screens, driver
  const f=dd?1.25:.85;B.box(0,f-.1,zb-.2,2.4,.1,1.6,'#3b4145','inside').box(0,f,zb-.72,2.1,.72,.42,'#2b3034','inside').box(0,f,zb+.55,2.5,dd?2.1:1.9,.05,'#8d9497','inside');for(const x of[-.45,0,.45])B.box(x,f+.74,zb-.62,.34,.22,.03,'#4b9ccb','light');
  if(!rear){B.box(0,f+.42,zb+.12,.46,.72,.1,'#22262a','inside');person(B,0,f+.5,zb-.05,3,-1)}}
 
-function bogie(B,z,wb,r){for(const e of[-wb/2,wb/2]){for(const s of[-1,1]){B.geo(new THREE.CylinderGeometry(r,r,.12,18),'#77736d','metal',new THREE.Matrix4().makeRotationZ(Math.PI/2).setPosition(s*.76,r,z+e)).geo(new THREE.CylinderGeometry(r*.82,r*.82,.02,14),'#4b4744','matte',new THREE.Matrix4().makeRotationZ(Math.PI/2).setPosition(s*.825,r,z+e)).box(s*1.02,r-.16,z+e,.22,.32,.36,'#3a4043','paint').cyl(s*1.02,r+.16,z+e,.09,.09,.2,'#1a1d1f','matte',7,true)}
+function bogie(B,z,wb,r){for(const e of[-wb/2,wb/2]){for(const s of[-1,1]){B.geo(new THREE.CylinderGeometry(r,r,.12,16,1,true),'#77736d','metal',new THREE.Matrix4().makeRotationZ(Math.PI/2).setPosition(s*.76,r,z+e)).geo(new THREE.CircleGeometry(r,16),'#5b5651','matte',new THREE.Matrix4().makeRotationY(s*Math.PI/2).setPosition(s*.82,r,z+e)).box(s*1.02,r-.16,z+e,.22,.32,.36,'#3a4043','paint').cyl(s*1.02,r+.16,z+e,.09,.09,.2,'#1a1d1f','matte',7,true)}
   B.geo(new THREE.CylinderGeometry(.08,.08,1.6,6,1,true),'#4d4a47','matte',new THREE.Matrix4().makeRotationZ(Math.PI/2).setPosition(0,r,z+e))}
  for(const s of[-1,1])B.box(s*1.02,r+.02,z,.18,.26,wb-.5,'#2c3135','paint').box(s*1.02,r+.28,z,.2,.12,wb+.5,'#2c3135','paint').cyl(s*1.0,r+.32,z,.2,.2,.28,'#15181a','matte',9,true).box(s*.76,.05,z,.09,.12,1.1,'#5a4f46','matte').tube([[s*1.16,r+.1,z-.5],[s*1.16,r+.42,z+.1]],.04,'#c9a227','paint',5)}
 function pantograph(B,z,y){const top=5.5,h=top-y;for(const s of[-1,1])for(const e of[-.5,.5])B.cyl(s*.5,y-.06,z+e,.07,.05,.22,'#8c4a35','paint',6);const b=y+.16;for(const s of[-1,1])B.box(s*.5,b,z,.06,.06,1.2,DARK,'metal');for(const e of[-.5,.5])B.box(0,b,z+e,1.1,.06,.06,DARK,'metal');
@@ -126,7 +129,7 @@ function make(kit,name,variant=0){THREE=kit.THREE;const w=name.slice(-1),kind=na
    for(const s of[-1,1])B.box(s*.55,H-.04,lm,.13,.03,b-a-.4,'#fff3d8','light').box(s*.5,4.2,m,.13,.03,l-1.6,'#fff3d8','light')}
   else{B.box(0,.45,m,2.5,.14,l,'#5c656b','inside').box(0,2.98,m,2,.05,l,'#e4e5e0','inside');for(const s of[-1,1])B.box(s*.5,2.93,m,.13,.03,l-.6,'#fff3d8','light')}
   const col=w==='d'?'#4a4f57':D.seat;
-  for(const c of C){const n=c[1]-c[0],q=(c[0]+c[1])/2;if(!['dd','win','mid'].includes(c[2]))continue;for(const f of c[2]==='dd'?[fl,2.56]:c[2]==='mid'?[1.24]:[fl])for(const s of[-1,1])for(const d of[-1,1]){if(n<1&&d>0)continue;const zz=q+d*Math.min(.62,n/2-.16);seat(B,s*.84,f,zz,-d,col);if(R()<(f>2?.2:.34))person(B,s*(R()<.7?1.05:.62),f+.45,zz-d*.02,R()*6|0,-d)}}
+  for(const c of C){const n=c[1]-c[0],q=(c[0]+c[1])/2;if(!['dd','win','mid'].includes(c[2]))continue;for(const f of c[2]==='dd'?[fl,2.56]:c[2]==='mid'?[1.24]:[fl])for(const s of[-1,1])for(const d of[-1,1]){if(n<1&&d>0)continue;const zz=q+d*Math.min(.62,n/2-.16);seat(B,s*.84,f,zz,-d,col);if(R()<(f>2?.12:.24))person(B,s*(R()<.7?1.05:.62),f+.45,zz-d*.02,R()*6|0,-d)}}
   // open ends: dark wall in the shape of the body, gangway
   const cap=(z,d)=>{const pts=[];for(let i=0;i<=9;i++){const p=T.P(i);pts.push([p[0]-.004,Math.max(p[1],dd?1:.95)])}const o=[...pts,...pts.slice(0,-1).reverse().map(p=>[-p[0],p[1]])];B.slab(o.filter((p,i)=>!i||Math.hypot(p[0]-o[i-1][0],p[1]-o[i-1][1])>.01),z+(d>0?0:.05),.05,'#2a2f33','matte')};
   for(const d of cab?[1]:[-1,1]){cap(d*end,d);const h=dd?2.35:2.1,y=dd?1.1:.6;B.box(0,y,d*(end+.15),dd?1.7:2.1,h,.3,'#33393d','matte');for(const k of[.06,.18])B.box(0,y-.04,d*(end+k),dd?1.8:2.2,h+.08,.06,'#1d2124','matte');B.box(0,.8,d*(end+.1),.3,.22,.4,'#1c2023','matte')}

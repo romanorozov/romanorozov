@@ -14,7 +14,7 @@ function goat(b,x,z,ry){const c='#efe9dc',d='#8a6a4c',h='#5c4c3d';b.at(x,0,z,ry,
   b.tube([[0,.72,-.36],[0,.84,-.43]],.03,d,'matte',6)})}
 function squirrel(b,x,y,z,ry,s=1.5){const c='#9c4a26',w='#f1e6d6';b.at(x,y,z,ry,()=>{ell(b,0,.1,0,.055,.09,.06,c);ell(b,0,.1,.03,.038,.065,.035,w,'matte',8);ell(b,0,.21,.03,.04,.038,.046,c);b.sphere(0,.203,.076,.007,'#241712','paint',5);for(const k of[-1,1]){b.sphere(k*.026,.22,.058,.008,'#15100c','paint',6);b.cone(k*.022,.235,.015,.012,.055,c,'matte',5);ell(b,k*.045,.025,.03,.022,.02,.045,c,'matte',7);limb(b,[[k*.04,.14,.03],[k*.045,.1,.08],[k*.014,.12,.1]],.012,c)}ell(b,0,.13,.105,.022,.028,.022,'#b9854f','matte',7);b.cone(0,.15,.105,.01,.03,'#e9ddc3','matte',5);b.tube([[0,.04,-.05],[0,.1,-.13],[0,.22,-.14],[0,.3,-.1],[0,.3,-.16]],.042,c,'matte',9,true)},s)}
 const chalk=(b,pts,col)=>b.tube(pts.map(p=>[p[0],.022,p[1]]),.013,col,'matte',4);
-const sack=(b,x,z,s=1)=>{b.lathe(x,-.02,z,[[0,0],[.2*s,.02],[.25*s,.18*s],[.23*s,.4*s],[.11*s,.55*s],[.035,.6*s]],'#f3f4f2','paint',12);b.cyl(x,.57*s,z,.04,.04,.035,'#2e62a6','paint',8);b.cone(x,.6*s,z,.075,-.001,'#f3f4f2','paint',6);b.lathe(x,.6*s,z,[[.03,0],[.08,.1]],'#f3f4f2','paint',8);b.text('Züri-Sack',x,.25*s,z+.252*s,{size:.075,color:'#2e62a6',weight:700})};
+const sack=(b,x,z,s=1)=>{b.lathe(x,-.02,z,[[0,0],[.2*s,.02],[.25*s,.18*s],[.23*s,.4*s],[.11*s,.55*s],[.035,.6*s]],'#f3f4f2','paint',12);b.cyl(x,.57*s,z,.04,.04,.035,'#2e62a6','paint',8);b.cone(x,.6*s,z,.075,-.001,'#f3f4f2','paint',6);b.lathe(x,.6*s,z,[[.03,0],[.08,.1]],'#f3f4f2','paint',8);b.text('Züri-Sack',x,.17*s,z+.25*s,{size:.04,color:'#2e62a6',weight:700})};
 /** a carved turnip lantern on its strings */
 const raebe=(b,x,y,z,s=1)=>{b.at(x,y,z,0,()=>{b.lathe(0,-.11,0,[[0,-.03],[.02,0],[.1,.06],[.115,.12],[.09,.18],[.06,.2]],'#f4e4b8','light',12);b.lathe(0,-.11,0,[[.106,.128],[.117,.13],[.094,.183],[.063,.203]],'#8a3f78','matte',12);for(let i=0;i<5;i++)b.at(0,0,0,i*1.257,()=>{b.box(0,-.03,.112,.028,.045,.012,'#ffb13d','light');b.sphere(.05,-.01,.1,.012,'#ffb13d','light',5)});for(const k of[-1,0,1])b.tube([[k*.07,.08,k?-.02:.07],[0,.36,0]],.004,'#e8e2d0','matte',4)},s)};
 
@@ -60,7 +60,7 @@ const finds=[
   b.at(.45,0,1.15,.25,()=>{b.face([[-.42,.62,.33],[.42,.62,.33],[.28,.32,.2],[-.28,.32,.2]].reverse(),'#3e7b58','paint');b.box(0,.3,0,.6,.04,.4,'#3e7b58','paint');for(const s of[-1,1])b.box(0,.33,s*.24,.76,.3,.03,'#3e7b58','paint').box(s*.38,.33,0,.03,.3,.48,'#3e7b58','paint').tube([[.55,.12,s*.05],[.3,.3,s*.2],[-.75,.56,s*.26]],.02,'#6e7579','metal',7).box(-.3,-.05,s*.2,.035,.36,.035,'#6e7579','metal');b.at(.58,.16,0,0,()=>b.torus(0,0,0,.14,.04,'#26282a','matte',18));b.box(0,.56,0,.72,.03,.44,'#4b3626');
    const c=['#a64f93','#c878b4','#e8dfe8'];for(let i=0;i<34;i++){const x=-.3+(i%9)*.075,z=-.17+Math.floor(i/9)*.11;b.cone(x,.58,z,.04,.13+.03*(i%3),c[i%3],'matte',5)}});
   crate(b,1.65,0,1.35,.6,.22,.4);for(let i=0;i<9;i++){const x=1.44+(i%5)*.1,z=1.27+Math.floor(i/5)*.13;ell(b,x,.2,z,.04,.04,.04,'#b9854f','matte',7);b.cone(x,.23,z,.014,.04,'#e9ddc3','matte',5)}squirrel(b,1.65,.23,1.5,-.2,1.6);squirrel(b,.95,0,2.15,.3,1.45);
-  b.at(1.25,0,.55,0,()=>{b.box(0,-.2,0,.04,.75,.04,'#8d683f','wood');b.box(0,.5,.03,.6,.2,.02,'#f4f1e6','wood');b.text('Tulpen: 300 Stück',0,.61,.044,{size:.06,color:'#333333'}).text('noch 14',0,.53,.044,{size:.05,color:'#b8322c',weight:700})});return b}},
+  b.at(1.25,0,.55,0,()=>{b.box(0,-.2,0,.04,.75,.04,'#8d683f','wood');b.box(0,.5,.03,.6,.2,.02,'#f4f1e6','wood');b.text('Tulpen: 300 Stück',0,.61,.044,{size:.048,color:'#333333'}).text('noch 14',0,.53,.044,{size:.05,color:'#b8322c',weight:700})});return b}},
 
 {id:'sihlfeld-raebeliechtli',title:'Turnips, lit',caption:'In November Zurich’s children carve turnips into lanterns and sing them through dark streets. The Räbeliechtli smells of cabbage and wonder.',hint:'On Bertastrasse towards Idaplatz. Loveliest after dusk.',x:-1704.9,z:-146.2,ry:-2.43,build(kit){const b=make(kit),K=[['#c43d36','#35507a','#5a3a26','#e2b23a'],['#3f7fa8','#4a4438','#c98f4a','#c43d36'],['#e2a03a','#3a5a4a','#2f221a','#3f7fa8']];
   K.forEach(([coat,legs,hair,hatCol],i)=>{const x=-1.35+i*1.05,s=.68-.05*i;kid(b,x,1.25+.1*(i%2),.5,{coat,legs,hair,hat:'wool',hatCol,scarf:hatCol,hands:[[-.27,.88,.06],[.26,1.22,.42]]},s);b.at(x,0,1.25+.1*(i%2),.5,()=>{b.tube([[.26,1.17,.32],[.26,1.42,.86]],.013,'#a9814f','wood',5);raebe(b,.26,1.05,.86,1.25)},s)});
@@ -102,7 +102,7 @@ const finds=[
   b.at(-1.55,0,1.15,.4,()=>{for(const s of[-1,1])b.at(s*.09,0,0,s*.1,()=>{ell(b,0,.015,0,.05,.012,.12,'#3465a4','paint',9);b.tube([[-.04,.02,.0],[0,.05,.04],[.04,.02,0]],.01,'#f4f3ee','paint',5)})});
   b.at(-1.75,0,.4,0,()=>{b.box(0,-.2,0,.05,1.5,.05,'#a9814f','wood').box(0,.92,.035,.86,.34,.025,'#3f9fcf','wood');b.text('Badi Zurlinde',0,1.11,.055,{size:.11,color:'#ffffff',weight:700}).text('Tüüfi 28 cm · nöd gumpe',0,.98,.055,{size:.055,color:'#ffffff'})});return b}},
 
-{id:'sihlfeld-schuelerlotse',title:'Seven legs in single file',caption:'On the way to kindergarten, Swiss children wear a bright orange triangle. The dog insisted.',hint:'Near the Aemtler school, follow the orange triangles.',x:-1919.1,z:37,ry:-2.458,build(kit){const b=make(kit),tri=(z,s=1)=>{const q=[[-.19*s,.52*s],[.19*s,.52*s],[0,.12*s]];b.slab([...q].reverse(),z,.02,'#ff6a1a','light');b.slab([[-.09*s,.47*s],[0,.24*s],[.09*s,.47*s]],z+.012,.015,'#f3f6d0','light')};
+{id:'sihlfeld-schuelerlotse',title:'Eight legs in single file',caption:'On the way to kindergarten, Swiss children wear a bright orange triangle. The dog insisted.',hint:'Near the Aemtler school, follow the orange triangles.',x:-1919.1,z:37,ry:-2.458,build(kit){const b=make(kit),tri=(z,s=1)=>{const q=[[-.19*s,.52*s],[.19*s,.52*s],[0,.12*s]];b.slab([...q].reverse(),z,.02,'#ff6a1a','light');b.slab([[-.09*s,.47*s],[0,.24*s],[.09*s,.47*s]],z+.012,.015,'#f3f6d0','light')};
   [['#4f8fb8','#3a4a60','#c98f4a'],['#c65a7a','#35404c','#2f221a']].forEach(([coat,legs,hair],i)=>{const s=.62-.05*i;b.at(-1.2+i*1.15,0,1.35,.55,()=>{person(b,0,0,0,0,{coat,legs,hair,hat:i?0:'wool',hatCol:'#e2b23a',hands:[[-.3,.98,.12],[.3,.98,.12]]});b.at(0,.82,.2,0,()=>tri(0,1.05));b.box(0,1,-.24,.34,.42,.18,i?'#e8a33a':'#5a9a6b','matte')},s)});
   b.tube([[-1.5,.62,1.42],[-.6,.53,1.5],[.2,.56,1.45],[.85,.36,1.45],[1.25,.3,1.5]],.013,'#e2544a','matte',5,true);
   dachshund(b,1.3,0,1.3,.55,'#4a2c1c');b.at(1.3,0,1.3,.55,()=>{b.at(0,.08,.345,0,()=>tri(0,.36));});
@@ -121,7 +121,7 @@ S(-1586.1,-215.1,1.78,'Brocki Tante Ju','second-hand','#5b3f73','#f6e6b4',{blade
 S(-1563.3,-194.8,-1.36,'Plattenladen Rille 33','records','#1d1f24','#f0c93a',{blade:'33'}),
 S(-1576.2,-170.8,1.79,'Gelateria Due Palline','ice cream','#e98aa2','#ffffff',{awning:'#f4c4d0'}),
 S(-1542.3,-131.9,-2.44,'Bistro Tempo 30','bistro','#c8382f','#ffffff',{awning:'#c8382f',blade:'30'}),
-S(-1564.3,-46.9,2.18,'Papeterie Tintenklecks','stationery','#28487a','#ffffff'),
+S(-1546.1,-109.8,-1.36,'Papeterie Tintenklecks','stationery','#28487a','#ffffff'),
 S(-1517.5,38.8,-1.36,'Schlosserei Dietrich & Bart','locksmith','#4a5258','#ffcf5a'),
 S(-1539,-167.3,.70,'Buchhandlung Eselsohr','books','#26453c','#f3e7c6',{blade:'Buch'}),
 S(-1522,-122,2.28,'Weinhandlung Zapfezieher','wine','#5a1f2e','#f0dcb0'),
@@ -131,7 +131,7 @@ S(-1411.9,-11.8,-.86,'Pho Weststern','Vietnamese kitchen','#0f6a6f','#ffe27a',{b
 S(-1393.6,32.5,2.28,'Coiffeur Schnittpunkt','hairdresser','#222222','#f4f4f4'),
 S(-1717.6,-9.1,1.79,'Chäs-Egge','cheese','#e6bd45','#4a2f12',{awning:'#f0d88a'}),
 S(-1728.1,-57.1,1.78,'Bar Sorgenbrecher','bar','#2a1f3a','#ff9a6a',{blade:'Bar'}),
-S(-1689.1,12.7,-.92,'Bioladen Grüne Bohne','grocer','#4f8a3a','#ffffff',{awning:'#7db35a'}),
+S(-1690.3,36.5,2.21,'Bioladen Grüne Bohne','grocer','#4f8a3a','#ffffff',{awning:'#7db35a'}),
 S(-1706,15.8,2.22,'Blumen Idalia','florist','#c4577a','#fff4f6',{awning:'#e8a0b8'}),
 S(-1654.3,58.9,-.92,'Papiertiger','toys','#e8832e','#222222'),
 S(-1613.2,111.8,-.92,'Tierpraxis Pfote hoch','vet','#3b7fae','#ffffff'),
@@ -142,7 +142,7 @@ S(-1863.2,-97.7,2.29,'Metzg Wiederkäuer','butcher','#9a2a2a','#ffffff'),
 S(-1839,-96.8,-.84,'Injera Haus Asmara','Eritrean kitchen','#2f7a4a','#ffd24a'),
 S(-1939,-204.2,-.76,'Blumen Vergissmeinnicht','florist','#4a63a8','#ffffff',{awning:'#8fa3d8'}),
 S(-2078.9,-336.8,-.76,'Steinbildhauerei Granit & Söhne','stonemason','#6a6c6a','#f4f1e6'),
-S(-1831.6,-414.5,-.65,'Musikhaus Halbton','music','#2b3648','#f0c96a',{blade:'♪'}),
+S(-1889.1,-452.6,-.58,'Musikhaus Halbton','music','#2b3648','#f0c96a',{blade:'♪'}),
 S(-1874.9,-458.6,.84,'Döner Morgenstern','kebab','#c23a22','#fff3b0'),
 S(-1927.8,-438.4,-2.33,'Pfandleihe Gestern & Morgen','pawnbroker','#3a4a3f','#e8c35a'),
 S(-1996,-491.9,2.62,'Bakkal Anadolu','Turkish grocer','#127a6a','#ffffff',{awning:'#e0523a'}),

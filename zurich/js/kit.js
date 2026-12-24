@@ -83,7 +83,7 @@ export class Builder{
  /** one merged geometry per material: {matKey:geometry} */
  geometries(){const r={};for(const k in this.p)r[k]=mergeGeometries(this.p[k]);return r}
  build(){const G=new THREE.Group(),g=this.geometries();for(const k in g){const m=new THREE.Mesh(g[k],MAT[k]||MAT.matte);m.castShadow=k!=='pane'&&k!=='light';m.receiveShadow=k!=='pane';G.add(m)}
-  const clocks=[];for(const e of this.extra){const o=e.type==='text'?textMesh(e.str,e):clockMesh(e);e.m.decompose(o.position,o.quaternion,o.scale);if(e.type==='clock')clocks.push(o);G.add(o)}
+  const clocks=[];for(const e of this.extra){const o=e.type==='text'?textMesh(e.str,e):clockMesh(e);if(e.type==='text')o.traverse(m=>{if(m.isMesh)m.receiveShadow=true});e.m.decompose(o.position,o.quaternion,o.scale);if(e.type==='clock')clocks.push(o);G.add(o)}
   if(clocks.length)G.userData.tick=()=>clocks.forEach(c=>c.userData.tick());return G}}
 /** mesh of lettering, facing +z, centred */
 export function textMesh(str,{size=.4,color='#fff',bg,font='"Helvetica Neue",Arial,sans-serif',weight=700,glow=0,pad=.35}={}){const px=64,c=document.createElement('canvas'),g=c.getContext('2d'),f=`${weight} ${px}px ${font}`,L=str.split('\n');g.font=f;const w=Math.max(...L.map(l=>g.measureText(l).width)),P=px*pad;c.width=Math.min(2048,Math.ceil(w+P*2));c.height=Math.ceil(px*1.15*L.length+P*2*.6);if(bg){g.fillStyle=bg;g.fillRect(0,0,c.width,c.height)}g.font=f;g.fillStyle=color;g.textAlign='center';g.textBaseline='middle';L.forEach((l,i)=>g.fillText(l,c.width/2,P*.6+px*1.15*(i+.54),c.width));

@@ -1,8 +1,7 @@
 # Speed: what remains, by importance
 Measured in software rendering on a busy 4-core machine, so times are upper limits.
-1. landmarks/sechselaeutenplatz.js: `update` lays the whole square again when its terrain signature changes (120 to 180 ms in one frame). Lay it once: start() in js/registry.js now waits for the exact terrain, so build() can trust world.terrain().
-2. systems/street-lamps.js: `build(k)` and `shine(o)` take 25 to 99 ms per tile. Make them generators that work about 4 ms per frame, as systems/water.js now does with quays.
-3. systems/tram-stops.js: `rebuild()` takes 25 to 60 ms. Keep the finished platforms of a stop (its `R` and quads) and only redo stops of new tiles.
+Done: Sechseläutenplatz, street lamps and tram stops now build about 4 ms per frame (worst single frame on a test ride 51 ms, before 201 ms, on a machine of varying load).
+Still over target: draw calls at night in the old town (118,-40: 549) and from the air above Sechseläutenplatz (573 calls, 3.2 M triangles); the goal is 350 and 2.5 M. At night the lit copies of ground, kerbs and walls in systems/street-lamps.js add calls.
 4. systems/bike-player.js: about 52 meshes in view all the time. Merge the still parts of one pack that share a look; shadows are already merged (24 left).
 5. models/pedestrians.js: 24 figures are 24 draw calls plus 24 for shadows. Fewer figures at once (say 14 near the rider) would save about 20.
 6. onTile listeners take up to 100 ms together when a tile arrives (listener 2 is the ground of systems/water.js).
