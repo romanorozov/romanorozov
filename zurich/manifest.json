@@ -116,6 +116,22 @@
    "name": "ETH Hauptgebäude"
   },
   {
+   "id": "fountains-demo",
+   "file": "landmarks/fountains-demo.js",
+   "x": 650,
+   "z": 830,
+   "radius": 300,
+   "hide": [],
+   "clear": [
+    {
+     "x": 650,
+     "z": 830,
+     "r": 30
+    }
+   ],
+   "name": "demo"
+  },
+  {
    "id": "fountains",
    "file": "landmarks/fountains.js",
    "x": 462.9,
@@ -375,6 +391,11 @@
      "x": 653,
      "z": -422,
      "r": 3.2
+    },
+    {
+     "x": 480.8,
+     "z": -386.1,
+     "r": 3.2
     }
    ],
    "name": "Polybahn"
@@ -499,6 +520,32 @@
     }
    ],
    "name": "Wasserkirche und Helmhaus"
+  },
+  {
+   "id": "zunfthaeuser",
+   "file": "landmarks/zunfthaeuser.js",
+   "x": 412,
+   "z": 251,
+   "radius": 900,
+   "hide": [
+    {
+     "id": "AFA58DCD"
+    },
+    {
+     "id": "5756730C"
+    },
+    {
+     "id": "3F0865A7"
+    },
+    {
+     "id": "79622437"
+    },
+    {
+     "id": "B88962EF"
+    }
+   ],
+   "clear": [],
+   "name": "Zunfthäuser"
   }
  ],
  "models": [
@@ -743,6 +790,59 @@
    }
   },
   {
+   "id": "tram-flexity",
+   "file": "models/tram-flexity.js",
+   "provides": [
+    "tram_flexity_a",
+    "tram_flexity_b",
+    "tram_flexity_c",
+    "tram_flexity_d",
+    "tram_flexity_e"
+   ],
+   "variants": {
+    "tram_flexity_a": 8,
+    "tram_flexity_b": 8,
+    "tram_flexity_c": 8,
+    "tram_flexity_d": 8,
+    "tram_flexity_e": 8
+   },
+   "sets": {
+    "tram_flexity": {
+     "sections": [
+      {
+       "model": "tram_flexity_a",
+       "length": 7.5
+      },
+      {
+       "model": "tram_flexity_b",
+       "length": 6.5
+      },
+      {
+       "model": "tram_flexity_c",
+       "length": 4.2
+      },
+      {
+       "model": "tram_flexity_b",
+       "length": 6.5
+      },
+      {
+       "model": "tram_flexity_e",
+       "length": 4.2
+      },
+      {
+       "model": "tram_flexity_b",
+       "length": 6.5
+      },
+      {
+       "model": "tram_flexity_d",
+       "length": 7.5
+      }
+     ],
+     "speed": 10
+    }
+   }
+  },
+  {
    "id": "tram-stops",
    "file": "models/tram-stops.js",
    "provides": [
@@ -847,8 +947,8 @@
      "title": "Priority from the right",
      "caption": "Many Zurich cats have their own staircase. None of them has a passing place.",
      "hint": "Look up at a house wall in Zelgstrasse. There is a traffic jam.",
-     "x": -1170.82,
-     "z": 598.39,
+     "x": -1170.02,
+     "z": 599.39,
      "r": 10
     },
     {
@@ -1638,9 +1738,9 @@
      "id": "oerlikon-krokodil",
      "title": "Family reunion",
      "caption": "The famous Crocodile locomotives of the Gotthard railway had their electrical parts from the Maschinenfabrik Oerlikon. This visitor had expected more teeth.",
-     "hint": "By the station on Hofwiesenstrasse, two green noses meet.",
-     "x": 499.2,
-     "z": -4270.1,
+     "hint": "On Ohmstrasse, a minute from the station, two green noses meet.",
+     "x": 548.3,
+     "z": -4304.4,
      "r": 10
     },
     {
@@ -1655,10 +1755,10 @@
     {
      "id": "oerlikon-karton-elf",
      "title": "Line 11, cardboard depot",
-     "caption": "The real trams sleep in the Oerlikon depot behind this wall. Line 11 is short of staff today, so the driver is six and the inspector is a cat.",
+     "caption": "The real trams sleep in the Oerlikon depot, a few steps from here. Line 11 is short of staff today, so the driver is six and the inspector is a cat.",
      "hint": "Beside the tram depot in Tramstrasse, listen for someone saying “ding ding”.",
-     "x": 705,
-     "z": -4040,
+     "x": 677.5,
+     "z": -4027.8,
      "r": 10
     },
     {
@@ -1684,8 +1784,8 @@
      "title": "Priority to the right",
      "caption": "Zurich cats commute by ladder. This one is a single track with no passing place, and both have been waiting since noon.",
      "hint": "Look up along Baumackerstrasse: a small wooden stair, twice occupied.",
-     "x": 524,
-     "z": -3928.8,
+     "x": 356.7,
+     "z": -4043.9,
      "r": 10
     },
     {
@@ -1980,9 +2080,9 @@
      "id": "wipkingen-faehre",
      "title": "Next crossing: 1872",
      "caption": "From 1844 a ferry carried Wipkingen over the Limmat. Then came the bridge, in 1872. Nobody has told the ferryman.",
-     "hint": "Down by the river near Wipkingerbrücke, a man waits with one oar and a bell.",
-     "x": -1076,
-     "z": -2144,
+     "hint": "On the river path upstream of Wipkingerbrücke, a man waits with one oar and a bell.",
+     "x": -1031,
+     "z": -2039.6,
      "r": 9
     },
     {
@@ -2017,17 +2117,17 @@
      "title": "Towels down at half past six",
      "caption": "The Limmat has two river baths here, Unterer and Oberer Letten. The regulars reserve early and pay in bread.",
      "hint": "By the footbridge down to the river, three towels are taken.",
-     "x": -775.87,
-     "z": -1927.47,
+     "x": -776.89,
+     "z": -1925.93,
      "r": 7
     },
     {
      "id": "wipkingen-katzenleiter",
      "title": "Lift out of order",
      "caption": "The Zurich cat ladder: engineered by a tenant, approved by a landlord, inspected by the cat.",
-     "hint": "Look up on Nordstrasse, just before the bridge: rush hour on a very narrow staircase.",
-     "x": -715.05,
-     "z": -2280.41,
+     "hint": "Look up on Landenbergstrasse: rush hour on a very narrow staircase.",
+     "x": -724.7,
+     "z": -2183.73,
      "r": 7
     },
     {

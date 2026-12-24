@@ -12,7 +12,7 @@ const ROUTES=[{model:'ship_paddle',ship:'steam',name:'Stadt Zürich',plank:-4.3,
   {back:1,v:1.9,p:[[265.6,839],[272,852.5],[288,888],[300,930],[330,968],[372,985]]},
   {v:6.6,stay:55,side:1,at:'Wollishofen',p:[[372,985],[353,977.5],[300,975],[240,1020],[170,1160],[60,1600],[-20,2100],[-60,2600],[-30,2850],[8.5,2970],[23.5,3016],[34.4,3050.5]]},
   {v:6.6,stay:55,side:1,at:'Zürichhorn',p:[[34.4,3050.5],[45.5,3085],[120,3180],[330,3210],[650,3110],[960,2900],[1160,2630],[1201,2440],[1200,2346],[1198.8,2318]]},
-  {v:6.6,stay:75,side:1,at:'Bürkliplatz',p:[[1198.8,2318],[1197.5,2290],[1170,2180],[1090,1960],[900,1580],[680,1330],[480,1190],[370,1075],[317,947],[291.4,893],[265.6,839]]}]}];
+  {v:6.6,stay:75,side:1,at:'Bürkliplatz',p:[[1198.8,2318],[1197.5,2290],[1165,2180],[1050,1970],[790,1630],[570,1360],[445,1190],[370,1075],[317,947],[291.4,893],[265.6,839]]}]}];
 const leg=l=>{const c=new THREE.CatmullRomCurve3(l.p.map(p=>new THREE.Vector3(p[0],0,p[1])),false,'centripetal');c.arcLengthDivisions=400;const L=c.getLength(),v=Math.min(l.v,Math.sqrt(2*L*A*B/(A+B)));const ta=v/A,tb=v/B,tc=(L-v*v/2/A-v*v/2/B)/v;return{...l,c,L,v,ta,tb,tc,T:ta+tb+tc,stay:l.stay||4}};
 const run=(l,t)=>t<=0?[0,0]:t<l.ta?[A*t*t/2,A*t]:t<l.ta+l.tc?[l.v*l.v/2/A+(t-l.ta)*l.v,l.v]:t<l.T?[l.L-B*(l.T-t)**2/2,B*(l.T-t)]:[l.L,0];
 export function plan(){const R=ROUTES.map(r=>({...r,legs:r.legs.map(leg)})),T=R.map(r=>r.legs.reduce((s,l)=>s+l.T+l.stay,0)),P=Math.max(...T);R.forEach((r,i)=>{r.legs.at(-1).stay+=P-T[i];r.period=P});return R}
@@ -25,12 +25,12 @@ export default{id:'ship-lake',order:40,
   const snd=t=>{const c=document.createElement('canvas');c.width=c.height=64;const q=c.getContext('2d'),d=q.createRadialGradient(32,32,2,32,32,31);d.addColorStop(0,'rgba(255,255,255,.8)');d.addColorStop(.5,'rgba(255,255,255,.35)');d.addColorStop(1,'rgba(255,255,255,0)');q.fillStyle=d;q.fillRect(0,0,64,64);return new THREE.CanvasTexture(c)};this.puffT=snd();
   for(let i=0;i<R.length;i++){const r=R[i];if(!g.has(r.model))continue;const G=new THREE.Group();G.rotation.order='YXZ';const near=await g.object(r.model,0),far=await g.object(r.model,1);far.visible=false;G.add(near,far);let wheel=null;if(r.ship==='steam'){wheel=await g.object('ship_paddle_wheel');wheel.position.y=1.25;wheel.position.z=.5;G.add(wheel)}
    const f=this.wash(kit,r.ship==='steam');G.add(f.mesh);const b=new kit.Builder();b.box(0,-.05,0,1.5,.07,1,'#8d6a45','wood');for(const s of[-1,1])b.box(s*.72,.02,0,.04,.1,1,'#d8dbdc','metal').box(s*.72,.95,0,.04,.04,1,'#d8dbdc','metal').box(s*.72,0,.45,.04,.95,.04,'#d8dbdc','metal').box(s*.72,0,-.45,.04,.95,.04,'#d8dbdc','metal');const plank=b.build();plank.visible=false;ctx.scene.add(plank);
-   ctx.scene.add(G);const S={r,name:r.name,G,near,far,wheel,f,plank,x:0,z:0,ry:0,v:0,t0:ctx.cfg?.ships?.[i]??(i?P*.42:-32),turn:0,wk:0,puffs:[],pt:0,blow:0};
+   ctx.scene.add(G);const S={r,name:r.name,G,near,far,wheel,f,plank,x:0,z:0,ry:0,v:0,t0:ctx.cfg?.ships?.[i]??(i?P*.59:-32),turn:0,wk:0,puffs:[],pt:0,blow:0};
    if(r.ship==='steam')for(let k=0;k<20;k++){const p=new THREE.Sprite(new THREE.SpriteMaterial({map:this.puffT,transparent:true,depthWrite:false,opacity:0,color:0x8d8a86}));p.visible=false;p.userData.a=99;ctx.scene.add(p);S.puffs.push(p)}
    this.ships.push(S)}},
  /** foam and wash behind the ship, bent along its turn */
  wash(kit,steam){const u={uBend:{value:0},uSpeed:{value:0}},g=new THREE.PlaneGeometry(34,150,12,40);g.rotateX(-Math.PI/2);g.translate(0,.07,51);g.setAttribute('color',new THREE.BufferAttribute(new Float32Array(g.attributes.position.count*3).fill(1),3));
-  const m=kit.patch(new THREE.MeshStandardMaterial({transparent:true,depthWrite:false,roughness:1}),{uniforms:u,vhead:'varying vec3 lp;uniform float uBend;\n',vert:'lp=position;{float d=max(0.,position.z);transformed.x+=uBend*d*d*.5;}',head:`varying vec3 lp;uniform float uSpeed;\n#define STEAM ${steam?1:0}\n`,
+  const m=kit.patch(new THREE.MeshStandardMaterial({vertexColors:true,transparent:true,depthWrite:false,roughness:1}),{uniforms:u,vhead:'varying vec3 lp;uniform float uBend;\n',vert:'lp=position;{float d=max(0.,position.z);transformed.x+=uBend*d*d*.5;}',head:`varying vec3 lp;uniform float uSpeed;\n#define STEAM ${steam?1:0}\n`,
    color:`{float z=lp.z,x=abs(lp.x),S=clamp(abs(uSpeed)/6.,0.,1.);float q=n3(vec3(lp.x*1.6,uTime*.5,z*.9-uTime*uSpeed*.9)),e=n3(vec3(lp.x*4.7,uTime*1.1,z*3.1-uTime*uSpeed*3.1));float f=q*.6+e*.5,a=0.;
     float bz=z+27.5,arm=1.2+bz*.32;a+=step(0.,bz)*smoothstep(1.5+bz*.012,0.,abs(x-arm))*exp(-bz*.034)*1.15;                                  // bow wave
     float sz=z-(STEAM==1?25.:26.);a+=smoothstep(-2.,3.,sz)*smoothstep(3.6+sz*.05,1.2,x)*exp(-max(sz,0.)*.026)*1.05;                         // stern

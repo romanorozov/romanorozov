@@ -7,7 +7,7 @@ const NIGHT=k=>`totalEmissiveRadiance+=diffuseColor.rgb*vec3(1.,.8,.55)*uNight*$
 function materials(kit){const M=kit.MAT;if(M.ethRust)return;const std=o=>new kit.THREE.MeshStandardMaterial({vertexColors:true,roughness:.92,...o});
  const blocks=(w,h,dark,vary)=>`if(abs(wn.y)<.4){vec2 t=normalize(vec2(-wn.z,wn.x)+1e-5),s=vec2(${w},${h}),q=vec2(dot(wp.xz,t),wp.y)/s;q.x+=.5*mod(floor(q.y),2.);vec2 f=fract(q),e=min(f,1.-f)*s;float px=max(fwidth(q.x)*s.x,fwidth(q.y)*s.y),fade=clamp(1.3-px*6.,0.,1.);diffuseColor.rgb*=1.-${vary}+${vary}*2.*h31(vec3(floor(q),3.));diffuseColor.rgb*=1.-${dark}*(1.-smoothstep(.02,.075+px,min(e.x,e.y)))*fade;diffuseColor.rgb*=1.+.1*fade*smoothstep(.8,.93,f.y);}`;
  const grime='diffuseColor.rgb*=.86+.2*n3(wp*vec3(.8,.35,.8))+.06*n3(wp*6.);';
- M.ethRust=kit.patch(std(),{color:grime+blocks('1.5','.68','.5','.09'),emit:NIGHT('.1')});
+ M.ethRust=kit.patch(std(),{color:grime+blocks('1.5','.68','.27','.07'),emit:NIGHT('.1')});
  M.ethStone=kit.patch(std(),{color:grime+blocks('1.3','.52','.13','.035'),emit:NIGHT('.13')});
  M.ethDome=kit.patch(std({roughness:.82}),{color:'{vec2 c=wp.xz-vec2(784.62,-381.24);float a=atan(c.x,c.y)*30.,r=wp.y*4.2,px=fwidth(r),k=clamp(1.2-px*2.,0.,1.);diffuseColor.rgb*=.85+.26*mix(.5,h31(vec3(floor(r),floor(a+.5*mod(floor(r),2.)),2.)),k);diffuseColor.rgb*=1.-.3*k*smoothstep(.75,1.,fract(r));diffuseColor.rgb*=.85+.25*n3(wp*vec3(.6,.25,.6));}',emit:NIGHT('.28')})}
 const arch=(x,y,w,h,n=8)=>{const r=w/2,p=[[x-r,y]];for(let i=0;i<=n;i++){const a=PI-i/n*PI;p.push([x+Math.cos(a)*r,y+h-r+Math.sin(a)*r])}p.push([x+r,y]);return p};
@@ -62,7 +62,7 @@ function centre(b){const W=24,z=.6,ax=[-7.3,0,7.3],pr=[-10.95,-3.65,3.65,10.95];
  b.box(0,22.47,z/2+.1,W+.2,3.1,z+.2,ST,'ethStone');for(const x of pr)b.box(x,22.47,z+.22,2.5,3.1,.5,LT,'stone');b.box(0,25.57,z/2+.3,W+1,.35,z+1,LT,'stone').box(0,25.92,z/2+.2,W+.5,.25,z+.7,ST,'stone');
  ['EIDGENÖSSISCHE','TECHNISCHE','HOCHSCHULE'].forEach((t,i)=>b.text(t,ax[i],24.05,z+.24,{size:.46,color:'#4b4436',font:'Georgia,"Times New Roman",serif',weight:600}));
  for(let i=0;i<4;i++)b.box(0,-.75,z+1.1+(3-i)*.17,W-1+(3-i)*.3,.45+.14*i-.0,1.1+(3-i)*.36,'#a9a497','stone')}
-function dome(b){const P=[[13.62,31.2],[13.3,32.4],[12.35,34.3],[10.15,37.2],[7.25,39.25],[3.95,40.6],[2.2,40.95]],BR='#a9694d',RB='#c39a78';
+function dome(b){const P=[[13.62,31.2],[13.3,32.4],[12.35,34.3],[10.15,37.2],[7.25,39.25],[3.95,40.6],[2.2,40.95]],BR='#97705c',RB='#b9a084';
  b.at(DX,0,DZ,12*PI/180,()=>{
   b.lathe(0,0,0,[[13.95,24.4],[13.95,30.4]],ST,'ethStone',24);
   b.lathe(0,0,0,[[14.5,27.2],[14.5,27.5],[14.05,27.6]],LT,'stone',24).lathe(0,0,0,[[14,30.2],[14.35,30.4],[14.75,30.75],[14.75,31],[13.6,31.25]],LT,'stone',24);
@@ -77,21 +77,21 @@ function dome(b){const P=[[13.62,31.2],[13.3,32.4],[12.35,34.3],[10.15,37.2],[7.
   b.lathe(0,0,0,[[1.75,44.3],[2.15,44.5],[2.15,44.75],[1.75,44.85]],LT,'stone',16).dome(0,44.8,0,1.75,'#7fa08c','copper',16,1.05).cyl(0,46.6,0,.2,.12,1.2,'#7fa08c','copper',8).sphere(0,48,0,.36,'#d9b25a','gold',10).cyl(0,48.2,0,.05,.02,1.6,'#d9b25a','gold',5)})}
 /** Gull's half round front on Rämistrasse */
 function rotunda(b){b.at(DX,0,DZ,PI,()=>{
-  for(const s of[-1,1])for(let k=2;k<=5;k++)b.at(0,0,0,s*k*PI/12,()=>b.at(0,0,14.75,0,()=>{const L=4.02;
+  for(const s of[-1,1])for(let k=2;k<=5;k++)b.at(0,0,0,s*k*PI/12,()=>b.at(0,0,17,0,()=>{const L=4.62;
     b.box(0,-1,.25,L,3.9,.5,RU,'ethRust');storey(b,L,2.9,7.6,1,{w:1.7,h:3,y:3.6,round:1},RU,'ethRust');voussoirs(b,0,3.6,1.7,3,T+.12,.4,.14,LT,'stone');b.box(0,7.6,.3,L+.16,.5,.95,LT,'stone');
     storey(b,L,8.1,18.9,1,{w:2.1,h:8,y:9.2,round:1},ST,'ethStone');voussoirs(b,0,9.2,2.1,8,T+.12,.34,.14,LT,'stone');b.box(0,12.9,.35,2.1,1,.3,'#8b8268','stone');
     b.at(-s*L/2,0,0,0,()=>b.column(0,8.1,.75,.42,10.8,LT,'stone'));
     b.box(0,18.9,.45,L+.3,.9,1.2,ST,'stone').box(0,19.8,.6,L+.4,.3,1.6,LT,'stone').box(0,20.1,.35,L+.1,.9,.6,ST,'stone').box(0,21,.4,L+.2,.22,.8,LT,'stone')}));
   // entrance bay
-  b.at(0,0,17.2,0,()=>{const W=10.6,z=.5,ax=[-3.3,0,3.3];b.box(0,-1,-1.9,W,3,4.2,RU,'ethRust');for(const s of[-1,1])b.box(s*(W/2-.25),2,-1.9,.5,19,4,ST,'ethStone');
+  b.at(0,0,17.9,0,()=>{const W=13,z=.5,ax=[-4,0,4];b.box(0,-1,-1.9,W,3,4.2,RU,'ethRust');for(const s of[-1,1])b.box(s*(W/2-.25),2,-1.9,.5,19,4,ST,'ethStone');
    b.slab([[-W/2,2],[W/2,2],[W/2,7.6],[-W/2,7.6]],z,z,RU,'ethRust',ax.map(x=>arch(x,2.3,2.2,4.4,10)));
    for(const x of ax){voussoirs(b,x,2.3,2.2,4.4,z+.14,.42,.16,LT,'stone',10);b.box(x,2.3,.1,2.2,3.2,.12,WD,'wood');quad(b,x-1.1,5.55,x+1.1,6.75,.1,'#2d3a42','glass');b.box(x,2.3,.18,.08,3.2,.08,'#3d2e20','wood');for(const s of[-1,1])quad(b,x+s*.54-.36,3.3,x+s*.54+.36,5.1,.18,'#2d3a42','glass')}
    b.box(0,7.6,.3,W+.4,.5,1.4,LT,'stone');
    b.slab([[-W/2,8.1],[W/2,8.1],[W/2,18.4],[-W/2,18.4]],z,z,ST,'ethStone',ax.map(x=>arch(x,9.2,2,7.9,10)));quad(b,-W/2+.6,9.1,W/2-.6,17.2,.12,'#2d3a42','glass');
    for(const x of ax){voussoirs(b,x,9.2,2,7.9,z+.12,.3,.14,LT,'stone',10);b.box(x,12.9,.35,2,1,.3,'#8b8268','stone');quad(b,x-.05,9.2,x+.05,17,.2,WF);for(const y of[11,15.5])quad(b,x-1,y-.05,x+1,y+.05,.21,WF);b.balustrade(x,8.1,z+.35,2.2,1,LT,.4)}
-   for(const x of[-4.95,-1.65,1.65,4.95])b.column(x,8.1,z+.45,.44,10.3,LT,'stone');
+   for(const x of[-6,-2,2,6])b.column(x,8.1,z+.45,.44,10.3,LT,'stone');
    b.box(0,18.4,.25,W+.5,1.5,2,ST,'stone').box(0,19.9,.4,W+1,.35,2.6,LT,'stone').box(0,20.25,.1,W+.1,1.35,1.4,ST,'ethStone').box(0,21.6,.2,W+.5,.25,1.8,LT,'stone');
-   b.text('EIDGENÖSSISCHE TECHNISCHE HOCHSCHULE',0,19.12,1.28,{size:.36,color:'#4b4436',font:'Georgia,"Times New Roman",serif',weight:600});
+   b.text('EIDGENÖSSISCHE TECHNISCHE HOCHSCHULE',0,19.12,1.28,{size:.44,color:'#4b4436',font:'Georgia,"Times New Roman",serif',weight:600});
    for(let i=0;i<3;i++)b.box(0,1.2,1+(2-i)*.2,W+1+(2-i)*.8,.8+.15*i,1.6+(2-i)*.4,'#a9a497','stone')})})}
 /** Sgraffito of the north front: pale scratched drawing on dark plaster, painted once and hung bay by bay */
 function sgraffito(kit){const THREE=kit.THREE,c=document.createElement('canvas');c.width=1024;c.height=512;const g=c.getContext('2d'),bg='#59544a',fg='#d8cdaf';g.fillStyle=bg;g.fillRect(0,0,1024,512);g.strokeStyle=g.fillStyle=fg;g.lineWidth=5;
@@ -111,6 +111,8 @@ function terrace(b,kit){const R=31.4,E=103.6,r=kit.rng('polyterrasse'),SG='#8f8d
  for(let s=-28.5;s<=28.6;s+=5.7)for(let w=57;w<E-2;w+=3.8)b.at(s,(ty(w)+ty(w+3.8))/2-.4,w+1.9,0,()=>b.box(0,0,0,.22,.44,3.82,SG,'stone'),1,Math.atan2(ty(w)-ty(w+3.8),3.8),0);
  b.railing([[-R,ty(E),E],[R,ty(E),E]],1.1,'#4a5154',2.1,4);b.box(0,ty(E)+1.1,E,R*2,.05,.16,'#8a6a45','wood');
  for(const s of[-1,1]){b.box(s*(R+.35),-5.5,84,.4,4.95,40,CO,'stone');b.railing([[s*R,ty(66),66],[s*R,ty(78),78],[s*R,ty(E),E]],1.1,'#4a5154',2.1,4)}
+ // the garden beside the terrace lies two metres higher: a wall holds it
+ for(const s of[-1,1])b.box(s*32,-1.5,57.5,1.1,3.55,17,'#b9ae93','ethRust').box(s*32,2.05,57.5,1.35,.18,17.3,LT,'stone');
  // planted edge above the glass front of the Mensa
  b.box(0,-1.9,E+1.25,R*2+1.2,1.35,2.1,CO,'stone').box(0,-.56,E+1.25,R*2+.6,.08,1.7,'#3d3226');
  for(let i=0;i<58;i++)b.at((i-28.5)*1.08,-.55,E+1.2+(r()-.5)*.6,r()*6,()=>b.sphere(0,.12,0,.42+r()*.22,['#5f7a43','#6d8448','#4f6b3c','#7a7f4a'][r()*4|0],'leaf',5));
@@ -136,8 +138,8 @@ export default{id:'eth',name:'ETH Hauptgebäude',x:761,z:-373,radius:1800,hide:[
     b.at(s*49.6-.2,0,50.3,-s*S,()=>{b.box(0,-3,.1,5.6,9.9,.2,RU,'ethRust').box(0,6.9,.1,5.6,6.4,.18,'#c4b99d','ethRust').box(0,13.3,.1,5.6,6.5,.2,ST,'ethStone');cornice(b,5.4,19.75,.2,0)});
     const e=s<0?64.05:63.6;F(s*S,s*e,38.6,28.7,6,{quoins:false});F(s*S,s*e,-9.6,28.6,6,{quoins:false,low:3.6});
     b.at(s*(e+1.45),0,14.5,s*S,()=>{front(b,19.4,4,{low:2.9});b.box(0,21.2,-.6,19.2,3.6,1.8,ST,'ethStone').box(0,24.8,-.6,20,.4,2.6,LT,'stone')});
-    F(s*S,s*59.4,-30.2,12.2,3,{quoins:false,low:3.6});F(s*S,s*75.4,-47.6,21.4,4,{low:4});F(0,s*69.6,-35.8,11,2,{quoins:false,low:3.6});F(PI,s*69.3,-58.6,11.6,2,{low:4.2});
-    F(PI,s*52.9,-64.1,21.9,5,{low:4});F(-s*S,s*41.9,-48.5,30.6,7,{low:4});F(PI,s*28.9,-33.1,25.6,6,{low:4,attic:1,quoins:false});
+    F(s*S,s*59.75,-30.2,12.2,3,{quoins:false,low:3.6});F(s*S,s*75.8,-47.6,21.4,4,{low:4});F(0,s*69.6,-35.8,11,2,{quoins:false,low:3.6});F(PI,s*69.3,-58.6,11.6,2,{low:4.2});
+    F(PI,s*52.9,-64.1,21.9,5,{low:4});F(-s*S,s*41.55,-48.5,30.6,7,{low:4});F(PI,s*28.9,-33.1,25.6,6,{low:4,attic:1,quoins:false});
     b.box(s*63.8,-1,-61.4,.4,21,5.2,ST,'ethStone')}
    dome(b);rotunda(b);terrace(b,kit)});
   // north front, both long stretches and the middle

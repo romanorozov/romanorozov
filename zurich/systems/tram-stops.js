@@ -86,6 +86,6 @@ letter(){const{x:fx,z:fz}=this.ctx.focus,L=this.stops.map(s=>[hypot(s.signs[0][0
   for(const o of s.lab)q(k,[o[0],o[1],o[2],o[3]],-1.2,1.2,-.19,.186,o[4],2,2,SW-2,78)});
  mk(this.led,(s,k,q)=>{for(const o of s.boards){q(k,o,.14,1.7,2.68,3.545,.105,171,151,SW-1,SH-1);q(k,o,1.7,.14,2.68,3.545,-.105,171,151,SW-1,SH-1)}})},
 update(dt){const{x,z}=this.ctx.focus;this.t+=dt;const d=hypot(x-this.lx,z-this.lz);
- if((this.dirty&&this.t>.4)||d>110){this.dirty=false;this.t=0;this.lx=x;this.lz=z;this.rebuild();this.sx=null}
+ if((this.dirty&&this.t>1)||d>110){this.dirty=false;this.t=0;this.lx=x;this.lz=z;this.rebuild();this.sx=null}
  if(this.sx==null||hypot(x-this.sx,z-this.sz)>14){this.sx=x;this.sz=z;this.letter()}
  this.c=(this.c||0)+dt;if(this.c>2){this.c=0;let ch=false;this.slots.forEach((s,k)=>{if(s&&s.boards.length&&this.board(k,s))ch=true});if(ch)this.tex.needsUpdate=true}}};

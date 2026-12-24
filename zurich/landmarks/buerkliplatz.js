@@ -23,7 +23,7 @@ function terrace(b,w){gravel(b,w,TERR,.045,'#c6b999');gravel(b,w,APSE,.055,'#c6b
  b.at(282.9,2.95,781.1,.25,()=>{b.box(0,-.3,0,2.5,.45,2.1,ST2,'stone').box(0,.15,0,1.95,.14,1.55,'#a9a496','stone').box(0,.29,0,1.7,1.35,1.3,'#b4ae9f','stone').box(0,1.64,0,1.85,.13,1.45,'#a9a496','stone');b.at(-.28,1.77,0,0,()=>{b.box(.27,0,0,1.35,.07,.85,'#4b5c50','copper');b.at(0,.07,0,0,()=>ganymed(b))},1.38);
   b.text('Ganymed\nHermann Hubacher, 1952',0,.95,.665,{size:.075,color:'#4a463d',weight:600,font:'Georgia,serif'});for(const s of[-1,1])b.box(s*1.05,.15,1,.16,.1,.12,'#ffd9a0','glow')})}
 /** broad steps down into the lake beside the terrace, where the swans come out */
-function swanSteps(b){b.at(299.6,0,779.6,.25,()=>{for(let i=0;i<9;i++)b.box(0,-1.6,-.6+i*.36,7.4,3.32-i*.27,.4,i%2?ST:ST2,'stone');b.box(0,-1.6,-2.4,7.4,3.36,3.4,ST2,'stone');for(const s of[-1,1])b.box(s*3.95,-1.6,.55,.5,3.75,4.6,ST2,'stone').box(s*3.95,2.13,.55,.62,.14,4.74,ST,'stone')})}
+function swanSteps(b){b.at(299.6,0,779.6,.25,()=>{b.box(-6.3,-1.6,-1.1,4.6,3.3,4.6,ST2,'stone').box(-6.3,1.7,1.05,4.6,.14,.5,ST,'stone');for(let i=0;i<9;i++)b.box(0,-1.6,-.6+i*.36,7.4,3.32-i*.27,.4,i%2?ST:ST2,'stone');b.box(0,-1.6,-2.4,7.4,3.36,3.4,ST2,'stone');for(const s of[-1,1])b.box(s*3.95,-1.6,.55,.5,3.75,4.6,ST2,'stone').box(s*3.95,2.13,.55,.62,.14,4.74,ST,'stone')})}
 function pavilion(b){const R=5.35,a0=36*PI/180,A=PI/8,ap=R*Math.cos(A),side=2*R*Math.sin(A),G=2.2,F=G+1.05,E=7.54;
  b.at(255.4,0,669.8,()=>{const oct=(y,r0,r1,h,c,m='stone')=>b.at(0,0,0,a0,()=>b.cyl(0,y,0,r0,r1,h,c,m,8));
   oct(G-.8,4.95,4.95,1.0,ST2);oct(G+.2,4.8,4.8,.7,CON);oct(F-.15,5.02,5.02,.15,ST);

@@ -4,11 +4,11 @@ import {patch,MAT} from '../js/kit.js';
 const {sin,cos,PI,sqrt,hypot,max}=Math;
 // ---- water ---- vertex colour of a surface: r,g = where the jet lands (local x,z, -3..3 m), b = 0 one jet, .5 mirrored, 1 four jets
 const surface=ice=>patch(new THREE.MeshStandardMaterial({vertexColors:true,roughness:ice?.22:.05,envMapIntensity:1.2}),{vhead:'varying vec3 lp;\n',vert:'lp=position;',
- head:`varying vec3 lp;
+ head:`varying vec3 lp;vec3 gV;
 float fH(vec2 p,vec2 c,float t){float d=distance(p,c),r=sin(d*34.-t*11.)*exp(-d*3.)*.0075+sin(d*19.-t*7.+n3(vec3(p*5.,t))*2.)*exp(-d*1.4)*.004;return r+(n3(vec3(p*7.,t*1.1))*.010+n3(vec3(p*17.,t*1.9))*.004);}
-vec2 fP(){vec2 p=lp.xz;if(vColor.b>.25)p=abs(p);if(vColor.b>.75&&p.y>p.x)p=p.yx;return p;}
-vec2 fC(){return vColor.rg*6.-3.;}`,
- color:`{vec2 p=fP(),c=fC();float d=distance(p,c),t=uTime;vec2 q=lp.xz+(n3(vec3(lp.xz*6.,t*.9))-.5)*.09;
+vec2 fP(){vec2 p=lp.xz;if(gV.b>.25)p=abs(p);if(gV.b>.75&&p.y>p.x)p=p.yx;return p;}
+vec2 fC(){return gV.rg*6.-3.;}`,
+ color:`gV=vColor.rgb;{vec2 p=fP(),c=fC();float d=distance(p,c),t=uTime;vec2 q=lp.xz+(n3(vec3(lp.xz*6.,t*.9))-.5)*.09;
  float ca=1.-abs(n3(vec3(q*6.5,t*.55))-n3(vec3(q*6.5+9.,t*.5+4.)))*3.;ca=pow(clamp(ca,0.,1.),5.);
  vec3 k=mix(vec3(.085,.125,.105),vec3(.17,.20,.155),n3(vec3(q*2.2,3.)));k+=vec3(.13,.15,.12)*ca*(1.-.8*uNight);
  float f=smoothstep(.13,.0,d+.05*n3(vec3(p*38.,t*9.)))+.55*smoothstep(.62,.8,n3(vec3(p*52.,t*7.)))*exp(-d*d*28.);

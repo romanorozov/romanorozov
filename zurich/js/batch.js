@@ -9,13 +9,13 @@ const UBER=(()=>{const pick=f=>KIND.map((k,i)=>[f(MAT[k]),i]).filter(q=>q[0]).ma
 const SHADE=new THREE.MeshBasicMaterial(),SHADE2=new THREE.MeshBasicMaterial({side:THREE.DoubleSide});
 const plain=(g,m)=>PLAIN.has(m)&&g.attributes.color&&g.attributes.normal&&!g.morphAttributes.position&&g.drawRange.count===Infinity;
 const solid=(g,m)=>!Array.isArray(m)&&!m.transparent&&!m.alphaTest&&!m.alphaMap&&m!==MAT.leaf&&!m.userData.sway&&g.attributes.position&&!g.isInstancedBufferGeometry&&g.drawRange.count===Infinity;
+/** plain numbers of an attribute: [array, step, offset, scale] */
+const raw=a=>{if(a.isInterleavedBufferAttribute)return[a.data.array,a.data.stride,a.offset,1];const r=a.array;return[r,a.itemSize,0,a.normalized?1/(r instanceof Int8Array?127:r instanceof Uint8Array||r instanceof Uint8ClampedArray?255:r instanceof Int16Array?32767:65535):1]};
 /** one geometry out of many: [{geometry,matrix?,mk}], without index */
-function merge(L,full=true){let n=0;for(const p of L)n+=(p.geometry.index||p.geometry.attributes.position).count;const P=new Float32Array(n*3),N=full&&new Int8Array(n*4),C=full&&new Uint8Array(n*4),K=full&&new Uint8Array(n),nm=new THREE.Matrix3();let o=0;
- for(const{geometry:g,matrix:m,mk=0}of L){const a=g.attributes,ix=g.index,c=(ix||a.position).count,e=m?.elements,q=m&&nm.getNormalMatrix(m).elements,flip=m&&m.determinant()<0;
-  for(let i=0;i<c;i++){const s=flip?i-i%3+[0,2,1][i%3]:i,v=ix?ix.getX(s):s,x=a.position.getX(v),y=a.position.getY(v),z=a.position.getZ(v),k=o*3,w=o*4;o++;
-   if(e){P[k]=e[0]*x+e[4]*y+e[8]*z+e[12];P[k+1]=e[1]*x+e[5]*y+e[9]*z+e[13];P[k+2]=e[2]*x+e[6]*y+e[10]*z+e[14]}else{P[k]=x;P[k+1]=y;P[k+2]=z}
-   if(full){let u=0,r=1,t=0;if(a.normal){u=a.normal.getX(v);r=a.normal.getY(v);t=a.normal.getZ(v)}if(q){const X=q[0]*u+q[3]*r+q[6]*t,Y=q[1]*u+q[4]*r+q[7]*t;t=q[2]*u+q[5]*r+q[8]*t;u=X;r=Y}const l=127/(Math.hypot(u,r,t)||1);N[w]=Math.round(u*l);N[w+1]=Math.round(r*l);N[w+2]=Math.round(t*l);
-    if(a.color){C[w]=a.color.getX(v)*255+.5;C[w+1]=a.color.getY(v)*255+.5;C[w+2]=a.color.getZ(v)*255+.5}C[w+3]=255;K[o-1]=mk}}}
+function merge(L,full=true){let n=0;for(const p of L)n+=(p.geometry.index||p.geometry.attributes.position).count;const P=new Float32Array(n*3),N=full&&new Int8Array(n*4),C=full&&new Uint8Array(n*4),K=full&&new Uint8Array(n),I=new THREE.Matrix4();let o=0;
+ for(const{geometry:g,matrix,mk=0}of L){const m=matrix||I,a=g.attributes,ix=g.index?.array,c=(g.index||a.position).count,e=m.elements,q=new THREE.Matrix3().getNormalMatrix(m).elements,flip=m.determinant()<0,[pa,ps,po,pk]=raw(a.position),[na,ns,no]=full?raw(a.normal):[],[ca,cs,cO,ck]=full?raw(a.color):[],kc=ck*255;
+  for(let i=0;i<c;i++,o++){const s=flip?(i%3?i%3===1?i+1:i-1:i):i,v=ix?ix[s]:s;let k=v*ps+po;const x=pa[k]*pk,y=pa[k+1]*pk,z=pa[k+2]*pk;k=o*3;P[k]=e[0]*x+e[4]*y+e[8]*z+e[12];P[k+1]=e[1]*x+e[5]*y+e[9]*z+e[13];P[k+2]=e[2]*x+e[6]*y+e[10]*z+e[14];
+   if(full){const w=o*4;k=v*ns+no;const u=na[k],r=na[k+1],t=na[k+2],X=q[0]*u+q[3]*r+q[6]*t,Y=q[1]*u+q[4]*r+q[7]*t,Z=q[2]*u+q[5]*r+q[8]*t,l=127/(Math.sqrt(X*X+Y*Y+Z*Z)||1);N[w]=Math.round(X*l);N[w+1]=Math.round(Y*l);N[w+2]=Math.round(Z*l);k=v*cs+cO;C[w]=ca[k]*kc+.5;C[w+1]=ca[k+1]*kc+.5;C[w+2]=ca[k+2]*kc+.5;C[w+3]=255;K[o]=mk}}}
  const G=new THREE.BufferGeometry();G.setAttribute('position',new THREE.BufferAttribute(P,3));if(full){G.setAttribute('normal',new THREE.BufferAttribute(N,4,true));G.setAttribute('color',new THREE.BufferAttribute(C,4,true));G.setAttribute('mk',new THREE.BufferAttribute(K,1))}return G}
 const O=new THREE.Object3D();O.rotation.order='YXZ';const COL=new THREE.Color(),V=new THREE.Vector3(),SP=new THREE.Sphere(),M=new THREE.Matrix4();
 /** what is drawn of a model (by distance, if it brings lighter versions) and what throws its shadow; made once */
@@ -54,9 +54,9 @@ class Still{
  /** back to the separate parts */
  undo(){for(const m of this.own){this.obj.remove(m);m.geometry.dispose()}for(const e of this.all){e.m.layers.mask=e.mask;e.m.castShadow=e.cast}this.one=this.sh=null}
  /** false when something in it has begun to move: it is then taken apart and put together again without that part */
- cull(cam){let ok=true;for(const[n,s]of this.nodes)if(Math.abs(this.sum(n)-s)>1e-4){this.moving.add(n);ok=false}for(const e of this.all)if(e.one&&e.m.material!==e.mat){this.moving.add(e.m);ok=false}if(!ok){this.undo();this.t=0;this.look();return false}
+ cull(cam){let ok=this.own.every(m=>m.parent===this.obj)&&this.all.every(e=>e.m.parent);for(const[n,s]of this.nodes)if(Math.abs(this.sum(n)-s)>1e-4){this.moving.add(n);ok=false}for(const e of this.all)if(e.one&&e.m.material!==e.mat){this.moving.add(e.m);ok=false}if(!ok){this.undo();this.t=0;this.look();return false}
   const c=V.copy(cam).applyMatrix4(this.inv.copy(this.obj.matrixWorld).invert()),d=Math.max(0,c.distanceTo(this.c)-this.r);
-  for(const e of this.all){if(e.one)continue;const q=c.distanceTo(e.c)-e.r,k=q>60&&(e.w<q*.0035||e.r<q*.004)?0:e.mask;if(e.m.layers.mask!==k)e.m.layers.mask=k}
+  for(const e of this.all){if(e.one)continue;const q=c.distanceTo(e.c)-e.r,k=q>60&&(e.w<q*.0045||e.r<q*.004)?0:e.mask;if(e.m.layers.mask!==k)e.m.layers.mask=k}
   if(this.one)this.one.visible=this.r>d*.004;this.shade=d<Math.min(170,60+this.r*8);return true}
 }
 export class Batches{

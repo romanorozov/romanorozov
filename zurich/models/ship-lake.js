@@ -8,9 +8,9 @@ let mats;const M=()=>mats??={
  hull:mk({roughness:.34},{color:'{float g=n3(lp*vec3(.7,.35,.7)),s=n3(vec3(lp.x*2.,lp.y*.4,lp.z*5.));diffuseColor.rgb*=.95+.06*g;float w=1.-smoothstep(.1,1.1,lp.y);diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(.8,.79,.7),w*s*.8);}'}),
  deck:mk({roughness:.72},{color:'{float x=lp.x/.13,f=abs(fract(x)-.5),far=clamp(1.-length(wp-cameraPosition)/35.,0.,1.);diffuseColor.rgb*=.84+.22*h31(vec3(floor(x),floor(lp.z/3.+h31(vec3(floor(x),1.,2.))*3.),3.));diffuseColor.rgb*=1.-.55*far*smoothstep(.42,.48,f)*step(.5,abs(wn.y));}'}),
  varn:mk({roughness:.25},{color:'diffuseColor.rgb*=.78+.4*n3(lp*vec3(11.,2.,11.));'}),
- inner:mk({roughness:.75},{emit:'totalEmissiveRadiance+=vColor.rgb*(.05+uNight*vec3(1.,.72,.42)*.75);'}),
+ inner:mk({roughness:.75},{emit:'totalEmissiveRadiance+=vColor.rgb*(.05+uNight*vec3(1.,.74,.45)*1.7);'}),
  canvas:mk({roughness:.9,side:THREE.DoubleSide},{color:'diffuseColor.rgb*=.94+.08*n3(lp*6.);',emit:'totalEmissiveRadiance+=vColor.rgb*vec3(1.,.75,.45)*uNight*.16*step(wn.y,0.);'}),
- win:mk({roughness:.07,metalness:.5},{emit:'totalEmissiveRadiance+=vec3(1.,.72,.4)*uNight*(.45+.35*n3(lp*.8));'}),
+ win:mk({roughness:.07,metalness:.5},{emit:'totalEmissiveRadiance+=vec3(1.,.72,.4)*uNight*(.8+.5*n3(lp*.8));'}),
  flag:mk({roughness:.85,side:THREE.DoubleSide},{vert:'{float a=1.-color.a;transformed.x+=(sin(uTime*4.6-position.z*2.6+position.y)*.17+sin(uTime*7.1-position.z*4.)*.05)*a;transformed.y-=a*a*.22;}'})};
 const alias={paint:'hull'};
 const parts=(b,signs)=>{const g=b.geometries(),m=M(),o=Object.entries(g).map(([k,geometry])=>({geometry,material:m[alias[k]||k]||MAT[k],mat:k}));if(signs?.length)o.push(lettering(signs));return{parts:o}};
@@ -149,11 +149,11 @@ function modern(b,D){const S=[],r=rng('panta-rhei'),G='#c6d4d8',GW='#22343f';
  // open decks
  const sd=(P,z0,y,o)=>s=>P.filter(p=>p[1]>z0).map(p=>[s*(p[0]-o),y,p[1]]);for(const s of[-1,1]){const st={col:'#cfd6d9',top:'#cfd6d9',tm:'metal'};let q=sd(O2,11.3,Y2+.1,.12)(s);rail(b,[...q,[0,Y2+.1,27.3]],D,st);q=sd(O3,-11.5,Y3+.13,.14)(s);rail(b,[[s*2.6,Y3+.13,-11.7],...q,[0,Y3+.13,15.4]],D,st);rail(b,[...edge(23,28.2,z=>hb(z)-.1,Y1,s,4),[0,Y1,28.2]],D,st);const bx=Array.from({length:9},(_,i)=>{const z=-28-(-5.4)*i/8;return[s*Math.max(0,hb(z)-.1),dy(z),z]});rail(b,bx,D,st);
   for(const z of[13,21,26])bar(b,[s*4.9,Y1,Math.max(z,23)],[s*4.9,Y2,Math.max(z,23)],.05,W);for(const z of[-6,3,14])buoy(b,s*5.12,Y3+.65,z,s*H);
-  sign(S,b,'PANTA RHEI',s*(5.3+.05),1.12,15,s*H,.44,'#12406d','italic 700 88px "Helvetica Neue",Arial,sans-serif');const z=-22.6;sign(S,b,'PANTA RHEI',s*(hb(z)+.1),dy(z)-.33,z,s*(H+.47),.36,'#12406d','italic 700 88px "Helvetica Neue",Arial,sans-serif');sign(S,b,'ZSG',s*1.73,Y3+1.1,9.5,s*H,.6,'#1d6fb0','700 100px "Helvetica Neue",Arial,sans-serif');
+  sign(S,b,'PANTA RHEI',s*(5.3+.05),1.12,15,s*H,.44,'#12406d','italic 700 88px "Helvetica Neue",Arial,sans-serif');const z=-22.6;sign(S,b,'PANTA RHEI',s*(hb(z)+.1),dy(z)-.33,z,s*(H+.47),.36,'#12406d','italic 700 88px "Helvetica Neue",Arial,sans-serif');sign(S,b,'ZSG',s*1.73,Y3+1.38,9.5,s*H,.6,'#1d6fb0','700 100px "Helvetica Neue",Arial,sans-serif');
   // stairs from the terrace to the sun deck
   if(s>0){for(let i=0;i<13;i++)b.box(3.6,Y2+.1+i*.205,20.2-i*.36,1,.05,.3,'#9aa3a7','metal');for(const x of[3.1,4.1]){bar(b,[x,Y2+.1,20.4],[x,Y3+.1,15.5],.05,'#cfd6d9','metal');bar(b,[x,Y2+1.1,20.4],[x,Y3+1.1,15.5],.03,'#cfd6d9','metal')}}arms(b,s*(hb(-25.3)*.93),dy(-25.3)-.5,-25.0,s*(H+.8),.5)}
  b.sphere(0,Y2-.4,27.2,.11,'#fff','glow',8);b.at(0,Y2+.1,27.35,0,()=>b.cyl(0,0,0,.04,.03,3,'#cfd6d9','metal',8),1,.18);flag(b,0,Y2+1.45,27.75,1.6,1.6,SWISS,D?32:16);b.cyl(0,dy(-27.6),-27.6,.04,.025,2.5,'#cfd6d9','metal',8);flag(b,0,dy(-27.6)+1.45,-27.55,1,1,ZURI,D?20:10);
- for(const s of[-1,1]){b.cyl(s*1.6,dy(-25),-25,.13,.13,.45,DARK,'hull',10);for(let z=-9;z<20;z+=4)b.box(s*5.33,.95,z,.12,.22,1.5,DARK,'hull')}
+ for(const s of[-1,1]){b.cyl(s*1.6,dy(-25),-25,.13,.13,.45,DARK,'hull',10);for(let z=-13;z<9;z+=4)b.box(s*5.33,.95,z,.12,.22,1.5,DARK,'hull')}
  for(const[a,z,y]of[[-1,0,0],[1,0,0]])for(let q=-10;q<15;q+=2.6)b.sphere(a*5.1,Y3-.2,q,.06,'#ffe2b0','glow',5);
  if(D){for(let i=0;i<5;i++)for(const s of[-1,1]){const z=-8.5+i*3.2,x=s*2.9;if(z>7)continue;table(b,x,Y3+.14,z,'#e8ecec','hull');chair(b,x,Y3+.14,z-.7,0,'#dfe3e4','hull');chair(b,x,Y3+.14,z+.7,PI,'#dfe3e4','hull');if(r()<.6)person(b,x,Y3+.17,z-.7,0,r,true);if(r()<.6)person(b,x,Y3+.17,z+.7,PI,r,true);if(i%2){b.cyl(x,Y3+.8,z,.03,.03,1.75,W,'hull',6);b.geo(new THREE.ConeGeometry(1.35,.45,8),i%4===1?'#1d6fb0':'#f6f2e4','canvas',new THREE.Matrix4().makeTranslation(x,Y3+2.6,z))}}
   for(const z of[14.2,17.4,20.6,23.8])for(const x of[-3.2,-.9,1.4]){table(b,x,Y2+.12,z,'#e8ecec','hull');for(const e of[-1,1]){chair(b,x,Y2+.12,z+e*.7,e>0?PI:0,'#dfe3e4','hull');if(r()<.5)person(b,x,Y2+.15,z+e*.7,e>0?PI:0,r,true)}}

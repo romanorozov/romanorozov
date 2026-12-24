@@ -21,3 +21,8 @@ For testers (collected by the lead):
 - Rathausbrücke: sky-coloured gaps at its south-west and north-east ends; Rathaus lions black at night.
 - Bethaus Wiedikon (0C263A8D) gets a shop front with books: should be a plain wall.
 - Credits page (systems/display.js): add "Bundesamt für Verkehr BAV: stops".
+- tram-2000: over triangle budget (5635/5881/8378); not seen moving or in curves; Pony length, doors, bogies, sign colours and termini from memory.
+- From memory: q-oerlikon Crocodile and market-morning facts; Polybahn car, bridge and portal details.
+- Vending machines / ticket boxes: a plain red box of about 2 m without any detail stands on the pavement, e.g. Ohmstrasse near 545,-4299 and Edisonstrasse near 490,-4150. Probably a furniture model with no front; file not traced.
+- Ground beside the tram depot (about 705,-4040): the terrain drops about 1.4 m within a few metres and the tracks lie on the slope. Proposed: a line in js/levels.js for the depot yard.
+- `--systems base-sky` in tools/shot.cjs renders everything black at 15:00. In that run and in one without the option, a MeshStandardMaterial failed to compile with "'vColor' : undeclared identifier" (material used on geometry without vertex colours). Not seen in the two latest runs.

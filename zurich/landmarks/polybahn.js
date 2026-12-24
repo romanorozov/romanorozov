@@ -103,7 +103,7 @@ function top(b,W){const cx=654.3,cz=-423.05,p=at(S_TOP),F=p.y+.64,A=.44,EAVE=46.
   for(const k of[-1,1])for(let c=0;c<3;c++){const x=-1.8+(c-1)*2.6,x0=c?x-1.3:-9.4,x1=c<2?x+1.3:2.4;b.box((x0+x1)/2,low,k*2.6,x1-x0,F+(c-1)*.65-low,2.6,'#9d978b','stone').box((x0+x1)/2,F+(c-1)*.65-.01,k*1.36,x1-x0,.03,.1,'#e8c23a','paint')}
   b.box(5.85,low,0,7.2,F+.65-low,7.8,'#9d978b','stone');for(const k of[-.6,.6])b.at(2.2,F+.1,k,0,()=>b.at(0,0,0,0,()=>b.cyl(0,-.05,0,.12,.12,.3,DARK,'metal',10),1,0,PI/2));
   b.box(5.2,F+.65,3.2,2.4,.08,.5,WOOD,'wood').box(5.2,F+1.08,3.2,2.4,.07,.45,WOOD,'wood').box(7.6,F+.65,-3.3,.5,1.7,.45,RED,'paint').box(7.6,F+1.6,-3.06,.36,.45,.04,'#bcd6e0','light');
-  for(let i=-2;i<=2;i++){b.box(i*4.2,EAVE-.1,0,.2,.24,8,SIENNA2,'wood').box(i*4.2,EAVE+.1,0,.16,1.8,.16,SIENNA2,'wood');b.box(i*3.6,EAVE-.26,0,1.4,.1,.2,'#ffe2ae','glow')}
+  for(let i=-2;i<=2;i++){b.box(i*4.2,EAVE-.1,0,.2,.24,8,SIENNA2,'wood').box(i*4.2,EAVE+.1,0,.16,1.8,.16,SIENNA2,'wood');b.box(i*3.6,EAVE-.26,0,1.4,.1,.2,'#ffe2ae','glow');for(const k of[-1,1])b.box(i*3.6,EAVE-.9,k*2.7,.02,.8,.02,DARK,'metal').sphere(i*3.6,EAVE-1.05,k*2.7,.24,'#ffd9a0','glow',10)}
   b.gable(0,EAVE,0,19,2.05,8.1,'#8a4a35','tile',.55);b.box(0,EAVE+2.02,0,20.1,.09,.24,'#6f3a2a','matte')})}
 
 /** end wall of a car, looking to +z, foot at rail height */
@@ -142,7 +142,7 @@ function clearDeck(t){const near=(x,z)=>{if(x<509||x>566)return false;const p=at
  if(t.decks)t.decks=t.decks.filter(d=>!(near(d.p[0],d.p[1])&&near(d.p.at(-2),d.p.at(-1))))}
 
 export default{id:'polybahn',name:'Polybahn',x:X0,z:Z0,y:0,radius:750,hide:[{id:'88989253'}],
- clear:[[530,-387],[545,-388],[556,-388],[566,-389],[577,-391],[587,-393],[597,-396],[606,-401],[616,-406],[627,-411],[638,-416],[653,-422]].map(([x,z])=>({x,z,r:3.2})),
+ clear:[[530,-387],[545,-388],[556,-388],[566,-389],[577,-391],[587,-393],[597,-396],[606,-401],[616,-406],[627,-411],[638,-416],[653,-422],[480.8,-386.1]].map(([x,z])=>({x,z,r:3.2})),
  async build(ctx,kit){const{THREE}=kit,b=new kit.Builder(),W=ctx.world;
   for(let i=0;i<150&&W.H&&!W.H.has('0_-1');i++)await new Promise(r=>setTimeout(r,60)); // feet and steps need the fine ground, not the coarse one
  track(b,W);bridge(b,W);mouth(b);portal(b,W);top(b,W);const G=b.build();

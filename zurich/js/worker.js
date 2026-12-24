@@ -54,7 +54,7 @@ function liftBridges(h){if(h.lifted)return;h.lifted=true;for(const r of h.r)if(r
  const seen=new Set();const reach=v=>{const st=[v];while(st.length){const q=st.pop();if(seen.has(q))continue;seen.add(q);for(const[o]of q.e)st.push(o)}};for(const v of N.values())if(v.up)reach(v);
  for(const r of B){let p=r[4],y=r[5],n=p.length/2;const a=N.get(key(p,0)),b=N.get(key(p,n-1));if(!seen.has(a))continue;const D=[0];for(let i=1;i<n;i++)D.push(D[i-1]+Math.hypot(p[i*2]-p[i*2-2],p[i*2+1]-p[i*2-1]));r[5]=y=y.map((v,i)=>Math.max(v,a.y+(b.y-a.y)*D[i]/(D[n-1]||1)));
   if(a.out){r[4]=p=[...a.out,...p];r[5]=y=[a.y,...y]}if(b.out){r[4]=[...p,...b.out];r[5]=[...y,b.y]}}}
-function decks(h,ox,oz){liftBridges(h);const P=[],I=[],U=[],L=[];for(const[c,w,name,fl,p,y,sf,lv]of h.r){if(!(fl&1))continue;const n=p.length/2,m=(n>>1)*2;if(p[m]<ox||p[m]>=ox+T||p[m+1]<oz||p[m+1]>=oz+T)continue;
+function decks(h,ox,oz){liftBridges(h);const P=[],I=[],U=[],L=[];for(const[c,w,name,fl,p,y,sf,lv]of h.r){if(!(fl&1)||c===17)continue;const n=p.length/2,m=(n>>1)*2;if(p[m]<ox||p[m]>=ox+T||p[m+1]<oz||p[m+1]>=oz+T)continue;
   const lift=c>=15?.03:c>=9&&c<=13?.05:c*.002,car=c<9,rail=c>=15,ww=rail?w:car&&w>5?w+3.6:w+.3,th=rail||c>8?.35:.9;let d=0;const q0=P.length/3;
   for(let i=0;i<n;i++){const x=p[i*2],z=p[i*2+1],a=Math.max(0,i-1),b=Math.min(n-1,i+1);let dx=p[b*2]-p[a*2],dz=p[b*2+1]-p[a*2+1];const l=Math.hypot(dx,dz)||1;dx/=l;dz/=l;if(i)d+=Math.hypot(x-p[i*2-2],z-p[i*2-1]);const Y=y[i]+lift,e=ww/2;
    for(const[s,t]of[[-1,0],[1,0],[1,0],[1,-th],[1,-th],[-1,-th],[-1,-th],[-1,0]]){P.push(x-dz*e*s,Y+t,z+dx*e*s);U.push(s*e,d,w,t<0?-1:c)}

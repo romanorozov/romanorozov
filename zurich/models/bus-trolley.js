@@ -55,8 +55,8 @@ function flank(T,s,z0,z1,open,axles){const{B,patch,side,rod}=T,F=side(s),I=side(
 
 function wheel(B,s,z){B.at(s*1.08,WR,z,s*Math.PI/2,()=>{const L=(prof,col,mat,n=16)=>B.geo(new G3.LatheGeometry(prof.map(p=>new G3.Vector2(...p)),n).rotateX(Math.PI/2),col,mat);
  // profiles run outwards from the hub: [radius, how far out]
- L([[.48,-.12],[.48,.1],[.44,.135],[.29,.13]].reverse(),'#17191a','matte',16);L([[.3,.12],[.275,.125],[.25,.02],[.16,-.01],[.15,.045],[.09,.05],[.08,.1],[.001,.105]].reverse(),'#aeb4b7','metal',12);
- L([[.137,.05],[.105,.052]].reverse(),'#596065','matte',12)})}
+ L([[.48,-.12],[.48,.1],[.44,.135],[.29,.13]],'#17191a','matte',16);L([[.3,.12],[.275,.125],[.25,.02],[.16,-.01],[.15,.045],[.09,.05],[.08,.1],[.001,.105]],'#aeb4b7','metal',12);
+ L([[.137,.05],[.105,.052]],'#596065','matte',12)})}
 
 /** front (dir -1) or back (dir 1) of the body; zb = where the flanks end */
 function nose(T,dir,zb,line,trolley){const{B,patch,rod}=T,front=dir<0,k=front?1:.5;
@@ -85,7 +85,7 @@ function nose(T,dir,zb,line,trolley){const{B,patch,rod}=T,front=dir<0,k=front?1:
   person(T,x,.86,zb+.5,'#1d3560','#c99676','#3a2a20',true);
   B.box(x-.02,.36,zb+.9,1.15,1.1,.04,'#c2a071','inside').box(x-.02,1.46,zb+.9,1.15,.95,.02,TINT,'pane').box(-.05,.36,zb+.3,.04,.95,1.15,'#c2a071','inside')}
  else{strip(-.56,.56,6,.62,.632,DEEP,'matte',.004);strip(-.5,.5,6,.72,1.12,'#0a3f86','paint',.005);for(let i=0;i<5;i++)strip(-.46,.46,5,.77+i*.065,.79+i*.065,DEEP,'matte',.008);
-  for(const s of[-1,1]){strip(s*.58,s*.78,4,.74,1.62,'#0a0d10','paint');strip(s*.6,s*.76,4,1.2,1.58,'#e01212','light',.012);strip(s*.6,s*.76,4,1.02,1.16,'#a85a10','glow',.012);strip(s*.6,s*.76,4,.9,.99,'#dfe3e4','paint',.012);strip(s*.6,s*.76,4,.78,.87,'#8c0f0f','light',.012);strip(s*.34,s*.42,1,.44,.5,'#a80f0f','paint',.008)}
+  for(const s of[-1,1]){strip(s*.58,s*.78,4,.74,1.62,'#0a0d10','paint');strip(s*.6,s*.76,4,1.2,1.58,'#b00a0a','light',.012);strip(s*.6,s*.76,4,1.02,1.16,'#a85a10','glow',.012);strip(s*.6,s*.76,4,.9,.99,'#dfe3e4','paint',.012);strip(s*.6,s*.76,4,.78,.87,'#8c0f0f','light',.012);strip(s*.34,s*.42,1,.44,.5,'#a80f0f','paint',.008)}
   strip(-.12,.12,2,2.87,2.895,'#e01212','light',.012);deco(-.14,.14,2.46,2.78,[0,160,160,150],2);deco(-.17,.17,.42,.53,[0,640,512,110],2);deco(.22,.5,1.16,1.31,[270,320,line[2]?700:350,140],2);
   rod([N(.03)(-.1,V(1.42)),N(.03)(.18,V(1.6))],.012,'#0b0d0e','matte');
   if(trolley)for(const s of[-1,1]){const p=N(.07)(s*.42,V(1.02));B.box(p[0],.95,p[2],.2,.26,.13,'#2a2f33','paint');B.box(p[0],1.21,p[2],.05,.05,.05,STEEL,'metal')}

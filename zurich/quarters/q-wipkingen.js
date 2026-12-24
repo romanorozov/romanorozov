@@ -8,15 +8,15 @@ const ladder=(b,x,z,h,lean)=>b.at(x,0,z,0,()=>{for(const s of[-1,1])b.box(s*.2,-
 
 const finds=[
 {id:'wipkingen-letten',title:'A small correction',caption:'When the railway came in 1894, the station was named Letten, after a field. All Wipkingen was furious. One man still has paint left.',hint:'Where Wasserwerkstrasse runs above the old railway line, someone is up a ladder.',...at(-703,-1878,2.53),r:7,build(kit){const b=make(kit);
-  for(const s of[-1,1])b.box(s*1.35,-1,.3,.12,3.35,.12,'#4a4f52','metal');
+  for(const s of[-1,1])b.box(s*1.35-.1,-1,.3,.12,3.35,.12,'#4a4f52','metal');
   b.box(0,1.62,.3,3,.62,.06,'#23407a','paint').box(0,1.58,.3,3.08,.04,.09,'#e9e6da','paint').box(0,2.24,.3,3.08,.04,.09,'#e9e6da','paint');
   b.text('LETTEN',-.05,1.93,.335,{size:.34,color:'#f4f1e6',weight:700});b.at(-.05,1.9,.35,0,()=>b.box(0,0,0,1.75,.06,.012,'#c2322b','paint'),1,0,.09);
   b.at(.1,2.42,.32,0,()=>{b.box(0,0,0,2.1,.4,.035,'#c49b62','wood');b.text('WIPKINGEN!',0,.2,.022,{size:.27,color:'#a3241f',weight:700})},1,0,-.05);
-  ladder(b,1.02,.95,2.15,.22);person(b,1.02,.82,.95,PI,{coat:'#e9e2d0',legs:'#e9e2d0',hat:'felt',hatCol:'#7a5a34',hair:'#7a4a2a',hands:[[-.24,1.05,.32],[.42,1.42,.42]]});
-  b.at(.56,2.18,.5,0,()=>b.cyl(0,0,0,.015,.015,.2,'#8a6038','wood',6).box(0,.19,0,.09,.07,.03,'#a3241f'),1,-.7);
-  b.cyl(1.55,0,1.2,.12,.1,.22,'#8f9498','metal',14).cyl(1.55,.2,1.2,.105,.105,.025,'#a3241f','paint',14);for(let i=0;i<6;i++)b.cyl(1.1+Math.cos(i*2.1)*.28,.0,1.4+Math.sin(i*2.1)*.2,.03+.01*(i%3),.03,.012,'#a3241f','paint',8);
-  person(b,-1,0,1.15,2.7,{coat:'#2d3b52',legs:'#2d3b52',hat:'felt',hatCol:'#1d2433',beard:'#d8d3c8',hair:'#d8d3c8',hands:[[-.2,1.22,.26],[.2,1.22,.26]]});b.text('1. OKTOBER 1894',-.95,1.45,.34,{size:.09,color:'#f4f1e6',bg:'#23407a'});
-  b.box(-1.75,-.3,.75,.6,.75,.4,'#6b4527','wood').box(-1.75,.45,.75,.64,.04,.44,'#8d5a30','wood').box(-1.75,.53,.75,.22,.03,.05,'#2a1c14');return b}},
+  ladder(b,1.5,.95,2.15,.22);person(b,1.5,.82,.95,PI,{coat:'#e9e2d0',legs:'#e9e2d0',hat:'felt',hatCol:'#7a5a34',hair:'#7a4a2a',hands:[[-.24,1.05,.32],[.42,1.42,.42]]});
+  b.at(1.04,2.18,.5,0,()=>b.cyl(0,0,0,.015,.015,.2,'#8a6038','wood',6).box(0,.19,0,.09,.07,.03,'#a3241f'),1,-.7);
+  b.cyl(2.05,0,1.2,.12,.1,.22,'#8f9498','metal',14).cyl(2.05,.2,1.2,.105,.105,.025,'#a3241f','paint',14);for(let i=0;i<6;i++)b.cyl(1.7+Math.cos(i*2.1)*.28,.0,1.4+Math.sin(i*2.1)*.2,.03+.01*(i%3),.03,.012,'#a3241f','paint',8);
+  person(b,-1.75,0,1.0,2.3,{coat:'#2d3b52',legs:'#2d3b52',hat:'felt',hatCol:'#1d2433',beard:'#d8d3c8',hair:'#d8d3c8',hands:[[-.2,1.22,.26],[.2,1.22,.26]]});b.text('1. OKTOBER 1894',-.5,1.42,.34,{size:.12,color:'#f4f1e6',bg:'#23407a'});
+  b.box(-2.4,-.3,.75,.6,.75,.4,'#6b4527','wood').box(-2.4,.45,.75,.64,.04,.44,'#8d5a30','wood').box(-2.4,.53,.75,.22,.03,.05,'#2a1c14');return b}},
 
 {id:'wipkingen-tramschlaufe',title:'Terminus. All children change here',caption:'Röschibachplatz began as a turning loop: from 1908 the tram came up Röschibachstrasse to the Nordbrücke. The new line is shorter.',hint:'On Röschibachplatz between the benches, listen for a very small bell.',x:-674.2,z:-2230.6,ry:.5,r:7,build(kit){const b=make(kit),R=1.15;
   b.cyl(0,-.4,0,1.5,1.5,.44,'#8d8579','stone',40).cyl(0,.03,0,.78,.8,.06,'#5f8a45','leaf',28);
@@ -38,15 +38,15 @@ const finds=[
   person(b,-.75,-.02,0,.75,{sit:true,coat:'#5b6b3c',legs:'#6b5a3f',hat:'felt',hatCol:'#59603a',beard:'#a9a196',hair:'#a9a196',nod:.12,hands:[[-.05,.72,.36],[.13,.78,.42]]});
   b.tube([[-.5,.72,.25],[0,1.25,.5],[.38,1.62,.68],[.56,1.66,.76]],.012,'#7a4a22','wood',6,true).tube([[.56,1.66,.76],[.55,.03,.75]],.004,'#e9eef0','matte',4);b.sphere(.55,.09,.75,.035,'#c2322b','paint',8).sphere(.55,.125,.75,.025,'#f3f0e4','paint',8);
   b.lathe(-.15,0,-.25,[[.13,0],[.16,.3],[.15,.3],[.12,.03]],'#3f6fa4','paint',16);b.at(-.13,.3,-.25,0,()=>{ell(b,0,.02,0,.035,.12,.055,'#9fb4b8','paint');b.at(0,.13,0,0,()=>b.cone(0,0,0,.055,.1,'#7d959b','paint',5))},1,.15,.25);
-  b.box(-1.55,-.2,.1,.05,1.5,.05,'#7a5233','wood').box(-1.55,.92,.14,.62,.4,.03,'#efe6cd','wood');b.text('BITTE RUHE\ner schloft nöd,\ner fischet',-1.55,1.12,.16,{size:.075,color:'#3a2a1d'});cat(b,.0,0,1.15,.7,'#5b5650');return b}},
+  b.box(-1.55,-.2,.1,.05,1.5,.05,'#7a5233','wood').box(-1.55,.92,.14,.62,.4,.03,'#efe6cd','wood');b.text('BITTE RUHE\ner schloft nöd,\ner fischet',-1.55,1.12,.16,{size:.09,color:'#2a1c10',bg:'#efe6cd',weight:700});cat(b,.0,0,1.15,.7,'#5b5650');return b}},
 
-{id:'wipkingen-faehre',title:'Next crossing: 1872',caption:'From 1844 a ferry carried Wipkingen over the Limmat. Then came the bridge, in 1872. Nobody has told the ferryman.',hint:'Down by the river near Wipkingerbrücke, a man waits with one oar and a bell.',x:-1076,z:-2144,ry:.6,r:9,build(kit){const b=make(kit),W='#7a5233';
+{id:'wipkingen-faehre',title:'Next crossing: 1872',caption:'From 1844 a ferry carried Wipkingen over the Limmat. Then came the bridge, in 1872. Nobody has told the ferryman.',hint:'On the river path upstream of Wipkingerbrücke, a man waits with one oar and a bell.',x:-1031,z:-2039.6,ry:2.71,r:9,build(kit){const b=make(kit),W='#7a5233';
   b.at(-.35,.02,.35,1.25,()=>{const L=1.55,sec=[-1,-.72,-.3,.2,.65,1].map(t=>{const w=.52*Math.pow(1-Math.pow(Math.abs(t),2.6),.6)+.03,h=.48+.2*t*t,y=.1*t*t;return[[-w,h,t*L],[-w*.74,y+.06,t*L],[w*.74,y+.06,t*L],[w,h,t*L]]});
    for(let i=0;i<sec.length-1;i++)for(let k=0;k<3;k++){const p=sec[i],q=sec[i+1],c=k===1?'#5d3d25':'#8a5c36';b.face([p[k],q[k],q[k+1],p[k+1]],c,'wood').face([p[k+1],q[k+1],q[k],p[k]].map(v=>[v[0]*.95,v[1]+.02,v[2]]),'#a67a4b','wood')}
    for(const s of[0,3])b.tube(sec.map(v=>v[s]),.03,'#2f6b45','paint',6);for(const z of[-.75,.1,.85])b.box(0,.34,z,.92,.04,.22,W,'wood');b.box(0,-.25,-.6,.7,.3,.12,'#5d4028','wood').box(0,-.25,.7,.7,.3,.12,'#5d4028','wood');
    b.at(-.15,.42,.1,.12,()=>{b.box(0,0,0,.04,.035,2.1,'#b08a55','wood').box(0,0,1.25,.15,.025,.5,'#b08a55','wood')});b.at(.15,.38,-.75,-PI/2,()=>cat(b,0,0,0,0,'#c98241',{lie:true}))});
   person(b,1.15,0,.75,.15,{coat:'#2b4358',legs:'#4a3f33',hat:'felt',hatCol:'#3a3128',beard:'#e4dfd2',hair:'#e4dfd2',hands:[[-.3,.92,.12],[.34,1.28,.14]]});b.box(1.49,0,.89,.04,2.1,.04,'#b08a55','wood').box(1.49,2.05,.89,.16,.48,.03,'#b08a55','wood');
-  b.box(-1.55,-.4,-.5,.12,2.5,.12,W,'wood').box(-1.15,1.98,-.5,.9,.09,.1,W,'wood');b.box(-1.0,1.35,-.5,.88,.5,.04,'#efe6cd','wood');b.text('FÄHRE\nWIPKINGEN\n1844–1872',-1.0,1.6,-.475,{size:.115,color:'#2b4358',weight:700});b.lathe(-.75,1.72,-.5,[[.0,.2],[.05,.19],[.07,.1],[.11,.02]].reverse(),'#c79a3a','gold',14).tube([[-.75,1.78,-.45],[-.72,1.3,-.38]],.008,'#d9cfb4','matte',4);
+  b.box(-1.55,-.4,-.5,.12,2.5,.12,W,'wood').box(-1.15,1.98,-.5,.9,.09,.1,W,'wood');b.box(-1.0,1.35,-.5,.88,.5,.04,'#efe6cd','wood');b.text('FÄHRE\nWIPKINGEN\n1844–1872',-1.0,1.6,-.475,{size:.125,color:'#1b2f42',bg:'#efe6cd',weight:700});b.lathe(-.75,1.72,-.5,[[.0,.2],[.05,.19],[.07,.1],[.11,.02]].reverse(),'#c79a3a','gold',14).tube([[-.75,1.78,-.45],[-.72,1.3,-.38]],.008,'#d9cfb4','matte',4);
   b.at(1.9,0,-.2,-.5,()=>{b.cyl(0,-.2,0,.17,.19,.62,'#6b4c30','wood',12);b.at(0,.44,0,0,()=>b.torus(0,0,0,.13,.03,'#cbb586','matte',16),1,PI/2);b.at(0,.49,0,0,()=>b.torus(0,0,0,.11,.03,'#cbb586','matte',16),1,PI/2)});duck(b,.55,0,1.65,1.1,'#8a7a66',{head:'#2f6b45',wing:'#b7ada0'});return b}},
 
 {id:'wipkingen-881',title:'Wibi… Wibichi… how many G’s?',caption:'Wipkingen first turns up in writing in 881, as “Wibichinga”. Spelling has improved slightly since.',hint:'On Dorfstrasse a monk is running out of parchment.',...at(-1022.9,-2290.1,-.52,2.4),r:7,build(kit){const b=make(kit);
@@ -56,7 +56,7 @@ const finds=[
   b.cyl(-.5,.67,.72,.035,.04,.16,'#efe6cd','matte',10).cyl(-.5,.83,.72,.008,.004,.04,'#ffce62','light',6);
   // the attempts, hung up to dry
   for(const s of[-1,1])b.box(s*1.75,-.6,.05,.07,2.75,.07,'#6d4a2d','wood');b.tube([[-1.75,2.05,.05],[-.9,1.98,.05],[0,1.96,.05],[.9,1.98,.05],[1.75,2.05,.05]],.008,'#8d7a56','matte',4);
-  ['Wipchinka','Wibikinna','Wippgingen','Wibichinga'].forEach((t,i)=>b.at(-1.26+i*.84,1.6+(i%2)*.02,.07,(i-1.5)*.04,()=>{b.box(0,0,0,.76,.36,.01,'#efe0b8');b.text(t,0,.19,.012,{size:.115,color:i===3?'#8c2a22':'#4a3a2a',font:'Georgia',weight:700});if(i<3)b.at(0,.18,.018,0,()=>b.box(0,0,0,.66,.018,.006,'#8c2a22'),1,0,.12*(i%2?-1:1))}));
+  ['Wipchinka','Wibikinna','Wippgingen','Wibichinga'].forEach((t,i)=>b.at(-1.26+i*.84,1.6+(i%2)*.02,.07,(i-1.5)*.04,()=>{b.box(0,-.04,0,.8,.44,.01,'#efe0b8');b.text(t,0,.18,.014,{size:.145,color:i===3?'#8c1a12':'#2a1c10',bg:'#efe0b8',font:'Georgia',weight:700});if(i<3)b.at(0,.18,.018,0,()=>b.box(0,-.03,0,.7,.014,.006,'#8c2a22'),1,0,.2*(i%2?-1:1))}));
   for(let i=0;i<9;i++)ell(b,-.95+Math.sin(i*2.3)*.32,.05,.95+Math.cos(i*1.7)*.35,.06,.05,.055,i%2?'#e9d9ae':'#efe0b8','matte',5);b.text('881',0,.25,1.012,{size:.3,color:'#e3c98a',font:'Georgia',weight:700});cat(b,1.15,0,.85,-.35,'#3d3a3a');return b}},
 
 {id:'wipkingen-eingemeindung',title:'Yes, yes, yes and Uncle Heiri',caption:'In 1891 Wipkingen voted to join the city of Zurich: 88 per cent said yes. The union came in 1893. The rest is still thinking about it.',hint:'At Wipkingerplatz a slate, an urn, and somebody with his arms down and his mind made up.',...at(-1085.8,-2174.1,-.33,1.4),r:7,build(kit){const b=make(kit);
@@ -80,7 +80,7 @@ const finds=[
   person(b,1.85,0,.75,-.7,{coat:'#e9e6da',legs:'#3a3f48',hair:'#d8d3c8',hands:[[-.3,1.5,.2],[.3,1.5,.2]]});for(const s of[-1,1])ell(b,1.85+s*.1,1.71,.7,.07,.09,.08,'#d8d3c8');
   b.text('WERK II\n1 %',.95,.4,.86,{size:.13,color:'#f3e3b8',weight:700});duck(b,-1.15,.2,.6,1.2,'#e8c23a');plaque(b,'WASSERWERK 1879 · STROM 1892',-.5,.0,.93,{size:.08});return b}},
 
-{id:'wipkingen-badi',title:'Towels down at half past six',caption:'The Limmat has two river baths here, Unterer and Oberer Letten. The regulars reserve early and pay in bread.',hint:'By the footbridge down to the river, three towels are taken.',...at(-777.3,-1925.3,2.56,2.6),r:7,build(kit){const b=make(kit);
+{id:'wipkingen-badi',title:'Towels down at half past six',caption:'The Limmat has two river baths here, Unterer and Oberer Letten. The regulars reserve early and pay in bread.',hint:'By the footbridge down to the river, three towels are taken.',...at(-777.3,-1925.3,2.56,.75),r:7,build(kit){const b=make(kit);
   b.box(0,-.4,.6,3.5,.5,1.9,'#9a7046','wood');for(let i=0;i<13;i++)b.box(0,.1,-.27+i*.145,3.5,.025,.13,i%3?'#b98c5b':'#a67a4b','wood');
   [['#d4472f','#f6efe0'],['#2461a8','#f6efe0'],['#e8b93a','#2f7a4a']].forEach(([c,d],i)=>{const x=-1.1+i*1.0;b.box(x,.13,.62,.62,.018,1.35,c);for(let j=0;j<4;j++)b.box(x,.15,.14+j*.33,.625,.006,.1,d)});
   duck(b,-1.1,.15,.6,.3,'#8a7a66',{head:'#2f6b45',wing:'#b7ada0'});b.box(-1.1,.42,.76,.12,.035,.02,'#15110f','paint');
@@ -90,7 +90,7 @@ const finds=[
   ring(b,1.55,.55,-.12,.33,.085,'#d4472f',.15);for(let i=0;i<4;i++)b.at(1.55,.55,-.12,0,()=>b.box(0,.235,0,.12,.19,.19,'#f6efe0'),1,.15,i*PI/2+.4);
   b.box(.45,.1,-.22,.05,1.25,.05,'#7a5233','wood').box(.45,1.05,-.18,.95,.42,.03,'#f6efe0','wood');b.text('WASSER 21°\nENTEN 38°',.45,1.26,-.16,{size:.125,color:'#2461a8',weight:700});b.lathe(.4,.15,.95,[[.09,0],[.12,.1],[.11,.1],[.08,.02],[0,.02]],'#c79a3a','paint',12);for(let i=0;i<5;i++)b.box(.36+i%3*.04,.19+i*.012,.93+i%2*.05,.05,.04,.05,'#d9ab6a');return b}},
 
-{id:'wipkingen-katzenleiter',title:'Lift out of order',caption:'The Zurich cat ladder: engineered by a tenant, approved by a landlord, inspected by the cat.',hint:'Look up on Nordstrasse, just before the bridge: rush hour on a very narrow staircase.',...at(-715.1,-2280.3,2.69),r:7,build(kit){const b=make(kit),W='#a9814f';
+{id:'wipkingen-katzenleiter',title:'Lift out of order',caption:'The Zurich cat ladder: engineered by a tenant, approved by a landlord, inspected by the cat.',hint:'Look up on Landenbergstrasse: rush hour on a very narrow staircase.',...at(-724.8,-2183.8,.97),r:7,build(kit){const b=make(kit),W='#a9814f';
   const run=(x0,y0,x1,y1,z)=>{const n=Math.round(Math.abs(x1-x0)/.13);b.tube([[x0,y0,z],[x1,y1,z]],.018,'#6d4a2d','wood',5);b.tube([[x0,y0,z+.2],[x1,y1,z+.2]],.018,'#6d4a2d','wood',5);for(let i=0;i<=n;i++)b.box(x0+(x1-x0)*i/n,y0+(y1-y0)*i/n+.01,z+.1,.07,.02,.26,i%2?W:'#b98c5b','wood')};
   run(1.7,.05,-1.3,1.45,.12);run(-1.3,1.45,1.25,2.75,.12);for(const[x,y]of[[-1.45,1.42],[1.4,2.74]]){b.box(x,y,.24,.42,.035,.42,'#6d4a2d','wood');b.at(x,y-.2,.12,0,()=>b.box(0,0,0,.04,.28,.04,'#4b5358','metal'),1,.7)}
   b.window(1.4,2.95,.04,.85,1.05,{shutters:'#3f6b4c',sill:'#d8d2c0'});b.at(1.4,2.775,.24,-.2,()=>cat(b,0,0,0,0,'#3d3a3a'));b.at(-1.45,1.455,.24,.35,()=>cat(b,0,0,0,0,'#c98241'));cat(b,1.85,0,.45,-.9,'#8f8a82');
@@ -105,7 +105,7 @@ const finds=[
   b.cyl(0,y+.935,.82,.07,.09,.07,'#33373a','metal',12).cyl(0,y+.96,.82,.035,.03,.05,'#ffb23c','light',8).lathe(0,y+1.02,.82,[[.1,0],[.16,.05],[.17,.13],[.155,.13],[.14,.06]],'#b8322c','paint',20).cyl(0,y+1.1,.82,.15,.15,.02,'#f2cf62','paint',18);b.tube([[.16,y+1.1,.82],[.3,y+1.13,.82]],.02,'#b8322c','paint',6);
   person(b,-.85,y,.75,PI/2,{coat:'#a92b32',hat:'wool',hatCol:'#2461a8',scarf:'#f3f0e4',hands:[[-.18,1.12,.42],[.18,1.2,.5]]});person(b,.85,y,.75,-PI/2,{coat:'#2f6b45',hat:'wool',hatCol:'#e8b93a',scarf:'#a92b32',hair:'#caa15c',hands:[[-.18,1.12,.42],[.18,1.2,.5]]});
   for(const s of[-1,1]){b.tube([[s*.34,y+1.21,.82+s*.17],[s*.05,y+1.12,.82]],.007,'#c9ced0','metal',4);glass(b,s*.28,y+.935,.98)}b.box(.06,y+1.12,.8,.05,.05,.05,'#d9ab6a');b.box(-.22,y+.935,.62,.2,.1,.13,'#b27a3c');
-  [[.02,1.45,.1],[.09,1.68,.075],[0,1.88,.05]].forEach(([x,h,r])=>ell(b,x,y+h-.06,.8,r,r*.8,r,'#e9eae6','matte',7));
+  
   for(let i=0;i<12;i++)b.sphere(-1.45+i*.264,y+.86-Math.sin(i*PI/2.2)**2*.09,1.485,.026,['#ffd27a','#ff9d5c','#ffe9b8'][i%3],'light',6);
   // the lost bread, and who found it
   pigeon(b,.45,0,1.75,-1.9);pigeon(b,-.1,0,1.9,1.4,'#9a948c');b.box(.2,.0,1.82,.07,.06,.07,'#d9ab6a').box(.2,.055,1.82,.075,.02,.075,'#f2cf62','paint');return b}},
@@ -124,7 +124,7 @@ const finds=[
 
 {id:'wipkingen-fuchs',title:'Collection night',caption:'Zurich’s white Züri-Säcke cost money, so foxes read the date on the calendar and arrive the evening before.',hint:'On Hönggerstrasse, somebody orange is checking the rubbish for errors.',...at(-799.9,-1938.4,2.64,.8),r:7,build(kit){const b=make(kit),F='#c8622a',w='#f3ece0';
   const bag=(x,y,z,s,t)=>b.at(x,y,z,t,()=>{b.lathe(0,0,0,[[.0,0],[.2,.02],[.27,.14],[.26,.3],[.17,.44],[.05,.52],[.09,.6],[.04,.6]],'#f1f2f0','paint',12);b.at(0,.515,0,0,()=>b.torus(0,0,0,.05,.016,'#2461a8','paint',10),1,PI/2);b.text('Züri-Sack',0,.25,.275,{size:.09,color:'#2461a8',weight:700})},s);
-  bag(-.95,0,.35,1.05,.2);bag(-.4,0,.25,1,-.2);bag(-.68,.42,.3,.88,.05);b.at(.12,.24,.55,.4,()=>{b.at(0,0,0,0,()=>bag(0,0,0,.95,0),1,1.25)});
+  bag(-.95,0,.35,1.05,.2);bag(-.4,0,.25,1,-.2);bag(-.68,.42,.3,.88,.05);b.at(-1.7,.24,.55,.4,()=>{b.at(0,0,0,0,()=>bag(0,0,0,.95,0),1,1.25)});
   b.box(1.35,.06,.2,.62,.95,.62,'#3f6b4c','paint');b.at(1.35,1.02,-.06,0,()=>b.box(0,0,.3,.68,.05,.7,'#345a40','paint'),1,-.55);for(const s of[-1,1])b.at(1.35+s*.27,.1,-.1,0,()=>b.cyl(0,-.03,0,.1,.1,.06,'#22262a','matte',14),1,0,PI/2);b.text('BIO',1.35,.6,.515,{size:.17,color:'#f3ece0',weight:700});
   // fox, standing, nose in business
   b.at(.35,0,1.25,-1.15,()=>{ell(b,0,.38,0,.115,.125,.29,F);ell(b,0,.33,.1,.09,.1,.17,w);ell(b,0,.45,.27,.075,.1,.1,F);ell(b,0,.55,.37,.085,.075,.09,F);ell(b,0,.52,.4,.075,.045,.08,w);b.at(0,.525,.43,0,()=>b.cone(0,0,0,.045,.15,F,'matte',8),1,PI/2+.1);b.sphere(0,.515,.575,.018,'#15110f','paint',7);

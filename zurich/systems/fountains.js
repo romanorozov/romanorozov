@@ -1,6 +1,6 @@
 // Ride up to a fountain, press E: drink and fill the bottle. Also keeps the bicycle out of the basins.
 const RAD={fountain:[1.9,1.5,1.35,1.5,1.25,1.2,1.85,1.2],drinking_water:[.45,.55,.6,.35,.8,.45]};
-const ST={x:462.9,z:61.1,r:2.75,st:1};
+const ST={x:462.9,z:61.1,r:3,st:1};
 const LINES=['Ahh, früsch und chalt! Bottle full.','Drinkable, like nearly every fountain in Zurich. Bottle full.','Zurich has around 1,280 fountains. This one is yours for a minute.','About 320 fountains in the city run on spring water with its own pipes. Bottle full.','Cold enough to hurt your teeth. Bottle full.','Merci, Brunne! Bottle full.'];
 const STL='Stüssibrunnen: many take the banner-bearer for mayor Rudolf Stüssi, killed in 1443. Nobody has proved it. Bottle full.';
 export default{id:'fountains',order:60,
@@ -15,4 +15,4 @@ update(dt,ctx){const p=ctx.player?.pos;if(!p)return;const T=250,i=Math.floor(p.x
  for(let a=-1;a<2;a++)for(let b=-1;b<2;b++)for(const f of this.tiles.get((i+a)+'_'+(j+b))||[])if(!ctx.scatter?.skip?.some(s=>Math.hypot(s.x-f.x,s.z-f.z)<s.r))see(f);see(ST);
  if(this.lx!=null){const m=Math.hypot(p.x-this.lx,p.z-this.lz);if(m<20)this.level=Math.max(.05,this.level-m/5000)}this.lx=p.x;this.lz=p.z;
  if(this.fill>0){this.fill-=dt;this.level=Math.min(1,this.level+dt*.8);if(this.fill<=0){this.level=1;ctx.store?.set?.('bottle',1)}}
- this.near=ctx.mode==='ride'?best:null;const on=!!this.near;if(on!==this.on){this.on=on;this.el.classList.toggle('on',on)}if(on)this.bar.style.height=Math.round(this.level*100)+'%'}};
+ this.near=ctx.mode==='ride'?best:null;const on=!!this.near&&!ctx.cfg?.cam;if(on!==this.on){this.on=on;this.el.classList.toggle('on',on)}if(on)this.bar.style.height=Math.round(this.level*100)+'%'}};

@@ -68,9 +68,9 @@ export default{id:'water',order:12,
  /** Rathausbrücke: no sloping bank between the square and the river; flat water runs in under the rim built by landmarks/rathaus.js */
  squareEdge(W,H){for(let j=46;j<73;j++)for(let i=29;i<51;i++){const c=j*100+i;if(W.cut.has(c)||j>66&&i<33)continue;const q=j*N+100+i,y=[H[q],H[q+1],H[q+N+1],H[q+N]],lo=Math.min(...y);if(lo>1||Math.max(...y)<1.6||![0,1].some(a=>[0,1].some(b=>onSquare(T+(i+a)*GS,(j+b)*GS))))continue;const x=i*GS,z=j*GS;W.cut.set(c,{l:[],w:[[x,lo,z,x,lo,z+GS,x+GS,lo,z+GS,x+GS,lo,z]]})}},
  /** quay walls of one tile */
- build(t){t.quay=true;const W=this.T.get(key(t.i,t.j));if(!W?.q.length)return;const w=this.ctx.world,ox=(t.i-Math.floor(t.i/4)*4)*T,oz=(t.j-Math.floor(t.j/4)*4)*T,X=t.i*T,Z=t.j*T,A={p:[],q:[],i:[]},R={p:[],q:[],i:[]};
+ *build(t){t.quay=true;const W=this.T.get(key(t.i,t.j));if(!W?.q.length)return;const w=this.ctx.world,ox=(t.i-Math.floor(t.i/4)*4)*T,oz=(t.j-Math.floor(t.j/4)*4)*T,X=t.i*T,Z=t.j*T,A={p:[],q:[],i:[]},R={p:[],q:[],i:[]};
   const box=(G,a,b,r,k=3)=>{const d=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],l=Math.hypot(...d);if(l<.01)return;const up=Math.abs(d[1])/l>.8;let sx=up?1:-d[2],sz=up?0:d[0];const m=Math.hypot(sx,sz);sx=sx/m*r;sz=sz/m*r;const ux=0,uy=up?0:r,uz=up?r:0,o=G.p.length/3;for(const e of[a,b])for(const[f,g]of[[-1,-1],[1,-1],[1,1],[-1,1]]){G.p.push(ox+e[0]+sx*f+ux*g,e[1]+uy*g,oz+e[2]+sz*f+uz*g);G.q.push(0,1,k,0)}for(let e=0;e<4;e++){const f=(e+1)%4;G.i.push(o+e,o+f,o+4+f,o+e,o+4+f,o+4+e)}};
-  for(const q of W.q){const n=q.length/6,pt=[];let u=(X*7.3+Z*3.1+q[0])%97;for(let i=0;i<n;i++){const e=i*6;if(i&&Math.hypot(q[e]-q[e-6],q[e+1]-q[e-5])<.05)continue;pt.push({x:q[e],z:q[e+1],w:q[e+2],y:q[e+3]})}if(pt.length<2)continue;
+  for(const q of W.q){yield;const n=q.length/6,pt=[];let u=(X*7.3+Z*3.1+q[0])%97;for(let i=0;i<n;i++){const e=i*6;if(i&&Math.hypot(q[e]-q[e-6],q[e+1]-q[e-5])<.05)continue;pt.push({x:q[e],z:q[e+1],w:q[e+2],y:q[e+3]})}if(pt.length<2)continue;
    const seg=[];for(let i=0;i+1<pt.length;i++){const a=pt[i],b=pt[i+1],dx=b.x-a.x,dz=b.z-a.z,l=Math.hypot(dx,dz);seg.push({l,nx:-dz/l,nz:dx/l})}
    const sgn=seg[0].nx*q[4]+seg[0].nz*q[5]<0?-1:1;for(const s of seg){s.nx*=sgn;s.nz*=sgn}
    let town=0;for(const p of pt){const s=w.street(X+p.x,Z+p.z,13,s=>s.c<15);if(s&&p.y-p.w>.55)town++}const urban=town>pt.length*.45;
@@ -81,7 +81,7 @@ export default{id:'water',order:12,
       sgn>0?A.i.push(o,o+2,o+1,o+1,o+2,o+3):A.i.push(o,o+1,o+2,o+1,o+3,o+2)}}}
    if(!urban)continue;
    // iron railing on the coping, and now and then a ladder down to the water
-   let last=null,cnt=0;for(let i=0;i<seg.length;i++){const a=pt[i],b=pt[i+1],s=seg[i],m=Math.max(1,Math.round(s.l/1.9));for(let k=i?1:0;k<=m;k++){const f=k/m,x=a.x+(b.x-a.x)*f+s.nx*.17,z=a.z+(b.z-a.z)*f+s.nz*.17,y=a.y+(b.y-a.y)*f+.13,wy=a.w,gx=X+x,gz=Z+z,S=y-wy>1.05&&w.street(gx,gz,12,s=>s.c<14);
+   let last=null,cnt=0;for(let i=0;i<seg.length;i++){const a=pt[i],b=pt[i+1],s=seg[i],m=Math.max(1,Math.round(s.l/1.9));for(let k=i?1:0;k<=m;k++){if(k%5===4)yield;const f=k/m,x=a.x+(b.x-a.x)*f+s.nx*.17,z=a.z+(b.z-a.z)*f+s.nz*.17,y=a.y+(b.y-a.y)*f+.13,wy=a.w,gx=X+x,gz=Z+z,S=y-wy>1.05&&w.street(gx,gz,12,s=>s.c<14);
      const ok=S&&!w.wall(gx,gz,1.6)&&w.ground(gx,gz)<y+.45;if(!ok){last=null;continue}const p=[x,y,z];box(R,p,[x,y+1.02,z],.024);
      if(last&&Math.hypot(x-last[0],z-last[2])<3)for(const[h,r]of[[1.02,.03],[.7,.013],[.4,.013],[.12,.013]])box(R,[last[0],last[1]+h,last[2]],[x,y+h,z],r);last=p;
      if(++cnt%34===17&&k<m){const tx=(b.x-a.x)/s.l*.2,tz=(b.z-a.z)/s.l*.2,lx=x-s.nx*.29,lz=z-s.nz*.29;for(const e of[-1,1])box(R,[lx+tx*e,wy-.8,lz+tz*e],[lx+tx*e,y+.02,lz+tz*e],.022);for(let h=wy-.5;h<y;h+=.3)box(R,[lx-tx,h,lz-tz],[lx+tx,h,lz+tz],.014)}}}}
@@ -91,7 +91,8 @@ export default{id:'water',order:12,
  wake(x,z,s=.5){const p=this.ctx.camera.position;if(Math.hypot(x-p.x,z-p.z)>140)return;for(const k of this.wk)if(k.z<1.2&&Math.hypot(k.x-x,k.y-z)<.5+s)return;if(this.wk.length>=24)this.wk.shift();this.wk.push({x,y:z,z:0,s:Math.min(1.5,s)})},
  update(dt,ctx){const U=this.U,p=ctx.camera.position;if(ctx.sunDir)U.uSunD.value.copy(ctx.sunDir);U.uDayW.value=ctx.day??1;
   let n=0;for(const k of this.wk){k.z+=dt;if(k.z<9)U.uWk.value[n++].set(k.x,k.y,k.z,k.s)}U.uWn.value=n;if(this.wk[0]?.z>=9)this.wk=this.wk.filter(k=>k.z<9);
+  if(this.job){const t0=performance.now();let q;do q=this.job.next();while(!q.done&&this.live.has(this.jt)&&performance.now()-t0<4);if(q.done||!this.live.has(this.jt))this.job=null;return} // a quay takes shape over several frames
   this.t-=dt;if(this.t>0)return;this.t=.12;let best=null,bd=ctx.quality.name==='low'?450:900;const L=[];
   for(const t of this.live){const d=Math.hypot(Math.max(Math.abs((t.i+.5)*T-p.x)-125,0),Math.max(Math.abs((t.j+.5)*T-p.z)-125,0));if(t.qr)t.qr.visible=d<180;if(!t.quay&&d<bd){bd=d;best=t}if(t.wl&&d<220)for(const l of t.wl)L.push([Math.hypot(l[0]-p.x,l[2]-p.z),l])}
-  if(best){this.build(best);this.t=0}
+  if(best){this.jt=best;this.job=this.build(best);this.t=0}
   if(ctx.kit.U.night.value>.02){L.sort((a,b)=>a[0]-b[0]);const m=Math.min(16,L.length);for(let i=0;i<m;i++)U.uLp.value[i].set(...L[i][1],1-Math.max(0,L[i][0]-150)/150);U.uLn.value=m}else U.uLn.value=0}};

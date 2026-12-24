@@ -1,7 +1,11 @@
 // Figures and small props for the Alt-Wiedikon scenes. People and animals face +z.
 const PI=Math.PI;
-const ell=(b,x,y,z,rx,ry,rz,col,mat='matte',s=10)=>{const T=b.kitT;return b.geo(new T.SphereGeometry(1,s,Math.ceil(s*.7)),col,mat,new T.Matrix4().makeScale(rx,ry,rz).setPosition(x,y,z))};
-const make=kit=>{const b=new kit.Builder();b.kitT=kit.THREE;return b};
+const ell=(b,x,y,z,rx,ry,rz,col,mat='matte',s=10)=>{s=Math.max(rx,ry,rz)<.05?5:Math.max(6,Math.round(s*.8));const T=b.kitT;return b.geo(new T.SphereGeometry(1,s,Math.ceil(s*.7)),col,mat,new T.Matrix4().makeScale(rx,ry,rz).setPosition(x,y,z))};
+/** a builder with thriftier round shapes, to stay within a small scene's triangle budget */
+const make=kit=>{const b=new kit.Builder(),T=b.kitT=kit.THREE,n=(s,f=.72)=>Math.max(5,Math.round(s*f)),{cyl,sphere,lathe,tube}=b;
+  b.cyl=(x,y,z,r0,r1,h,c,m,s=16,o)=>cyl.call(b,x,y,z,r0,r1,h,c,m,n(s,Math.max(r0,r1)<.05?.6:.85),o);b.sphere=(x,y,z,r,c,m,s=14)=>sphere.call(b,x,y,z,r,c,m,r<.02?4:n(s));b.lathe=(x,y,z,p,c,m,s=20)=>lathe.call(b,x,y,z,p,c,m,n(s,.8));
+  b.torus=(x,y,z,r,t,c,m,s=24)=>b.geo(new T.TorusGeometry(r,t,t<.015?4:6,s),c,m,new T.Matrix4().makeTranslation(x,y,z));
+  b.tube=(p,r,c,m,s=6,smooth)=>smooth?b.geo(new T.TubeGeometry(new T.CatmullRomCurve3(p.map(v=>new T.Vector3(...v))),Math.max(6,Math.round(p.length*2)),r,r<.015?4:n(s)),c,m):tube.call(b,p,r,c,m,r<.015?4:n(s));return b};
 const limb=(b,p,r,col)=>{b.tube(p,r,col,'matte',7);for(let i=1;i<p.length-1;i++)b.sphere(...p[i],r,col,'matte',7)};
 /** a person; o: sit, coat, legs, skin, hair, bald, hat, scarf, beard, apron, nod, hands [[x,y,z] left, right] */
 function person(b,x,y,z,ry,o={}){const{sit,coat='#3d5a73',legs='#2c3038',skin='#dba987',hair='#4b3524',shoe='#2a211c',nod=0}=o,H=sit?.5:.9;b.at(x,y,z,ry,()=>{
