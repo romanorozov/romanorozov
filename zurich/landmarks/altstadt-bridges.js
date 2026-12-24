@@ -30,11 +30,11 @@ function waldmann(b,T){const L=(p,o={},c=BR)=>limb(b,T,p,c,'copper',{seg:12,...o
 export default{id:'altstadt-bridges',name:'Münsterbrücke',x:X0,z:Z0,y:0,radius:900,clear:[{x:341.6,z:345.4,r:2.2}],
 build(ctx,kit){const b=new kit.Builder(),T=kit.THREE;b.at(-X0,0,-Z0,0,()=>{
  const F=frame(DECKS.munster,[343.4,351.6],[411.6,340.8]);
- body(b,kit,F,{s0:1.2,s1:F.L-1.6,spans:4,pier:2.3,spring:.75,crown:.95,shape:2.3,ashlar:true,round:true,nose:1.5,seed:'munster'});
- rail(b,kit,F,{s0:1.2,s1:F.L-1.6,kind:'iron'});
+ body(b,kit,F,{s0:-.4,s1:F.L-1.6,spans:4,pier:2.3,spring:.75,crown:.95,shape:2.3,ashlar:true,round:true,nose:1.5,seed:'munster'});
+ rail(b,kit,F,{s0:.3,s1:F.L-1.6,kind:'iron'});
  // the monument
- b.at(341.4,0,345.6,.16,()=>{const G='#b4b0a5',G2='#a5a196';
-  b.box(0,2.5,0,2.3,1.75,3.7,G2,'stone').box(0,4.25,0,1.85,.3,3.25,G,'stone');for(let i=0;i<4;i++)b.box(0,4.55+i*.62,0,1.5-i*.012,.6,2.9-i*.012,i%2?G:'#bbb7ac','stone').box(0,5.15+i*.62,0,1.46-i*.012,.02,2.86-i*.012,'#7f7b70','stone');
+ b.at(341.55,0,347.4,Math.atan2(-F.ux,-F.uz),()=>{const G='#b4b0a5',G2='#a5a196';
+  b.box(0,-3,0,1.9,7.25,3.25,G2,'stone').box(0,4.25,0,1.75,.3,3.15,G,'stone');for(let i=0;i<4;i++)b.box(0,4.55+i*.62,0,1.5-i*.012,.6,2.9-i*.012,i%2?G:'#bbb7ac','stone').box(0,5.15+i*.62,0,1.46-i*.012,.02,2.86-i*.012,'#7f7b70','stone');
   b.box(0,7.03,0,1.68,.2,3.08,G,'stone').box(0,7.23,0,1.0,.09,3.0,BR2,'copper');
   b.at(0,7.32,0,0,()=>waldmann(b,T),1.28);
   const t={size:.14,color:'#4a463d',font:'Georgia,serif',weight:600};b.at(0,0,1.45,0,()=>b.text('HANS\nWALDMANN',0,5.95,.02,t));for(const s of[-1,1])b.at(s*.75,0,0,s*PI/2,()=>b.text('HANS WALDMANN\n1435 – 1489',0,5.95,.02,{...t,size:.185}))})});

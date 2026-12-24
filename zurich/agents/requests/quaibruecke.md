@@ -1,3 +1,0 @@
-# quaibruecke
-- js/worker.js liftBridges: the southern lane of the Quaibrücke (secondary, w6, offset 0 to 5 m on the lake side) falls from 3.56 m at Bürkliplatz to 2.74 m at the Bellevue end, about 0.9 m below the tracks and cycle lane beside it (all others stay at 3.4 to 3.7) and meets the ground there (3.5) with a step. Probably its Bellevue end node is `end` with `m-v.y<=.8`, so it is not lifted. Proposal: also lift an end when a neighbouring lifted deck end lies within 12 m (use that height), or lower the .8 threshold to .4.
-- landmarks/quaibruecke.js follows today's pavement heights (constants N, S, ROAD at the top); change them if the decks move.

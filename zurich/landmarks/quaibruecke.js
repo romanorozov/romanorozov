@@ -34,10 +34,10 @@ build(ctx,kit){const{THREE,patch}=kit,b=new kit.Builder(),G=new THREE.Group();
  const FP=[],FD=[],FU=[],FI=[],V=new THREE.Vector3();
  const flag=(k,ph)=>{const A=1.5,nx=10,ny=6,q0=FP.length/3;for(let j=0;j<=ny;j++)for(let i=0;i<=nx;i++){const u=i/nx,v=j/ny;V.set(.05+u*A,5.5-v*A-u*u*.16,0).applyMatrix4(b.m);FP.push(V.x,V.y,V.z);FD.push(u,v,ph);FU.push((k%5+.01+u*.98)/5,1-((k/5|0)+.01+v*.98)/2)}
   for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const a=q0+j*(nx+1)+i,c=a+nx+1;FI.push(a,c,a+1,a+1,c,c+1)}};
- const LP=[],LA=[];const pool=(u,v,p,R)=>{for(let i=0;i<20;i++)for(const[a,q]of[[0,0],[i+1,1],[i,1]]){const x=Math.sin(a/20*Math.PI*2)*q*R,z=Math.cos(a/20*Math.PI*2)*q*1.2;V.set(u+x,lev(p,u+x)+.035,v+z).applyMatrix4(b.m);LP.push(V.x,V.y,V.z);LA.push(...(q?[0,0,0]:[1,.62,.3]))}};
+ const LP=[],LA=[];const pool=(u,v,p,R)=>{for(let i=0;i<20;i++)for(const[a,q]of[[0,0],[i+1,1],[i,1]]){const x=Math.sin(a/20*Math.PI*2)*q*R,z=Math.cos(a/20*Math.PI*2)*q*1.2;V.set(u+x,lev(p,u+x)+.05,v+z).applyMatrix4(b.m);LP.push(V.x,V.y,V.z);LA.push(...(q?[0,0,0]:[1,.62,.3]))}};
  const lamp=()=>{   // cast candelabrum, 4.6 m, three globes
   b.lathe(0,0,0,[[.24,0],[.25,.12],[.17,.2],[.2,.45],[.12,.72],[.15,.8],[.075,.95],[.062,2.9],[.12,2.98],[.07,3.1],[.05,3.9],[.13,4]],CAST,'paint',10);
-  for(const s of[-1,1]){b.tube([[0,3.05,0],[s*.3,2.98,0],[s*.62,3.15,0],[s*.66,3.45,0]],.03,CAST,'paint',5,true).cyl(s*.66,3.42,0,.05,.14,.1,CAST,'paint',8).sphere(s*.66,3.7,0,.21,'#fff0d2','glow',10);b.geo(new THREE.TorusGeometry(.16,.018,3,10),CAST,'paint',b._t(s*.27,3.25,0))}
+  for(const s of[-1,1]){b.tube([[0,3.05,0],[s*.4,2.98,0],[s*.66,3.45,0]],.03,CAST,'paint',4,true).cyl(s*.66,3.42,0,.05,.14,.1,CAST,'paint',8).sphere(s*.66,3.7,0,.21,'#fff0d2','glow',10);b.geo(new THREE.TorusGeometry(.16,.018,3,10),CAST,'paint',b._t(s*.27,3.25,0))}
   b.sphere(0,4.21,0,.25,'#fff0d2','glow',10).cone(0,4.44,0,.07,.16,'#b9913f','gold',6)};
  b.at(0,0,0,RY,()=>{
   for(const{p,v,s}of sides){
@@ -53,10 +53,10 @@ build(ctx,kit){const{THREE,patch}=kit,b=new kit.Builder(),G=new THREE.Group();
    for(let k=0;k<5;k++){const a=U0+k*SPAN+.42,c=U0+(k+1)*SPAN-.42,n=10,w=(c-a)/n,sl=Math.atan((lev(p,c)-lev(p,a))/(c-a));
     for(let i=0;i<n;i++){const u=a+(i+.5)*w;b.at(u,lev(p,u)+.12,v,0,()=>{
      b.box(0,.94,0,w+.01,.06,.13,CAST,'paint').box(0,.78,0,w,.03,.05,CAST,'paint').box(0,.09,0,w,.045,.06,CAST,'paint');
-     for(let j=1;j<11;j++)if(j<4||j>7)b.box(-w/2+w*j/11,.13,0,.024,.65,.024,CAST,'paint');
+     for(let j=1;j<11;j++)if(j<4||j>7)b.cyl(-w/2+w*j/11,.13,0,.016,.016,.65,CAST,'paint',4,true);
      ring(0,.455,.31,.02);ring(0,.455,.14,.018);for(const e of[-1,1])b.at(0,.455,0,0,()=>b.box(0,-.31,0,.022,.62,.022,CAST,'paint'),1,0,e*Math.PI/4);
-     for(const e of[-1,1])ring(e*w*.25,.86,.055,.014);ring(0,.86,.055,.014);
-     if(i)b.box(-w/2,0,0,.09,1.02,.09,CAST,'paint').sphere(-w/2,1.05,0,.065,CAST,'paint',6)},1,0,sl)}}
+     b.geo(new THREE.TorusGeometry(.055,.014,3,8),CAST,'paint',b._t(0,.86,0));
+     if(i)b.box(-w/2,0,0,.09,1.02,.09,CAST,'paint').sphere(-w/2,1.05,0,.065,CAST,'paint',5)},1,0,sl)}}
    // pedestals with candelabra over the piers and at both ends
    for(let k=0;k<6;k++){const u=U0+k*SPAN,y=lev(p,u);b.box(u,y-.3,v,.84,1.32,.74,GR,'stone').box(u,y+1.02,v,.96,.12,.86,GR2,'stone').box(u,y+.1,v,.94,.14,.84,GR2,'stone');b.at(u,y+1.14,v,0,lamp);pool(u,v-s*1.75,p,5)}
    // flags, two over every arch, all pointing down the wind
@@ -81,6 +81,6 @@ build(ctx,kit){const{THREE,patch}=kit,b=new kit.Builder(),G=new THREE.Group();
  const fg=new THREE.BufferGeometry(),A=(a,n)=>new THREE.BufferAttribute(new Float32Array(a),n);fg.setAttribute('position',A(FP,3));fg.setAttribute('uv',A(FU,2));fg.setAttribute('fl',A(FD,3));fg.setAttribute('normal',A(FP.map((_,i)=>[Math.sin(RY),0,Math.cos(RY)][i%3]),3));fg.setIndex(FI);
  const fm=patch(new THREE.MeshStandardMaterial({map:tex,side:THREE.DoubleSide,roughness:.85}),{vhead:'attribute vec3 fl;varying float vF;\n',vert:`{float q=fl.x*7.5+fl.y*1.6-uTime*(4.+3.*uWind)+fl.z;float k=fl.x*(.1+.12*uWind);transformed+=vec3(${Math.sin(RY).toFixed(4)},0.,${Math.cos(RY).toFixed(4)})*sin(q)*k;transformed.y-=fl.x*fl.x*.3*(1.-min(1.,uWind*2.));vF=cos(q)*min(1.,fl.x*2.5);}`,head:'varying float vF;\n',color:'diffuseColor.rgb*=.9+.16*vF;'});
  const F=new THREE.Mesh(fg,fm);F.castShadow=true;F.receiveShadow=true;F.frustumCulled=false;G.add(F);
- const lg=new THREE.BufferGeometry();lg.setAttribute('position',A(LP,3));lg.setAttribute('color',A(LA,3));const L=new THREE.Mesh(lg,new THREE.MeshBasicMaterial({vertexColors:true,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,opacity:0,polygonOffset:true,polygonOffsetFactor:-2}));L.visible=false;L.name='pools';G.add(L);G.userData.pools=L;
+ const lg=new THREE.BufferGeometry();lg.setAttribute('position',A(LP,3));lg.setAttribute('color',A(LA,3));const L=new THREE.Mesh(lg,new THREE.MeshBasicMaterial({vertexColors:true,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,opacity:0,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-2}));L.visible=false;L.name='pools';G.add(L);G.userData.pools=L;
  G.userData.night=kit.U.night;return G},
 update(dt,ctx,o){const L=o.userData.pools,v=o.userData.night?.value||0;if(L&&L.material.opacity!==v*.5){L.material.opacity=v*.5;L.visible=v>.02}}};

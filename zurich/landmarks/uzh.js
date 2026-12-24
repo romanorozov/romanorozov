@@ -94,7 +94,7 @@ function cap(b){const T3=b.T3,P=[[8.95,46.6],[8.6,46.85],[7.95,47.35],[7.4,48],[
    b.tube(p.map(o=>[o.x*q,o.y+.03,o.x*q]),.17,CD,'uzhCopper',6);
    b.box(0,46.5,8.7,17.6,.22,.35,CD,'uzhCopper');
    for(const x of[-2.9,0,2.9]){b.at(x,48.35,6.75,0,()=>{b.slab(arch(0,0,1.25,1.5),.62,1.6,CD,'uzhCopper').slab(arch(0,.16,.8,1.15),.65,.04,GL,'glass')})}})})}
-const stele=(b,x,y,z,ry,t)=>b.at(x,y,z,ry,()=>{b.box(0,-.4,0,1.5,2.4,.14,'#d9d8d2','stone');b.text(t,0,1.45,.085,{size:.1,color:'#1c2f7a',pad:.2})});
+const stele=(b,x,y,z,ry,t)=>b.at(x,y,z,ry,()=>{b.box(0,-.4,0,1.5,2.4,.14,'#d9d8d2','stone');b.text(t,0,1.45,.085,{size:.115,color:'#1c2f7a',pad:.1})});
 export default{id:'uzh',name:'Universität Zürich',x:836,z:-166,y:40.68,radius:1800,hide:[],clear:[{x:790,z:-184,r:4}],
  build(ctx,kit){materials(kit);const b=new kit.Builder();b.T3=kit.THREE;
   const geo=b.geo;b.geo=function(g,c,m,l){if(this.lean){g=g.index?g.toNonIndexed():g;const P=g.attributes.position.array,A=g.attributes.normal?.array;if(A){const p=[],q=[];for(let i=0;i<P.length;i+=9)if(A[i+2]>-.9)for(let e=0;e<9;e++){p.push(P[i+e]);q.push(A[i+e])}

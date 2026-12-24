@@ -1,0 +1,1 @@
+js/worker.js (quay walls): along the north bank of the Schanzengraben (about x -400..-345, z 215..270) the bank is drawn as a zigzag of pale spikes. Proposal: draw no quay wall where the terrain behind rises as a steep slope over more than one 2.5 m cell, or smooth the wall line. Between x -343 and x -239 my bastion wall covers it.

@@ -9,7 +9,7 @@ let mats;const M=()=>mats??={
  // gel coat: a little weed and scum along the waterline
  hull:mk({roughness:.28,...D2},{color:'{float g=n3(lp*vec3(.8,.4,.8));diffuseColor.rgb*=.95+.06*g;float w=1.-smoothstep(.02,.3+.12*n3(vec3(lp.z*3.,1.,lp.x)),lp.y);diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(.66,.68,.56),w*.7);}'}),
  inner:mk({roughness:.75,...D2},{emit:'totalEmissiveRadiance+=vColor.rgb*(.03+uNight*vec3(1.,.78,.5)*1.25);'}),
- clear:mk({roughness:.04,metalness:.1,transparent:true,depthWrite:false,...D2},{color:'{float f=1.-abs(dot(normalize(cameraPosition-wp),normalize(wn)));diffuseColor.a=.17+.6*f*f*f;}'}),
+ clear:mk({roughness:.04,metalness:.1,transparent:true,depthWrite:false,...D2},{color:'{float f=1.-abs(dot(normalize(cameraPosition-wp),normalize(wn)));diffuseColor.a=.27+.6*f*f*f;}'}),
  teak:mk({roughness:.75},{color:'{float x=lp.x/.11,n=clamp(1.-length(wp-cameraPosition)/25.,0.,1.);diffuseColor.rgb*=.84+.25*h31(vec3(floor(x),floor(lp.z/2.),3.));diffuseColor.rgb*=1.-.55*n*smoothstep(.41,.47,abs(fract(x)-.5))*step(.5,abs(wn.y));}'}),
  wetwood:mk({roughness:.7,...D2},{color:'diffuseColor.rgb*=.72+.45*n3(lp*vec3(16.,9.,1.3));diffuseColor.rgb*=.55+.45*smoothstep(-.1,.35,lp.y);'}),
  cloth:mk({roughness:.92,...D2},{color:'diffuseColor.rgb*=.8+.28*n3(lp*vec3(5.,3.,2.1))+.05*n3(lp*40.);'}),
@@ -32,7 +32,7 @@ function sit(b,x,y,z,ry,r,o={}){const p=a=>a[r()*a.length|0],t=o.top||p(TOP),s=p
 // ---- the Limmat boat ----
 const hb=z=>{const t=(z+11.25)/22.5;return t<.27?1.9*Math.pow(Math.sin(Math.min(1,t/.27)*H),.72):t>.93?1.9-1.6*(t-.93)*(t-.93)/.0049*.1:1.9},sheer=z=>.68+.3*Math.pow(Math.max(0,(-z-5)/6.25),2);
 const Z0=-6.9,Z1=8.3;   // glass cabin
-const cab=(z,d=0)=>{const w=Math.min(1.72,hb(z)-.13);return[[-w,.7],[-w*.9,1.4],[-w*.62,1.63],[0,1.72],[w*.62,1.63],[w*.9,1.4],[w,.7]].map(([x,y])=>[x*(1-d),y-d])};
+const cab=(z,d=0)=>{const w=Math.min(1.72,hb(z)-.13);return[[-w,.7],[-w*.9,1.4],[-w*.62,1.63],[0,1.72],[w*.62,1.63],[w*.9,1.4],[w,.7]].map(([x,y])=>[x*(1-d),y-d,z])};
 function limmat(b,v){const name=['Fluvius','Navalis','Pontus'][v],r=rng('limmat'+v),L=[];
  const zs=[...span(-11.25,-5.2,14),...span(-4,10,7),...span(10.4,11.25,3)];
  for(const s of[-1,1]){const S=(y0,y1,o0,o1,col,mat='hull')=>{const q=zs.map(z=>[[s*(hb(z)*o0(z)),y0(z),z+(o0(z)<.95&&z<-10?.5*(1-o0(z)):0)],[s*(hb(z)*o1(z)),y1(z),z]]);skin(b,s>0?q:q.map(p=>p.reverse()),col,mat)},one=()=>1;
@@ -64,7 +64,7 @@ function limmat(b,v){const name=['Fluvius','Navalis','Pontus'][v],r=rng('limmat'
   for(const z of[-3.5,1.5,6.5])b.cyl(s*1.99,.08,z,.085,.085,.42,DARK,'matte',8);                                                          // fenders
   const zl=-7.6;b.box(s*(hb(zl)-.1),sheer(zl),zl,.1,.12,.2,s<0?'#ff2a1c':'#17e06a','glow');
   const yaw=(z)=>s*H+s*Math.atan((hb(z+.3)-hb(z-.3))/.6)*1,z=-8.15;L.push({s:name.toUpperCase(),x:s*(hb(z)*.985+.02),y:sheer(z)-.42,z,ry:yaw(z),h:.17,c:'#174f8d'});
-  L.push({s:'ZSG',x:s*1.925,y:.27,z:7.5,ry:s*H,h:.2,c:'#174f8d'},{s:'Zürichsee-Schifffahrt',x:s*1.925,y:.27,z:4.6,ry:s*H,h:.15,c:'#174f8d',f:'500'},{s:'100 % elektrisch',x:s*1.925,y:.27,z:-2,ry:s*H,h:.13,c:'#3b8f4c',f:'500'})}
+  L.push({s:'ZSG',x:s*1.925,y:.27,z:7.5,ry:s*H,h:.2,c:'#174f8d'},{s:'Zürichsee-Schifffahrt',x:s*1.925,y:.27,z:4.6,ry:s*H,h:.15,c:'#174f8d',f:'500'})}
  L.push({s:name.toUpperCase(),x:0,y:.58,z:11.27,ry:0,h:.13,c:'#174f8d'},{s:'ZÜRICH',x:0,y:.23,z:11.27,ry:0,h:.11,c:'#174f8d'});
  b.at(.95,1.02,Z1+.09,0,()=>b.torus(0,0,0,.24,.06,'#f0642c','matte',18).torus(0,0,0,.24,.063,W,'matte',4,.5));b.sphere(0,1.79,Z0+.1,.05,'#ffffff','glow',7).sphere(0,.76,11.2,.045,'#ffffff','glow',7).cyl(0,sheer(-10.95),-10.75,.02,.015,.62,STEEL,'metal',6);
  b.cyl(0,.68,10.95,.018,.014,.95,W,'metal',6);const F=[10.97,11.2,11.4,11.6];for(let i=0;i<3;i++)b.face([[0,1.16,F[i]],[0,1.16,F[i+1]],[0,1.6,F[i+1]],[0,1.6,F[i]]],'#d8232a','flag');b.face([[.012,1.35,11.12],[.012,1.35,11.44],[.012,1.42,11.44],[.012,1.42,11.12]],'#fff','flag').face([[.012,1.22,11.25],[.012,1.22,11.32],[.012,1.54,11.32],[.012,1.54,11.25]],'#fff','flag').face([[-.012,1.35,11.12],[-.012,1.35,11.44],[-.012,1.42,11.44],[-.012,1.42,11.12]],'#fff','flag').face([[-.012,1.22,11.25],[-.012,1.22,11.32],[-.012,1.54,11.32],[-.012,1.54,11.25]],'#fff','flag');
@@ -87,7 +87,7 @@ function pedalo(b,v){const r=rng('ped'+v);
  for(const s of[-1,1]){b.box(s*.37,.33,.35,.56,.16,.5,'#33485a','matte');b.at(s*.37,.45,.6,0,()=>b.box(0,0,0,.56,.5,.07,'#33485a','matte'),1,.25);b.tube([[s*.37-.12,.36,-.62],[s*.37+.12,.42,-.68]],.03,DARK,'metal',5);b.tube([[s*.8,.34,.55],[s*.8,.62,.45],[s*.8,.62,.05]],.02,STEEL,'metal',5)}
  b.tube([[0,.34,.2],[0,.72,.02]],.018,STEEL,'metal',5);b.sphere(0,.74,.02,.04,DARK,'matte',6);
  if(v===1){const p=span(0,1,9).map(t=>[0,1.62-1.38*t+.13*Math.sin(t*PI*2)*-1,.75+1.25*t]);skin(b,p.map(q=>[[-.27,q[1]+.14,q[2]],[-.24,q[1],q[2]],[.24,q[1],q[2]],[.27,q[1]+.14,q[2]]].reverse()),'#f2c21c','hull');for(const s of[-1,1]){b.tube([[s*.24,.35,.72],[s*.25,1.62,.72],[s*.25,2.0,.78]],.022,STEEL,'metal',5)}for(let i=0;i<4;i++)b.box(0,.6+i*.27,.71,.48,.03,.07,STEEL,'metal')}
- if(v<2){sit(b,-.37,.49,.35,0,r,{pedal:1});sit(b,.37,.49,.35,0,r,{pedal:1,arms:r()<.5})}b.text;return parts(b)}
+ if(v<2){sit(b,-.37,.49,.35,0,r,{pedal:1});sit(b,.37,.49,.35,0,r,{pedal:1,arms:r()<.5})}return parts(b)}
 /** sailing boat of 8 m: v 0/1 under sail on either tack, 2 at its mooring, 3 a small dinghy with one person */
 function sail(b,v){const din=v===3,l=din?4.2:8,w=din?1.4:2.4,f=din?.32:.72,h=shell(l,w,f,.66,din?.08:.22),s=v===1?-1:1,y=din?.3:.85,mz=din?-1.05:-.9,T=din?5.6:10.6,r=rng('sail'+v);h.draw(b,W,din?'#dfe4e4':null);
  if(!din){// deck, cabin with ports, cockpit

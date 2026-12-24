@@ -7,7 +7,7 @@ const wheel=(b,x,y,r,col='#26282b')=>{b.torus(x,y,0,r,.016,col,'matte',28).torus
 const board=(b,s,x,y,z,size,color,bg)=>b.text(s,x,y,z,{size,color,bg,weight:700});
 
 const finds=[
-{id:'hard-rennbahn',title:'Last lap since 1912',caption:'From 1892 to 1912 Zurich’s cyclists raced on a track at the Hardau, near today’s Albisriederplatz. One of them never heard the bell.',hint:'A steep bit of wooden track in Norastrasse, by the Hardau towers.',x:-2172.1,z:-899.4,ry:-2.15,build(kit){const b=make(kit),r=kit.rng('bahn');
+{id:'hard-rennbahn',title:'Last lap since 1912',caption:'From 1892 to 1912 Zurich’s cyclists raced on a track at the Hardau, near today’s Albisriederplatz. One of them never heard the bell.',hint:'A steep bit of wooden track in Norastrasse, by the Hardau towers.',x:-2269,z:-792,ry:1,build(kit){const b=make(kit),r=kit.rng('bahn');
   b.at(0,-.06,2.35,0,()=>{for(let i=0;i<11;i++)b.box(0,0,-.09-i*.17,3.8,.05,.155,['#b98d57','#a97d49','#c49a64'][Math.floor(r()*3)],'wood');b.box(0,.052,-.55,3.8,.008,.05,'#c2322b').box(0,.052,-1.5,3.8,.008,.05,'#2456a6');
    b.at(-.1,.055,-.95,0,()=>{const f='#23407a';wheel(b,-.52,.34,.34);wheel(b,.52,.34,.34);
     for(const q of[[[-.52,.34,0],[-.06,.29,0]],[[-.06,.29,0],[-.2,.84,0]],[[-.18,.78,0],[.33,.78,0]],[[-.06,.29,0],[.35,.7,0]],[[-.52,.34,0],[-.18,.78,0]],[[.33,.84,0],[.4,.5,0],[.52,.34,0]]])b.tube(q,.017,f,'paint',6);
@@ -19,18 +19,18 @@ const finds=[
     ell(b,.38,1.4,0,.11,.125,.1,'#dba987','matte',12);ell(b,.35,1.45,0,.115,.105,.106,'#4b3524');ell(b,.49,1.39,0,.025,.022,.018,'#dba987','matte',6);b.tube([[.46,1.37,-.11],[.485,1.35,-.05],[.485,1.35,.05],[.46,1.37,.11]],.014,'#3a2418','matte',6,true);for(const s of[-1,1])b.sphere(.475,1.42,s*.042,.012,'#221a16','matte',5);b.dome(.36,1.47,0,.115,'#e9dfc4','matte',12,.7);b.box(.47,1.47,0,.1,.012,.14,'#e9dfc4')})},1,.44);
   b.face([[-1.9,-.05,.65],[-1.9,-.05,2.35],[-1.9,.72,.65]],'#8d683f').face([[1.9,-.05,2.35],[1.9,-.05,.65],[1.9,.72,.65]],'#8d683f');
   person(b,2.35,0,1.15,-.6,{coat:'#4a4438',legs:'#2c3038',hat:'felt',hatCol:'#23262b',beard:'#d8d3c8',hands:[[-.25,.95,.12],[.33,1.62,.2]]});b.at(2.45,1.6,1.15,-.6,()=>b.lathe(.17,.0,.18,[[.075,0],[.06,.05],[.035,.1],[0,.115]],'#d9b24a','gold',12));
-  board(b,'RENNBAHN HARDAU 1892–1912',0,2.15,.1,.17,'#f7f0dc','#7c2f28');board(b,'NOCH 1 RUNDE',2.35,.35,1.5,.07,'#1d1d22','#f3efe2');return b}},
+  board(b,'RENNBAHN HARDAU 1892–1912',0,2.85,.1,.2,'#f7f0dc','#7c2f28');board(b,'NOCH 1 RUNDE',2.35,.35,1.5,.07,'#1d1d22','#f3efe2');return b}},
 
 {id:'hard-kuh',title:'One way, please',caption:'Zurich’s Schlachthof opened in 1909 and is listed as Switzerland’s first industrial slaughterhouse. Bruna has read the brochure and is taking the bus.',hint:'A lady with a bell and a suitcase in Herdernstrasse.',x:-2300.5,z:-1223.9,ry:.86,build(kit){const b=make(kit),c='#8a6242',d='#6b4a32',m='#efe4d0';
-  b.at(-.35,0,1.7,.18,()=>{ell(b,0,1.02,0,.82,.4,.34,c,'matte',18);ell(b,-.55,1.08,0,.36,.36,.33,c,'matte',14);ell(b,.55,1.08,0,.36,.38,.3,c,'matte',14);ell(b,-.25,.68,0,.2,.13,.17,'#e3b3a0');for(const s of[-1,1])b.cyl(-.22,.5,s*.07,.018,.024,.09,'#d89f8c','matte',6);
+  b.at(-.35,0,1.7,.18,()=>{b.at(0,1.0,0,0,()=>b.lathe(0,-.88,0,[[0,0],[.2,.03],[.31,.12],[.35,.35],[.385,.75],[.375,1.1],[.35,1.4],[.29,1.6],[.17,1.72],[0,1.77]],c,'matte',20),1,0,-PI/2);ell(b,-.62,1.2,0,.25,.17,.29,c,'matte',14);ell(b,.5,1.2,0,.3,.17,.23,c,'matte',14);for(const s of[-1,1]){ell(b,-.2,1.05,s*.26,.27,.2,.135,m,'matte',12);ell(b,.42,.95,s*.27,.16,.2,.1,m,'matte',12);ell(b,-.68,.86,s*.2,.15,.24,.13,c,'matte',10);ell(b,.6,.84,s*.18,.14,.24,.12,c,'matte',10)}ell(b,-.25,.68,0,.2,.13,.17,'#e3b3a0');for(const s of[-1,1])b.cyl(-.22,.5,s*.07,.018,.024,.09,'#d89f8c','matte',6);
    for(const[x,s]of[[-.66,-1],[-.66,1],[.6,-1],[.6,1]]){limb(b,[[x,.95,s*.2],[x+(x<0?-.05:.02),.5,s*.19],[x,.1,s*.19]],.075,d);b.cyl(x,-.02,s*.19,.075,.065,.12,'#2b2320','matte',8)}
    b.tube([[-.88,1.28,0],[-1.0,1.15,0],[-1.02,.75,0],[-1.0,.55,0]],.02,d,'matte',6,true);ell(b,-1.0,.48,0,.045,.12,.045,'#3a2a20');
-   b.tube([[.68,1.2,0],[.95,1.45,0],[1.06,1.55,0]],.17,c,'matte',12);
-   b.at(1.12,1.58,0,.55,()=>{ell(b,0,0,0,.19,.17,.14,c,'matte',12);ell(b,.19,-.09,0,.15,.1,.1,d,'matte',12);ell(b,.29,-.12,0,.075,.085,.1,m,'matte',10);for(const s of[-1,1]){b.sphere(.36,-.1,s*.04,.014,'#2b2320','matte',5);ell(b,.09,.05,s*.12,.03,.034,.026,'#1a1513','paint',7);b.sphere(.11,.066,s*.142,.008,'#fff','light',4);ell(b,-.05,.03,s*.22,.045,.055,.1,d,'matte',8);b.tube([[-.03,.12,s*.09],[-.04,.19,s*.17],[.02,.27,s*.19]],.022,'#e9dfc4','matte',6,true)}
-     ell(b,-.02,.14,0,.08,.05,.07,d);b.box(.4,-.2,.03,.14,.006,.08,'#f7f0dc').box(.43,-.193,.03,.03,.004,.08,'#2456a6')});
-   b.at(.86,1.3,0,0,()=>b.torus(0,0,0,.21,.025,'#7c2f28','matte',18),1,0,.8).at(1.0,.93,0,0,()=>b.torus(0,0,0,.21,.0,'#7c2f28'));b.at(.93,.88,.0,0,()=>b.lathe(0,0,0,[[.1,0],[.105,.03],[.085,.15],[.05,.21],[0,.22]],'#d9b24a','gold',14))});
+   b.tube([[.62,1.08,0],[.86,1.24,0],[1.04,1.36,0]],.2,c,'matte',14);
+   b.at(1.12,1.42,0,.6,()=>{ell(b,0,0,0,.19,.17,.14,c,'matte',12);ell(b,.19,-.09,0,.15,.1,.1,d,'matte',12);ell(b,.29,-.12,0,.075,.085,.1,m,'matte',10);for(const s of[-1,1]){b.sphere(.36,-.1,s*.04,.014,'#2b2320','matte',5);ell(b,.09,.05,s*.12,.03,.034,.026,'#1a1513','paint',7);b.sphere(.11,.066,s*.142,.008,'#fff','light',4);ell(b,-.05,.03,s*.22,.045,.055,.1,d,'matte',8);b.tube([[-.03,.12,s*.09],[-.04,.19,s*.17],[.02,.27,s*.19]],.022,'#e9dfc4','matte',6,true)}
+     ell(b,-.02,.14,0,.08,.05,.07,d);ell(b,.12,.04,0,.13,.115,.075,m,'matte',10);b.box(.4,-.2,.03,.14,.006,.08,'#f7f0dc').box(.43,-.193,.03,.03,.004,.08,'#2456a6')},1.3);
+   b.at(.88,1.25,0,PI/2,()=>b.torus(0,0,0,.21,.028,'#7c2f28','matte',20),1,.6);b.at(.98,.84,0,0,()=>b.lathe(0,0,0,[[.1,0],[.105,.03],[.085,.15],[.05,.21],[0,.22]],'#d9b24a','gold',14))});
   b.at(1.3,0,1.75,-.15,()=>{b.box(0,0,0,.62,.42,.2,'#a5482f','matte');for(const s of[-1,1]){b.box(s*.2,-.005,0,.05,.43,.215,'#5a3320').box(s*.2,.24,.112,.06,.05,.015,'#d9b24a','gold')}b.tube([[-.09,.42,0],[-.07,.49,0],[.07,.49,0],[.09,.42,0]],.014,'#5a3320','matte',6,true);board(b,'GRAUBÜNDEN',0,.12,.108,.05,'#23407a','#f7f0dc')});
-  b.cyl(2.05,-.2,1.5,.03,.03,2.7,'#8f979b','metal',8).box(2.05,1.95,1.5,.62,.5,.04,'#f3efe2','paint');board(b,'BUS',2.05,2.23,1.525,.14,'#ffffff','#23407a');b.text('Richtung Alp',2.05,2.03,1.525,{size:.075,color:'#23262b'});
+  b.cyl(2.05,-.2,1.5,.03,.03,2.7,'#8f979b','metal',8).box(2.05,1.95,1.5,.62,.5,.04,'#f3efe2','paint');board(b,'BUS',2.05,2.23,1.525,.14,'#ffffff','#23407a');b.text('Richtung Alp',2.05,1.99,1.525,{size:.075,color:'#23262b'});
   for(let i=0;i<5;i++)b.sphere(-1.95+i*.05,.03,1.6+(i%3)*.06,.03,'#6f8f3c','matte',5);return b}},
 
 {id:'hard-rathaus',title:'The honourable pigeon has the floor',caption:'While the Rathaus is being renovated, canton and city parliaments debate here, in the Bullingerkirche. It is officially called Rathaus Hard.',hint:'Someone is practising a speech outside the church in Bullingerstrasse.',x:-1700,z:-727.1,ry:-.35,build(kit){const b=make(kit);
@@ -40,7 +40,7 @@ const finds=[
   for(let i=0;i<4;i++){const x=.45+(i%2)*.62,z=1.05+Math.floor(i/2)*.85;chair(b,x,z,-1.2,'#b98d57');pigeon(b,x,.47,z,-1.3,['#7c8590','#9a9ea3','#6b737c','#d9d5cc'][i])}
   chair(b,1.75,1.45,-1.1,'#b98d57');person(b,1.75,0,1.45,-1.1,{sit:1,asleep:1,nod:.35,coat:'#6b3f4a',legs:'#3a3f48',hair:'#d8d3c8',hands:[[-.1,.68,.25],[.1,.68,.25]]});
   b.at(-1.95,0,1.0,.4,()=>{b.box(0,0,0,.42,.3,.12,'#5a3320').tube([[-.06,.3,0],[-.05,.35,0],[.05,.35,0],[.06,.3,0]],.012,'#3a2418','matte',5)});
-  board(b,'RATSSITZUNG',-.75,2.45,.12,.18,'#ffffff','#2456a6');b.text('Redezeit: 3 Minuten. Gurren zählt.',-.75,2.24,.12,{size:.085,color:'#23262b',bg:'#f7f0dc'});return b}},
+  board(b,'RATSSITZUNG',-.75,2.45,.12,.18,'#ffffff','#2456a6');b.text('Redezeit: 3 Minuten. Gurren zählt.',-.75,2.1,.12,{size:.095,color:'#23262b',bg:'#f7f0dc'});return b}},
 
 {id:'hard-wasser',title:'Notes of granite, long finish',caption:'The Hard quarter counts 25 fountains, and nine run on spring water. The sommelier recommends the one on the left.',hint:'A water tasting near Bullingerplatz, on Sihlfeldstrasse.',x:-1643.8,z:-757.7,ry:-1.37,build(kit){const b=make(kit);
   table(b,0,1.25,2.1,.6,.82,'#7a5233');b.box(0,.815,1.25,2.2,.012,.7,'#f7f3e8').box(0,.5,1.6,2.2,.32,.012,'#f7f3e8');
@@ -51,9 +51,9 @@ const finds=[
   b.lathe(.75,.827,1.2,[[.08,0],[.11,.2],[.12,.2],[.1,.02],[0,.02]],'#c9ced1','metal',16);b.lathe(.75,1.0,1.2,[[.03,0],[.022,.17],[.02,.23]],'#8fc0c4','paint',10);
   b.at(1.65,0,1.55,-.9,()=>{const c='#d9c7a2';ell(b,0,.3,-.12,.13,.17,.2,c);ell(b,0,.42,.02,.12,.18,.12,c);for(const s of[-1,1]){b.cyl(s*.07,0,.09,.03,.035,.35,c,'matte',7);ell(b,s*.07,.03,.12,.036,.03,.05,c,'matte',6);ell(b,s*.12,.06,-.12,.05,.06,.12,c,'matte',7);ell(b,s*.115,.64,.04,.03,.1,.06,'#8a6242','matte',7);b.sphere(s*.045,.71,.15,.016,'#1a1513','paint',5)}ell(b,0,.68,.07,.105,.105,.11,c);ell(b,0,.64,.18,.055,.045,.08,c);b.sphere(0,.66,.255,.022,'#1a1513','paint',6);b.tube([[0,.2,-.3],[0,.3,-.42],[0,.45,-.44]],.025,c,'matte',6,true);b.torus&&b.at(0,.53,.04,0,()=>b.torus(0,0,0,.1,.018,'#c2322b','matte',14),1,PI/2)});
   b.lathe(1.35,0,1.95,[[.13,0],[.15,.07],[.13,.07],[.11,.03],[0,.03]],'#2456a6','paint',16).cyl(1.35,.045,1.95,.12,.12,.006,'#cfe8ee','paint',14);
-  board(b,'WASSER-DEGUSTATION',0,2.2,.1,.18,'#f7f0dc','#23407a');b.text('Jahrgang: heute',0,2.0,.1,{size:.1,color:'#23407a',bg:'#f7f0dc'});return b}},
+  board(b,'WASSER-DEGUSTATION',0,2.2,.1,.18,'#f7f0dc','#23407a');b.text('Jahrgang: heute',0,1.9,.1,{size:.1,color:'#23407a',bg:'#f7f0dc'});return b}},
 
-{id:'hard-tuerme',title:'Planning permission pending',caption:'The four Hardau towers were built from 1976 to 1978 and reach up to 93 metres. This version took one afternoon and all the removal boxes.',hint:'Four more towers, right below the real ones, in Bullingerstrasse.',x:-2103.6,z:-899.7,ry:2.56,build(kit){const b=make(kit),r=kit.rng('turm');
+{id:'hard-tuerme',title:'Planning permission pending',caption:'The four Hardau towers were built from 1976 to 1978 and reach up to 93 metres. This version took one afternoon and all the removal boxes.',hint:'Four more towers, on the raised square right between the real ones.',x:-2129,z:-876,ry:2.03,build(kit){const b=make(kit),r=kit.rng('turm');
   [[-1.2,1.0,4],[-.5,.75,6],[.25,1.15,5],[.95,.8,7]].forEach(([x,z,n],t)=>{for(let i=0;i<n;i++){const c=['#a9764a','#b5814f','#9c6b43'][Math.floor(r()*3)];b.at(x+(r()-.5)*.04,i*.32,z,(r()-.5)*.14,()=>{b.box(0,0,0,.5,.315,.46,c).box(0,.0,.232,.07,.316,.004,'#d8c08c');for(const k of[-1,1])for(let j=0;j<2;j++)b.box(k*.14,.05+j*.13,.234,.12,.08,.006,(i+j+k+t)%4?'#3b2c22':'#ffd98a',(i+j+k+t)%4?'matte':'light')})}b.box(x,n*.32,z,.3,.03,.26,'#8f979b')});
   b.at(-.5,1.95,.75,.4,()=>{b.cyl(0,0,0,.006,.006,.32,'#8f979b','metal',5).box(.08,.2,0,.16,.12,.008,'#c2322b').box(.08,.245,.006,.07,.022,.008,'#fff').box(.08,.222,.006,.022,.07,.008,'#fff')});
   b.at(1.75,0,1.0,0,()=>{for(const s of[-1,1]){b.tube([[s*.24,0,.3],[s*.18,1.05,0]],.02,'#c9ced1','metal',6).tube([[s*.24,0,-.3],[s*.18,1.05,0]],.016,'#c9ced1','metal',6)}for(let i=1;i<4;i++)b.box(0,i*.27,.3-i*.077,.42,.025,.1,'#c9ced1','metal');b.box(0,1.04,0,.42,.03,.24,'#c2322b')});
@@ -116,7 +116,7 @@ const finds=[
   chair(b,-.85,1.5,PI/2,'#3f6b45');chair(b,.85,1.5,-PI/2,'#3f6b45');
   person(b,-.85,0,1.5,PI/2,{sit:1,coat:'#6b4a32',legs:'#3a3f48',hair:'#d8d3c8',beard:'#d8d3c8',hat:'felt',hatCol:'#4a4438',nod:.2,hands:[[-.13,1.18,.25],[.13,1.18,.25]]});person(b,.85,0,1.5,-PI/2,{sit:1,coat:'#7a2f46',legs:'#2c3038',hair:'#a9a49a',skin:'#c48f66',scarf:'#e3b545',hands:[[-.42,1.35,.3],[.38,1.38,.28]]});
   pigeon(b,-1.6,0,1.1,1.1,'#d9d5cc');pigeon(b,1.55,0,2.0,-1.2,'#6b737c');pigeon(b,1.7,0,1.55,-1.5);
-  b.at(-1.7,0,1.9,.3,()=>{b.cyl(0,0,0,.05,.05,.24,'#c2322b','paint',12).cyl(0,.24,0,.04,.04,.06,'#c9ced1','metal',12).cyl(.16,0,.05,.035,.03,.07,'#f7f0dc','paint',10)});board(b,'SCHACHCLUB TURM & TAUBE',0,1.95,.1,.14,'#f7f0dc','#3f6b45');return b}},
+  b.at(-1.7,0,1.9,.3,()=>{b.cyl(0,0,0,.05,.05,.24,'#c2322b','paint',12).cyl(0,.24,0,.04,.04,.06,'#c9ced1','metal',12).cyl(.16,0,.05,.035,.03,.07,'#f7f0dc','paint',10)});board(b,'SCHACHCLUB TURM & TAUBE',.75,1.95,.1,.14,'#f7f0dc','#3f6b45');return b}},
 
 {id:'hard-fondue',title:'Whoever drops the bread, washes up',caption:'Lose your bread in the fondue and you owe the table a forfeit. That is the custom, and there is already a pile of plates.',hint:'It smells of cheese in Gugolzstrasse.',x:-1862.7,z:-1016.4,ry:-2.14,build(kit){const b=make(kit);
   const y=.75;b.box(0,-1,.95,3.0,y+1,1.8,'#d8d0c0','stone').box(0,y,.95,3.06,.05,1.86,'#8f979b','stone');b.railing&&0;

@@ -49,3 +49,9 @@ For testers (collected by the lead):
 - LOOK UP: did the lodge on the Lindenhof burn in January 2026? If so, show it as it is now.
 - Heavy: paradeplatz 95k triangles and 20 meshes (budget 60k, 12); zunfthaeuser 65.6k; lindenhof 19 meshes.
 - Speed: 420 and 391 calls in the two test views, 549 at night in the old town, 573 from the air; target 350. See agents/SPEED.md.
+- Facades, Friedhof Forum (Aemtlerstrasse, about -2028,-262): thin bright vertical strips run up the front across the windows, visible at 14 h. They are not part of the quarter's scenes. Probably narrow wall facets catching the sun, or a light leak in the shadows. Not traced further.
+- No floating houses, blocked roads or wrong bridges seen in the four street views checked (Weststrasse, Sihlfeldstrasse, Idastrasse, Badenerstrasse).
+- q-sihlfeld: Züri-Sack lettering overhangs the bags; Brupbacherplatz spot inferred.
+- From memory: UZH window patterns, columns, lantern, lettering; re-photograph its sign lettering.
+- From memory: Walchebrücke animals, Waldmann's facing and inscription, span counts of the old town bridges except Münsterbrücke.
+- From memory: Quaibrücke railing pattern, lamps, span count.

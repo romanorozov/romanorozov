@@ -1,12 +1,20 @@
 {
  "landmarks": [
   {
+   "id": "altstadt-bridges-mitte",
+   "file": "landmarks/altstadt-bridges-mitte.js",
+   "x": 370,
+   "z": -215,
+   "radius": 900,
+   "name": "Mühlesteg"
+  },
+  {
    "id": "altstadt-bridges-nord",
    "file": "landmarks/altstadt-bridges-nord.js",
    "x": 368,
-   "z": -370,
+   "z": -500,
    "radius": 900,
-   "name": "Limmatbrücken"
+   "name": "Bahnhofbrücke"
   },
   {
    "id": "altstadt-bridges",
@@ -113,6 +121,54 @@
    "name": "Bellevue"
   },
   {
+   "id": "botanic",
+   "file": "landmarks/botanic.js",
+   "x": 1840,
+   "z": 1650,
+   "radius": 900,
+   "hide": [
+    {
+     "id": "9B104B70"
+    },
+    {
+     "id": "B0306140"
+    }
+   ],
+   "clear": [
+    {
+     "x": 1851.7,
+     "z": 1667,
+     "r": 16.2
+    },
+    {
+     "x": 1858,
+     "z": 1637.4,
+     "r": 13.9
+    },
+    {
+     "x": 1823,
+     "z": 1664,
+     "r": 12
+    },
+    {
+     "x": 1797,
+     "z": 1592,
+     "r": 5
+    },
+    {
+     "x": 1800,
+     "z": 1577,
+     "r": 5
+    },
+    {
+     "x": 1817,
+     "z": 1649,
+     "r": 5
+    }
+   ],
+   "name": "Botanischer Garten"
+  },
+  {
    "id": "buerkliplatz",
    "file": "landmarks/buerkliplatz.js",
    "x": 260,
@@ -153,6 +209,56 @@
     }
    ],
    "name": "Stüssibrunnen"
+  },
+  {
+   "id": "frauenbad-schanzengraben",
+   "file": "landmarks/frauenbad-schanzengraben.js",
+   "x": -293,
+   "z": 296.2,
+   "radius": 420,
+   "clear": [
+    {
+     "x": -293,
+     "z": 296.2,
+     "r": 11
+    }
+   ],
+   "name": "Männerbad Schanzengraben"
+  },
+  {
+   "id": "frauenbad",
+   "file": "landmarks/frauenbad.js",
+   "x": 349,
+   "z": 512,
+   "radius": 700,
+   "hide": [
+    {
+     "id": "A4D967A9"
+    }
+   ],
+   "clear": [
+    {
+     "x": 351,
+     "z": 501,
+     "r": 11
+    },
+    {
+     "x": 351,
+     "z": 524,
+     "r": 11
+    },
+    {
+     "x": 365,
+     "z": 500,
+     "r": 12
+    },
+    {
+     "x": 365,
+     "z": 525,
+     "r": 12
+    }
+   ],
+   "name": "Frauenbad Stadthausquai"
   },
   {
    "id": "fraumuenster",
@@ -530,6 +636,19 @@
    "name": "Rathaus"
   },
   {
+   "id": "schiffbau",
+   "file": "landmarks/schiffbau.js",
+   "x": -1459,
+   "z": -1780,
+   "radius": 900,
+   "hide": [
+    {
+     "id": "ECC7D96E"
+    }
+   ],
+   "name": "Schiffbau und Puls 5"
+  },
+  {
    "id": "sechselaeutenplatz",
    "file": "landmarks/sechselaeutenplatz.js",
    "x": 631,
@@ -568,6 +687,29 @@
    "name": "St. Peter"
   },
   {
+   "id": "stadelhofen",
+   "file": "landmarks/stadelhofen.js",
+   "x": 834,
+   "z": 712,
+   "radius": 900,
+   "hide": [
+    {
+     "id": "2934C478"
+    },
+    {
+     "id": "B32E8653"
+    },
+    {
+     "id": "E26B3B1B"
+    },
+    {
+     "id": "4450AEB5"
+    }
+   ],
+   "clear": [],
+   "name": "Bahnhof Stadelhofen"
+  },
+  {
    "id": "urania",
    "file": "landmarks/urania.js",
    "x": 149,
@@ -598,6 +740,139 @@
     }
    ],
    "name": "Universität Zürich"
+  },
+  {
+   "id": "viadukt",
+   "file": "landmarks/viadukt.js",
+   "x": -883,
+   "z": -1610,
+   "radius": 1300,
+   "hide": [
+    {
+     "id": "F329EB3D"
+    },
+    {
+     "id": "93760A0B"
+    },
+    {
+     "id": "3CF597D9"
+    },
+    {
+     "id": "63557B4E"
+    },
+    {
+     "id": "94E88662"
+    },
+    {
+     "id": "C84349E1"
+    },
+    {
+     "id": "749A3236"
+    },
+    {
+     "id": "DCAE7564"
+    },
+    {
+     "id": "2EE371DC"
+    },
+    {
+     "id": "CB30E758"
+    },
+    {
+     "id": "448C5484"
+    },
+    {
+     "id": "7E1CD622"
+    },
+    {
+     "id": "17788A05"
+    },
+    {
+     "id": "67E75C44"
+    },
+    {
+     "id": "26D484D8"
+    },
+    {
+     "id": "1FED9398"
+    },
+    {
+     "id": "214E5497"
+    },
+    {
+     "id": "5A3FAEC2"
+    },
+    {
+     "id": "310573B7"
+    },
+    {
+     "id": "9A6043CE"
+    },
+    {
+     "id": "CAB291C9"
+    },
+    {
+     "id": "D8DD8212"
+    },
+    {
+     "id": "0C0D76C2"
+    },
+    {
+     "id": "FECA4B57"
+    },
+    {
+     "id": "77E2BA06"
+    },
+    {
+     "id": "02EC7AB4"
+    },
+    {
+     "id": "D62A741C"
+    },
+    {
+     "id": "20E63379"
+    },
+    {
+     "id": "906E8C8C"
+    },
+    {
+     "id": "EB75F27C"
+    },
+    {
+     "id": "342BD97A"
+    },
+    {
+     "id": "4B211912"
+    },
+    {
+     "id": "C4590948"
+    },
+    {
+     "id": "4EEADA2A"
+    },
+    {
+     "id": "F8F18F46"
+    },
+    {
+     "id": "09CA083F"
+    },
+    {
+     "id": "9BAD9F68"
+    },
+    {
+     "id": "54132B9D"
+    },
+    {
+     "id": "E0042DB1"
+    },
+    {
+     "id": "481E9D55"
+    },
+    {
+     "id": "E0810FEE"
+    }
+   ],
+   "name": "Im Viadukt"
   },
   {
    "id": "wasserkirche",
@@ -718,6 +993,24 @@
    "variants": {
     "bike_share": 3,
     "dock": 3
+   }
+  },
+  {
+   "id": "birds",
+   "file": "models/birds.js",
+   "provides": [
+    "swan",
+    "duck",
+    "coot",
+    "gull",
+    "pigeon",
+    "red_kite"
+   ],
+   "variants": {
+    "swan": 2,
+    "duck": 2,
+    "gull": 2,
+    "pigeon": 3
    }
   },
   {
@@ -1619,6 +1912,123 @@
    ]
   },
   {
+   "id": "q-gewerbeschule",
+   "file": "quarters/q-gewerbeschule.js",
+   "x": -441,
+   "z": -1316,
+   "name": "Gewerbeschule",
+   "finds": [
+    {
+     "id": "gewerbeschule-roentgen",
+     "title": "The cat has nothing to hide. Almost.",
+     "caption": "Röntgenplatz honours Wilhelm Conrad Röntgen, who took his doctorate in Zurich in 1869, twenty-six years before he found his rays.",
+     "hint": "By Röntgenplatz, a dark screen shows more of a cat than the cat would like.",
+     "x": -804.55,
+     "z": -1370.83,
+     "r": 7
+    },
+    {
+     "id": "gewerbeschule-platzfest",
+     "title": "The party that beat 15,000 cars",
+     "caption": "That many crossed Röntgenplatz every day. In September 1980 a street party stopped them for one day; since April 1983 they have stayed away.",
+     "hint": "Josefstrasse near Röntgenplatz: flags, a long table, and a traffic cone in a party hat.",
+     "x": -792.63,
+     "z": -1300.85,
+     "r": 7
+    },
+    {
+     "id": "gewerbeschule-kino",
+     "title": "Not suitable for pigeons",
+     "caption": "Films have been shown under the open sky on Röntgenplatz every summer since 1985. Tonight's thriller has emptied the front row.",
+     "hint": "Fabrikstrasse, a few steps from the square: a very small screen and a nervous audience.",
+     "x": -797.65,
+     "z": -1383.03,
+     "r": 7
+    },
+    {
+     "id": "gewerbeschule-gas",
+     "title": "The last man to light Gasometerstrasse",
+     "caption": "The city gasworks moved here in 1867 and left for Schlieren around 1898. Nobody told the street, and nobody told him.",
+     "hint": "Gasometerstrasse: look for a ladder, a flame and a very small gas holder.",
+     "x": -526.26,
+     "z": -1412.26,
+     "r": 7
+    },
+    {
+     "id": "gewerbeschule-verkaufswagen",
+     "title": "A supermarket with a starting handle",
+     "caption": "In August 1925 five Ford lorries set out through Zurich selling coffee, rice, sugar, pasta, coconut fat and soap. That was Migros; its head office stands on Limmatplatz.",
+     "hint": "Limmatplatz: something with wooden wheels is selling six things.",
+     "x": -478.44,
+     "z": -1319.76,
+     "r": 7
+    },
+    {
+     "id": "gewerbeschule-silo",
+     "title": "North face, without oxygen",
+     "caption": "The Swissmill tower on Sihlquai is 118 metres of flour-to-be, among the tallest grain silos on earth. The mice are attempting it by the crumb route.",
+     "hint": "Sihlquai: a base camp with the smallest tents in town.",
+     "x": -563.94,
+     "z": -1566.35,
+     "r": 7
+    },
+    {
+     "id": "gewerbeschule-pruefung",
+     "title": "Final exam: one straight wall",
+     "caption": "The quarter is named after its trade school. In Swiss schools a 4.0 is a pass, and this wall is exactly a 4.0.",
+     "hint": "Ausstellungsstrasse: somebody is learning to lay bricks, and it shows.",
+     "x": -310.44,
+     "z": -1231.36,
+     "r": 7
+    },
+    {
+     "id": "gewerbeschule-stuhl",
+     "title": "Chair no. 47",
+     "caption": "The school of applied arts and its design museum share a white building of around 1930 on Ausstellungsstrasse. Form follows function; the sitter followed gravity.",
+     "hint": "Ausstellungsstrasse: a queue of chairs, none of them finished.",
+     "x": -341.94,
+     "z": -1263.26,
+     "r": 7
+    },
+    {
+     "id": "gewerbeschule-fondue",
+     "title": "Who drops the bread, feeds the cat",
+     "caption": "In the Josefstrasse version of the rule nobody has to sing. The cat below is in favour of keeping it that way.",
+     "hint": "Josefstrasse: follow your nose, one floor up.",
+     "x": -720.33,
+     "z": -1251.95,
+     "r": 7
+    },
+    {
+     "id": "gewerbeschule-fuchs",
+     "title": "He knows it is Tuesday",
+     "caption": "Zurich charges for rubbish by the bag, and only the official Züri-Sack is collected. Foxes appreciate a well-organised buffet.",
+     "hint": "Heinrichstrasse, by the white bags: two ears and a sausage.",
+     "x": -616.74,
+     "z": -1318.26,
+     "r": 7
+    },
+    {
+     "id": "gewerbeschule-velo",
+     "title": "Three screws left over",
+     "caption": "The bicycle works perfectly now. The question of what the screws were for has been postponed until the first downhill.",
+     "hint": "Konradstrasse: a bicycle with its wheels in the air and a man in thought.",
+     "x": -358.74,
+     "z": -1029.66,
+     "r": 7
+    },
+    {
+     "id": "gewerbeschule-buesileiter",
+     "title": "Rush hour on the cat ladder",
+     "caption": "Swiss cats have their own staircases, and even a book of photographs about them. On this one the uphill cat has right of way; the downhill cat disputes it.",
+     "hint": "Fierzgasse: look for a staircase nobody your size could use.",
+     "x": -409.04,
+     "z": -1146.56,
+     "r": 7
+    }
+   ]
+  },
+  {
    "id": "q-hard",
    "file": "quarters/q-hard.js",
    "x": -2174,
@@ -1630,8 +2040,8 @@
      "title": "Last lap since 1912",
      "caption": "From 1892 to 1912 Zurich’s cyclists raced on a track at the Hardau, near today’s Albisriederplatz. One of them never heard the bell.",
      "hint": "A steep bit of wooden track in Norastrasse, by the Hardau towers.",
-     "x": -2172.1,
-     "z": -899.4,
+     "x": -2269,
+     "z": -792,
      "r": 7
     },
     {
@@ -1665,9 +2075,9 @@
      "id": "hard-tuerme",
      "title": "Planning permission pending",
      "caption": "The four Hardau towers were built from 1976 to 1978 and reach up to 93 metres. This version took one afternoon and all the removal boxes.",
-     "hint": "Four more towers, right below the real ones, in Bullingerstrasse.",
-     "x": -2103.6,
-     "z": -899.7,
+     "hint": "Four more towers, on the raised square right between the real ones.",
+     "x": -2129,
+     "z": -876,
      "r": 7
     },
     {
@@ -2555,6 +2965,123 @@
    ]
   },
   {
+   "id": "q-unterstrass",
+   "file": "quarters/q-unterstrass.js",
+   "x": 160,
+   "z": -1547,
+   "name": "Unterstrass",
+   "finds": [
+    {
+     "id": "unterstrass-krone",
+     "title": "Uneasy lies the head",
+     "caption": "The stop here is still called Krone, the crown. Somebody has to keep it shiny.",
+     "hint": "Where the climb to Schaffhauserplatz begins, look for gold.",
+     "x": 113.9,
+     "z": -1618.7,
+     "r": 10
+    },
+    {
+     "id": "unterstrass-nidere-strass",
+     "title": "Lower road, higher effort",
+     "caption": "In 1408 this was the “nidere Strass”, the lower road out of Zurich to Schaffhausen. The hill was never told.",
+     "hint": "On Beckenhofstrasse, a walker studies a stone.",
+     "x": 166.6,
+     "z": -1556.5,
+     "r": 10
+    },
+    {
+     "id": "unterstrass-beckenhof",
+     "title": "The garden that shrank in the wash",
+     "caption": "The Beckenhof estate once reached down to the Limmat. About a fifth of its land is left, and the gardener has measured twice.",
+     "hint": "In the park of the old country house, between two streets.",
+     "x": 189.5,
+     "z": -1382,
+     "r": 10
+    },
+    {
+     "id": "unterstrass-1893",
+     "title": "One village, slightly used",
+     "caption": "Until 1893 Unterstrass was a municipality of its own. Then it was packed up and handed to the city.",
+     "hint": "On Schaffhauserstrasse, somebody is moving a whole council.",
+     "x": 91.8,
+     "z": -1669.4,
+     "r": 10
+    },
+    {
+     "id": "unterstrass-tram-1897",
+     "title": "Next stop, the kitchen",
+     "caption": "The tramway from Zurich to Oerlikon and Seebach opened in 1897. This model of it is still running late.",
+     "hint": "Up on Schaffhauserstrasse, a very short tram line.",
+     "x": 97.1,
+     "z": -1799.7,
+     "r": 10
+    },
+    {
+     "id": "unterstrass-schaffhauserplatz",
+     "title": "Right of way, eventually",
+     "caption": "In 1971 Schaffhauserplatz was rebuilt to suit the car. One local never accepted the new timetable.",
+     "hint": "By the square with the tram shelter, a queue that is not moving.",
+     "x": 79.7,
+     "z": -2098.9,
+     "r": 10
+    },
+    {
+     "id": "unterstrass-roeslischuer",
+     "title": "A barn, a rose, an accordion",
+     "caption": "The neighbourhood association meets in the Röslischüür, the little rose barn on Röslistrasse. Rehearsal is whenever he feels like it.",
+     "hint": "Follow Röslistrasse and listen for a waltz.",
+     "x": 133.7,
+     "z": -1650.6,
+     "r": 10
+    },
+    {
+     "id": "unterstrass-weinberg",
+     "title": "Grand cru, one bottle",
+     "caption": "Weinbergstrasse means vineyard hill street. He is keeping the name honest, one pot at a time.",
+     "hint": "On Weinbergstrasse, the smallest harvest in town.",
+     "x": 147.7,
+     "z": -1844,
+     "r": 10
+    },
+    {
+     "id": "unterstrass-fuchs",
+     "title": "He read the recycling calendar",
+     "caption": "City foxes know the rule too: rubbish goes out in the official Züri-Sack, and not the night before.",
+     "hint": "Higher up Schaffhauserstrasse, something red behind the bags.",
+     "x": 62.3,
+     "z": -1934.3,
+     "r": 10
+    },
+    {
+     "id": "unterstrass-chatzeleitere",
+     "title": "Mind the gap, Minka",
+     "caption": "A cat ladder, that very Swiss piece of public transport. The upstairs passenger has not validated her ticket.",
+     "hint": "In the Riedtli streets, look for a very narrow staircase.",
+     "x": 240.5,
+     "z": -1850.1,
+     "r": 10
+    },
+    {
+     "id": "unterstrass-waschplan",
+     "title": "The Tuesday war",
+     "caption": "The laundry-room timetable: a Swiss constitution on one sheet of A4. She has Tuesday. She has always had Tuesday.",
+     "hint": "On Rötelstrasse, eleven socks and one clear conscience.",
+     "x": 57.7,
+     "z": -1830.2,
+     "r": 10
+    },
+    {
+     "id": "unterstrass-schneemaa",
+     "title": "Out of season",
+     "caption": "He took a job in ice cream. The working conditions are excellent; the queue is cold.",
+     "hint": "On Hotzestrasse, someone who should not be out in July.",
+     "x": 231,
+     "z": -1949.6,
+     "r": 10
+    }
+   ]
+  },
+  {
    "id": "q-werd",
    "file": "quarters/q-werd.js",
    "x": -912,
@@ -2814,6 +3341,11 @@
    "order": 60
   },
   {
+   "id": "birds",
+   "file": "systems/birds.js",
+   "order": 62
+  },
+  {
    "id": "boat-limmat",
    "file": "systems/boat-limmat.js",
    "order": 41
@@ -2833,6 +3365,11 @@
    "id": "display",
    "file": "systems/display.js",
    "order": 6
+  },
+  {
+   "id": "finds",
+   "file": "systems/finds.js",
+   "order": 40
   },
   {
    "id": "fountains",
