@@ -56,7 +56,7 @@ async build(ctx,kit){
  const a=new kit.Builder(),b=new kit.Builder(),c=new kit.Builder();a.line=A;b.line=B;c.line=null;
  const arch=(m,w,spr,rise,k=14)=>{const p=[];for(let i=0;i<=k;i++){const t=i/k*PI;p.push([m+cos(t)*w/2,spr+sin(t)*rise])}return p};
  // one bay of masonry: a slab with an arched hole, ring of cut stones on the faces given
- const masonry=(q,s0,s1,m,w,g,spr,rise,yt,z0,z1,faces)=>{const h=[...arch(m,w,spr,rise),[m-w/2,g-1.4],[m+w/2,g-1.4]];q.slab([[s0,g-1.5],[s1,g-1.5],[s1,yt(s1)],[s0,yt(s0)]],z0,z1-z0,LIME,'stone',[h]);
+ const masonry=(q,s0,s1,m,w,g,spr,rise,yt,z0,z1,faces)=>{const h=[...arch(m,w,spr,rise),[m-w/2,g-1.4],[m+w/2,g-1.4]];q.slab([[s0,g-1.5],[s1,g-1.5],[s1,yt(s1)],[s0,yt(s0)]],z1,z1-z0,LIME,'stone',[h]);
   for(const[z,d]of faces){const n=13,P=(t,e)=>[m+cos(t)*(w/2+e),spr+sin(t)*(rise+e),z+d*.07];for(let i=0;i<n;i++){const t0=i/n*PI,t1=(i+1)/n*PI-.014,e=i===6?.82:.62,Q=[P(t0,0),P(t0,e),P(t1,e),P(t1,0)];q.face(d>0?Q:Q.reverse(),CUT[i*7%4],'matte');const o=[P(t0,e),P(t1,e)],r=[...o.map(p=>[p[0],p[1],z]).reverse()];q.face(d>0?[o[0],r[1],r[0],o[1]]:[o[1],r[0],r[1],o[0]],CUT[i%4],'matte')}
    for(const e of[-1,1])q.box(m+e*(w/2+.3),spr-.32,z+d*.03,.75,.32,.14,CUT[0],'matte')}};
  // a black steel shop front, facing +z; the street floor is a real little room
@@ -82,14 +82,14 @@ async build(ctx,kit){
  for(const q of BAYS){const g=g0(A,q.c,1),w=min(CLEAR,q.b-q.a-1.7),rise=w/2,cr=Y(q.c)-2,spr=cr-rise;masonry(a,q.a,q.b,q.c,w,g,spr,rise,cap,MF,NF,[[NF,1],[MF,-1]]);q.g=g;
   if(q.k==='open'){for(const e of[-1,1])a.box(q.c+e*(w/2-.14),spr-.2,.7,.12,.12,1.1,'#fff1cf','light');continue}
   const S=q.k==='markt'?['Markthalle','markt']:SHOPS[n++%SHOPS.length];a.at(q.c,g+.06,NF-.55,()=>front(a,w,spr-g-.06,rise,S[1],S[0]));
-  a.at(q.c,g,MF+.4,PI,()=>a.slab([...arch(0,w,spr-g,rise,12),[-w/2,0],[w/2,0]],-.2,.1,'#2c383e','glass'));
+  a.at(q.c,g,MF+.4,PI,()=>a.slab([...arch(0,w,spr-g,rise,14),[-w/2,0],[w/2,0]],-.2,.1,'#2c383e','glass'));
   for(const f of[-.3,-.1,.1,.3])a.box(q.c+f*w,g,MF+.36,.07,spr-g+rise*Math.sqrt(1-f*f*4),.1,BLACK,'paint');
   const gn=g0(A,q.c,NF+1.2);if(S[1]==='cafe'||q.k==='markt'){const col=pick(['#a83a2c','#33566a','#d0a63a','#e4ddcc']);for(const x of[-2.9,-.9,1.1,3.1])if(R()<.8)table(a,q.c+x,NF+1.25,gn,col,q.k==='markt'&&R()<.5?'#e6dcc4':0)}
   else{planter(a,q.c+3.3*(R()<.5?-1:1),NF+.45,gn);if(R()<.55){a.at(q.c+(R()-.5)*3,gn,NF+1.1,.2,()=>{for(const e of[-1,1])a.at(0,0,e*.17,0,()=>a.box(0,0,0,.6,.95,.03,'#2a2d2c'),1,-e*.17);a.box(0,.93,0,.62,.04,.1,'#8a6a42','wood')})}}
   // lamp over the pier
   a.box(q.a,g+3.6,NF+.14,.16,.3,.2,'#26292a','metal').box(q.a,g+3.52,NF+.16,.12,.08,.14,'#ffdf9e','glow')}
  // solid blocks between arches and bridges
- for(const[s0,s1]of[[-1,21],[153.4,157.95],[314.45,319],[344,349]]){const st=(s1-s0)/Math.ceil((s1-s0)/6);for(let s=s0;s<s1-.01;s+=st){const m=s+st/2,g=min(g0(A,m,NF),g0(A,m,-6),g0(A,m,MF))-2;a.slab([[s,g],[s+st,g],[s+st,cap(s+st)],[s,cap(s)]],MF,NF-MF,LIME,'stone')}
+ for(const[s0,s1]of[[-1,21],[153.4,157.95],[314.45,319],[344,349]]){const st=(s1-s0)/Math.ceil((s1-s0)/6);for(let s=s0;s<s1-.01;s+=st){const m=s+st/2,g=min(g0(A,m,NF),g0(A,m,-6),g0(A,m,MF))-2;a.slab([[s,g],[s+st,g],[s+st,cap(s+st)],[s,cap(s)]],NF,NF-MF,LIME,'stone')}
   const e=s0<0?s1-1.2:s1-(s1-s0)/2;a.box(e,cap(e)-1.1,.7,min(2.4,s1-s0-.4),.35,NF-MF+.3,CUT[0],'matte')}
  a.at(155.7,0,NF+.09,()=>{a.box(0,1.1,-.02,4.1,.75,.06,BLACK,'paint');sign(a,'Im Viadukt',0,1.18,.03,4,'#ffffff',0)});a.at(346.5,0,NF+.09,()=>{a.box(0,1.1,-.02,4.1,.75,.06,BLACK,'paint');sign(a,'Im Viadukt',0,1.18,.03,4,'#ffffff',0)});
  // truss bridges over the streets
@@ -107,19 +107,19 @@ async build(ctx,kit){
     for(let x=s;x<e-.1;x+=st/2)q.box(x,yl(x)+.16,z,.05,.98,.05,'#39423f');for(const h of[.5,.8,1.1])q.tube([[s,y+h,z],[e,y1+h,z]],.02,'#39423f','matte',4)}};
  let ls=5;for(const q of BAYS){if(q.a<155||q.b>556)continue;const g=g0(A,q.c,SF-.6),top=capL(q.c);const w=q.k==='open'?7.2:min(7.8,q.b-q.a-1.9),cr=top-.75,rise=min(3.1,cr-g-2.2);
   if(cr-g>4.6){masonry(a,q.a,q.b,q.c,w,g,cr-rise,rise,capL,SF,MF-.01,[[SF,-1]]);if(q.k==='shop'){const S=SHOPS[(ls+=3)%SHOPS.length];a.at(q.c,g+.05,SF+.6,PI,()=>front(a,w,cr-rise-g-.05,rise,S[1],R()<.5?S[0]:'',{lunette:true}));if(S[1]==='cafe')for(const x of[-2.6,-.4,2])table(a,q.c+x,SF-1.6,g0(A,q.c,SF-1.6),pick(['#a83a2c','#33566a','#d0a63a']),'#e6dcc4');else if(R()<.6)planter(a,q.c-2.6,SF-.5,g)}}
-  else a.slab([[q.a,g-1.5],[q.b,g-1.5],[q.b,capL(q.b)],[q.a,capL(q.a)]],SF,MF-SF-.01,LIME,'stone');a.box(q.a,g+3.4,SF-.14,.16,.3,.2,'#26292a','metal').box(q.a,g+3.32,SF-.16,.12,.08,.14,'#ffdf9e','glow')}
- for(const[s0,s1]of[[153.4,157.95],[314.45,319],[344,349]]){const g=g0(A,s0,SF)-1.5;a.slab([[s0,g],[s1,g],[s1,capL(s1)],[s0,capL(s0)]],SF,MF-SF-.01,LIME,'stone')}
+  else a.slab([[q.a,g-1.5],[q.b,g-1.5],[q.b,capL(q.b)],[q.a,capL(q.a)]],MF-.01,MF-SF-.01,LIME,'stone');a.box(q.a,g+3.4,SF-.14,.16,.3,.2,'#26292a','metal').box(q.a,g+3.32,SF-.16,.12,.08,.14,'#ffdf9e','glow')}
+ for(const[s0,s1]of[[153.4,157.95],[314.45,319],[344,349]]){const g=g0(A,s0,SF)-1.5;a.slab([[s0,g],[s1,g],[s1,capL(s1)],[s0,capL(s0)]],MF-.01,MF-SF-.01,LIME,'stone')}
  path(a,153.4,525,SF+.1,MF+.02,s=>YL(s+2));edge(a,153.4,318.8,SF+.2,s=>YL(s+2),-1);edge(a,344.2,525,SF+.2,s=>YL(s+2),-1);
  truss(a,319,344,SF+.2,s=>YL(s+2)-.75,1.95,10,.16);truss(a,319,344,MF-.25,s=>YL(s+2)-.75,1.95,10,.16);for(let s=319;s<=344;s+=2.5)a.box(s,YL(s+2)-.82,-6,.2,.38,4.7,IRON,'paint');
  for(let s=168;s<515;s+=6.5+R()*9){if(s>316&&s<347)continue;const y=YL(s+2);for(let k=0;k<3;k++)a.sphere(s+R()*1.6,y+.12+R()*.1,MF-.3-R()*.15,.16+R()*.22,pick(['#5d7a3a','#7b8a45','#48662f','#8a9150']),'leaf',5)}
  for(const s of[186,232,288,372,410,466,500]){const y=YL(s+2);a.box(s,y+.42,MF-.62,1.7,.06,.42,'#8b6a43','wood').box(s,y+.62,MF-.36,1.7,.4,.05,'#8b6a43','wood');for(const e of[-.7,.7])a.box(s+e,y,MF-.6,.06,.44,.4,'#2d3231')}
  // where it swings away towards the Limmat it stands alone
  const yb=s=>YL(s),cb=s=>YL(s)-.12;{const N0=22,N1=108,nb=9,st=(N1-N0)/nb;for(let i=0;i<nb;i++){const s=N0+i*st,m=s+st/2,g=g0(B,m,0),cr=cb(m)-.75,rise=min(3.1,max(1.2,cr-g-2.2));masonry(b,s,s+st,m,7.6,g,cr-rise,rise,cb,-2.7,2.3,[[-2.7,-1],[2.3,1]])}
-  for(const[s0,s1]of[[.5,22],[108,135]])for(let s=s0;s<s1-.01;s+=(s1-s0)/4){const e=s+(s1-s0)/4,g=min(g0(B,s,-2.7),g0(B,e,-2.7),g0(B,s,2.3))-1.5;b.slab([[s,g],[e,g],[e,cb(e)],[s,cb(s)]],-2.7,5,LIME,'stone')}
+  for(const[s0,s1]of[[.5,22],[108,135]])for(let s=s0;s<s1-.01;s+=(s1-s0)/4){const e=s+(s1-s0)/4,g=min(g0(B,s,-2.7),g0(B,e,-2.7),g0(B,s,2.3))-1.5;b.slab([[s,g],[e,g],[e,cb(e)],[s,cb(s)]],2.3,5,LIME,'stone')}
   path(b,.5,155.6,-2.6,2.2,yb);edge(b,1,135,-2.5,yb,-1);edge(b,1,135,2.1,yb,1);
   truss(b,135.2,155.4,-2.5,s=>yb(s)-.75,1.95,8,.16);truss(b,135.2,155.4,2.1,s=>yb(s)-.75,1.95,8,.16);for(let s=135.2;s<155.5;s+=2.52)b.box(s,yb(s)-.82,-.2,.2,.38,4.5,IRON,'paint')}
  // and at its western end a ramp comes down to the street
- {const s0=526.6,s1=580,k=13,st=(s1-s0)/k;for(let i=0;i<k;i++){const s=s0+i*st,e=s+st,g=min(g0(B,s,-2.7),g0(B,e,2.3))-1.2;b.slab([[s,g],[e,g],[e,yb(e)-.12],[s,yb(s)-.12]],-2.7,5,LIME,'stone')}path(b,s0-.6,s1+2,-2.6,2.2,yb);edge(b,s0,576,-2.5,yb,-1);edge(b,558,576,2.1,yb,1)}
+ {const s0=526.6,s1=580,k=13,st=(s1-s0)/k;for(let i=0;i<k;i++){const s=s0+i*st,e=s+st,g=min(g0(B,s,-2.7),g0(B,e,2.3))-1.2;b.slab([[s,g],[e,g],[e,yb(e)-.12],[s,yb(s)-.12]],2.3,5,LIME,'stone')}path(b,s0-.6,s1+2,-2.6,2.2,yb);edge(b,s0,576,-2.5,yb,-1);edge(b,558,576,2.1,yb,1)}
  // ---- the market hall where the two lines part: its front towards the park ----
  {const x=24.05+5.4,z=-16.2+-2.9,g=W.terrain(X0+x+3,Z0+z-1);c.at(x,g,z,Math.atan2(.945,-.326),()=>{for(let i=0;i<6;i++){const X=-9.6+i*3.84;c.box(X,.12,.12,3.7,3.3,.05,'#38474c','glass');c.box(X-1.9,0,.18,.1,3.5,.14,BLACK,'paint').box(X,2.35,.18,3.7,.07,.1,BLACK,'paint');if(i===2||i===3)c.box(X,0,.2,.08,2.35,.12,BLACK,'paint').box(X-.16,.9,.3,.04,.6,.04,'#c9c4b8','metal').box(X+.16,.9,.3,.04,.6,.04,'#c9c4b8','metal')}
    c.box(11.5,0,.18,.1,3.5,.14,BLACK,'paint').box(0,3.42,.8,23.4,.16,1.7,BLACK,'paint').box(0,0,.1,23.2,.14,.2,BLACK,'paint');sign(c,'MARKTHALLE',0,3.75,.26,8.5,'#ffffff',0);

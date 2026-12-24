@@ -56,6 +56,10 @@ function liftBridges(h){if(h.lifted)return;h.lifted=true;for(const r of h.r)if(r
  const seen=new Set();const reach=v=>{const st=[v];while(st.length){const q=st.pop();if(seen.has(q))continue;seen.add(q);for(const[o]of q.e)st.push(o)}};for(const v of N.values())if(v.up)reach(v);
  for(const r of B){let p=r[4],y=r[5],n=p.length/2;const a=N.get(key(p,0)),b=N.get(key(p,n-1));if(!seen.has(a))continue;const D=[0];for(let i=1;i<n;i++)D.push(D[i-1]+Math.hypot(p[i*2]-p[i*2-2],p[i*2+1]-p[i*2-1]));r[5]=y=y.map((v,i)=>Math.max(v,a.y+(b.y-a.y)*D[i]/(D[n-1]||1)));
   if(a.out){r[4]=p=[...a.out,...p];r[5]=y=[a.y,...y]}if(b.out){r[4]=[...p,...b.out];r[5]=[...y,b.y]}}}
+// The low bridges over the Limmat arch up to 2.6 m, so that the boats pass under them (landmarks/altstadt-bridges-data.js holds the same heights).
+const arch=(p,y,A,B)=>{const n=y.length,D=[0];for(let i=1;i<n;i++)D.push(D[i-1]+Math.hypot(p[i*2]-p[i*2-2],p[i*2+1]-p[i*2-1]));const L=D[n-1];return y.map((v,i)=>Math.max(v,Math.min(2.6,A?y[0]+.12*D[i]:9,B?y[n-1]+.12*(L-D[i]):9)))};
+function archBridges(h){if(h.arched)return;h.arched=true;for(const r of h.r){if(!(r[3]&1)||r[0]>14||r[4].length<4)continue;const p=r[4],n=p.length/2,wx=p[0]+h.cx*K,wz=p[1]+h.cz*K;if(wx<250||wx>470||wz<-660||wz>640||Math.max(...r[5])>2.9)continue;const q=[[p[0],p[1]]];for(let i=1;i<n;i++){const l=Math.hypot(p[i*2]-p[i*2-2],p[i*2+1]-p[i*2-1]),m=Math.max(1,Math.ceil(l/4));for(let e=1;e<=m;e++)q.push([p[i*2-2]+(p[i*2]-p[i*2-2])*e/m,p[i*2-1]+(p[i*2+1]-p[i*2-1])*e/m,i-1,e/m])}
+  if(!q.some(c=>hs(h.H,c[0],c[1])<0))continue;const y=q.map(c=>c.length<3?r[5][0]:r[5][c[2]]+(r[5][c[2]+1]-r[5][c[2]])*c[3]),dry=c=>hs(h.H,c[0],c[1])>.5;r[4]=q.flatMap(c=>[c[0],c[1]]);r[5]=arch(r[4],y,dry(q[0]),dry(q.at(-1)))}}
 // Footways out over the lake (landing stages) become wooden decks 1.2 m above the water; the part on land stays as it is.
 const STAGE=1.2;
 function stages(h){if(h.staged)return;h.staged=true;const out=[];for(const r of h.r){const p=r[4];if(r[0]<9||r[0]>13||r[3]&5){out.push(r);continue}
@@ -79,7 +83,7 @@ function decks(h,ox,oz){const P=[],I=[],U=[],L=[];for(const[c,w,name,fl,p,y,sf,l
 onmessage=async({data:d})=>{if(d.base!=null){base=d.base;return}
  const cx=Math.floor(d.i/4),cz=Math.floor(d.j/4);let h;try{h=await load(cx,cz)}catch(e){h=null}if(!h){postMessage({id:d.id,none:true});return}
  const ox=(d.i-cx*4)*T,oz=(d.j-cz*4)*T;
- liftBridges(h);stages(h);
+ liftBridges(h);archBridges(h);stages(h);
  if(d.op==='paint'){const[a,m]=paint(h,ox,oz,d.size);postMessage({id:d.id,a,m},[a,m]);return}
  const t=terrain(h,ox,oz),b=buildings(h,ox,oz,d.hide||[]),k=kerbs(h,ox,oz),q=decks(h,ox,oz),pts=[],sh=[];
  for(let i=0;i<h.p.length;i+=5){const x=h.p[i+1]/10,z=h.p[i+2]/10;if(x>=ox&&x<ox+T&&z>=oz&&z<oz+T)pts.push(h.p[i],x,hs(h.H,x,z),z,h.p[i+3]/127*Math.PI,h.p[i+4])}

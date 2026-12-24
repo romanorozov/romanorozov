@@ -64,7 +64,7 @@ extend(V){const far=V.s+V.look+25;for(let g=0;g<40&&V.path.at(-1).s<far&&!V.end;
   let r=this.R()*w.reduce((a,b)=>a+b),o=O[0];for(let i=0;i<O.length;i++)if((r-=w[i])<=0){o=O[i];break}
   const q=this.lane(o),e=V.path.at(-1),x1=q.X[0],z1=q.Z[0],D=hypot(x1-e.x,z1-e.z),k=D*.39,m=max(3,min(12,Math.ceil(D/1.3))),X=[],Z=[],tn=Math.acos(clamp(l.d1[0]*q.d0[0]+l.d1[1]*q.d0[1],-1,1)),Rr=D/(2*sin(max(.02,tn/2))),mark={s:e.s,node:n,edge:d>>1,j:this.deg[n]>2};
   for(let i=1;i<m;i++){const t=i/m,u=1-t,a=u*u*u,b=3*u*u*t,c=3*u*t*t,g=t*t*t;X.push(a*e.x+b*(e.x+l.d1[0]*k)+c*(x1-q.d0[0]*k)+g*x1);Z.push(a*e.z+b*(e.z+l.d1[1]*k)+c*(z1-q.d0[1]*k)+g*z1)}
-  const vj=max(2.6,min(l.v,q.v,sqrt(2.3*Rr))),i0=V.path.length;this.push(V,X,Z,l.f|q.f?4:0,vj);for(let i=i0;i<V.path.length;i++)V.path[i].v=vj;this.push(V,q.X,q.Z,q.f,q.v);const pe=V.path.find(p=>p.s>=mark.s+D*.98);mark.e=pe?pe.s:mark.s+D;if(mark.j)V.marks.push(mark);V.at=o}
+  const vj=max(2.6,min(l.v,q.v,sqrt(2.3*Rr))),i0=V.path.length;this.push(V,X,Z,l.f|q.f?4:0,vj);for(let i=i0;i<V.path.length;i++)V.path[i].v=vj;this.push(V,q.X,q.Z,q.f,q.v);const pe=V.path.find(p=>p.s>=mark.s+D*.98);mark.e=pe?pe.s:mark.s+D;if(mark.j){mark.s-=this.ctx.sys['traffic-lights']?.back?.(mark.node,mark.edge)||0;V.marks.push(mark)}V.at=o}
  const lo=V.s-V.length-4;let c=0;while(c<V.path.length-2&&V.path[c+1].s<lo)c++;if(c>24)V.path.splice(0,c);while(V.marks.length&&V.marks[0].e<V.s-V.length)V.marks.shift()},
 spot(V,s,o){const P=V.path;let a=0,b=P.length-1;while(b-a>1){const m=(a+b)>>1;P[m].s<=s?a=m:b=m}const p=P[a],q=P[b]||p,l=q.s-p.s||1,f=clamp((s-p.s)/l,-9,9),dx=(q.x-p.x)/l,dz=(q.z-p.z)/l,g=o??V.lat;return{x:p.x+(q.x-p.x)*f-dz*g,z:p.z+(q.z-p.z)*f+dx*g,dx,dz,f:p.f===q.f?p.f:p.f|q.f}},
 /** trains stay down in the cutting unless their own track is on a bridge; everything else follows the deck it came along */
@@ -107,6 +107,8 @@ think(){const L=this.vehicles,ctx=this.ctx,P=ctx.player,lights=ctx.sys['traffic-
   // the rider
   A.sees=false;A.latT=0;if(riding&&abs(P.pos.y-A.y)<4&&hypot(P.pos.x-A.x,P.pos.z-A.z)<A.look+A.length+5){const q=this.rider(A,P,pd);if(q){A.sees=true;con(q.g,q.v,A.rail?3:2.2,'rider');hold=q.v<.3?min(hold,max(0,q.g-2)):hold;
     if(A.kind==='tram'&&q.g<34&&A.v>1&&this.clock-(A.rang??-9)>3.5){A.rang=this.clock;ctx.emit('tram-bell',{x:A.x,z:A.z})}else if(!A.rail&&A.v<.3&&q.v<.3&&A.wait>7&&this.clock-(A.rang??-99)>20){A.rang=this.clock;ctx.emit('horn',{x:A.x,z:A.z})}}}
+  // the other cyclists
+  for(const c of ctx.sys.cyclists?.near?.(A.x,A.z,40)||[]){if(abs(c.y-A.y)>4)continue;const l=A.latT,q=this.rider(A,{pos:{x:c.x,y:c.y,z:c.z},v:c.v},{x:c.dx,z:c.dz});A.latT=A.sees?l:min(l,A.latT);if(q){con(q.g,q.v,2.2,'cyclist');if(q.v<.3)hold=min(hold,max(0,q.g-2))}}
   if(hold<1e9)con(hold,0,.35,why.startsWith('gives')?why:'hold');A.gap=gap;A.vl=vl;A.s0=s0;A.why=why;A.hold=hold;A.wait=A.v<.2&&!A.dwell?A.wait+.12:0;A.jam=A.wait&&!A.sees&&why!=='hold'?A.jam+.12:0;A.stopped=A.v<.2}},
 /** is the rider in the way, and is there room to go round? */
 rider(A,P,d){const r=A.w/2+.75,px=P.pos.x,pz=P.pos.z,v=P.v;const hit=(x,z)=>{for(let i=A.nb-1;i<A.n;i++)if(hypot(A.X[i]-x,A.Z[i]-z)<r)return i;return-1};let i=hit(px,pz),b=0;if(i<0&&abs(v)>.8){i=hit(px+d.x*v*.9,pz+d.z*v*.9);b=1}

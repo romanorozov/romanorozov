@@ -1,2 +1,0 @@
-# q-hard: things seen in the streets of Hard
-- **Terrain at the Hardau (data/engine).** The ground drops 3 to 5 m within 15 m beside the pavements at x -2172, z -899 (Norastrasse) and x -2104, z -900 (Bullingerstrasse): probably garage ramps and the edge of the raised Hardau deck. From the bike the houses there seem to stand on slanting ground, and anything placed at the wall floats above the street. Proposal: check there, and if it looks wrong, add a line to js/levels.js. My two scenes have moved to flat ground, so nothing depends on it.

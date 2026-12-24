@@ -8,7 +8,7 @@ const D2={side:THREE.DoubleSide};
 let mats;const M=()=>mats??={
  // gel coat: a little weed and scum along the waterline
  hull:mk({roughness:.28,...D2},{color:'{float g=n3(lp*vec3(.8,.4,.8));diffuseColor.rgb*=.95+.06*g;float w=1.-smoothstep(.02,.3+.12*n3(vec3(lp.z*3.,1.,lp.x)),lp.y);diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(.66,.68,.56),w*.7);}'}),
- inner:mk({roughness:.75,...D2},{emit:'totalEmissiveRadiance+=vColor.rgb*(.03+uNight*vec3(1.,.78,.5)*1.25);'}),
+ inner:mk({roughness:.75,...D2},{emit:'totalEmissiveRadiance+=vColor.rgb*(.03+uNight*vec3(1.,.64,.32)*1.35);'}),
  clear:mk({roughness:.04,metalness:.1,transparent:true,depthWrite:false,...D2},{color:'{float f=1.-abs(dot(normalize(cameraPosition-wp),normalize(wn)));diffuseColor.a=.27+.6*f*f*f;}'}),
  teak:mk({roughness:.75},{color:'{float x=lp.x/.11,n=clamp(1.-length(wp-cameraPosition)/25.,0.,1.);diffuseColor.rgb*=.84+.25*h31(vec3(floor(x),floor(lp.z/2.),3.));diffuseColor.rgb*=1.-.55*n*smoothstep(.41,.47,abs(fract(x)-.5))*step(.5,abs(wn.y));}'}),
  wetwood:mk({roughness:.7,...D2},{color:'diffuseColor.rgb*=.72+.45*n3(lp*vec3(16.,9.,1.3));diffuseColor.rgb*=.55+.45*smoothstep(-.1,.35,lp.y);'}),

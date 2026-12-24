@@ -3,14 +3,14 @@
 import {DECKS,FRAMES} from './schiffbau-data.js';
 const A=Math.atan2(52,109.3),CA=Math.cos(A),SA=Math.sin(A),X0=-58.7,Z0=30.6;
 const L=121.7,D=19.9,EAVE=13,RISE=2.1;
-const BUFF='#c7a479',RED='#97503b',STONE='#b9b1a0',STEEL='#39423f',ZINC='#777d7e',RUST='#6e4335',LARCH='#a87c55';
+const BUFF='#b9a184',RED='#80493a',STONE='#b9b1a0',STEEL='#39423f',ZINC='#777d7e',RUST='#6e4335',LARCH='#a87c55';
 const roofY=z=>EAVE+RISE*(1-((z+D/2)/(D/2))**2);
 /** outline with a shallow arched head */
 const arched=(x,y0,y1,w,r)=>{const p=[[x-w/2,y0],[x+w/2,y0]];for(let i=0;i<=8;i++){const t=1-i/4;p.push([x+t*w/2,y1-r+r*(1-t*t)])}return p};
 const rect=(x,y0,y1,w)=>[[x-w/2,y0],[x+w/2,y0],[x+w/2,y1],[x-w/2,y1]];
 /** iron window with many small panes, set back in a wall whose face is z=0 */
 function iron(b,x,y0,y1,w,r,o={}){const{px=.62,py=.8,sill=true,head=true}=o;
- b.slab(rect(x,y0-.1,y1+.1,w+.2),-.36,.04,'#3b4c52','glass');
+ b.slab(rect(x,y0-.1,y1+.1,w+.2),-.36,.04,'#444d4f','glass');
  const n=Math.max(2,Math.round(w/px)),m=Math.max(2,Math.round((y1-y0)/py));
  for(let i=0;i<=n;i++)b.box(x-w/2+w*i/n,y0,-.33,i%3?.035:.08,y1-y0,.06,STEEL,'paint');
  for(let j=0;j<=m;j++)b.box(x,y0+(y1-y0)*j/m-.02,-.325,w,j%3?.035:.08,.06,STEEL,'paint');
@@ -47,12 +47,12 @@ function hall(b){
   for(const x of[-3.2,-1.6,0,1.6,3.2])b.box(x,0,-.34,.09,4.1,.12,STEEL,'paint');b.box(0,2.6,-.34,6.5,.1,.12,STEEL,'paint');for(const x of[-1.75,-1.45,1.45,1.75])b.cyl(x,.9,-.22,.02,.02,1,'#c9ccc8','metal',6);
   b.box(0,4.22,.95,8,.2,2,STEEL,'paint');b.box(0,4.17,.95,7.2,.05,1.2,'#ffd9a0','glow');for(const x of[-3.6,3.6])b.tube([[x,4.4,1.8],[x,6.4,.15]],.035,STEEL,'metal');
   b.text('SCHIFFBAU',0,4.86,1.9,{size:.72,color:'#f4f1e6',glow:.6});for(let i=-4;i<=4;i++)b.box(i*.62,4.4,1.84,.05,.2,.05,STEEL,'paint');
-  for(const s of[-1,1])b.at(s*4.6,8.9,.36,0,()=>b.text('SCHAUSPIELHAUS ZÜRICH',0,0,0,{size:.42,color:'#ffffff',bg:'#b3231d',pad:.55}),1,0,Math.PI/2);
+  for(const s of[-1,1])b.at(s*4.6,9.1,.36,0,()=>b.text('SCHAUSPIELHAUS ZÜRICH',0,0,0,{size:.31,color:'#ffffff',bg:'#b3231d',pad:.55}),1,0,Math.PI/2);
   b.text('SCHIFFBAU\nGebaut 1892 als Werkhalle\nder Maschinenfabrik Escher Wyss',4.6,1.75,.33,{size:.085,color:'#2a2a28',bg:'#d3cfc2',weight:600})});
  b.at(0,0,-D/2,-Math.PI/2,()=>b.slab(gable(),0,.5,BUFF,'brick',[]));
  // low wing on the north-east side
  b.prism([[60.6,-D],[60.6,-37.4],[86.5,-37.5],[L-.6,-32.1],[L-.6,-D]],-1.5,10.1,'#a9a498','stone');b.prism([[60.4,-D-.1],[60.4,-37.6],[86.5,-37.7],[L-.4,-32.3],[L-.4,-D-.1]],8.6,.35,ZINC,'matte');
- b.at(L-.6,0,-26,Math.PI/2,()=>{b.box(0,0,.02,11,7.4,.1,'#33454b','glass');for(let i=0;i<=8;i++)b.box(-5.5+i*1.375,0,.1,.08,7.4,.14,STEEL,'paint');for(const y of[0,2.7,5,7.36])b.box(0,y,.1,11,.1,.14,STEEL,'paint')});
+ b.at(L-.6,0,-26,Math.PI/2,()=>{b.box(0,0,.02,11,7.4,.1,'#424c4e','glass');for(let i=0;i<=8;i++)b.box(-5.5+i*1.375,0,.1,.08,7.4,.14,STEEL,'paint');for(const y of[0,2.7,5,7.36])b.box(0,y,.1,11,.1,.14,STEEL,'paint')});
  b.at(73.5,0,-37.42,Math.PI,()=>{for(let i=0;i<5;i++)b.window((i-2)*5,1.2,0,3.6,4.6,{frame:STEEL,sill:STONE,bars:4})});
  b.at(104,0,-34.8,Math.PI-Math.atan2(5.4,34.6),()=>{for(let i=0;i<6;i++)b.window((i-2.5)*5.2,1.2,.02,3.6,4.6,{frame:STEEL,sill:STONE,bars:4})});
  // the riveting tower (Nietturm): brick shaft in the wall, steel and glass above the roof
@@ -73,14 +73,14 @@ function truss(b,x0,x1,y,h,z,col){const n=Math.max(4,Math.round((x1-x0)/1.15)),X
  for(let i=0;i<n;i++){b.tube([[X(i),y+(i%2?h:0),z],[X(i+1),y+(i%2?0:h),z]],.05,col,'matte',4);b.box(X(i),y,z,.09,h,.1,col,'matte')}
  for(let i=0;i<n*3;i++)b.box(x0+(i+.5)*(x1-x0)/n/3,y+.04,z+.13,.05,.05,.05,col,'matte')}
 function puls(b){b.at(-20.2,0,-57.6,-Math.PI/2,()=>{const W=14.4;
-  b.box(0,-.6,.13,W,10.9,.12,'#3f555c','glass');
+  b.box(0,-.6,.13,W,10.9,.12,'#4b5557','glass');
   for(let i=0;i<=12;i++)b.box(-W/2+i*1.2,0,.24,.07,10.2,.12,STEEL,'paint');for(const y of[2.7,4.4,6.1,7.8,9.4])b.box(0,y,.24,W,.07,.12,STEEL,'paint');
   for(const x of[-7.2,-2.4,2.4,7.2])post(b,x,.45,10.2,RUST,.5);
-  truss(b,-7.5,7.5,10.2,.9,.45,RUST);b.slab([[-7.7,11.3],[7.7,11.3],[0,13.4]],.3,.2,'#4a6067','glass');
+  truss(b,-7.5,7.5,10.2,.9,.45,RUST);b.slab([[-7.7,11.3],[7.7,11.3],[0,13.4]],.3,.2,'#4b5557','glass');
   for(const s of[-1,1]){b.tube([[s*7.8,11.3,.45],[0,13.5,.45]],.13,RUST,'matte',4);for(const f of[.33,.66])b.tube([[s*7.7*f,11.3,.45],[s*7.7*f,11.3+2.1*(1-f),.45]],.05,RUST,'matte',4)}
   b.box(0,3.1,1.5,5.4,.16,2.4,RUST,'matte').box(0,3.05,1.5,4.6,.05,1.7,'#ffe0b0','glow');
   for(const x of[-1.7,0,1.7])b.box(x,0,.34,.1,2.7,.12,'#c9ccc8','metal');
-  b.text('PULS 5',0,8.5,.8,{size:1.35,color:'#f6f3ea',glow:.7});b.text('GIESSEREIHALLE',0,3.75,2.5,{size:.52,color:'#f6f3ea',glow:.6});b.box(0,3.26,2.5,5,.12,.06,RUST,'matte')})}
+  b.text('PULS 5',0,8.5,.8,{size:1.35,color:'#f6f3ea',bg:'#33211c',glow:.7});b.text('GIESSEREIHALLE',0,3.75,2.5,{size:.52,color:'#f6f3ea',bg:'#33211c',glow:.6});b.box(0,3.26,2.5,5,.12,.06,RUST,'matte')})}
 function square(b,g,strip,halos){
  DECKS.forEach(([u,v,l],i)=>{const mid=v+l/2,y=g(u,mid);b.at(u,y,mid,0,()=>{
   b.box(0,-.5,0,1.7,.72,l-.7,'#8f8f8a','stone');const n=Math.round(l/.3);for(let k=0;k<n;k++)b.box(0,.34,-l/2+(k+.5)*l/n,2.4,.09,l/n-.025,k%3?LARCH:'#b48a61','wood');for(const s of[-1,1])b.box(s*1.0,.22,0,.12,.12,l-.3,'#6b5140','wood');

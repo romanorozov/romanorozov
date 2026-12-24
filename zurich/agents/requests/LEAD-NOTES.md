@@ -55,3 +55,13 @@ For testers (collected by the lead):
 - From memory: UZH window patterns, columns, lantern, lettering; re-photograph its sign lettering.
 - From memory: Walchebrücke animals, Waldmann's facing and inscription, span counts of the old town bridges except Münsterbrücke.
 - From memory: Quaibrücke railing pattern, lamps, span count.
+- Traffic lights: 142 mid-street signals are missing; phase times, the 60-franc fine and the push box design are from memory. Check that nobody runs a red with the earlier stop line.
+- Trains: not seen in live traffic; SZU length, nose shapes, doors, livery from memory; double-deck sections 5,300-6,400 triangles.
+- q-hard: ground drops 3-5 m beside the pavements at (-2172,-899) Norastrasse and (-2104,-900) Bullingerstrasse; houses seem to stand on slanting ground. Fix with js/levels.js if it looks wrong.
+- Frauenbad: north bank of the Schanzengraben (x -400..-345, z 215..270) is drawn as a zigzag of pale spikes (quay walls in js/worker.js); smooth the wall line there.
+- q-gewerbeschule: 1925 lorry and Röntgen's 1869 doctorate from memory; five signs not seen (Konradstrasse, Klingenstrasse, Zollstrasse, lower Limmatstrasse).
+- Männerbad Schanzengraben: position and form estimated; a footbridge of the engine ends at a wall without a door at the Frauenbad; ~66k triangles.
+- Limmat boats: livery, stop order, winter berths assumed; 16k triangles each; world.ground ignores their jetties; check they pass under the arched Rudolf-Brun-Brücke and Mühlesteg (deck 2.6) and wait for the lake ships on the new course.
+- Traffic: trams and cars now wait for cyclists (why 'cyclist'); check that no long jams form and that riders stop at red. Walkers wait for green (at most ~30 s).
+- js/facade.glsl or the building tiles: on Konradstrasse at x -358.7, z -1029.7 (wall facing south-west) house door no. 9 hangs about 1.5 m above the pavement, with no steps. Proposal: draw doors from the ground at the wall, or add steps below them.
+- Seen once, not again in two later runs: "computeBoundingSphere(): Computed radius is NaN" (1314 vertices) while loading near Limmatplatz. Source not found.

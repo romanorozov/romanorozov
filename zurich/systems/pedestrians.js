@@ -61,12 +61,13 @@ export default{id:'pedestrians',order:40,
  next(a,I){const N=this.net,l=a.lane,p=l.s.p,at=N.node.get(Math.round(p[I*2]*2)+','+Math.round(p[I*2+1]*2))||[],end=I===0&&l.d<0||I===l.s.q.length&&l.d>0;const D={x:sin(a.h),z:cos(a.h)};
   const go=[];if(end||R()<.22)for(const[s,k]of at){if(s===l.s)continue;for(const d of[1,-1]){const i=d>0?k:k-1;if(i<0||i>=s.q.length)continue;const q=this.pt(s,i,0,0),c=(q.dx*D.x+q.dz*D.z)*d;if(c<-.75)continue;go.push([s,i,d,(SPREAD[s.c]||.1)*s.lively**.5*s.calm*(1.2+c)+(s.f&8?2.2:0)])}}
   if(!go.length&&!end){l.i+=l.d;l.u=l.d>0?0:l.s.q[l.i];if(l.s.c<9&&!l.s.bhf){const q=this.pt(l.s,l.i,l.s.q[l.i]*.5,l.off);if(this.road(q.x,q.z,-.3)){const o=this.side(l.s,l.i,a);if(o!=null)l.off=o}}return}
-  for(let t=0;t<3&&go.length;t++){let g=R()*go.reduce((n,e)=>n+e[3],0),e;for(e of go)if((g-=e[3])<0)break;const off=this.side(e[0],e[1],a);if(off==null){go.splice(go.indexOf(e),1);continue}a.lane={s:e[0],i:e[1],d:e[2],u:e[2]>0?0:e[0].q[e[1]],off};if(e[0].f&8)a.pause=.5+R()*1.6;return}
+  for(let t=0;t<3&&go.length;t++){let g=R()*go.reduce((n,e)=>n+e[3],0),e;for(e of go)if((g-=e[3])<0)break;const off=this.side(e[0],e[1],a);if(off==null){go.splice(go.indexOf(e),1);continue}a.lane={s:e[0],i:e[1],d:e[2],u:e[2]>0?0:e[0].q[e[1]],off};if(e[0].f&8){a.pause=.5+R()*1.6;a.zebra=30}return}
   l.d=-l.d;l.u=l.d>0?0:l.s.q[l.i]},
  step(a,dt){const c=this.ctx,P=this.pv;let tx=0,tz=0,sp=0,face=null;
   if(a.mode==='walk'){const l=a.lane,L=l.s.q[l.i],q=this.pt(l.s,l.i,0,0),al=((a.x-q.x)*q.dx+(a.z-q.z)*q.dz);l.u=l.d>0?max(l.u,min(L,al)):min(l.u,max(0,al));
    let u=l.u+l.d*1.5;const over=l.d>0?u-L:-u;if(over>=0&&(l.d>0?al>L-1.1:al<1.1||L<1.2)||L<.4){this.next(a,l.d>0?l.i+1:l.i);u=a.lane.u+a.lane.d*1.2}const m=a.lane,t=this.pt(m.s,m.i,clamp(u,-.3,m.s.q[m.i]+.3),m.off);tx=t.x-a.x;tz=t.z-a.z;sp=a.want;
-   if(a.pause>0){a.pause-=dt;sp=0;face=atan2(tx,tz);if(a.pause<=0&&P.v>1.5&&hypot(P.x-a.x,P.z-a.z)<16&&!this.bell)a.pause=.4}
+   if(a.pause>0){a.pause-=dt;sp=0;face=atan2(tx,tz);if(a.zebra>0&&a.pause<=0){a.zebra-=.7;const g=c.sys['traffic-lights']?.walk?.(a.x,a.z);if(g&&g!=='green')a.pause=.5+R()*.4;else a.zebra=0} // red for walkers: wait at the kerb, at most about 30 s
+if(a.pause<=0&&P.v>1.5&&hypot(P.x-a.x,P.z-a.z)<16&&!this.bell)a.pause=.4}
    a.onRoad=!!(m.s.f&8)}
   else if(a.mode==='follow'){const b=a.lead;if(b.gone){a.mode='walk';if(!b.lane){a.gone=1;return}a.lane={...b.lane}}else{if(a.file>0)a.file-=dt;const k=a.slot,narrow=a.file>0||b.lane.s.c>9&&b.lane.s.w<2.4||b.lane.s.c>1&&b.lane.s.c<7&&!b.lane.s.bhf,s=sin(b.h),e=cos(b.h),X=narrow&&k>1?0:(k===1?.68:-.68),Z=narrow?-.15-(k>1?.8:0):k*.06;const lx=b.x+e*X*-1+s*(Z+.5),lz=b.z+s*X+e*(Z+.5);tx=lx-a.x;tz=lz-a.z;const d=tx*s+tz*e-.5;sp=clamp(b.sp+d*1.1,0,b.want*1.5);if(b.sp<.1&&hypot(tx,tz)<.75){sp=0;face=b.h}a.onRoad=b.onRoad}}
   else{a.until-=dt;tx=a.hx-a.x;tz=a.hz-a.z;const d=hypot(tx,tz);sp=d>.15?min(1,d*1.5):0;face=a.face;

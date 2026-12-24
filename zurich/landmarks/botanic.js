@@ -10,8 +10,8 @@ const DOMES=[
  {k:'cloud',x:1823,z:1664,R:9.7,c:30.1,rim:32.95,ring:10,g:32.35,d:3,door:2.1}];
 const POND=[[1802.3,1609.3],[1804.1,1604.3],[1806.6,1602.8],[1807.7,1597.8],[1802.1,1591.1],[1802.5,1586.6],[1805.2,1581.8],[1806.4,1575.3],[1807.7,1562.9],[1803.6,1558.2],[1799.0,1559.5],[1796.4,1562.6],[1792.7,1562.2],[1791.0,1556.7],[1784.2,1557.3],[1784.9,1569.1],[1791.9,1574.3],[1794.5,1579.5],[1792.2,1588.6],[1794.1,1596.3],[1797.6,1601.5],[1798.9,1609.7],[1800.2,1612.2]]; // shore as mapped; the city's own ground shader paints the water
 function materials(kit){const M=kit.MAT;if(M.botPane)return;const std=o=>new THREE.MeshStandardMaterial({vertexColors:true,...o});
- M.botPane=kit.patch(std({roughness:.07,metalness:.3,envMapIntensity:1.5,transparent:true,depthWrite:false}),{color:'{float f=pow(1.-abs(dot(normalize(wn),normalize(cameraPosition-wp))),2.2);diffuseColor.a=mix(.3,.92,f)+uNight*.06;diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.93,.97,.98),f);}',emit:'totalEmissiveRadiance+=vec3(1.,.8,.48)*uNight*.38;'});
- M.botLeaf=kit.patch(std({roughness:.75,side:THREE.DoubleSide}),{color:'diffuseColor.rgb*=.7+.55*n3(wp*1.7);',emit:'totalEmissiveRadiance+=diffuseColor.rgb*vec3(1.,.82,.5)*uNight*1.5;'});
+ M.botPane=kit.patch(std({roughness:.07,metalness:.3,envMapIntensity:1.5,transparent:true,depthWrite:false}),{color:'{float f=pow(1.-abs(dot(normalize(wn),normalize(cameraPosition-wp))),2.2);diffuseColor.a=mix(.3,.92,f)+uNight*.06;diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.93,.97,.98),f);}',emit:'totalEmissiveRadiance+=vec3(1.,.66,.28)*uNight*.75;'});
+ M.botLeaf=kit.patch(std({roughness:.75,side:THREE.DoubleSide}),{color:'diffuseColor.rgb*=.7+.55*n3(wp*1.7);',emit:'totalEmissiveRadiance+=diffuseColor.rgb*vec3(1.,.8,.45)*uNight*2.2;'});
  M.botOut=kit.patch(std({roughness:.85,side:THREE.DoubleSide}),{vert:'transformed.xz+=sin(uTime*1.6+position.yx*1.3+position.zz)*.025*uWind;',color:'diffuseColor.rgb*=.72+.5*n3(wp*2.3);'});
 }
 const V=(...a)=>new THREE.Vector3(...a);

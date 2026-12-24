@@ -51,7 +51,7 @@ export default{id:'birds',order:62,
  // ---- pigeons
  flock(s){const R=this.ctx.kit.rng('p'+s[0]),w=this.ctx.world,S=[];for(let i=0;i<150&&S.length<34;i++){const a=R()*6.28,r=24*Math.sqrt(R()),x=s[0]+cos(a)*r,z=s[1]+sin(a)*r,o={x,z};if(this.wet(x,z)||w.wall(x,z,2.2)||w.collide(o,1))continue;const st=w.street(x,z,9,q=>q.c<8||q.c===15);if(st&&st.d<(st.w||3)/2+.8)continue;S.push([x,z])}
   const L=[],n=Math.round(s[2]*(.5+.6*this.ctx.quality.life)),c=S[0];if(!c)return{L,tick(){}};for(let i=0;i<n;i++){let x=c[0],z=c[1];for(let j=0;j<8;j++){const a=R()*6.28,r=.6+4.2*Math.sqrt(R()),X=c[0]+cos(a)*r,Z=c[1]+sin(a)*r;if(!this.wet(X,Z)&&!w.wall(X,Z,.6)){x=X;z=Z;break}}L.push({x,z,y:w.ground(x,z),ry:R()*6.28,ph:R()*9,s:.94+R()*.12,pl:R()<.3?1:0,w:R()*3,v:0,fd:0,fly:0,wait:-1,f:0})}return{S,L,s,tick:this.strut}},
- rise(g){const R=this.R,p=this.pp;let B=null,bs=-1;for(const q of g.S){const d=hypot(q[0]-p.x,q[1]-p.z),k=min(d,26)+R()*7;if(k>bs){bs=k;B=q}}g.to=B;g.k={a:R()*6.28,dir:R()<.5?1:-1,r:8+R()*5,h:9+R()*5,T:6.5+R()*2.5};this.ctx.emit('birds',{kind:'pigeons',x:g.L[0].x,z:g.L[0].z,n:g.L.length})},
+ rise(g){const R=this.R,p=this.pp;let B=null,bs=-1;for(const q of g.S){const d=hypot(q[0]-p.x,q[1]-p.z),k=min(d,26)+R()*7;if(k>bs){bs=k;B=q}}g.to=B;const dir=R()<.5?1:-1;g.k={a:p.a==null?R()*6.28:p.a-dir*1.3,dir,r:8+R()*5,h:9+R()*5,T:6.5+R()*2.5};this.ctx.emit('birds',{kind:'pigeons',x:g.L[0].x,z:g.L[0].z,n:g.L.length})},
  startle(g,x,z){if(!g.to||!g.L.some(b=>b.fly||b.wait>=0))this.rise(g);for(const b of g.L)if(!b.fly&&b.wait<0)b.wait=hypot(b.x-x,b.z-z)*.07+this.R()*.28},
  scare(x,z,r=6){for(const g of this.live.values())if(g.tick===this.strut)for(const b of g.L)if(!b.fly&&hypot(b.x-x,b.z-z)<r){this.startle(g,x,z);break}},
  strut(g,dt){const R=this.R,p=this.pp,w=this.ctx.world,t=this.t;for(const b of g.L){
@@ -66,13 +66,16 @@ export default{id:'birds',order:62,
  // ---- two swans flying low over the lake
  pair(g,dt){if(!this.day())return;g.a+=dt*14/520;for(let i=0;i<2;i++){const a=g.a-i*.0055,x=760+cos(a)*(330+i*3.2),z=1560+sin(a)*690;this.draw('swan',x,LAKE+6+i*.7+sin(a*5)*1.5,z,atan2(sin(a)*330,-cos(a)*690),1,0,-.06,this.t*13+i*1.1,.5,1,0,0)}},
  draw(k,x,y,z,ry,s,rx,rz,ph,amp,fly,feed,pl){const f=this.F[k],c=this.cam,dx=x-c.x,dy=y-c.y,dz=z-c.z,d=hypot(dx,dy,dz);if(d>f.far||f.n>=f.cap||d>9&&dx*this.D.x+dy*this.D.y+dz*this.D.z<d*.38)return;const O=this.O,i=f.n++;O.position.set(x,y,z);O.rotation.set(rx,ry,rz);O.scale.setScalar(s);O.updateMatrix();O.matrix.toArray(f.m.instanceMatrix.array,i*16);const a=f.a.array;a[i*4]=ph%6.2831853;a[i*4+1]=amp;a[i*4+2]=fly;a[i*4+3]=feed;f.b.array[i]=pl},
+ /** swimmers keep their distance, also from neighbouring families */
+ apart(dt){const p=this.pp,A=[];for(const g of this.live.values())if(g.tick===this.swim)for(const b of g.L)if(abs(b.x-p.x)<70&&abs(b.z-p.z)<70)A.push(b);
+  for(let i=0;i<A.length;i++)for(let j=0;j<i;j++){const a=A[i],b=A[j],dx=a.x-b.x,dz=a.z-b.z,r=(a.k==='swan'?.62*a.s:.3)+(b.k==='swan'?.62*b.s:.3);if(abs(dx)>r||abs(dz)>r||a.mum||b.mum)continue;const d=hypot(dx,dz)||.01;if(d<r){const q=min(.4*dt,(r-d)/2)/d;for(const[o,e]of[[a,q],[b,-q]]){const x=o.x+dx*e,z=o.z+dz*e;if(this.wet(x+dx*e/q*.6,z+dz*e/q*.6)){o.x=x;o.z=z}}}}},
  /** wake up what is near, forget what is far */
  around(){const p=this.pp,L=this.live,w=this.ctx.world,want=(key,x,z,r,make)=>{const d=hypot(x-p.x,z-p.z),on=L.has(key);if(on&&d>r*1.3)L.delete(key);else if(!on&&d<r&&(r>450||w.tiles?.get(floor(x/250)+'_'+floor(z/250))?.state))L.set(key,make())};
   this.homes.forEach((h,i)=>want('w'+i,h.x,h.z,h.hot?230:150,()=>this.swimmers(h)));SQUARES.forEach((s,i)=>{if(this.day())want('p'+i,s[0],s[1],140,()=>this.flock(s));else L.delete('p'+i)});
   GULLS.forEach((g,i)=>want('g'+i,g[0],g[1],440,()=>this.ring('gull',...g)));KITES.forEach((g,i)=>want('k'+i,g[0],g[1],1500,()=>this.ring('red_kite',...g)));want('pair',760,1560,1500,()=>({a:3.6,L:[],tick:this.pair}))},
  update(dt,ctx){this.t+=dt;const C=ctx.camera,q=ctx.cfg.cam?C.position:ctx.player.pos,p=this.pp;this.cam=C.position;C.getWorldDirection(this.D);
-  if(dt>.004){const v=hypot(q.x-p.x,q.z-p.z)/dt;p.v+=((v>30?0:v)-p.v)*min(1,dt*8)}p.x=q.x;p.z=q.z;const s=ctx.time.season+ctx.quality.name;if(s!==this.key){this.key=s;this.live.clear();this.scan=0}
+  if(dt>.004){if(hypot(q.x-p.x,q.z-p.z)>.01)p.a=atan2(q.z-p.z,q.x-p.x);const v=hypot(q.x-p.x,q.z-p.z)/dt;p.v+=((v>30?0:v)-p.v)*min(1,dt*8)}p.x=q.x;p.z=q.z;const s=ctx.time.season+ctx.quality.name;if(s!==this.key){this.key=s;this.live.clear();this.scan=0}
   this.scan-=dt;if(this.scan<=0){this.scan=.8;this.around()}
-  for(const k in this.F)this.F[k].n=0;for(const g of this.live.values())g.tick.call(this,g,dt);
+  this.apart(dt);for(const k in this.F)this.F[k].n=0;for(const g of this.live.values())g.tick.call(this,g,dt);
   for(const k in this.F){const f=this.F[k],m=f.m;m.count=f.n;m.visible=f.n>0;if(f.n)for(const[a,e]of[[m.instanceMatrix,16],[f.a,4],[f.b,1]]){a.clearUpdateRanges();a.addUpdateRange(0,f.n*e);a.needsUpdate=true}}}
 };

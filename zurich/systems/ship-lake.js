@@ -5,14 +5,16 @@ const LEVEL=-.27,A=.11,B=.075;
 // a leg: points, 'back' = astern, 'v' top speed, 'stay' = seconds alongside at its end, 'side' = where the landing stage is (-1 port, 1 starboard)
 const ROUTES=[{model:'ship_paddle',ship:'steam',name:'Stadt Zürich',plank:-4.3,edge:5.75,legs:[
   {back:1,v:1.9,p:[[283.8,828],[290.3,841.5],[307,877],[321,920],[318,962],[291,1000]]},
-  {v:6.2,stay:55,side:-1,at:'Zürichhorn',p:[[291,1000],[303,984.5],[338,962],[390,966],[450,1010],[600,1180],[850,1560],[1040,1900],[1140,2130],[1186,2235],[1196.5,2290],[1197.6,2318]]},
-  {v:6.2,stay:55,side:-1,at:'Wollishofen',p:[[1197.6,2318],[1198.8,2346],[1190,2440],[1120,2600],[940,2800],[640,3010],[370,3150],[180,3180],[85,3140],[46.5,3085],[35.3,3050.5]]},
-  {v:6.2,stay:75,side:-1,at:'Bürkliplatz',p:[[35.3,3050.5],[24.2,3016],[10,2900],[40,2600],[130,2100],[260,1600],[375,1150],[356,979],[309.5,882],[283.8,828]]}]},
+  {v:6.2,stay:55,side:1,at:'Zürichhorn',p:[[291,1000],[303,984.5],[338,962],[390,966],[450,1010],[560,1250],[620,1500],[700,1750],[800,1950],[900,2150],[1000,2320],[1100,2430],[1165,2440],[1194,2385],[1199,2345],[1197.6,2309.4]]},
+  {back:1,v:1.9,p:[[1197.6,2309.4],[1198.8,2340],[1207,2385],[1230,2420]]},
+  {v:6.2,stay:55,side:-1,at:'Wollishofen',p:[[1230,2420],[1218,2403],[1180,2388],[1125,2430],[1050,2580],[900,2800],[640,3010],[370,3150],[180,3180],[85,3140],[46.5,3085],[35.3,3050.5]]},
+  {v:6.2,stay:75,side:-1,at:'Bürkliplatz',p:[[35.3,3050.5],[24.2,3016],[32,2900],[85,2600],[160,2100],[260,1600],[375,1150],[356,979],[309.5,882],[283.8,828]]}]},
  {model:'ship_modern',ship:'motor',name:'Panta Rhei',plank:22.9,edge:5.3,legs:[
   {back:1,v:1.9,p:[[265.6,839],[272,852.5],[288,888],[300,930],[330,968],[372,985]]},
-  {v:6.6,stay:55,side:1,at:'Wollishofen',p:[[372,985],[353,977.5],[300,975],[240,1020],[170,1160],[60,1600],[-20,2100],[-60,2600],[-30,2850],[8.5,2970],[23.5,3016],[34.4,3050.5]]},
+  {v:6.6,stay:55,side:1,at:'Wollishofen',p:[[372,985],[353,977.5],[300,975],[240,1020],[170,1160],[60,1600],[20,2100],[18,2580],[2,2850],[8.5,2970],[23.5,3016],[34.4,3050.5]]},
   {v:6.6,stay:55,side:1,at:'Zürichhorn',p:[[34.4,3050.5],[45.5,3085],[120,3180],[330,3210],[650,3110],[960,2900],[1160,2630],[1201,2440],[1200,2346],[1198.8,2318]]},
-  {v:6.6,stay:75,side:1,at:'Bürkliplatz',p:[[1198.8,2318],[1197.5,2290],[1165,2180],[1050,1970],[790,1630],[570,1360],[445,1190],[370,1075],[317,947],[291.4,893],[265.6,839]]}]}];
+  {back:1,v:1.9,p:[[1198.8,2318],[1200,2346],[1208,2385],[1230,2420]]},
+  {v:6.6,stay:75,side:1,at:'Bürkliplatz',p:[[1230,2420],[1218,2403],[1180,2385],[1090,2375],[920,2250],[810,2080],[710,1880],[620,1690],[545,1480],[490,1290],[420,1150],[368,1065],[317,947],[291.4,893],[265.6,839]]}]}];
 const leg=l=>{const c=new THREE.CatmullRomCurve3(l.p.map(p=>new THREE.Vector3(p[0],0,p[1])),false,'centripetal');c.arcLengthDivisions=400;const L=c.getLength(),v=Math.min(l.v,Math.sqrt(2*L*A*B/(A+B)));const ta=v/A,tb=v/B,tc=(L-v*v/2/A-v*v/2/B)/v;return{...l,c,L,v,ta,tb,tc,T:ta+tb+tc,stay:l.stay||4}};
 const run=(l,t)=>t<=0?[0,0]:t<l.ta?[A*t*t/2,A*t]:t<l.ta+l.tc?[l.v*l.v/2/A+(t-l.ta)*l.v,l.v]:t<l.T?[l.L-B*(l.T-t)**2/2,B*(l.T-t)]:[l.L,0];
 export function plan(){const R=ROUTES.map(r=>({...r,legs:r.legs.map(leg)})),T=R.map(r=>r.legs.reduce((s,l)=>s+l.T+l.stay,0)),P=Math.max(...T);R.forEach((r,i)=>{r.legs.at(-1).stay+=P-T[i];r.period=P});return R}
@@ -25,7 +27,7 @@ export default{id:'ship-lake',order:40,
   const snd=t=>{const c=document.createElement('canvas');c.width=c.height=64;const q=c.getContext('2d'),d=q.createRadialGradient(32,32,2,32,32,31);d.addColorStop(0,'rgba(255,255,255,.8)');d.addColorStop(.5,'rgba(255,255,255,.35)');d.addColorStop(1,'rgba(255,255,255,0)');q.fillStyle=d;q.fillRect(0,0,64,64);return new THREE.CanvasTexture(c)};this.puffT=snd();
   for(let i=0;i<R.length;i++){const r=R[i];if(!g.has(r.model))continue;const G=new THREE.Group();G.rotation.order='YXZ';const near=await g.object(r.model,0),far=await g.object(r.model,1);far.visible=false;G.add(near,far);let wheel=null;if(r.ship==='steam'){wheel=await g.object('ship_paddle_wheel');wheel.position.y=1.25;wheel.position.z=.5;G.add(wheel)}
    const f=this.wash(kit,r.ship==='steam');G.add(f.mesh);const b=new kit.Builder();b.box(0,-.05,0,1.5,.07,1,'#8d6a45','wood');for(const s of[-1,1])b.box(s*.72,.02,0,.04,.1,1,'#d8dbdc','metal').box(s*.72,.95,0,.04,.04,1,'#d8dbdc','metal').box(s*.72,0,.45,.04,.95,.04,'#d8dbdc','metal').box(s*.72,0,-.45,.04,.95,.04,'#d8dbdc','metal');const plank=b.build();plank.visible=false;ctx.scene.add(plank);
-   ctx.scene.add(G);const S={r,name:r.name,G,near,far,wheel,f,plank,x:0,z:0,ry:0,v:0,t0:ctx.cfg?.ships?.[i]??(i?P*.59:-32),turn:0,wk:0,puffs:[],pt:0,blow:0};
+   ctx.scene.add(G);const S={r,name:r.name,G,near,far,wheel,f,plank,x:0,z:0,ry:0,v:0,t0:ctx.cfg?.ships?.[i]??(i?P*.41:-32),turn:0,wk:0,puffs:[],pt:0,blow:0};
    if(r.ship==='steam')for(let k=0;k<20;k++){const p=new THREE.Sprite(new THREE.SpriteMaterial({map:this.puffT,transparent:true,depthWrite:false,opacity:0,color:0x8d8a86}));p.visible=false;p.userData.a=99;ctx.scene.add(p);S.puffs.push(p)}
    this.ships.push(S)}},
  /** foam and wash behind the ship, bent along its turn */

@@ -421,6 +421,106 @@
    "name": "Landesmuseum"
   },
   {
+   "id": "letten",
+   "file": "landmarks/letten.js",
+   "x": -254.2,
+   "z": -1441.3,
+   "radius": 900,
+   "clear": [
+    {
+     "x": -233.5,
+     "z": -1431.1,
+     "r": 6
+    },
+    {
+     "x": -227.7,
+     "z": -1425.5,
+     "r": 6
+    },
+    {
+     "x": -222,
+     "z": -1420,
+     "r": 6
+    },
+    {
+     "x": -216.2,
+     "z": -1414.5,
+     "r": 6
+    },
+    {
+     "x": -210.4,
+     "z": -1408.9,
+     "r": 6
+    },
+    {
+     "x": -204.7,
+     "z": -1403.4,
+     "r": 6
+    },
+    {
+     "x": -198.9,
+     "z": -1397.8,
+     "r": 6
+    },
+    {
+     "x": -193.1,
+     "z": -1392.3,
+     "r": 6
+    },
+    {
+     "x": -187.4,
+     "z": -1386.7,
+     "r": 6
+    },
+    {
+     "x": -181.6,
+     "z": -1381.2,
+     "r": 6
+    },
+    {
+     "x": -175.8,
+     "z": -1375.6,
+     "r": 6
+    },
+    {
+     "x": -170.1,
+     "z": -1370.1,
+     "r": 6
+    },
+    {
+     "x": -164.3,
+     "z": -1364.5,
+     "r": 6
+    },
+    {
+     "x": -158.5,
+     "z": -1359,
+     "r": 6
+    },
+    {
+     "x": -266,
+     "z": -1466.5,
+     "r": 8
+    },
+    {
+     "x": -256.6,
+     "z": -1457.5,
+     "r": 8
+    },
+    {
+     "x": -247.3,
+     "z": -1448.5,
+     "r": 8
+    },
+    {
+     "x": -240.8,
+     "z": -1442.3,
+     "r": 8
+    }
+   ],
+   "name": "Flussbad Oberer Letten"
+  },
+  {
    "id": "lindenhof",
    "file": "landmarks/lindenhof.js",
    "x": 242,
@@ -706,7 +806,68 @@
      "id": "4450AEB5"
     }
    ],
-   "clear": [],
+   "clear": [
+    {
+     "x": 847.3,
+     "z": 698.2,
+     "r": 2
+    },
+    {
+     "x": 867.7,
+     "z": 723,
+     "r": 2
+    },
+    {
+     "x": 867.2,
+     "z": 726,
+     "r": 2
+    },
+    {
+     "x": 863.8,
+     "z": 723.2,
+     "r": 2
+    },
+    {
+     "x": 844,
+     "z": 689.7,
+     "r": 2
+    },
+    {
+     "x": 840.9,
+     "z": 686.9,
+     "r": 2
+    },
+    {
+     "x": 838,
+     "z": 683.7,
+     "r": 2
+    },
+    {
+     "x": 832,
+     "z": 676.6,
+     "r": 2
+    },
+    {
+     "x": 825.3,
+     "z": 669.4,
+     "r": 2
+    },
+    {
+     "x": 820.8,
+     "z": 675.4,
+     "r": 2
+    },
+    {
+     "x": 787.3,
+     "z": 623.2,
+     "r": 2
+    },
+    {
+     "x": 795.9,
+     "z": 640.1,
+     "r": 2
+    }
+   ],
    "name": "Bahnhof Stadelhofen"
   },
   {
@@ -1124,6 +1285,30 @@
    }
   },
   {
+   "id": "kiosks",
+   "file": "models/kiosks.js",
+   "provides": [
+    "marroni_hut",
+    "sausage_stand",
+    "newspaper_kiosk",
+    "glace_cart",
+    "terrace_set",
+    "parasol",
+    "terrace_extra",
+    "vending_machine"
+   ],
+   "variants": {
+    "marroni_hut": 2,
+    "sausage_stand": 1,
+    "newspaper_kiosk": 2,
+    "glace_cart": 1,
+    "terrace_set": 6,
+    "parasol": 2,
+    "terrace_extra": 2,
+    "vending_machine": 8
+   }
+  },
+  {
    "id": "pedestrians",
    "file": "models/pedestrians.js",
    "provides": [
@@ -1439,6 +1624,28 @@
    "variants": {
     "tree": 24,
     "shrub": 6
+   }
+  },
+  {
+   "id": "vans",
+   "file": "models/vans.js",
+   "provides": [
+    "van_post",
+    "van",
+    "truck",
+    "bin_lorry",
+    "van_post_off",
+    "van_off",
+    "truck_off"
+   ],
+   "variants": {
+    "van_post": 2,
+    "van": 5,
+    "truck": 3,
+    "bin_lorry": 1,
+    "van_post_off": 2,
+    "van_off": 5,
+    "truck_off": 3
    }
   }
  ],
@@ -2075,9 +2282,9 @@
      "id": "hard-tuerme",
      "title": "Planning permission pending",
      "caption": "The four Hardau towers were built from 1976 to 1978 and reach up to 93 metres. This version took one afternoon and all the removal boxes.",
-     "hint": "Four more towers, on the raised square right between the real ones.",
-     "x": -2129,
-     "z": -876,
+     "hint": "Four more towers, in Eichbühlstrasse, a short ride from the real ones.",
+     "x": -2048.2,
+     "z": -1068.4,
      "r": 7
     },
     {
@@ -2493,6 +2700,123 @@
      "x": 281.8,
      "z": 148,
      "r": 7
+    }
+   ]
+  },
+  {
+   "id": "q-oberstrass",
+   "file": "quarters/q-oberstrass.js",
+   "x": 915,
+   "z": -1557,
+   "name": "Oberstrass",
+   "finds": [
+    {
+     "id": "oberstrass-abstimmung",
+     "title": "All those in favour",
+     "caption": "In 1891 more than nine in ten voters of Oberstrass said yes to joining the city. In 1893 the village became Zurich.",
+     "hint": "By the Scherr schoolhouse, democracy is still open for one more vote.",
+     "x": 670.71,
+     "z": -1252.35,
+     "r": 10
+    },
+    {
+     "id": "oberstrass-tram",
+     "title": "Next tram: 1895",
+     "caption": "The Zentrale Zürichbergbahn ran up to Rigiplatz from 1895. This gentleman has heard there may be delays.",
+     "hint": "Somebody at Rigiplatz has been waiting longer than you.",
+     "x": 772.88,
+     "z": -1333.11,
+     "r": 10
+    },
+    {
+     "id": "oberstrass-seilbahn",
+     "title": "One goes up, so one comes down",
+     "caption": "The Rigiblick funicular opened on 4 April 1901 and was made 80 metres longer in 1979. Its two cars still split the work.",
+     "hint": "In Goldauerstrasse, close to the real rails, there is a very short railway.",
+     "x": 931.75,
+     "z": -1517.73,
+     "r": 10
+    },
+    {
+     "id": "oberstrass-theater",
+     "title": "A full house, both of them",
+     "caption": "The Rigiblick restaurant was built in 1901. Since 1984 its old dining hall has been a theatre, with a view for the interval.",
+     "hint": "At the top of the funicular the curtain is up.",
+     "x": 1185,
+     "z": -1622,
+     "r": 10
+    },
+    {
+     "id": "oberstrass-landstrasse",
+     "title": "Straight on since before the tram",
+     "caption": "Frohburgstrasse follows the old country road out of the village. He is on his way to market and will not be overtaken.",
+     "hint": "A handcart in Frohburgstrasse, loaded for a Zurich that ate a lot of cabbage.",
+     "x": 811.28,
+     "z": -1610.5,
+     "r": 10
+    },
+    {
+     "id": "oberstrass-kuh",
+     "title": "Moo know the way?",
+     "caption": "When it joined the city in 1893, Oberstrass was still very much a farming village. One resident missed the memo.",
+     "hint": "A deep bell on Winterthurerstrasse that belongs to no church.",
+     "x": 687.69,
+     "z": -1663.46,
+     "r": 10
+    },
+    {
+     "id": "oberstrass-hadlaub",
+     "title": "Seven hundred years of rejection",
+     "caption": "Hadlaubstrasse is named after Johannes Hadlaub, a Zurich minnesinger of around 1300. He sang of love that went unanswered. Still no buzzer.",
+     "hint": "A fiddle under a window, up the hill in Hadlaubstrasse.",
+     "x": 1041.52,
+     "z": -1429.32,
+     "r": 10
+    },
+    {
+     "id": "oberstrass-rigi",
+     "title": "You can see the Rigi from here",
+     "caption": "The hill is called Rigiblick. On clear days the promise is kept. On the other two hundred, there is a cushion and a flask.",
+     "hint": "A telescope in Hadlaubstrasse, aimed with great confidence.",
+     "x": 1010.71,
+     "z": -1598.14,
+     "r": 10
+    },
+    {
+     "id": "oberstrass-fuchs",
+     "title": "Waste not",
+     "caption": "In Zurich the bag costs money, so nobody throws away anything good. The fox has filed a complaint.",
+     "hint": "A rustle by the grey containers in Ottikerstrasse.",
+     "x": 694.9,
+     "z": -1403.83,
+     "r": 10
+    },
+    {
+     "id": "oberstrass-katzenleiter",
+     "title": "Second floor, no lift",
+     "caption": "Zurich cats have their own staircases. This one has reached the landing and forgotten why.",
+     "hint": "Look up in Culmannstrasse. Something is looking down.",
+     "x": 728.5,
+     "z": -1111.92,
+     "r": 10
+    },
+    {
+     "id": "oberstrass-schlitten",
+     "title": "Ready since February",
+     "caption": "He waxed the sledge, he read the forecast, he sat down. The Zürichberg is right there. The snow is a matter of opinion.",
+     "hint": "In Germaniastrasse a man is ahead of the season, or behind it.",
+     "x": 1010.92,
+     "z": -1882.49,
+     "r": 10
+    },
+    {
+     "id": "oberstrass-schach",
+     "title": "White to move, since Tuesday",
+     "caption": "Universitätstrasse is full of quick minds. These two are thinking it over.",
+     "hint": "Two hats, one board and a cold coffee on Universitätstrasse.",
+     "x": 795.88,
+     "z": -1192.31,
+     "r": 10
     }
    ]
   },
@@ -3367,6 +3691,11 @@
    "order": 6
   },
   {
+   "id": "docks",
+   "file": "systems/docks.js",
+   "order": 62
+  },
+  {
    "id": "finds",
    "file": "systems/finds.js",
    "order": 40
@@ -3375,6 +3704,11 @@
    "id": "fountains",
    "file": "systems/fountains.js",
    "order": 60
+  },
+  {
+   "id": "kiosks",
+   "file": "systems/kiosks.js",
+   "order": 46
   },
   {
    "id": "overhead-wires",
