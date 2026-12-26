@@ -98,8 +98,8 @@ vec3 coat(){int t=int(vPt.x+.5),B=int(uDim.w+.5);vec3 p=vP;float H=uDim.x,L=uDim
   else if(B==1){c=mix(vec3(.93,.83,.65),vec3(.83,.65,.41),smoothstep(-.5,.9,vNr.y+m*.5));if(t==4)c=vec3(.76,.55,.32);if(hd)c=mix(c,vec3(.9,.79,.6),sm(.3,q.z));}
   else if(B==2){vec3 bk=vec3(.075,.075,.085);c=bk;if(t==0)c=mix(c,wh,max(sm(.37,l),sm(h,.5)*sm(-.1,l)));if(t==1)c=mix(c,wh,sm(h,p.z<0.?.6:.24));if(nk)c=mix(c,wh,max(front,sm(.12,w)*sm(w,.62)));if(hd)c=mix(c,wh,sm(x,.13+max(0.,q.z-.12)*2.2));if(t==3)c=mix(c,wh,sm(.76,w+n*.1));}
   else if(B==3){c=mix(vec3(.84,.7,.52),vec3(.72,.52,.33),smoothstep(-.6,.8,vNr.y+m*.4));if(t==0)c=mix(c,wh,.8*sm(.41,l)*sm(h,.75));if(hd){c=mix(c,vec3(.13,.105,.1),sm(.19,q.z-max(0.,q.y)*.32));c*=1.-.3*smoothstep(.04,.0,abs(q.y-.55-.1*q.x))*step(q.x,.4);}if(t==4)c=vNr.z<-.3?vec3(.66,.42,.36):vec3(.3,.21,.17);}
-  else if(B==4){vec3 re=vec3(.47,.22,.09);c=mix(re*1.25,re*.72,smoothstep(-.4,.9,vNr.y+m*.4));if(t==4)c=re*.62;if(t==1)c=re*1.15;if(hd&&q.z>.42)c*=.75;}
-  else{c=vec3(.8,.58,.39)*(.68+.62*pn(p*85.))*(1.+m*.12);if(hd&&q.z>.28&&q.y<.1)c=vec3(.84,.64,.45);}
+  else if(B==4){vec3 re=vec3(.42,.215,.11);c=mix(re*1.25,re*.72,smoothstep(-.4,.9,vNr.y+m*.4));if(t==4)c=re*.62;if(t==1)c=re*1.15;if(hd&&q.z>.42)c*=.75;}
+  else{c=vec3(.8,.58,.39)*(.84+.3*pn(p*110.))*(1.+m*.12);if(hd&&q.z>.28&&q.y<.1)c=vec3(.84,.64,.45);}
  }else{int C=int(vC+.5);float s=0.;
   if(t==6)return C==2?vec3(.1,.08,.08):vec3(.78,.47,.43);
   if(t==5){vec3 ey=C==1||C==2?vec3(.86,.6,.12):C==3?vec3(.62,.7,.2):vec3(.5,.66,.28);vec2 z=vec2((q.x-.53)*uHead.w,(q.y-.18)*uHead.w);return mix(vec3(.02),ey,smoothstep(.0015,.0028,abs(z.x)+abs(z.y)*.28));}

@@ -96,3 +96,9 @@ For testers (collected by the lead):
 - Hoengg: eight scenes over 4,000 triangles (max 5,368); few shop signs seen.
 - Hottingen: four scenes over 4,000 triangles (max 5,012); few shop signs seen.
 - Parked bikes: racks heavy (3,500-6,900 triangles near, 2,200-4,400 far); night unchecked; 14% of racks are now single cargo bikes or e-scooters (js/registry.js Scatter).
+Night (for t-speed too):
+- js/main.js `ctx.stats()`: three.js resets its counter after the shadow pass, so `calls` leaves shadow draws out. The saving at night (moon shadows redrawn every 1.5 s or 12 m instead of each frame) therefore does not show in shot.cjs.
+- Night draw calls still reach 435 to 753 in the old town; systems/night.js itself makes 3 or 4 of them. The rest are street, quarter and landmark meshes: candidates for merging in js/batch.js.
+- Night unchecked: red tower lamps, rain, car bodies behind headlights, summer at 17.5 and 20 h.
+- Dolder: hotel 75.6k triangles, 14 meshes; terrain humps cover part of the terrace wall (a line in js/levels.js could flatten); sleepers partly buried; colours, cars, middle stops estimated; summer rink and platforms not photographed.
+- Kreis 4: facades, portal, church colours, monument from memory; two windows of St. Jakob overlap; script neon hard to read at an angle; triangles unmeasured.

@@ -1673,6 +1673,22 @@
    }
   },
   {
+   "id": "river-swimmers",
+   "file": "models/river-swimmers.js",
+   "provides": [
+    "swim_bag",
+    "sup_board",
+    "sup_paddle",
+    "bath_towel"
+   ],
+   "variants": {
+    "swim_bag": 1,
+    "sup_board": 2,
+    "sup_paddle": 1,
+    "bath_towel": 3
+   }
+  },
+  {
    "id": "ship-lake",
    "file": "models/ship-lake.js",
    "provides": [
@@ -2016,6 +2032,123 @@
   }
  ],
  "quarters": [
+  {
+   "id": "q-affoltern",
+   "file": "quarters/q-affoltern.js",
+   "x": -2001,
+   "z": -4964,
+   "name": "Affoltern",
+   "finds": [
+    {
+     "id": "affoltern-apfelbaum",
+     "title": "Straight from the brand name",
+     "caption": "Affoltern means apple tree. The name was written down as Afaltraha in the 9th century.",
+     "hint": "Beside the old village church in Unteraffoltern, look for red among the leaves.",
+     "x": -2242.8,
+     "z": -5687,
+     "r": 10
+    },
+    {
+     "id": "affoltern-zehnten",
+     "title": "And one for the landlord",
+     "caption": "The tithe house is from the 17th century. Every tenth sheaf, cheese and cabbage ended up in a house like this.",
+     "hint": "Zehntenhausplatz, behind the old tithe house: somebody is counting cabbages.",
+     "x": -2399.7,
+     "z": -5161.4,
+     "r": 10
+    },
+    {
+     "id": "affoltern-nationalbahn",
+     "title": "Delayed since 1878",
+     "caption": "The Swiss National Railway reached Affoltern in October 1877. The next year it was bankrupt.",
+     "hint": "By the long wall of the shopping centre, on the station side.",
+     "x": -2281.6,
+     "z": -5256.4,
+     "r": 10
+    },
+    {
+     "id": "affoltern-autobus",
+     "title": "The first bus, second edition",
+     "caption": "A private motor bus ran from here to Zurich from 1910. The city took it over in 1931.",
+     "hint": "Schauenbergstrasse near Zehntenhausplatz: a very small vehicle with a very serious driver.",
+     "x": -2444.6,
+     "z": -5066.4,
+     "r": 10
+    },
+    {
+     "id": "affoltern-stadtkuh",
+     "title": "City cow",
+     "caption": "On 1 January 1934 the farming village of Affoltern became part of Zurich. Nobody asked her.",
+     "hint": "In front of the church of St. Katharina on Wehntalerstrasse.",
+     "x": -1972.1,
+     "z": -4722.2,
+     "r": 10
+    },
+    {
+     "id": "affoltern-saatgut",
+     "title": "Peer review",
+     "caption": "Federal scientists at Reckenholz, at the edge of Affoltern, study crops and soils. The sparrows have read the results.",
+     "hint": "Stöckenackerstrasse, on the way to the fields: a tiny, extremely well-measured field.",
+     "x": -2095.6,
+     "z": -5585.8,
+     "r": 10
+    },
+    {
+     "id": "affoltern-katzensee",
+     "title": "Lake of the cats, dry edition",
+     "caption": "The Katzensee is just up the road: a nature reserve with one small bathing beach. This guest prefers his towel.",
+     "hint": "Zehntenhausstrasse, north of the railway: someone has the best sunbed.",
+     "x": -2293.6,
+     "z": -5527.7,
+     "r": 10
+    },
+    {
+     "id": "affoltern-katzenleiter",
+     "title": "Right of way, third rung",
+     "caption": "Zurich builds cats their own staircases. No rule says who has priority.",
+     "hint": "Look up along the house walls on Wehntalerstrasse, on the south side.",
+     "x": -2126.5,
+     "z": -4870.5,
+     "r": 10
+    },
+    {
+     "id": "affoltern-waschtag",
+     "title": "Friday is Frau Meier",
+     "caption": "Nothing in a Swiss apartment block is as binding as the laundry plan.",
+     "hint": "In Böden, by the long blocks: follow the line of socks.",
+     "x": -2079.4,
+     "z": -4974.8,
+     "r": 10
+    },
+    {
+     "id": "affoltern-fuchs",
+     "title": "He separates his waste",
+     "caption": "City foxes know the collection day better than the tenants do.",
+     "hint": "Regulastrasse, one street above the main road: white bags and a red tail.",
+     "x": -2269.4,
+     "z": -4893.6,
+     "r": 10
+    },
+    {
+     "id": "affoltern-zwergenjass",
+     "title": "The allotment committee",
+     "caption": "Four gnomes, thirty-six cards, one unresolved complaint about the height of a hedge.",
+     "hint": "In Böden: check the vegetable patch at ankle height.",
+     "x": -2000.7,
+     "z": -4913,
+     "r": 10
+    },
+    {
+     "id": "affoltern-taubenplan",
+     "title": "More flats, says the committee",
+     "caption": "Affoltern has grown fast since 2000, mostly in big new housing estates. The pigeons request deeper ledges.",
+     "hint": "The shopping centre’s wall towards In Böden: a building site on a table.",
+     "x": -2317.2,
+     "z": -5155,
+     "r": 10
+    }
+   ]
+  },
   {
    "id": "q-altstetten",
    "file": "quarters/q-altstetten.js",
@@ -4690,6 +4823,123 @@
    ]
   },
   {
+   "id": "q-witikon",
+   "file": "quarters/q-witikon.js",
+   "x": 4133,
+   "z": 1621,
+   "name": "Witikon",
+   "finds": [
+    {
+     "id": "witikon-elefant",
+     "title": "The one that stayed",
+     "caption": "In 1898 the Verschönerungsverein put an elephant, a crocodile and two seals into this stream. Only the elephant is left. Why the brook was called Elefantenbach, nobody knows.",
+     "hint": "Down in the Stöckentobel, by the footbridge, somebody is blowing water.",
+     "x": 3449,
+     "z": 1135,
+     "r": 10
+    },
+    {
+     "id": "witikon-nein",
+     "title": "Twenty said no",
+     "caption": "In 1931 Witikon voted on joining Zurich: 85.5 per cent said yes and only 20 voters said no. The marriage took place in 1934.",
+     "hint": "A ballot box in the old upper village, on Loorenstrasse.",
+     "x": 4370.2,
+     "z": 1538.47,
+     "r": 10
+    },
+    {
+     "id": "witikon-chileli",
+     "title": "Thirteen chapels, one tired pen",
+     "caption": "S’alt Chileli first turns up in a document of 1270, listed with twelve other chapels of the Grossmünster. Somebody had to write them all down.",
+     "hint": "By the wall of the old church on the hill, a monk is counting.",
+     "x": 4326.8,
+     "z": 1670.3,
+     "r": 10
+    },
+    {
+     "id": "witikon-zehnten",
+     "title": "A tug-of-war over the tenth",
+     "caption": "Witikon is first mentioned on 28 April 946, in a quarrel over its tithes between the Grossmünster canons and the parish of St. Peter.",
+     "hint": "Two men of God and one sheaf of wheat, at the lower end of Berghaldenstrasse.",
+     "x": 4271.63,
+     "z": 1743.2,
+     "r": 10
+    },
+    {
+     "id": "witikon-direkt",
+     "title": "Still waiting for the direct bus",
+     "caption": "For decades Witikon asked for a bus straight into the city centre without changing. It came in December 2017. Nobody has told him.",
+     "hint": "Someone very patient near the stops in the centre of Witikon.",
+     "x": 3766,
+     "z": 1584.1,
+     "r": 10
+    },
+    {
+     "id": "witikon-spitteler",
+     "title": "Olympian spring cleaning",
+     "caption": "Carl Spitteler, who gave this street its name, won the 1919 Nobel Prize in Literature for his epic “Olympian Spring”. The cat prefers prose.",
+     "hint": "A writing desk in bloom on Carl-Spitteler-Strasse.",
+     "x": 3861.02,
+     "z": 1633.85,
+     "r": 10
+    },
+    {
+     "id": "witikon-katzenschwanz",
+     "title": "Nine cats, eight tails",
+     "caption": "Witikon really has a Katzenschwanzstrasse, a Cat’s Tail Street. The ninth cat would rather not talk about it.",
+     "hint": "Tails in a row on the street that is named after one.",
+     "x": 4568,
+     "z": 1101.53,
+     "r": 10
+    },
+    {
+     "id": "witikon-kuh",
+     "title": "Head of the only industry",
+     "caption": "As late as 1923 the count found not one industrial worker in Witikon. The village lived from its fields and its forest.",
+     "hint": "Near the Meyerhof barn, somebody is being milked.",
+     "x": 4251.35,
+     "z": 1452.12,
+     "r": 10
+    },
+    {
+     "id": "witikon-steine",
+     "title": "Solid neighbourhood",
+     "caption": "Verrucanoweg, Diabasweg, Glimmerweg: a corner of Witikon has its paths named after rocks. He is testing whether they live up to it.",
+     "hint": "Listen for a small hammer on the Glimmerweg.",
+     "x": 3683.9,
+     "z": 1750.3,
+     "r": 10
+    },
+    {
+     "id": "witikon-coiffeur",
+     "title": "Short back and sleep",
+     "caption": "Two o’clock, no customers. The dog has taken the next appointment.",
+     "hint": "Look into the hairdresser’s window at the centre.",
+     "x": 3750.5,
+     "z": 1584.1,
+     "r": 10
+    },
+    {
+     "id": "witikon-fuchs",
+     "title": "He knows it is not cardboard day",
+     "caption": "Zurich’s foxes come to town at night. This one has read the collection calendar and is appalled.",
+     "hint": "Rustling behind the bins on Buchzelgstrasse.",
+     "x": 3997.41,
+     "z": 1382.4,
+     "r": 10
+    },
+    {
+     "id": "witikon-fondue",
+     "title": "Table for three, above the fog",
+     "caption": "Witikon sits some 200 metres higher than the lake. When the town below disappears in fog, there is sun up here with a little luck, and fondue without any.",
+     "hint": "It smells of cheese and kirsch on Trichtenhausenstrasse.",
+     "x": 4598.51,
+     "z": 1714.05,
+     "r": 10
+    }
+   ]
+  },
+  {
    "id": "q-wollishofen",
    "file": "quarters/q-wollishofen.js",
    "x": -452,
@@ -4728,8 +4978,8 @@
      "title": "W is for Wollishofen",
      "caption": "The 284-metre footbridge over the lake is named after Cassiopeia, the constellation that shares its crooked shape.",
      "hint": "A telescope aimed at the sky where the lake path meets the long footbridge.",
-     "x": -8,
-     "z": 3313,
+     "x": 8,
+     "z": 3341,
      "r": 10
     },
     {
@@ -4745,9 +4995,9 @@
      "id": "wollishofen-kilchberg",
      "title": "The feet were converted first",
      "caption": "Until Wollishofen’s own church was consecrated in 1702, its farmers walked to Kilchberg for the sermon.",
-     "hint": "A row of tired boots along the wall of the old church.",
-     "x": -305.75,
-     "z": 3332.25,
+     "hint": "A row of tired boots beside the old church.",
+     "x": -288,
+     "z": 3329.6,
      "r": 10
     },
     {
@@ -4755,8 +5005,8 @@
      "title": "Missed the last glacier",
      "caption": "Moränenstrasse is named after the ridge of rubble an Ice Age glacier left behind. It left one passenger, too.",
      "hint": "Somebody large and woolly is waiting on Moränenstrasse.",
-     "x": -554.8,
-     "z": 3642,
+     "x": -579.1,
+     "z": 3690.6,
      "r": 10
     },
     {
@@ -4773,8 +5023,8 @@
      "title": "The valley of the morning",
      "caption": "Morgental means morning valley. The rooster takes this personally.",
      "hint": "An alarm clock far too big for the bedside, at Morgental.",
-     "x": -508.7,
-     "z": 3324.7,
+     "x": -510.2,
+     "z": 3322.7,
      "r": 10
     },
     {
@@ -4921,6 +5171,11 @@
    "id": "railings-walls",
    "file": "systems/railings-walls.js",
    "order": 47
+  },
+  {
+   "id": "river-swimmers",
+   "file": "systems/river-swimmers.js",
+   "order": 46
   },
   {
    "id": "roofs",
