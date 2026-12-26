@@ -85,7 +85,7 @@ function skin(M,o){const{Z,add,sheet,away}=M,m=2/2.9,mt=2/4;
  const zs=y=>lin(o.F,y)+o.Df,ze=y=>lin(o.B,y)-o.Dr,arch=z=>{for(const c of o.ax){const d=Math.abs(z-c);if(d<o.Ra)return o.R+Math.sqrt(o.Ra**2-d*d)}return 0};
  const at=(q,y)=>{const w=lin(o.X,y);if(q.f!==undefined){const a=q.f*PI/2;return[w*Math.sin(a)**m,zs(y)-o.Df*Math.max(0,Math.cos(a))**m]}if(q.r!==undefined){const a=q.r*PI/2;return[w*Math.sin(a)**mt,ze(y)+o.Dr*Math.max(0,Math.cos(a))**mt]}return[w,clamp(q.a!==undefined?zs(y)+q.a:q.z,zs(y),ze(y))]};
  const P=(q,y,out=0)=>{if(q.z!==undefined)y=Math.max(y,q.e??0);const[x,z]=at(q,y);if(!out)return[x,y,Z(z)];if(q.f===undefined&&q.r===undefined)return[x+out,y,Z(z)];const k=q.f!==undefined?'f':'r',s=k==='f'?1:-1,a=at({[k]:Math.max(0,q[k]-.02)},y),b=at({[k]:Math.min(1,q[k]+.02)},y),dx=(b[0]-a[0])*s,dz=(b[1]-a[1])*s,l=Math.hypot(dx,dz)||1;return[x+out*dz/l,y,Z(z-out*dx/l)]};
- const S=[0,.25,.45,.62,.8,.9,1].map(f=>({f}));S.push({a:o.aw??.07});const side=o.st.map(z=>({z,e:arch(z)||undefined})),ang=[0,.12,.28,.5,.72,.88,1];
+ const S=[0,.25,.45,.62,.8,.9,1].map(f=>({f}));S.push({a:o.aw??.07});const side=o.st.map(z=>({z,e:arch(z)||undefined})),ang=[0,.1,.22,.36,.5,.64,.78,.9,1];
  for(const c of o.ax){side.push({z:c-o.Ra-.001});for(const a of ang)side.push({z:c-o.Ra*Math.cos(a*PI),e:o.R+o.Ra*Math.sin(a*PI)});side.push({z:c+o.Ra+.001})}
  side.sort((a,b)=>a.z-b.z);S.push(...side,{r:1},{r:.86},{r:.5},{r:0});
  const Y=o.rows,bk={},put=(k,T)=>(bk[k]??=[]).push(...T);

@@ -68,3 +68,5 @@ For testers (collected by the lead):
 - q-hard: Güterbahnhof dates (1897, 2013) from memory; only 5 of 34 shop signs seen.
 - Schiffbau: brick pattern, windows, gate design, deck and frame positions interpreted; decks and frames on Turbinenplatz have no collision.
 - Urania: window layout, colours, tower details, arcade shape estimated; Werdmühlestrasse arcades missing.
+- Stadelhofen: 90k triangles (budget 60k); house facade, column spacing, stair mouths estimated; fountain and trees on the square unchecked; ride the promenade.
+- q-oberstrass: the Hadlaubstrasse namesake fact is from memory; only some Universitätstrasse signs seen.

@@ -610,6 +610,19 @@
    "name": "Flussbad Oberer Letten"
   },
   {
+   "id": "letzigrund",
+   "file": "landmarks/letzigrund.js",
+   "x": -2567,
+   "z": -1031,
+   "radius": 1100,
+   "hide": [
+    {
+     "id": "C1FCBE2D"
+    }
+   ],
+   "name": "Stadion Letzigrund"
+  },
+  {
    "id": "lindenhof",
    "file": "landmarks/lindenhof.js",
    "x": 242,
@@ -960,6 +973,37 @@
    "name": "Bahnhof Stadelhofen"
   },
   {
+   "id": "uetliberg-gipfel",
+   "file": "landmarks/uetliberg-gipfel.js",
+   "x": -3457,
+   "z": 2668,
+   "radius": 900,
+   "name": "Uto Kulm"
+  },
+  {
+   "id": "uetliberg",
+   "file": "landmarks/uetliberg.js",
+   "x": -3457,
+   "z": 2668,
+   "radius": 5000,
+   "hide": [
+    {
+     "id": "1E139C07"
+    },
+    {
+     "id": "8CC56DFA"
+    }
+   ],
+   "clear": [
+    {
+     "x": -3457,
+     "z": 2668,
+     "r": 6
+    }
+   ],
+   "name": "Uetliberg"
+  },
+  {
    "id": "urania",
    "file": "landmarks/urania.js",
    "x": 149,
@@ -1166,6 +1210,50 @@
     }
    ],
    "name": "Wasserkirche und Helmhaus"
+  },
+  {
+   "id": "zoo",
+   "file": "landmarks/zoo.js",
+   "x": 3091,
+   "z": -1328,
+   "radius": 900,
+   "hide": [
+    {
+     "id": "B954FD49"
+    },
+    {
+     "id": "AD230E4F"
+    },
+    {
+     "id": "A319D497"
+    },
+    {
+     "id": "0A6EF4EE"
+    }
+   ],
+   "clear": [
+    {
+     "x": 2788,
+     "z": -1456,
+     "r": 15
+    },
+    {
+     "x": 2729,
+     "z": -1247,
+     "r": 9
+    },
+    {
+     "x": 3125,
+     "z": -1753,
+     "r": 8
+    },
+    {
+     "x": 2956,
+     "z": -1703,
+     "r": 26
+    }
+   ],
+   "name": "Zoo Zürich"
   },
   {
    "id": "zunfthaeuser",
@@ -2208,6 +2296,123 @@
    ]
   },
   {
+   "id": "q-fluntern",
+   "file": "quarters/q-fluntern.js",
+   "x": 1756,
+   "z": -791,
+   "name": "Fluntern",
+   "finds": [
+    {
+     "id": "fluntern-joyce",
+     "title": "Finnegan is awake",
+     "caption": "James Joyce lies in Fluntern cemetery, near the zoo. His widow Nora liked to think of him listening to the lions roar.",
+     "hint": "High on Zürichbergstrasse, where on a quiet evening you hear a lion.",
+     "x": 2078.9,
+     "z": -782.6,
+     "r": 10
+    },
+    {
+     "id": "fluntern-abstimmung",
+     "title": "Two thirds said yes",
+     "caption": "In 1893 the village of Fluntern joined the city of Zurich, after a two-thirds majority had voted for it. The third third is still thinking.",
+     "hint": "Vorderberg: the ballot box has never been put away.",
+     "x": 1637.1,
+     "z": -400.4,
+     "r": 10
+    },
+    {
+     "id": "fluntern-bergbahn",
+     "title": "All change for 1895",
+     "caption": "The Zentrale Zürichbergbahn, an electric tramway, climbed this hill from 1895. The city took it over in 1905; this crew was not informed.",
+     "hint": "Lower Zürichbergstrasse: a very small tram on a very steep wall.",
+     "x": 1529.6,
+     "z": -191.9,
+     "r": 10
+    },
+    {
+     "id": "fluntern-wetterfrosch",
+     "title": "The institute disagrees with the frog",
+     "caption": "From 1949 the Swiss Meteorological Institute kept its instruments here on the Zürichberg. The frog had applied, too.",
+     "hint": "Krähbühlstrasse: one of them carries an umbrella.",
+     "x": 2017,
+     "z": -638.7,
+     "r": 10
+    },
+    {
+     "id": "fluntern-schroedinger",
+     "title": "Please do not open the box",
+     "caption": "Erwin Schrödinger was professor at the University of Zurich when he published his wave equation in 1926. His famous cat came later, and has opinions.",
+     "hint": "Gloriastrasse, by the physicists: listen for a cardboard purr.",
+     "x": 1228.4,
+     "z": -434.4,
+     "r": 10
+    },
+    {
+     "id": "fluntern-name",
+     "title": "Third time lucky",
+     "caption": "Fluntern was written «Fluentrin» around 1150, and an even older «Flobotisreine» may mean the same place. The sign painter charges by the letter.",
+     "hint": "Hochstrasse: a man on a ladder with an ancient spelling mistake.",
+     "x": 1389.1,
+     "z": -614.4,
+     "r": 10
+    },
+    {
+     "id": "fluntern-zunft",
+     "title": "Flowers first, history later",
+     "caption": "The guild here, the Zunft Fluntern, dates from 1895. At Sechseläuten, guildsmen are handed so many flowers that marching becomes gardening.",
+     "hint": "Gladbachstrasse: a proud man behind a great many bouquets.",
+     "x": 1561.4,
+     "z": -516.2,
+     "r": 10
+    },
+    {
+     "id": "fluntern-schnecke",
+     "title": "Mountain stage, final kilometre",
+     "caption": "Every road in Fluntern goes uphill. Some even do it in both directions.",
+     "hint": "Toblerplatz: a cyclist, a finish line and an unexpected winner.",
+     "x": 1642,
+     "z": -711.5,
+     "r": 10
+    },
+    {
+     "id": "fluntern-pinguine",
+     "title": "Two singles to the zoo, please",
+     "caption": "Tram 6 climbs through Fluntern to the zoo. Two of its passengers insist they only stepped out for the paper.",
+     "hint": "Halfway up Zürichbergstrasse: evening dress, no umbrella.",
+     "x": 1813.8,
+     "z": -504.1,
+     "r": 10
+    },
+    {
+     "id": "fluntern-kant",
+     "title": "The categorical dog",
+     "caption": "Kantstrasse. Act only as you would wish every other dog in Zurich to act, and always carry the little bag yourself.",
+     "hint": "Kantstrasse: moral philosophy at knee height.",
+     "x": 1453.5,
+     "z": -447.5,
+     "r": 10
+    },
+    {
+     "id": "fluntern-fuchs",
+     "title": "Waiting for the snow",
+     "caption": "Foxes have lived among the houses of Zurich for decades. This one was here first and has the good sledge.",
+     "hint": "Freudenbergstrasse: a red tail and two wooden runners.",
+     "x": 1628.6,
+     "z": -881.7,
+     "r": 10
+    },
+    {
+     "id": "fluntern-professor",
+     "title": "Office hours",
+     "caption": "Up here people correct examinations with the window open. The cat has just passed organic chemistry.",
+     "hint": "Hochstrasse near Vorderberg: look through the open window.",
+     "x": 1566.9,
+     "z": -371,
+     "r": 10
+    }
+   ]
+  },
+  {
    "id": "q-gewerbeschule",
    "file": "quarters/q-gewerbeschule.js",
    "x": -441,
@@ -2554,6 +2759,123 @@
      "hint": "On Rämistrasse, below the old school: a very thin pupil.",
      "x": 962.2,
      "z": 107.27,
+     "r": 10
+    }
+   ]
+  },
+  {
+   "id": "q-hottingen",
+   "file": "quarters/q-hottingen.js",
+   "x": 1848,
+   "z": 320,
+   "name": "Hottingen",
+   "finds": [
+    {
+     "id": "hottingen-heidi",
+     "title": "The goat wants royalties",
+     "caption": "Johanna Spyri, who wrote “Heidi”, moved to Zeltweg 9 in 1886. All that alpine air, delivered to a town address.",
+     "hint": "Hay, a straw hat and a small brass bell on Zeltweg.",
+     "x": 1100.6,
+     "z": 588.2,
+     "r": 10
+    },
+    {
+     "id": "hottingen-ring",
+     "title": "Four evenings, one cat",
+     "caption": "From 1851 Richard Wagner rented a very small ground-floor flat at Zeltweg 11 and worked on the text of the “Ring” there.",
+     "hint": "A winged helmet on Zeltweg, worn by somebody unmoved by opera.",
+     "x": 1027.1,
+     "z": 501.5,
+     "r": 10
+    },
+    {
+     "id": "hottingen-nachbarn",
+     "title": "May I borrow a cup of ink?",
+     "caption": "Gottfried Keller and Johanna Spyri were neighbours here on Zeltweg. The garden fence must have been well read.",
+     "hint": "Two writing desks and one fence, further out along Zeltweg.",
+     "x": 1193.3,
+     "z": 647.5,
+     "r": 10
+    },
+    {
+     "id": "hottingen-lesezirkel",
+     "title": "Heavy literature",
+     "caption": "The Lesezirkel Hottingen, for decades a heart of literary Zurich, was founded in 1882 by two friends from the gymnastics club.",
+     "hint": "Someone in Gemeindestrasse is reading upside down.",
+     "x": 1140.1,
+     "z": 452.3,
+     "r": 10
+    },
+    {
+     "id": "hottingen-dolderbahn",
+     "title": "Now with teeth",
+     "caption": "The Dolderbahn opened in 1895 as a cable funicular. Since 1973 it climbs from Römerhof on a rack: 1.3 kilometres, one cog at a time.",
+     "hint": "At Römerhof a railwayman is brushing something very large.",
+     "x": 1759.5,
+     "z": 569.2,
+     "r": 10
+    },
+    {
+     "id": "hottingen-gemeinde",
+     "title": "Nobody told him",
+     "caption": "On 1 January 1893 Hottingen and ten other communes became part of the city of Zurich. One post is still manned.",
+     "hint": "A red-and-white barrier on Hottingerstrasse. Have your papers ready.",
+     "x": 1333.5,
+     "z": 417.5,
+     "r": 10
+    },
+    {
+     "id": "hottingen-fuchs",
+     "title": "He sorts better than you do",
+     "caption": "Foxes live all over Zurich, and they know the collection days. This one takes only organic.",
+     "hint": "Rustling by the containers in Englischviertelstrasse.",
+     "x": 1364,
+     "z": 499.9,
+     "r": 10
+    },
+    {
+     "id": "hottingen-chatzeleitere",
+     "title": "Mind the gap",
+     "caption": "Zurich builds its cats private staircases up the façades. This one has asked for a landing, a timetable and a handrail.",
+     "hint": "Look for tiny steps on a wall in Klosbachstrasse.",
+     "x": 1584.8,
+     "z": 678.6,
+     "r": 10
+    },
+    {
+     "id": "hottingen-seesicht",
+     "title": "Partial lake view",
+     "caption": "“2½ rooms, quiet, Seesicht,” said the advertisement. It did not lie. It merely omitted the stepladder.",
+     "hint": "On a balcony in Freiestrasse somebody is standing much too tall.",
+     "x": 1331.5,
+     "z": 314.4,
+     "r": 10
+    },
+    {
+     "id": "hottingen-schlittschuh",
+     "title": "First in the queue",
+     "caption": "The open-air ice rink on the Dolder opens in autumn. He has been ready since about the first of August.",
+     "hint": "A penguin and a woolly hat on the way up Dolderstrasse.",
+     "x": 1522.3,
+     "z": 285.9,
+     "r": 10
+    },
+    {
+     "id": "hottingen-mittagsruhe",
+     "title": "Rest hour, B flat",
+     "caption": "From twelve to one the house is quiet. The tuba is allowed to think.",
+     "hint": "Something large and brass is wearing a duvet in Freiestrasse.",
+     "x": 1421.6,
+     "z": 451.2,
+     "r": 10
+    },
+    {
+     "id": "hottingen-schnecke",
+     "title": "Overtaken on Bergstrasse",
+     "caption": "The street is called Bergstrasse. In Zurich, that counts as fair warning.",
+     "hint": "High on Bergstrasse a cyclist has stopped to admire absolutely nothing.",
+     "x": 2003.9,
+     "z": 468.2,
      "r": 10
     }
    ]
@@ -3800,6 +4122,11 @@
    "order": 46
   },
   {
+   "id": "night",
+   "file": "systems/night.js",
+   "order": 75
+  },
+  {
    "id": "overhead-wires",
    "file": "systems/overhead-wires.js",
    "order": 45
@@ -3826,6 +4153,11 @@
    "replaces": [
     "base-sky"
    ]
+  },
+  {
+   "id": "sound",
+   "file": "systems/sound.js",
+   "order": 90
   },
   {
    "id": "street-lamps",

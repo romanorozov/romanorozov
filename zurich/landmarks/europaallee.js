@@ -4,12 +4,12 @@
 import DATA from './europaallee-data.js';
 const OX=-241,OZ=-529,G=2.5,PI=Math.PI;
 // col stone, d depth of the piers, bay, pw pier width, bh height of the floor bands, fh storey, gf ground floor, gl glass, m mullions per bay, tr transom height (share of storey), cap [height, projection]
-const pale={mat:'stone',d:.42,bay:3.1,pw:.85,bh:.75,fh:3.6,gf:5,gl:'#33424a',fr:'#3a3a38',m:1,cap:[.55,0],roof:'#8b8981'};
+const pale={mat:'stone',d:.42,bay:3.1,pw:.85,bh:.75,fh:3.6,gf:5,gl:'#4b5d66',fr:'#3a3a38',m:1,cap:[.55,0],roof:'#8b8981'};
 const ST={
- CE450505:{...pale,col:'#d9cdb2',d:.34,bay:2.72,pw:.62,bh:1.15,fh:4.05,gf:4.5,gl:'#3a474b',fr:'#e8e2d2',m:3,tr:.62,cap:[.3,.55],roof:'#7d5a48',rm:'tile'},
- AF3E9C29:{...pale,col:'#cfc8b8',bay:2.9,pw:.95},
+ CE450505:{...pale,col:'#d9cdb2',d:.34,bay:2.72,pw:.62,bh:1.15,fh:4.05,gf:4.5,gl:'#4c5b60',fr:'#e8e2d2',m:3,tr:.62,cap:[.3,.55],roof:'#7d5a48',rm:'tile'},
+ AF3E9C29:{...pale,col:'#cbc9c2',bay:2.9,pw:.95},
  '0DA3ECCD':{...pale,col:'#cbc3ae',pw:1,bh:.95},'163E55B1':{...pale,col:'#c7bfab',pw:1,bh:.95},'973F3E4D':{...pale,col:'#cbc3ae',pw:1,bh:.95},A8038C33:{...pale,col:'#d2cab7',pw:1,bh:.95},
- A3796BCC:{...pale,col:'#c3b9a4',bay:2.7,pw:.7},A18A79B5:{...pale,col:'#ddd8cb',bay:3.6,pw:.6,bh:.6,d:.55},A88EC571:{...pale,col:'#8d877b',bay:3.3,pw:.75},'16DB98D3':{...pale,col:'#bcb29d',bay:2.7,pw:.7},
+ A3796BCC:{...pale,col:'#b5b0a6',bay:2.7,pw:.7},A18A79B5:{...pale,col:'#ddd8cb',bay:3.6,pw:.6,bh:.6,d:.55},A88EC571:{...pale,col:'#5f5b55',bay:3.3,pw:.75},'16DB98D3':{...pale,col:'#8f8069',bay:2.7,pw:.7},
  E0BA100F:{...pale,col:'#e2e4e0',mat:'paint',bay:2.7,pw:.14,bh:.42,d:.3,gl:'#71858a',fr:'#dfe3e1',m:1,tr:.3},
  '3FE6A545':{...pale,col:'#2f3032',mat:'stone',bay:3.3,pw:.62,bh:.6,d:.5,gl:'#46565d',fr:'#6d6659',roof:'#6f706c'},   // Swedish black granite
  '1FA53769':{...pale,col:'#b7a78c',bay:3.4,pw:1.05,bh:.8,fh:3.2,gl:'#3b464a',fr:'#6a4e3a',tr:.3},
@@ -48,6 +48,9 @@ export default{id:'europaallee',name:'Europaallee und Sihlpost',x:OX,z:OZ,y:0,ra
    if(!low&&!j){block(P,-e,L+e,y,y+st.bh,0,d-.05,st.mat,st.col,'ft');continue}
    const h=j?st.bh:st.bh+.25;block(P,-e,L+e,y-h*.45,y+h*.55,0,d-(j?.05:-.04),st.mat,st.col,'ftu');
    if(st.tr)block(P,0,L,y+h*.55+(fh-st.bh)*st.tr,y+h*.55+(fh-st.bh)*st.tr+.07,0,.085,'matte',st.fr,'f')}
+  // blinds half down behind some windows; paler panes behind the shop fronts
+  if(H>5&&L>5){const r=kit.rng(id+w[0]+w[1]+w[4]);for(let j=0;j<ny;j++)for(let i=0;i<n;i++)if(r()<.17){const t=gt+(j+1)*fh-st.bh*.4,k=(fh-st.bh)*(.3+.6*r());block(P,i*bw+st.pw/2,(i+1)*bw-st.pw/2,t-k,t,0,.03,'matte',id==='CE450505'?'#d8d2c2':'#b9b6ab','f')}
+   if(low&&id!=='CE450505')block(P,0,L,G+.3,gt,0,.02,'glass','#7f9194','f')}
   if(st.tr&&id==='CE450505'){for(let j=0;j<ny;j++)block(P,0,L,gt+j*fh+st.bh*.55,gt+j*fh+st.bh*.55+.09,0,.1,'matte',st.fr,'ft')}
   if(low&&L>8){const y=gt-(st.bh+.25)*.45;block(P,.3,L-.3,y-.1,y-.02,.1,.2,'glow','#ffd3a0','fu');
    if(id==='CE450505'){block(P,-e,L+e,yb,G+1.05,0,d+.06,st.mat,'#b5a98f','ft');}

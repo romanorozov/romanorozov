@@ -4,14 +4,14 @@
 import {ladder,parasol,lounger,bulbs,patchSnow,lifebuoy,seasonal} from './frauenbad.js';
 const PI=Math.PI,O=[-254.2,-1441.3],ROT=-.766,Cs=Math.cos(ROT),Sn=Math.sin(ROT),world=(x,z)=>[O[0]+x*Cs+z*Sn,O[1]-x*Sn+z*Cs];
 const PL=['#b08a5e','#a68158','#ba966b','#9c7a55'],CO='#bcb8ad',CO2='#a9a59a',YE='#f2c230',ST='#59636a',SNOW='#e9eff4';
-const DX0=20,DX1=128,TOP=2.45,WD=[30,71,108],BAR=66,HUT=47;
+const DX0=20,DX1=128,TOP=2.6,WD=[30,71,108],BAR=66,HUT=47;
 const boards=(b,x0,x1,z0,z1,y,R,seg=5.4,st=.36)=>{const n=Math.max(1,Math.round((x1-x0)/seg)),s=(x1-x0)/n,m=Math.round((z1-z0)/st),d=(z1-z0)/m;for(let j=0;j<m;j++)for(let i=0;i<n;i++)b.box(x0+s*(i+.5),y-.06,z0+d*(j+.5),s-.02,.06,d-.03,PL[R()*4|0],'wood')};
 const post=(b,x,y,z,h,c=ST,r=.04)=>b.cyl(x,y,z,r,r,h,c,'metal',8);
 
 function decks(b,R){
  // broad deck on the lawn, three seat steps down to the canal path
- b.box((DX0+DX1)/2,1.1,-7.5,DX1-DX0-.1,1.27,6.9,'#5d4a35','wood');boards(b,DX0,DX1,-11,-4,TOP,R);
- [[-4,2.15],[-3.15,1.85],[-2.3,1.55]].forEach(([z,y])=>{b.box((DX0+DX1)/2,.5,z+.42,DX1-DX0-.06,y-.57,.8,'#6b543a','wood');boards(b,DX0,DX1,z,z+.86,y,R,5.4,.42)});
+ b.box((DX0+DX1)/2,1.1,-7.5,DX1-DX0-.1,1.42,6.9,'#5d4a35','wood');boards(b,DX0,DX1,-11,-4,TOP,R);
+ [[-4,2.36],[-3.15,2.1],[-2.3,1.82]].forEach(([z,y])=>{b.box((DX0+DX1)/2,.5,z+.42,DX1-DX0-.06,y-.57,.8,'#6b543a','wood');boards(b,DX0,DX1,z,z+.86,y,R,5.4,.42)});
  // bathing jetties outside the quay wall
  for(const x of WD){for(const s of[-6.5,-2.2,2.2,6.5])for(const z of[5,8])b.cyl(x+s,-2.2,z,.12,.12,2.2,'#4f4231','wood',8);b.box(x,-.2,6.4,14,.16,3.9,'#5d4a35','wood');boards(b,x-7,x+7,4.4,8.4,.04,R,4.7);
   ladder(b,x-3.5,.04,8.4,0);ladder(b,x+3.5,.04,8.4,0);for(const s of[-6.8,6.8])b.tube([[x+s,0,4.6],[x+s,1,4.6],[x+s,1,8.2],[x+s,0,8.2]],.03,'#cfd5d6','metal')}
@@ -31,7 +31,7 @@ function bar(b){b.at(BAR,TOP,-9.7,()=>{const w=9; // bar made of a converted tim
  b.box(-2.9,1.12,.9,.7,.42,.45,'#c9ced0','metal').cyl(-2.9,1.54,.9,.1,.1,.06,'#33383a','matte',10);b.box(2.7,1.12,1,.5,.5,.1,'#2c3436','matte');
  b.box(0,2.62,.6,w-.6,.05,.1,'#ffdca0','glow');b.box(0,2.86,1.72,4.6,.72,.08,'#23464a','wood').text('KANALBAR',0,3.22,1.78,{size:.42,color:'#ffe9b8',glow:1.2});
  b.text('Kafi 4.50\nHolunderschorle 5.–\nGlace 3.–',3.15,.62,1.16,{size:.12,color:'#f5f2e8',bg:'#2b3331'})})}
-function court(b,cx,season){b.at(cx,2.42,-10,()=>{ // 16 x 8 m sand court
+function court(b,cx,season){b.at(cx,2.68,-10,()=>{ // 16 x 8 m sand court
  const w=20.6,d=11.6;if(!season){b.box(0,-.7,0,w,.74,d,'#dcc594','matte');for(const s of[-1,1])b.box(0,-.7,s*d/2,w+.3,.86,.2,'#8f7350','wood').box(s*w/2,-.7,0,.2,.86,d,'#8f7350','wood');for(const s of[-1,1]){post(b,0,0,s*4.9,2.55,'#e8e6dd',.06);b.cyl(0,.3,s*4.9,.13,.13,1.7,'#2f6fa8','matte',10)}return}
  for(const s of[-1,1])b.box(0,.05,s*4,16.05,.015,.06,'#2f6fa8').box(s*8,.05,0,.06,.015,8,'#2f6fa8');
  for(const y of[1.45,2.38])b.box(0,y,0,.03,.07,8.6,'#f3f1e8');for(let i=0;i<=36;i++)b.box(0,1.5,-4.3+i*8.6/36,.012,.9,.012,'#2c3335');for(let i=1;i<7;i++)b.box(0,1.5+i*.13,0,.012,.012,8.6,'#2c3335');
@@ -60,7 +60,7 @@ function power(b){ // intake of the Letten power station: trash rack, piers, gat
  b.railing([[X+1.6,1.8,16.2],[X+1.6,1.8,45.8]],1.05,ST,2.9);
  b.box(X+.6,1.8,28,1.5,.35,2.6,YE,'paint').box(X+.3,2.15,28,.9,1.5,1.9,YE,'paint').box(X+.78,2.8,28,.05,.6,1.4,'#33434d','glass');b.tube([[X+.6,3.6,28],[X+1.5,5.2,28],[X+3,4.6,28],[X+3,1.2,28]],.09,'#33383a','metal',6);b.box(X+3,.7,28,.3,.5,2.2,'#33383a','metal');
  for(let i=0;i<22;i++){const q=i/21;b.at(X+7+q*9,-.42,15.8+q*28,()=>b.at(0,0,0,.31,()=>b.geo(new b.T.CylinderGeometry(.2,.2,1.25,8).rotateX(PI/2),i%2?'#26292a':YE,'paint')))} // floating boom
- b.at(-174.9,8.6,23,PI/2+.069,()=>{b.box(0,-.65,.06,12.6,1.5,.1,'#f2f0e8','paint');b.text('KRAFTWERK LETTEN',0,.1,.14,{size:.8,color:'#23464a'});for(const s of[-4,4])b.box(s,.95,.35,.5,.12,.4,'#ffe3b0','glow')})}
+ b.at(-174.9,8.6,34,PI/2+.069,()=>{b.box(0,-.65,.06,12.6,1.5,.1,'#f2f0e8','paint');b.text('KRAFTWERK LETTEN',0,.1,.14,{size:.8,color:'#23464a'});for(const s of[-4,4])b.box(s,.95,.35,.5,.12,.4,'#ffe3b0','glow')})}
 function all(kit,y,W){const b=new kit.Builder(),R=kit.rng('letten');b.T=kit.THREE;decks(b,R);hut(b);bar(b);court(b,-20,0);court(b,3,0);platform(b,R);bridge(b,y,W);power(b);
  b.at(DX0-1.6,2.3,-4.6,()=>{for(const s of[-1,1])post(b,s*1.45,0,0,2.4);b.box(0,.95,0,3.1,1.35,.06,'#1f5fa8','paint').text('Stadt Zürich\nFlussbad Oberer Letten',0,1.95,.05,{size:.17,color:'#ffffff'}).text('Eintritt frei\nSchwimmen nur flussabwärts',0,1.32,.05,{size:.105,color:'#ffffff',weight:500})});
  for(const x of[37,85,119]){b.box(x,TOP,-10.4,.5,.06,.5,ST,'metal');b.tube([[x,TOP,-10.4],[x,TOP+2.3,-10.4],[x,TOP+2.4,-10]],.035,'#cfd5d6','metal');b.cyl(x,TOP+2.28,-9.95,.12,.04,.12,'#cfd5d6','metal',12)} // showers
@@ -80,8 +80,8 @@ function summer(kit){const b=new kit.Builder(),R=kit.rng('sommer');court(b,-20,1
  return b}
 function winter(kit){const b=new kit.Builder(),R=kit.rng('winter');let k=0;
  for(let x=DX0+1.5;x<DX1-1;x+=2.6)for(const z of[-10,-7.6,-5.2])if(R()<.62&&!(Math.abs(x-BAR)<6&&z<-6)&&!(Math.abs(x-HUT)<2.5&&z<-6))patchSnow(b,x+R(),TOP+.002+(k++%9)*.0012,z+R()*.6-.3,.6+R()*.4,R,1.5);
- for(let x=DX0+1;x<DX1-1;x+=1.9)[[-3.6,2.15],[-2.75,1.85],[-1.9,1.55]].forEach(([z,y])=>{if(R()<.45)b.box(x+R(),y+.001,z-.18-R()*.05,.7+R(),.016,.32,SNOW)});
- for(const cx of[-20,3])for(let i=0;i<13;i++)patchSnow(b,cx-8.6+i*1.4,2.462+(i%5)*.002,-10+(R()-.5)*8,.9+R()*.6,R,1.3);
+ for(let x=DX0+1;x<DX1-1;x+=1.9)[[-3.6,2.36],[-2.75,2.1],[-1.9,1.82]].forEach(([z,y])=>{if(R()<.45)b.box(x+R(),y+.001,z-.18-R()*.05,.7+R(),.016,.32,SNOW)});
+ for(const cx of[-20,3])for(let i=0;i<13;i++)patchSnow(b,cx-8.6+i*1.4,2.722+(i%5)*.002,-10+(R()-.5)*8,.9+R()*.6,R,1.3);
  for(let i=0;i<14;i++)patchSnow(b,16+i*3,.055+(i%4)*.002,25.8+R()*.8,.8,R,1.5);b.box(BAR,TOP+2.85,-9.45,9.6,.07,3.1,SNOW).box(HUT,TOP+3.43,-7.65,2.7,.07,2.8,SNOW);
  b.box(BAR,TOP+1.13,-8.68,8.7,1.5,.06,'#4a7c7f','wood');for(let i=0;i<12;i++)b.box(BAR-4.1+i*.745,TOP+1.15,-8.63,.03,1.46,.03,'#35595c','wood');b.text('Winterpause – bis im Mai!',BAR,TOP+1.9,-8.6,{size:.2,color:'#26332f',bg:'#f4f1e6'});
  for(let i=0;i<6;i++)parasol(b,BAR+6+i*.42,TOP,-10+(i%2)*.4,'#fff','#fff',false);return b}

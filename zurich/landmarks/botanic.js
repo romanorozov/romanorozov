@@ -38,12 +38,12 @@ function shell(b,D){const g=new THREE.IcosahedronGeometry(1,D.d).attributes.posi
   // pane: a gently pillowed triangle, its rim 16 cm inside the tubes
   const n=3,at=(u,v)=>{const w=1-u-v,p=V().addScaledVector(P[0],w).addScaledVector(P[1],u).addScaledVector(P[2],v),f=27*u*v*w;p.multiplyScalar(1-.16/D.R+f*.3/D.R);return p};
   for(let a=0;a<n;a++)for(let c=0;c<n-a;c++){const f=(i,j)=>at(i/n,j/n);pane.push(f(a,c),f(a+1,c),f(a,c+1));if(a+c<n-1)pane.push(f(a+1,c),f(a+1,c+1),f(a,c+1))}}
- b.at(x,D.c,z,0,()=>{for(const[p,o]of E.values())b.tube([p.toArray(),o.toArray()],.05,'#c3c8ca','paint',5);
-  for(const p of N.values()){const m=p.clone().normalize(),e=new THREE.Quaternion().setFromUnitVectors(V(0,1,0),m),c=new THREE.CylinderGeometry(.13,.13,.1,7);b.geo(c,'#d6d9da','paint',new THREE.Matrix4().compose(p.clone().addScaledVector(m,.02),e,V(1,1,1)))}
+ b.at(x,D.c,z,0,()=>{for(const[p,o]of E.values()){const d=o.clone().sub(p),l=d.length();b.geo(new THREE.CylinderGeometry(.05,.05,l,5,1,true),'#c3c8ca','paint',new THREE.Matrix4().compose(p.clone().add(o).multiplyScalar(.5),new THREE.Quaternion().setFromUnitVectors(V(0,1,0),d.normalize()),V(1,1,1)))};
+  for(const p of N.values()){const m=p.clone().normalize(),e=new THREE.Quaternion().setFromUnitVectors(V(0,1,0),m),c=new THREE.ConeGeometry(.17,.12,6,1,true);b.geo(c,'#d6d9da','paint',new THREE.Matrix4().compose(p.clone().addScaledVector(m,.045),e,V(1,1,1)))}
   // smooth normals on the panes: half way between sphere and flat
   const G=new THREE.BufferGeometry().setFromPoints(pane);G.computeVertexNormals();const nn=G.attributes.normal;for(let i=0;i<pane.length;i++){const s=pane[i].clone().normalize().multiplyScalar(.75).add(V().fromBufferAttribute(nn,i)).normalize();nn.setXYZ(i,s.x,s.y,s.z)}b.geo(G,'#dfe9e6','botPane')});
  // concrete ring, soil, path inside
- const r=D.ring,h=D.rim-D.g;b.lathe(x,D.g,z,[[r,-3],[r,h-.12],[r-.06,h],[rc-.35,h],[rc-.35,-.2]],'#a5a49c','stone',56);b.cyl(x,D.g-.5,z,rc-.3,rc-.3,.62,'#4a3b2b','matte',40);b.cyl(x,D.g-.4,z,rc*.66,rc*.66,.56,'#a39c8d','stone',36);b.cyl(x,D.g-.4,z,rc*.66-1.5,rc*.66-1.5,.62,'#4a3b2b','matte',36);
+ const r=D.ring,h=D.rim-D.g;b.lathe(x,D.g,z,[[r,-3],[r,h-.12],[r-.06,h],[rc-.35,h],[rc-.35,-.2]],'#a5a49c','stone',44);b.cyl(x,D.g-.5,z,rc-.3,rc-.3,.62,'#4a3b2b','matte',40);b.cyl(x,D.g-.4,z,rc*.66,rc*.66,.56,'#a39c8d','stone',36);b.cyl(x,D.g-.4,z,rc*.66-1.5,rc*.66-1.5,.62,'#4a3b2b','matte',36);
  b.torus&&b.at(x,D.rim+.07,z,0,()=>b.torus(0,0,0,rc,.07,'#b9bfc2','paint',56),1,PI/2);
  // glazed porch
  b.at(x,0,z,D.door,()=>{const Z=r+1,y=D.g,F='#8d9598';b.box(0,y-1.5,r-.2,2.7,1.56,3.4,'#a5a49c','stone');for(const e of[-1,1]){b.box(e*1.2,y,Z+.4,.09,2.45,.09,F,'paint');b.box(e*1.2,y,r-1.6,.09,2.45,.09,F,'paint');b.box(e*1.2,y+.1,r-.1,.03,2.3,2.9,'#dfe9e6','botPane');b.box(e*.03,y+.06,Z+.42,.05,2.2,.06,F,'paint');b.box(e*.6,y+.06,Z+.4,1.05,2.2,.03,'#cfe0de','botPane');b.box(e*.14,y+.95,Z+.48,.04,.4,.04,'#e8e8e4','paint')}
@@ -53,14 +53,14 @@ function interior(b,kit){const G=['#3f6b2f','#4f7d35','#5d8a3a','#37602f','#6c94
  for(const D of DOMES){const r=kit.rng('bot'+D.k),x=D.x-X0,z=D.z-Z0,y=D.g+.15,rc=sqrt(D.R**2-(D.rim-D.c)**2);
   const spot=(lo,hi)=>{const a=r()*6.28,q=lo+(hi-lo)*sqrt(r());return[x+sin(a)*q,z+cos(a)*q]},inn=rc*.66-1.9,out0=rc*.66+.5,out1=rc-1.6;
   if(D.k==='wet'){for(const[a,q,h,L]of[[.3,1.5,8.6,3.3],[2.3,3.6,7.2,3.1],[4.2,3.8,6.6,3],[5.4,5.2,5,2.7],[1.4,5.4,5.6,2.6],[3.2,5.6,4.2,2.4]])palm(b,r,x+sin(a)*q,y,z+cos(a)*q,h,L,15,pick(r));
-   for(let i=0;i<7;i++){const[u,v]=spot(1,inn);paddles(b,r,u,y,v,1.6+r()*1.6,2.7,8,'#6f9c3e')}for(let i=0;i<13;i++){const[u,v]=spot(out0,out1);i%3?bush(b,r,u,y,v,1.2,1.7+r(),42,pick(r),.42):paddles(b,r,u,y,v,.3,1.9,8,pick(r))}
-   for(let i=0;i<9;i++){const[u,v]=spot(0,inn);bush(b,r,u,y,v,1.4,1.2+r()*1.4,40,pick(r),.4)}tree(b,r,x-2.5,y,z-1,9.2,3,'#4a7434','#6b5d49',190,.5,'botLeaf')}
+   for(let i=0;i<7;i++){const[u,v]=spot(1,inn);paddles(b,r,u,y,v,1.6+r()*1.6,2.7,8,'#6f9c3e')}for(let i=0;i<13;i++){const[u,v]=spot(out0,out1);i%3?bush(b,r,u,y,v,1.2,1.7+r(),34,pick(r),.42):paddles(b,r,u,y,v,.3,1.9,8,pick(r))}
+   for(let i=0;i<9;i++){const[u,v]=spot(0,inn);bush(b,r,u,y,v,1.4,1.2+r()*1.4,32,pick(r),.4)}tree(b,r,x-2.5,y,z-1,9.2,3,'#4a7434','#6b5d49',190,.5,'botLeaf')}
   else if(D.k==='cloud'){for(const[a,q,h]of[[.5,1.6,4.2],[2.6,2.6,3.4],[4.6,2.4,2.9]])palm(b,r,x+sin(a)*q,y,z+cos(a)*q,h,2.4,18,'#5c8c3c','botLeaf','#3d3226');  // tree ferns
    for(let i=0;i<20;i++){const[u,v]=i<7?spot(0,inn):spot(out0,out1);bush(b,r,u,y,v,.95,1+r()*.9,38,i%6?pick(r):'#a4466a',.3)}for(let i=0;i<5;i++){const[u,v]=spot(0,inn);b.geo(new THREE.DodecahedronGeometry(.6+r()*.4),'#7b7c70','stone',new THREE.Matrix4().makeTranslation(u,y+.2,v))}}
   else{for(let i=0;i<13;i++){const[u,v]=i<6?spot(0,inn):spot(out0,out1);cactus(b,r,u,y,v,i<6?3+r()*2.4:1+r()*1.6,i%3?'#5f7a4c':'#71896a')}
    for(let i=0;i<16;i++){const[u,v]=i<6?spot(0,inn):spot(out0,out1);agave(b,r,u,y,v,.6+r()*.7,['#7d9a86','#6d8a5a','#93a78f'][i%3])}
    tree(b,r,x+1.5,y,z-2,5.2,2.3,'#7f8f4a','#8b7a62',110,.3,'botLeaf');for(let i=0;i<8;i++){const[u,v]=spot(0,inn);b.geo(new THREE.DodecahedronGeometry(.35+r()*.5),'#a08a68','stone',new THREE.Matrix4().makeTranslation(u,y+.1,v))}}
-  b.at(x,0,z,0,()=>b.ring(8,rc-.9,()=>{b.cyl(0,D.g,0,.05,.05,.9,'#555','matte',5);b.sphere(0,D.g+1,0,.13,'#ffd89a','glow',6)}))}}
+  b.at(x,0,z,0,()=>b.ring(6,rc-.9,()=>{b.cyl(0,D.g,0,.05,.05,.9,'#555','matte',5);b.sphere(0,D.g+1,0,.13,'#ffd89a','glow',6)}))}}
 
 // ---- printed plates share one picture: [Latin, German, family]
 const PL=[['Olea europaea','Ölbaum','Oleaceae'],['Lavandula angustifolia','Echter Lavendel','Lamiaceae'],['Cupressus sempervirens','Mittelmeer-Zypresse','Cupressaceae'],['Salvia rosmarinus','Rosmarin','Lamiaceae'],['Cistus albidus','Weissliche Zistrose','Cistaceae'],['Agave americana','Amerikanische Agave','Asparagaceae'],['Citrus limon','Zitrone','Rutaceae'],['Nerium oleander','Oleander','Apocynaceae'],['Laurus nobilis','Lorbeer','Lauraceae'],['Nymphaea alba','Weisse Seerose','Nymphaeaceae'],['Iris pseudacorus','Gelbe Schwertlilie','Iridaceae']];
@@ -89,16 +89,16 @@ build(ctx,kit){materials(kit);const b=new kit.Builder(),r=kit.rng('botanic'),sum
    for(const[x,z,n]of[[1798.5,1583,26],[1800.5,1566,30],[1799,1598,18]])for(let i=0;i<n;i++){const a=r()*6.28,q=sqrt(r())*2.6,X=x-X0+sin(a)*q,Z=z-Z0+cos(a)*q,w=.17+r()*.14,g=new THREE.CircleGeometry(w,9,.25,5.8).rotateX(-PI/2);b.geo(g.rotateY(r()*6),i%4?'#4b7a3a':'#6a8a44','matte',new THREE.Matrix4().makeTranslation(X,wy+.025+i*.0006,Z));if(i%5===0){b.cone(X+.1,wy+.03,Z,.1,.12,'#fbf3f0','matte',7);b.sphere(X+.1,wy+.11,Z,.035,'#e9c33d','matte',5)}}}
   L.push([9,1802.9,1589.5,PI/2],[10,1804.6,1605.4,.9])}
  // Mediterranean bed: three dry-stone steps below the small dome
- for(let j=0;j<3;j++){const z=1646.6+j*2.1,x0=1813.6-j*1.4,x1=1822.6-j*.3,n=20,C=5,y=H((x0+x1)/2,z)+.3;const st=(x,Z,g,w,d)=>{const h=(y-g+.42)/C;for(let k=0;k<C;k++)b.box(x-X0+(r()-.5)*.05,g-.35+k*h,Z-Z0+(r()-.5)*.05,w*(.9+r()*.12),h-.012,d,['#b5a888','#a3967a','#c2b699','#97896d'][r()*4|0],'stone')};for(const x of[x0+.1,x1-.1])for(let i=0;i<4;i++)st(x,z+.4+i*.42,min(H(x,z+.4+i*.42),y),.3,.42);for(let i=0;i<n;i++){const x=x0+(x1-x0)*(i+.5)/n,g=H(x,z);st(x,z,min(g,y),(x1-x0)/n,.4)}
+ for(let j=0;j<3;j++){const z=1646.6+j*2.1,x0=1813.6-j*1.4,x1=1822.6-j*.3,n=18,C=4,y=H((x0+x1)/2,z)+.3;const st=(x,Z,g,w,d)=>{const h=(y-g+.42)/C;for(let k=0;k<C;k++)b.box(x-X0+(r()-.5)*.05,g-.35+k*h,Z-Z0+(r()-.5)*.05,w*(.9+r()*.12),h-.012,d,['#b5a888','#a3967a','#c2b699','#97896d'][r()*4|0],'stone')};for(const x of[x0+.1,x1-.1])for(let i=0;i<4;i++)st(x,z+.4+i*.42,min(H(x,z+.4+i*.42),y),.3,.42);for(let i=0;i<n;i++){const x=x0+(x1-x0)*(i+.5)/n,g=H(x,z);st(x,z,min(g,y),(x1-x0)/n,.4)}
   b.box((x0+x1)/2-X0,y-1.1,z+1.1-Z0,x1-x0-.1,1.08,1.9,'#8d7c5f','matte');
-  for(let i=0;i<8;i++){const x=x0+.7+i*(x1-x0-1.4)/7,Z=z+.75+r()*.5,k=(i+j*3)%5;if(k===0||k===3){bush(b,r,x-X0,y-.05,Z-Z0,.46,.5,130,'#8a9a80',.11,'botOut');if(summer)for(let q=0;q<34;q++){const a=r()*6.28,s=r()*.5;b.box(x-X0+sin(a)*s,y+.4+r()*.2,Z-Z0+cos(a)*s,.022,.13,.022,'#8570b8','matte')}}
-   else if(k===1)bush(b,r,x-X0,y-.05,Z-Z0,.5,.65,150,'#56704e',.1,'botOut');else if(k===2)agave(b,r,x-X0,y-.05,Z-Z0,.65,'#8aa39a',14,'botOut');else{bush(b,r,x-X0,y-.05,Z-Z0,.5,.6,130,'#8a9a72',.12,'botOut');if(summer)for(let q=0;q<6;q++)b.sphere(x-X0+(r()-.5)*.8,y+.45+r()*.2,Z-Z0+(r()-.5)*.8,.06,'#d77fa8','matte',5)}
+  for(let i=0;i<8;i++){const x=x0+.7+i*(x1-x0-1.4)/7,Z=z+.75+r()*.5,k=(i+j*3)%5;if(k===0||k===3){bush(b,r,x-X0,y-.05,Z-Z0,.46,.5,95,'#8a9a80',.11,'botOut');if(summer)for(let q=0;q<20;q++){const a=r()*6.28,s=r()*.5;b.box(x-X0+sin(a)*s,y+.4+r()*.2,Z-Z0+cos(a)*s,.022,.13,.022,'#8570b8','matte')}}
+   else if(k===1)bush(b,r,x-X0,y-.05,Z-Z0,.5,.65,100,'#56704e',.1,'botOut');else if(k===2)agave(b,r,x-X0,y-.05,Z-Z0,.65,'#8aa39a',14,'botOut');else{bush(b,r,x-X0,y-.05,Z-Z0,.5,.6,95,'#8a9a72',.12,'botOut');if(summer)for(let q=0;q<6;q++)b.sphere(x-X0+(r()-.5)*.8,y+.45+r()*.2,Z-Z0+(r()-.5)*.8,.06,'#d77fa8','matte',5)}
    if(i%3===1)L.push([k===2?5:k===1?3:k===4?4:1,x,z+.36,PI,y])}
-  if(j===2)for(const x of[1812.4,1815.1]){b.lathe(x-X0,y-.1,z+1.2-Z0,[[.08,0],[.34,.5],[.42,1.6],[.3,3.4],[0,5]],'#33502f','botOut',9);bush(b,r,x-X0,y+.4,z+1.2-Z0,.46,4,380,'#41603a',.17,'botOut')}
-  if(j===1){tree(b,r,1819.4-X0,y,z+1-Z0,3.4,1.35,'#8f9f82','#8a7d68',560,.12,'botOut');L.push([0,1819.4,z+.36,PI,y])}if(j===2)L.push([2,1813.6,z+.36,PI,y])}
+  if(j===2)for(const x of[1812.4,1815.1]){b.lathe(x-X0,y-.1,z+1.2-Z0,[[.08,0],[.34,.5],[.42,1.6],[.3,3.4],[0,5]],'#33502f','botOut',9);bush(b,r,x-X0,y+.4,z+1.2-Z0,.46,4,250,'#41603a',.2,'botOut')}
+  if(j===1){tree(b,r,1819.4-X0,y,z+1-Z0,3.4,1.35,'#8f9f82','#8a7d68',390,.14,'botOut');L.push([0,1819.4,z+.36,PI,y])}if(j===2)L.push([2,1813.6,z+.36,PI,y])}
  // pots stand out in the warm months only
- if(summer)for(let j=0;j<3;j++)for(let i=0;i<5;i++){const x=1825.5+i*2.3+j*.5,z=1679+j*2.3,y=H(x,z),X=x-X0,Z=z-Z0,k=(i+j*2)%4;b.lathe(X,y-.05,Z,[[.24,0],[.36,.55],[.41,.55],[.41,.66],[.34,.66],[.32,.6],[0,.6]],'#b0633f','matte',12);
-  if(k===3){palm(b,r,X,y+.6,Z,1.2,1.1,13,'#6d8f4c','botOut')}else{tree(b,r,X,y+.6,Z,1.7,.6,['#4d7a3a','#5b7f4a','#3f6235'][k],'#7d6a50',150,.12,'botOut');if(k<2)for(let q=0;q<8;q++){const a=q*.8;b.sphere(X+sin(a)*.55,y+1.6+r()*.5,Z+cos(a)*.55,.065,k?'#dd6d92':'#ecc834','matte',6)}}if(j===0&&i%2===0)L.push([[6,7,8][k%3],x-.1,z-.6,PI])}
+ if(summer)for(let j=0;j<3;j++)for(let i=0;i<5;i++){const x=1825.5+i*2.3+j*.5,z=1679+j*2.3,y=H(x,z),X=x-X0,Z=z-Z0,k=(i+j*2)%4;b.lathe(X,y-.05,Z,[[.24,0],[.36,.55],[.41,.55],[.41,.66],[.34,.66],[.32,.6],[0,.6]],'#b0633f','matte',9);
+  if(k===3){palm(b,r,X,y+.6,Z,1.2,1.1,13,'#6d8f4c','botOut')}else{tree(b,r,X,y+.6,Z,1.7,.6,['#4d7a3a','#5b7f4a','#3f6235'][k],'#7d6a50',110,.14,'botOut');if(k<2)for(let q=0;q<8;q++){const a=q*.8;b.geo(new THREE.OctahedronGeometry(.075),k?'#dd6d92':'#ecc834','matte',new THREE.Matrix4().makeTranslation(X+sin(a)*.55,y+1.6+r()*.5,Z+cos(a)*.55))}}if(j===0&&i%2===0)L.push([[6,7,8][k%3],x-.1,z-.6,PI])}
  // benches by the pond and below the domes
  const bench=(x,z,ry)=>b.at(x-X0,H(x,z),z-Z0,ry,()=>{for(const e of[-.75,.75]){b.box(e,-.2,0,.08,.62,.42,'#55595a','paint');b.box(e,.4,-.22,.08,.45,.06,'#55595a','paint')}for(let i=0;i<4;i++)b.box(0,.42,-.16+i*.12,2,.04,.1,'#8b6a45','wood');for(const y of[.58,.74])b.box(0,y,-.18,2,.1,.035,'#8b6a45','wood')});
  bench(1806.4,1590,-PI/2);bench(1808.4,1575,-PI/2);bench(1833.6,1646,-2.6);
