@@ -58,8 +58,8 @@ export default{id:'kiosks',order:46,
     if(o.n!=='parasol')this.blocks.push([o.x,o.z,o.r||1.5]);if(o.n==='marroni_hut'||o.n==='sausage_stand'){const m=o.n==='marroni_hut',lx=m?-.8:-.6,lz=m?-.25:.5,cs=cos(o.ry),sn=sin(o.ry);this.fires.push({x:o.x+lx*cs+lz*sn,z:o.z-lx*sn+lz*cs,y:y+(m?3.15:1.3),m,d:c.d})}}}
   for(const k in this.F)this.F[k].commit(N[k]);this.fires.sort((a,b)=>a.d-b.d)},
  puff(){const L=(this.fires||[]).filter(q=>hypot(q.x-this.ctx.focus.x,q.z-this.ctx.focus.z)<130).slice(0,3);this.smoke.visible=L.length>0;if(!L.length)return;const T=this.ctx.time.elapsed,n=this.NP/3,wi=this.ctx.kit.U.wind.value,ni=this.ctx.kit.U.night.value;
-  for(let i=0;i<this.NP;i++){const q=L[i/n|0],k=i%n,u=q?(T*.22+k/n)%1:0;if(!q){this.pa.setXY(i,0,0);continue}const b=u*u;this.pp.setXYZ(i,q.x+(.35+wi*1.6)*b+sin(k*7+T*.6)*.16*u,q.y+u*(q.m?1.9:.8),q.z+(.2+wi*.8)*b+cos(k*5+T*.5)*.16*u);this.pa.setXY(i,.14+u*(q.m?.9:.5),(q.m?.3:.16)*min(1,u*8)*(1-u))}
-  this.pp.needsUpdate=this.pa.needsUpdate=true;this.sm.uniforms.c.value.setScalar(.62*(1-ni*.86));this.sm.uniforms.h.value=innerHeight*this.ctx.renderer.getPixelRatio()/(2*Math.tan(this.ctx.camera.fov*PI/360))}
+  for(let i=0;i<this.NP;i++){const q=L[i/n|0],k=i%n,u=q?(T*.22+k/n)%1:0;if(!q){this.pa.setXY(i,0,0);continue}const b=u*u;this.pp.setXYZ(i,q.x+(.35+wi*1.6)*b+sin(k*7+T*.6)*.16*u,q.y+u*(q.m?1.9:.8),q.z+(.2+wi*.8)*b+cos(k*5+T*.5)*.16*u);this.pa.setXY(i,.14+u*(q.m?.9:.5),(q.m?.55:.28)*min(1,u*8)*(1-u))}
+  this.pp.needsUpdate=this.pa.needsUpdate=true;this.sm.uniforms.c.value.setScalar(.8*(1-ni*.86));this.sm.uniforms.h.value=innerHeight*this.ctx.renderer.getPixelRatio()/(2*Math.tan(this.ctx.camera.fov*PI/360))}
 };
 /** distance from x,z to a line x0,z0,x1,z1,... */
 function seg(p,x,z){let b=1e9;for(let i=0;i+3<p.length;i+=2){const dx=p[i+2]-p[i],dz=p[i+3]-p[i+1],q=max(0,min(1,((x-p[i])*dx+(z-p[i+1])*dz)/(dx*dx+dz*dz||1)));b=min(b,hypot(p[i]+dx*q-x,p[i+1]+dz*q-z))}return b}

@@ -70,3 +70,8 @@ For testers (collected by the lead):
 - Urania: window layout, colours, tower details, arcade shape estimated; Werdmühlestrasse arcades missing.
 - Stadelhofen: 90k triangles (budget 60k); house facade, column spacing, stair mouths estimated; fountain and trees on the square unchecked; ride the promenade.
 - q-oberstrass: the Hadlaubstrasse namesake fact is from memory; only some Universitätstrasse signs seen.
+- systems/water.js / terrain near the canal path at Oberer Letten (x -260..-160, z -1450..-1350): after loading, some views show water-coloured triangles and sky-blue holes lying in the footpath, others at the same spot do not (compare by loading at -245,-1431 several times). `world.ground` is right (about 1.0) there, so it looks like the drawn mesh is stale: the terrain mesh probably needs a refresh after the quay cut / water levelling has finished. Not reproduced reliably.
+- landmarks/letten.js: decks, courts and jetties stand on known ground but `world.ground` and `world.collide` don't know them; riders pass through the hut, the bar and the seat steps.
+- Sound: nobody has listened to it (only levels and spectrograms); only the Grossmünster's bell notes are documented; tram squeal, gulls and birdsong never played in the test.
+- Letten: arch layout, deck, hut and court positions estimated; 26 meshes (limit 12); riders pass through deck, hut and bar.
+- Vans: 4,000-4,600 triangles each, bin lorry 6,700 (budget 2,500); lights at night not re-photographed; ERZ livery unconfirmed. Check that they appear in traffic (systems/traffic-brain.js).

@@ -72,7 +72,7 @@ export default{id:'europaallee',name:'Europaallee und Sihlpost',x:OX,z:OZ,y:0,ra
  // ---- Sihlpost: clocks and yellow letters on the stair tower, doorways to Kasernenstrasse ----
  const CX=700,CY=1700,R=150;g.fillStyle='#22262a';g.beginPath();g.arc(CX,CY,R,0,7);g.fill();g.fillStyle='#f2c230';for(let i=0;i<60;i++){g.save();g.translate(CX,CY);g.rotate(i*PI/30);const q=i%5===0;g.fillRect(q?-5:-1.5,-R+8,q?10:3,q?30:10);g.restore()}g.lineWidth=7;g.strokeStyle='#f2c230';g.beginPath();g.arc(CX,CY,R-4,0,7);g.stroke();
  const clocks=[],tw=DATA.CE450505.w.filter(w=>w[5]>38&&Math.hypot(w[2]-w[0],w[3]-w[1])>3);
- for(const w of tw){const{L,P,tx,tz}=frame(w),y=36.2,d=.53;stamp([P,L/2,y,d],3.9,3.9,CX-R-2,CY-R-2,2*R+4,2*R+4);clocks.push({p:P(L/2,y,d+.05),a:Math.atan2(-tz,tx)});if(w[4]<5)plate([P,L/2,33.75,d+.02],'SIHLPOST',1.05,'#f2c230')}
+ for(const w of tw){const{L,P,tx,tz}=frame(w),y=36.5,d=.53;stamp([P,L/2,y,d],3.9,3.9,CX-R-2,CY-R-2,2*R+4,2*R+4);clocks.push({p:P(L/2,y,d+.05),a:Math.atan2(-tz,tx)});if(w[4]<5)plate([P,L/2,33.1,d+.02],'SIHLPOST',1.15,'#d08f00')}
  for(const w of W)if(w.id==='CE450505'&&w.L>30&&w.w[0]>25){const{P}=frame(w.w),s=w.w[0]<50?w.L-6:7;block(P,s-2.3,s+2.3,G+3.5,G+3.72,.1,2.1,'stone','#c9bda1','fstu');block(P,s-1.9,s+1.9,G-.4,G+3.4,.1,.5,'wood','#5c3c26','fs');for(const k of[-1.25,0,1.25])block(P,s+k-.42,s+k+.42,G+1,G+2.9,.5,.52,'glass','#48565a','f');block(P,s-1.8,s+1.8,G+3.4,G+3.48,1,1.6,'glow','#ffd9a8','u')}
  // ---- Negrellisteg: slim box girder with wing plates, two double supports, round lifts with winding stairs ----
  const WH='#e6e8e6',GY='#aeb4b5',loc=p=>[p[0]-OX,p[1]-OZ],S=loc(S0),N=loc(N0),dx=S[0]-N[0],dz=S[1]-N[1],len=Math.hypot(dx,dz),ry=Math.atan2(dx,dz);

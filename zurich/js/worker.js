@@ -47,7 +47,9 @@ function kerbs(h,ox,oz){const P=[],I=[];for(const k of h.k){const n=k.length/2;l
    if(run!==null&&(ins||run))for(let e=0;e<3;e++)I.push(q-4+e,q+e,q-3+e,q-3+e,q+e,q+1+e);run=ins}}
  return{pos:new Float32Array(P),idx:new Uint32Array(I)}}
 // Bridge decks whose ends stand on the slope of a cutting: lift them to the street and reach out to it. Runs once a block.
-function liftBridges(h){if(h.lifted)return;h.lifted=true;for(const r of h.r)if(r[3]&1&&r[0]<15){let n=0;for(let i=0;i<r[4].length;i+=2)n+=onSquare(r[4][i]+h.cx*K,r[4][i+1]+h.cz*K);if(n*2>r[4].length*.7)r[3]&=~1}const B=h.r.filter(r=>(r[3]&1)&&r[0]!==16&&r[0]!==17&&r[4].length>3),N=new Map(),key=(p,i)=>Math.round(p[i*2])+','+Math.round(p[i*2+1]);
+// Footbridges that a landmark builds itself, with their stairs: [x,z,radius] around both ends; the flat deck of the map is left out.
+const BUILT=[[-419,-860,14],[-481,-713,14]]; // Negrellisteg (landmarks/europaallee.js)
+function liftBridges(h){if(h.lifted)return;h.lifted=true;h.r=h.r.filter(r=>{if(!(r[3]&1)||r[0]<9||r[0]>14)return true;const p=r[4],near=(i)=>BUILT.some(b=>Math.hypot(p[i]+h.cx*K-b[0],p[i+1]+h.cz*K-b[1])<b[2]);return!(near(0)&&near(p.length-2))});for(const r of h.r)if(r[3]&1&&r[0]<15){let n=0;for(let i=0;i<r[4].length;i+=2)n+=onSquare(r[4][i]+h.cx*K,r[4][i+1]+h.cz*K);if(n*2>r[4].length*.7)r[3]&=~1}const B=h.r.filter(r=>(r[3]&1)&&r[0]!==16&&r[0]!==17&&r[4].length>3),N=new Map(),key=(p,i)=>Math.round(p[i*2])+','+Math.round(p[i*2+1]);
  // a track or lane that ends on another deck takes the height of that deck
  const onDeck=(x,z,self)=>{let b=-1e9,bd=1.5;for(const r of B){if(r===self)continue;const p=r[4];for(let i=0;i+3<p.length;i+=2){const dx=p[i+2]-p[i],dz=p[i+3]-p[i+1],s=Math.max(0,Math.min(1,((x-p[i])*dx+(z-p[i+1])*dz)/(dx*dx+dz*dz||1))),d=Math.hypot(p[i]+dx*s-x,p[i+1]+dz*s-z);if(d<bd){bd=d;b=r[5][i/2]+(r[5][i/2+1]-r[5][i/2])*s}}}return b};
  const nd=k=>{let v=N.get(k);if(!v)N.set(k,v={e:[]});return v};B.forEach(r=>{const p=r[4],n=p.length/2;let l=0;for(let i=1;i<n;i++)l+=Math.hypot(p[i*2]-p[i*2-2],p[i*2+1]-p[i*2-1]);const a=nd(key(p,0)),b=nd(key(p,n-1));a.e.push([b,l,r,0]);b.e.push([a,l,r,1])});

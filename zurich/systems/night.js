@@ -13,7 +13,7 @@ uniform vec4 nS,nFa[${NF}],nFb[${NF}],nFc[${NF}],nLp[${NB}],nLd[${NB}],nBike,nDa
 vec3 zhNight(vec3 p,vec3 n,vec3 base,float metal){vec3 L=vec3(0.);
  for(int i=0;i<${NF};i++){if(float(i)>=nS.y)break;vec2 q=p.xz-nFa[i].xy;q=vec2(q.x*nFb[i].x+q.y*nFb[i].y,-q.x*nFb[i].y+q.y*nFb[i].x);vec2 o=abs(q)-nFa[i].zw;float e=max(o.x,o.y);if(e>2.5)continue;
   float h=p.y-nFb[i].z;if(h<-4.||h>nFb[i].w+6.)continue;vec2 m=vec2(n.x*nFb[i].x+n.z*nFb[i].y,-n.x*nFb[i].y+n.z*nFb[i].x);float t=abs(m.x)>abs(m.y)?q.y:q.x;
-  float k=1.-max(n.y,0.);k*=k*(1.-smoothstep(0.,2.5,e))*mix(1.,.5,clamp(h/nFb[i].w,0.,1.));           // lamps stand on the ground and shine up
+  float k=1.-max(n.y,0.);k*=k*(1.-smoothstep(0.,2.5,e))*mix(1.,.42,clamp(h/nFb[i].w,0.,1.));           // lamps stand on the ground and shine up
   k*=(.74+.26*dot(m,vec2(.55,.83)))*(1.+.45*exp(-max(h,0.)*.16)*cos(t*.85));                              // one side a little brighter; each lamp's own cone near the foot
   L+=nFc[i].rgb*k;}
  for(int i=0;i<${NB};i++){if(float(i)>=nS.z)break;vec3 v=p-nLp[i].xyz;float d=length(v);if(d>42.||d<.05)continue;v/=d;float c=dot(v,nLd[i].xyz);if(c<nLd[i].w)continue;
@@ -43,7 +43,7 @@ init(ctx){this.ctx=ctx;chunks();const add={transparent:true,depthWrite:false,ble
  this.spill=new THREE.Mesh(new THREE.BufferGeometry(),this.sm);this.spill.frustumCulled=false;this.spill.renderOrder=3;this.spill.visible=false;ctx.scene.add(this.spill);
  // haze lit from below: how far a line of sight runs through a flat dome of lit air over the city
  this.hm=new THREE.ShaderMaterial({...add,uniforms:{g:this.g,o:{value:new THREE.Vector3()},r:{value:new THREE.Vector3(5200,330,5600)},amt:{value:1}},vertexShader:'varying vec3 w;void main(){w=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(w,1.);}',
-  fragmentShader:`uniform vec3 o,r;uniform float g,amt;varying vec3 w;void main(){vec3 v=normalize(w-cameraPosition),a=(cameraPosition-o)/r,b=v/r;float A=dot(b,b),B=dot(a,b),D=B*B-A*(dot(a,a)-1.);if(D<=0.)discard;D=sqrt(D);float l=max(0.,(-B+D)/A)-max(0.,(-B-D)/A);float k=1.-exp(-l/5200.);gl_FragColor=vec4(vec3(1.,.62,.36)*k*k*.034*amt*g,1.);${TONE}}`});
+  fragmentShader:`uniform vec3 o,r;uniform float g,amt;varying vec3 w;void main(){vec3 v=normalize(w-cameraPosition),a=(cameraPosition-o)/r,b=v/r;float A=dot(b,b),B=dot(a,b),D=B*B-A*(dot(a,a)-1.);if(D<=0.)discard;D=sqrt(D);float l=max(0.,(-B+D)/A)-max(0.,(-B-D)/A);float k=1.-exp(-l/5200.);gl_FragColor=vec4(vec3(1.,.62,.36)*k*.13*amt*g,1.);${TONE}}`});
  this.haze=new THREE.Mesh(new THREE.SphereGeometry(1,48,24),this.hm);this.haze.position.set(0,0,-700);this.hm.uniforms.o.value.copy(this.haze.position);this.haze.scale.copy(this.hm.uniforms.r.value);this.haze.frustumCulled=false;this.haze.renderOrder=2;this.haze.visible=false;ctx.scene.add(this.haze)},
 /** soft patches on the ground in front of the shop signs that hang nearby */
 shops(){const c=this.ctx,f=c.focus,L=[];for(const Q of c.quarters.on.values())for(const o of Q.objs){const s=o.userData.src;if(s?.[1][0]!=='s')continue;const d=hypot(o.position.x-f.x,o.position.z-f.z);if(d<125)L.push([d,o,s[2]])}L.sort((a,b)=>a[0]-b[0]);L.length=min(L.length,36);

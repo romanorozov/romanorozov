@@ -51,7 +51,7 @@ squeal(R){const o=buf(3),T=3,k=level(filt(noise(o.length,R),'lp',5),1),j=level(f
 gong(){const o=buf(1.9);for(const t of[0,.2,.4])strike(o,t,[[784,1,.34],[789,.4,.3],[1890,.5,.14],[3260,.35,.07],[4900,.2,.03]],1.4);return level(o,.8)},
 door(R){const o=buf(1.3),n=filt(noise(o.length,R),'hp',2200,.7,false);for(let i=0;i<o.length;i++){const s=i/SR;o[i]=n[i]*.35*min(1,s*30)*exp(-max(0,s-.25)*9)}slide(o,.5,.35,u=>120-u*30,u=>.35*hump(u));return level(o,.35)},
 horn(){return horn([415,523],.42,.02,.72,.02)},
-steam(){return horn([220,277.2,329.6],2.1,.5,.42,.25)},
+steam(){return horn([174.6,220],2.1,.5,.42,.25)},
 ship(){return horn([146.8,185],2,.06,.76,.1)},
 siren(){const o=buf(4.8);for(let k=0;k<8;k++)slide(o,k*.6,.58,()=>k%2?415.3:554.4,u=>min(1,u*40)*min(1,(1-u)*30),[1,.7,.6,.45,.3,.2,.12]);return level(o,.7)},
 posthorn(){const o=buf(1.7);[[0,.42,554.4],[.46,.42,659.3],[.92,.7,440]].forEach(([t,d,f])=>slide(o,t,d,()=>f,u=>min(1,u*30)*min(1,(1-u)*12),[1,.8,.6,.4,.25,.15]));return level(o,.7)},

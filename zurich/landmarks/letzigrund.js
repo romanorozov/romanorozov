@@ -3,14 +3,14 @@
 import {CUTS} from './letzigrund-data.js';
 const N=CUTS.length,RUST='#7d4129',RUST2='#6b3722',AX=37*Math.PI/180;
 const EDGE=5.6;                                     // the concourse ends this far inside the columns
-const SEAT=[[.47,.47,.46],[.36,.37,.38],[.56,.55,.52]];
+const SEAT=[[.2,.2,.2],[.13,.135,.14],[.28,.27,.25]];
 export default {id:'letzigrund',name:'Stadion Letzigrund',x:-2567,z:-1031,radius:1100,hide:[{id:'C1FCBE2D'}],
 build(ctx,kit){
  const T=kit.THREE,b=new kit.Builder(),G=new T.Group(),c=CUTS.map(([x,z,y,nx,nz,o,oy,i,iy,H,F,out])=>({x,z,y,nx,nz,o,oy,i,iy,H:H+.14,F,out}));
  // point at cut k, d metres outwards from the columns
  const P=(k,d,y)=>{const q=c[(k+N)%N];return[q.x+q.nx*d,y,q.z+q.nz*d]};
  // band between two profiles around the ring; f0,f1: k => [d,y]; seen from the side the order f0→f1 turns left to
- const band=(f0,f1,col,mat,a=0,e=N)=>{const t=[];for(let k=a;k<e;k++){const A=P(k,...f0(c[k%N])),B=P(k+1,...f0(c[(k+1)%N])),C=P(k+1,...f1(c[(k+1)%N])),D=P(k,...f1(c[k%N]));t.push(A,B,C,A,C,D)}b.face(t,col,mat)};
+ const band=(f0,f1,col,mat,a=0,e=N)=>{const t=[];for(let k=a;k<e;k++){const A=P(k,...f0(c[k%N])),B=P(k+1,...f0(c[(k+1)%N])),C=P(k+1,...f1(c[(k+1)%N])),D=P(k,...f1(c[k%N]));t.push(A,C,B,A,D,C)}b.face(t,col,mat)};
  // own surfaces carry a coordinate for their shader
  const mesh=(pos,s,m,cast)=>{const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(new Float32Array(pos.flat()),3));g.setAttribute('aS',new T.BufferAttribute(new Float32Array(s.flat()),2));g.computeVertexNormals();const o=new T.Mesh(g,m);o.castShadow=!!cast;o.receiveShadow=true;G.add(o)};
  const mat=(o,color,emit)=>kit.patch(new T.MeshStandardMaterial(o),{color,emit,vhead:'attribute vec2 aS;varying vec2 vS;\n',vert:'vS=aS;',head:'varying vec2 vS;\nfloat ln(float d,float w){float f=fwidth(d);return clamp((w-abs(d))/f+.5,0.,1.)*min(1.,w*2./f);}\nfloat bx(vec2 p,vec2 h){vec2 q=abs(p)-h;return length(max(q,0.))+min(max(q.x,q.y),0.);}'});
@@ -21,27 +21,28 @@ build(ctx,kit){
  band(q=>[q.o,lo(q)],q=>[q.o+.03,q.oy+.12],RUST,'copper');band(q=>[q.o+.03,q.oy+.12],q=>[q.o-.4,q.oy+.12],RUST,'copper');
  band(q=>[-q.i-.03,q.iy+.12],q=>[-q.i,li(q)],RUST,'copper');band(q=>[-q.i+.4,q.iy+.12],q=>[-q.i-.03,q.iy+.12],RUST,'copper');
  {const p=[],s=[];const R=[[q=>q.o,lo],[q=>q.o*.45,q=>lv(q)*.6+lo(q)*.4],[()=>0,lv],[q=>-q.i*.35,q=>lv(q)*.62+li(q)*.38-.1],[q=>-q.i,li]];
-  for(let k=0;k<N;k++)for(let r=0;r<4;r++){const g=(kk,j)=>{const q=c[kk%N],d=R[j][0](q);return[P(kk,d,R[j][1](q)),[kk/4,d]]};const A=g(k,r),B=g(k+1,r),C=g(k+1,r+1),D=g(k,r+1);for(const v of[A,C,B,A,D,C]){p.push(v[0]);s.push(v[1])}}
-  mesh(p,s,mat({color:'#a9774c',roughness:.8},
+  for(let k=0;k<N;k++)for(let r=0;r<4;r++){const g=(kk,j)=>{const q=c[kk%N],d=R[j][0](q);return[P(kk,d,R[j][1](q)),[kk/4,d]]};const A=g(k,r),B=g(k+1,r),C=g(k+1,r+1),D=g(k,r+1);for(const v of[A,B,C,A,C,D]){p.push(v[0]);s.push(v[1])}}
+  mesh(p,s,mat({color:'#c8a481',roughness:.8},
    `{float fd=clamp(1.-fwidth(vS.y)*4.,0.,1.);float r=vS.y*3.2;diffuseColor.rgb*=.86+.24*n3(vec3(floor(r)*3.1,vS.x*9.,1.));diffuseColor.rgb*=1.-.5*fd*smoothstep(.68,.8,fract(r));float j=abs(fract(vS.x+.5)-.5);diffuseColor.rgb*=1.-.35*ln(j,.006);}`,
-   'totalEmissiveRadiance+=diffuseColor.rgb*vec3(1.,.8,.55)*uNight*(.16+.85*exp(-abs(vS.y)*.16));'),true)}
+   'totalEmissiveRadiance+=diffuseColor.rgb*vec3(1.,.8,.55)*uNight*(.16+.85*exp(-abs(vS.y)*.16))+diffuseColor.rgb*(1.-uNight)*.13;'),true)}
  // solar fields on some bays
- for(const k of[18,22,50,54,58,62,66,70,74,78])for(let r=0;r<3;r++){const q=k%N,at=(kk,d)=>{const w=c[kk%N];return P(kk,-d,w.y+(w.iy-w.y)*d/w.i+.3)};const d=3+r*4.6;b.face([at(q,d),at(q+3,d),at(q+3,d+3.6),at(q,d+3.6)],'#1c2740','metal')}
+ for(const k of[18,22,50,54,58,62,66,70,74,78])for(let r=0;r<3;r++){const q=k%N,at=(kk,d)=>{const w=c[kk%N];return P(kk,-d,w.y+(w.iy-w.y)*d/w.i+.3)};const d=3+r*4.6;b.face([at(q,d+3.6),at(q+3,d+3.6),at(q+3,d),at(q,d)],'#1c2740','metal')}
 
  // --- concourse, retaining wall to the lower training grounds, stands ---
- band(q=>[q.o-.5,q.H],q=>[-EDGE,q.H],'#a5a199','stone');
- band(q=>[q.o-.5,Math.min(q.out,q.H)-2],q=>[q.o-.5,q.H],'#a8a59c','stone');
+ // where the ground outside lies much lower the terrace reaches out over the bank
+ const rim=q=>{const t=Math.min(1,Math.max(0,q.H-q.out-.9));return q.o-.5+4.2*t*t*(3-2*t)};
+ band(q=>[rim(q),q.H],q=>[-EDGE,q.H],'#a5a199','stone');
+ band(q=>[rim(q),Math.min(q.out,q.H)-2],q=>[rim(q),q.H],'#a8a59c','stone');
  const rows=19,F=q=>-Math.max(q.F,EDGE+12),Y0=1.15;
  {const p=[],s=[],pt=(kk,r,up)=>{const q=c[kk%N],f=F(q),d=f+(-EDGE-f)*r/rows,y=Y0+(q.H-Y0)*(r+up)/rows;return P(kk,d,Math.min(y,q.H))};
   for(let k=0;k<N;k++)for(let r=0;r<rows;r++){const u=k/4,v=(k+1)/4,q=(A,B,C,D,s0,s1)=>{p.push(A,B,C,A,C,D);s.push([u,s0],[v,s0],[v,s1],[u,s0],[v,s1],[u,s1])};
-   q(pt(k+1,r,0),pt(k,r,0),pt(k,r,1),pt(k+1,r,1),r,r+.3);q(pt(k+1,r,1),pt(k,r,1),pt(k,r+1,1),pt(k+1,r+1,1),r+.3,r+1)}
+   q(pt(k,r,0),pt(k+1,r,0),pt(k+1,r,1),pt(k,r,1),r,r+.3);q(pt(k,r,1),pt(k+1,r,1),pt(k+1,r+1,1),pt(k,r+1,1),r+.3,r+1)}
   const v=SEAT.map(a=>`vec3(${a.map(x=>x.toFixed(2)).join(',')})`);
   mesh(p,s,mat({color:'#a29f97',roughness:.85},
    `{float bay=fract(vS.x),row=floor(vS.y),f=fract(vS.y);float ais=step(.035,abs(bay-.5))*step(.035,.5-abs(bay-.5));float n=vS.x*22.,far=clamp(1.5-fwidth(n)*2.,0.,1.);
-    float h=h31(vec3(floor(n),row,3.));vec3 sc=h<.45?${v[0]}:h<.8?${v[1]}:${v[2]};sc=mix(vec3(.44),sc,far);float on=ais*mix(.72,step(.12,fract(n))*smoothstep(.42,.5,f)*(1.-smoothstep(.94,1.,f)),clamp(1.4-fwidth(vS.y)*2.5,0.,1.));
+    float h=h31(vec3(floor(n),row,3.));vec3 sc=h<.45?${v[0]}:h<.8?${v[1]}:${v[2]};sc=mix(vec3(.19),sc,far);float on=ais*mix(.72,step(.12,fract(n))*smoothstep(.42,.5,f)*(1.-smoothstep(.94,1.,f)),clamp(1.4-fwidth(vS.y)*2.5,0.,1.));
     diffuseColor.rgb=mix(diffuseColor.rgb*(.75+.25*step(.3,f)),sc,on);}`,'totalEmissiveRadiance+=diffuseColor.rgb*uNight*.10;'))}
- band(q=>[-EDGE,0],q=>[-EDGE,q.H],'#96938b','stone');
- {const t=[];for(let k=0;k<N;k++){const q=c[k],w=c[(k+1)%N];t.push(P(k+1,F(w),-.8),P(k,F(q),-.8),P(k,F(q),Y0),P(k+1,F(w),-.8),P(k,F(q),Y0),P(k+1,F(w),Y0))}b.face(t,'#3f4a55','matte')}
+ {const t=[];for(let k=0;k<N;k++){const q=c[k],w=c[(k+1)%N];t.push(P(k,F(q),-.8),P(k+1,F(w),-.8),P(k+1,F(w),Y0),P(k,F(q),-.8),P(k+1,F(w),Y0),P(k,F(q),Y0))}b.face(t,'#3f4a55','matte')}
  // rails along the concourse edge
  const rail=(d,h)=>{const m=d+.03,n=d-.03;for(const[a,e,y0,y1]of[[m,m,h-.05,h],[n,n,h,h-.05],[m,n,h,h]])band(q=>[a,q.H+y0],q=>[e,q.H+y1],'#5b5f60','metal')};
  rail(-EDGE+.25,1.05);rail(-EDGE+.25,.6);
@@ -72,12 +73,11 @@ build(ctx,kit){
   for(let k=0;k<N;k++){const a=P(k,F(c[k])+.05,.14),e=P(k+1,F(c[(k+1)%N])+.05,.14);p.push(O,e,a);s.push(S(O),S(e),S(a))}
   mesh(p,s,mat({color:'#ffffff',roughness:.9},
    `{vec2 q=vS;vec2 a=abs(q);float d=length(vec2(a.x,max(a.y-42.195,0.)))-36.5;float gn=n3(vec3(q*3.,1.))*.16+n3(vec3(q*.21,4.))*.12;
-    vec3 gr=vec3(.13,.27,.07)*(.8+gn+.13*step(.5,fract(q.y/10.95+.25)));vec3 tr=vec3(.07,.23,.47)*(.93+gn*.5);vec3 col=d<0.?gr:tr;
+    vec3 gr=vec3(.13,.27,.07)*(.8+gn+.13*step(.5,fract(q.y/10.95+.25)));vec3 tr=vec3(.07,.16,.30)*(.93+gn*.5);vec3 col=d<0.?gr:tr;
     if(d<0.&&a.y>54.&&q.y>0.)col=tr;
     float w=0.;if(d>-.3&&d<10.2){float l=d/1.22;w=ln((l-floor(l+.5))*1.22,.035);if(d>9.9)w=0.;if(q.x>0.)w=max(w,ln(q.y+42.195,.05)*step(0.,d)*step(d,9.76));}
     float fb=ln(bx(q,vec2(34.,52.5)),.06);if(a.x<34.&&a.y<52.5){fb=max(fb,ln(a.y,.06));fb=max(fb,ln(length(q)-9.15,.06));vec2 e=vec2(q.x,52.5-a.y);fb=max(fb,ln(bx(e,vec2(20.16,16.5)),.06));fb=max(fb,ln(bx(e,vec2(9.16,5.5)),.06));if(e.y>16.5)fb=max(fb,ln(length(e-vec2(0.,11.))-9.15,.06));fb=max(fb,1.-smoothstep(.1,.2,length(e-vec2(0.,11.))));}
     col=mix(col,vec3(.86),max(w,fb)*.9);
-    if(d>12.&&a.y<30.&&q.x>0.&&d<13.3)col=mix(vec3(.09,.28,.55),vec3(.8),ln(d-12.65,.6)*0.);
     if(d>11.4&&d<14.4&&a.y>31.&&a.y<40.&&q.x<0.)col=vec3(.62,.54,.38)*(.9+gn);
     diffuseColor.rgb=col;}`,'totalEmissiveRadiance+=diffuseColor.rgb*vec3(.9,.97,1.)*uNight*.32;'));
   const W=(u,v)=>[cx+u*cs+v*sx,cz+u*sx-v*cs];
@@ -92,4 +92,4 @@ build(ctx,kit){
  // name on low weathering-steel walls at the south and east approaches
  for(const[k,d,y]of SIGNS){const p=P(k,d,y),q=c[k];b.at(p[0],p[1],p[2],Math.atan2(q.nx,q.nz),()=>{b.box(0,-1.5,0,10.5,3.1,.35,RUST,'copper');b.text('STADION LETZIGRUND',0,.95,.2,{size:.62,color:'#f1e9dc',glow:.6})})}
  G.add(b.build());return G}};
-const SIGNS=[[97,17,8.6],[60,24,8]];
+const SIGNS=[[101,22,8.4],[60,24,8]];

@@ -185,6 +185,61 @@
    "name": "Bürkliplatz"
   },
   {
+   "id": "dolder-bahn",
+   "file": "landmarks/dolder-bahn.js",
+   "x": 2250,
+   "z": 190,
+   "radius": 1050,
+   "name": "Dolderbahn"
+  },
+  {
+   "id": "dolder-eis",
+   "file": "landmarks/dolder-eis.js",
+   "x": 2954.2,
+   "z": -274.8,
+   "radius": 700,
+   "clear": [
+    {
+     "x": 2954.2,
+     "z": -274.8,
+     "r": 34
+    }
+   ],
+   "name": "Kunsteisbahn Dolder"
+  },
+  {
+   "id": "dolder",
+   "file": "landmarks/dolder.js",
+   "x": 2712,
+   "z": -15,
+   "radius": 1500,
+   "hide": [
+    {
+     "id": "A7B056C3"
+    },
+    {
+     "id": "73053A75"
+    },
+    {
+     "id": "FD026119"
+    },
+    {
+     "id": "99241D76"
+    },
+    {
+     "id": "A5072A05"
+    }
+   ],
+   "clear": [
+    {
+     "x": 2686,
+     "z": 13,
+     "r": 22
+    }
+   ],
+   "name": "The Dolder Grand"
+  },
+  {
    "id": "eth",
    "file": "landmarks/eth.js",
    "x": 761,
@@ -1034,139 +1089,6 @@
     }
    ],
    "name": "Universität Zürich"
-  },
-  {
-   "id": "viadukt",
-   "file": "landmarks/viadukt.js",
-   "x": -883,
-   "z": -1610,
-   "radius": 1300,
-   "hide": [
-    {
-     "id": "F329EB3D"
-    },
-    {
-     "id": "93760A0B"
-    },
-    {
-     "id": "3CF597D9"
-    },
-    {
-     "id": "63557B4E"
-    },
-    {
-     "id": "94E88662"
-    },
-    {
-     "id": "C84349E1"
-    },
-    {
-     "id": "749A3236"
-    },
-    {
-     "id": "DCAE7564"
-    },
-    {
-     "id": "2EE371DC"
-    },
-    {
-     "id": "CB30E758"
-    },
-    {
-     "id": "448C5484"
-    },
-    {
-     "id": "7E1CD622"
-    },
-    {
-     "id": "17788A05"
-    },
-    {
-     "id": "67E75C44"
-    },
-    {
-     "id": "26D484D8"
-    },
-    {
-     "id": "1FED9398"
-    },
-    {
-     "id": "214E5497"
-    },
-    {
-     "id": "5A3FAEC2"
-    },
-    {
-     "id": "310573B7"
-    },
-    {
-     "id": "9A6043CE"
-    },
-    {
-     "id": "CAB291C9"
-    },
-    {
-     "id": "D8DD8212"
-    },
-    {
-     "id": "0C0D76C2"
-    },
-    {
-     "id": "FECA4B57"
-    },
-    {
-     "id": "77E2BA06"
-    },
-    {
-     "id": "02EC7AB4"
-    },
-    {
-     "id": "D62A741C"
-    },
-    {
-     "id": "20E63379"
-    },
-    {
-     "id": "906E8C8C"
-    },
-    {
-     "id": "EB75F27C"
-    },
-    {
-     "id": "342BD97A"
-    },
-    {
-     "id": "4B211912"
-    },
-    {
-     "id": "C4590948"
-    },
-    {
-     "id": "4EEADA2A"
-    },
-    {
-     "id": "F8F18F46"
-    },
-    {
-     "id": "09CA083F"
-    },
-    {
-     "id": "9BAD9F68"
-    },
-    {
-     "id": "54132B9D"
-    },
-    {
-     "id": "E0042DB1"
-    },
-    {
-     "id": "481E9D55"
-    },
-    {
-     "id": "E0810FEE"
-    }
-   ],
-   "name": "Im Viadukt"
   },
   {
    "id": "wasserkirche",
@@ -2360,9 +2282,9 @@
      "id": "fluntern-zunft",
      "title": "Flowers first, history later",
      "caption": "The guild here, the Zunft Fluntern, dates from 1895. At Sechseläuten, guildsmen are handed so many flowers that marching becomes gardening.",
-     "hint": "Gladbachstrasse: a proud man behind a great many bouquets.",
-     "x": 1561.4,
-     "z": -516.2,
+     "hint": "Vorderberg: a proud man behind a great many bouquets.",
+     "x": 1629.7,
+     "z": -390.2,
      "r": 10
     },
     {

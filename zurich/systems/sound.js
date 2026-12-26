@@ -92,5 +92,5 @@ ring(hour){if(!this.ac||!this.vol)return;const q=round(hour*4),m=(q%4+4)%4,h=((f
  this.due=TOWERS.map(T=>{const L=[];for(let i=0;i<(m||4);i++)L.push([i*1.35,T.q,.6]);if(!m){const t=4*1.35+1.4;for(let i=0;i<h;i++)L.push([t+i*T.gap,T.h,1]);if(eleven&&T.id==='grossmuenster')for(let i=0;i<20;i++)L.push([t+h*T.gap+3+i*1.24,'gm_e',.45+.5*sin(PI*min(1,(i+1)/21))])}return{T,L,at:this.t+T.lag}})},
 bells(){const i=this.due.findIndex(d=>this.t>=d.at-.4);if(i<0)return;const{T,L,at}=this.due[i];if(!L.every(s=>this.B.has(s[1]))){if(this.t>at+20)this.due.splice(i,1);return}this.due.splice(i,1); // one tower a turn: the strokes are laid into one strip, so a whole hour is three nodes
  const n=L.reduce((m,s)=>max(m,s[0]*SR+this.B.get(s[1]).length),0)|0,o=new Float32Array(n+1);for(const[t,b,g]of L){const a=this.B.get(b).getChannelData(0),k=round(t*SR);for(let j=0;j<a.length&&k+j<=n;j++)o[k+j]+=a[j]*g*.6}
- const b=new AudioBuffer({length:o.length,sampleRate:SR,numberOfChannels:1});b.copyToChannel(o,0);const V=this.play(b,{x:T.x,z:T.z,vol:.85*(1-.55*this.night),ref:130,prio:5,wait:max(0,at-this.t)});if(V)V.tower=T.id}
+ const b=new AudioBuffer({length:o.length,sampleRate:SR,numberOfChannels:1});b.copyToChannel(o,0);const V=this.play(b,{x:T.x,z:T.z,vol:1.15*(1-.55*this.night),ref:130,prio:5,wait:max(0,at-this.t)});if(V)V.tower=T.id}
 };

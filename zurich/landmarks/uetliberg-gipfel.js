@@ -35,7 +35,7 @@ async build(ctx,kit){const{THREE}=kit,w=ctx.world;await w.exact(X,Z);const g0=w.
  const plaque=(y,z,L)=>{b.box(0,y-.02,z-.03,.74,.5,.04,'#5b5f5c','metal');sign(0,y,z,.7,.46,'#d8d4c4','#24282a',L)};
  const by=(d,off,fn)=>{const p=along(ORBIT,d),x=p.x+p.u[1]*off,z=p.z-p.u[0]*off;b.at(x,G(x,z),z,Math.atan2(-p.u[1],p.u[0]),fn)};
  const sun=14;by(sun,3,()=>{b.cyl(0,-.6,0,.75,.6,1.2,ROCK,'stone',9).cyl(0,.6,0,.09,.09,.35,ST,'metal',8).sphere(0,1.55,0,.695,'#f2b632','gold',28);b.at(1.35,0,.35,0,()=>{b.cyl(0,-.3,0,.04,.04,1.3,ST,'metal',8);plaque(.95,.09,[['Sonne',1.5],['Ø 1,39 Mio. km',.9,500],['Planetenweg 1 : 1 Milliarde',.75,500]])})});
- PLAN.forEach(([name,dist,dia,col,d],i)=>by(sun+d,2.7,()=>{b.at(0,.45,0,i*1.3,()=>b.geo(new THREE.DodecahedronGeometry(1,1),ROCK,'stone'),[.95,1.05,.72]);b.at(0,0,0,0,()=>{plaque(.62,.78,[[name,1.5],[dist+' von der Sonne',.85,500],['Modell Ø '+dia,.85,500]]);b.box(0,1.2,.6,.24,.24,.3,'#2c3133','metal').sphere(0,1.32,.76,parseFloat(dia.replace(',','.'))/2000,col,'paint',10)})}));
+ PLAN.forEach(([name,dist,dia,col,d],i)=>by(sun+d,2.7,()=>{b.at(0,.45,0,i*1.3,()=>{const q=new THREE.DodecahedronGeometry(1,1),a=q.attributes.position.array;for(let j=0;j<a.length;j+=3){const k=1+.1*Math.sin(a[j]*4.1+i*2+a[j+1]*3)+.07*Math.sin(a[j+2]*6.3+a[j+1]*5+i);a[j]*=k;a[j+1]*=k;a[j+2]*=k}q.deleteAttribute('normal');b.geo(q,ROCK,'stone')},[.95,1.05,.72]);b.at(0,0,0,0,()=>{plaque(.62,.78,[[name,1.5],[dist+' von der Sonne',.85,500],['Modell Ø '+dia,.85,500]]);b.box(0,1.12,.3,.2,.17,.44,'#5b5f5c','paint').box(0,1.135,.505,.17,.14,.02,'#e9e6da','paint').sphere(0,1.2,.522,parseFloat(dia.replace(',','.'))/2000,col,'paint',10)})}));
  // ---- summit station ----
  const s1=z=>-14.6+(38.3-z)*.1685,s2=z=>-11.7+(45.6-z)*.1696,at=(x,z,fn,ry=.168)=>b.at(x+SX,G(x+SX,z+SZ),z+SZ,ry,fn);
  const rot=-.1677; // the tracks run a little west of south
@@ -57,7 +57,7 @@ async build(ctx,kit){const{THREE}=kit,w=ctx.world;await w.exact(X,Z);const g0=w.
 function post(b,x,h){for(const q of[-.5,.5])b.cyl(x+q,-.3,-.04,.035,.035,h+.3,ST,'metal',8)}
 /** a slim standing stag, 1.5 m at the shoulder, looking to +z; lamps on the tips of its antlers */
 function stag(b,v){const m='copper',c=BRZ;b.cyl(0,-.5,0,.75,.7,.62,'#8f8c84','stone',12);
- b.at(0,.12,0,0,()=>{for(const[x,z,k]of[[-.15,.42,.05],[.15,.46,-.04],[-.15,-.42,-.09],[.15,-.46,.06]])b.tube([[x,0,z+k],[x*1.05,.5,z+k*.2],[x*.95,1.02,z-.02]],.045,c,m,6).cyl(x,0,z+k,.06,.05,.08,'#3b382c',m,6).sphere(x*.8,1.02,z,.13,c,m,7);
+ b.at(0,.12,0,0,()=>{for(const[x,z,k]of[[-.15,.42,.05],[.15,.46,-.04],[-.15,-.42,-.09],[.15,-.46,.06]])b.tube([[x,0,z+k],[x*1.05,.5,z+k*.2],[x*.95,1.02,z-.02]],.034,c,m,6).cyl(x,0,z+k,.06,.05,.08,'#3b382c',m,6).at(x*.72,1.06,z-.03,0,()=>b.sphere(0,0,0,1,c,m,8),[.1,.27,.17],.12*Math.sign(z));
   b.at(0,1.2,0,0,()=>b.sphere(0,0,0,1,c,m,12),[.235,.27,.68]);b.at(0,1.25,.42,0,()=>b.sphere(0,0,0,1,c,m,10),[.21,.29,.3]);b.tube([[0,1.35,-.62],[0,1.22,-.76]],.045,c,m,6);
   b.tube([[0,1.28,.5],[0,1.6,.68],[0,1.93,.76]],.12,c,m,8,true).at(0,2,.84,0,()=>b.sphere(0,0,0,1,c,m,10),[.115,.125,.19]).at(0,1.94,1.02,0,()=>b.sphere(0,0,0,1,c,m,8),[.065,.065,.14]);
   for(const s of[-1,1]){b.tube([[s*.09,2.05,.76],[s*.24,2.1,.7]],.035,c,m,5);const M=[[s*.06,2.1,.78],[s*.26,2.4,.62],[s*.5,2.72,.6],[s*.52,3.1,.72]];b.tube(M,.028,'#8d8362',m,5,true);

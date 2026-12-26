@@ -44,7 +44,7 @@ const finds=[
   for(let i=0;i<6;i++)b.at(1-.3+i*.12,.3,.8,0,()=>b.box(0,0,0,.09,.36,.36,['#6e2b2b','#2f4a3a','#2b3f5c','#7a5a2a'][i%4]).box(0,.1,.185,.08,.07,.01,'#eadfc4'),1,0,(i-2.5)*.03);
   person(b,.02,0,.5,0,{coat:'#26282d',legs:'#3a3d44',hair:'#6b625a',beard:'#6b625a',hands:[[-.2,1.12,.36],[.2,1.12,.36]],nod:.1});
   b.cyl(0,1.67,.5,.19,.19,.02,'#17181b','matte',18).cyl(0,1.68,.5,.12,.125,.26,'#17181b','matte',18).cyl(0,1.7,.5,.127,.127,.04,'#5a5d64','matte',18);
-  b.box(0,1.04,.88,.42,.3,.03,'#8d6a3c','wood').box(0,1.06,.9,.36,.26,.01,'#f6f1e2').text('1893',0,1.21,.91,{size:.12,color:'#33291d',weight:700}).text('Alles muss mit',0,1.11,.91,{size:.045,color:'#33291d'});
+  b.box(0,1.04,.88,.42,.3,.03,'#8d6a3c','wood').box(0,1.06,.9,.36,.26,.01,'#f6f1e2').text('1893',0,1.21,.91,{size:.12,color:'#33291d',weight:700}).text('Alles muss mit',0,1.11,.915,{size:.034,color:'#33291d'});
   cat(b,-.9,.93,.72,.3,'#6e6a66');return b}},
 {id:'unterstrass-tram-1897',title:'Next stop, the kitchen',caption:'The tramway from Zurich to Oerlikon and Seebach opened in 1897. This model of it is still running late.',hint:'Up on Schaffhauserstrasse, a very short tram line.',x:97.1,z:-1799.7,ry:-1.62,build(kit){const b=make(kit);
   return tramScene(b)}},
