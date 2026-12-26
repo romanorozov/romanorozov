@@ -32,7 +32,7 @@ function livery(kit,o){const{THREE,patch}=kit,{L,H,B}=o,CW=1536,S=CW/L,CH=Math.c
  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;const n=v=>v.toFixed(5),l2=n(L/2),b=n(B),b2=n(B/2),h=n(H);
  return patch(new THREE.MeshStandardMaterial({vertexColors:true,roughness:.26,metalness:.08}),{uniforms:{uLiv:{value:t}},vhead:'varying vec3 lp;varying vec3 ln;\n',vert:'lp=position;ln=normal;',head:'varying vec3 lp;varying vec3 ln;uniform sampler2D uLiv;\n',
   color:`{vec3 a=abs(ln);vec2 k=vec2(${n(S/CW)},${n(S/CH)});vec2 sd=vec2(ln.x>0.?${l2}-lp.z:lp.z+${l2},(ln.x>0.?${h}:2.*${h})-lp.y)*k,fr=vec2(ln.z>0.?lp.x+${b2}:${b}+${b2}-lp.x,3.*${h}-lp.y)*k,up=vec2(lp.z+${l2},3.*${h}+lp.x+${b2})*k;
-   vec3 cs=texture2D(uLiv,vec2(sd.x,1.-sd.y)).rgb,cf=texture2D(uLiv,vec2(fr.x,1.-fr.y)).rgb,cu=texture2D(uLiv,vec2(up.x,1.-up.y)).rgb;diffuseColor.rgb*=ln.y>max(a.x,a.z)?cu:a.x>a.z*.8?cs:cf;}/*${o.id}*/`,emit:'totalEmissiveRadiance+=diffuseColor.rgb*uNight*.07;'})}
+   vec3 cs=texture2D(uLiv,vec2(sd.x,1.-sd.y)).rgb,cf=texture2D(uLiv,vec2(fr.x,1.-fr.y)).rgb,cu=texture2D(uLiv,vec2(up.x,1.-up.y)).rgb;diffuseColor.rgb*=ln.y>max(a.x,a.z)?cu:a.x>a.z*.8?cs:cf;}/*${o.id}*/`,emit:'totalEmissiveRadiance+=diffuseColor.rgb*uNight*.035;'})}
 
 /** skin over stations along half the outline (nose middle to tail middle) and rows from bottom to top; cell(i,j) names the material */
 function loft(B,THREE,P,cell,col='#ffffff',inner){const n=P.length,m=P[0].length,g=new THREE.BufferGeometry(),ix=[];g.setAttribute('position',new THREE.Float32BufferAttribute(P.flat(2),3));for(let i=0;i+1<n;i++)for(let j=0;j+1<m;j++){const a=i*m+j,b=a+m,c=b+1,d=a+1;ix.push(a,d,c,a,c,b)}g.setIndex(ix);g.computeVertexNormals();const N=g.attributes.normal;
@@ -60,8 +60,8 @@ const mk={
  ambulance(kit,B){const L=5.93,YE='#f6c400',RD='#d8291c';
   const m=livery(kit,{id:'ambulance',L,H:2.75,B:2.5,base:YE,side(k){k.rect(-3,3,.72,1.06,'#ffffff');k.rect(-3,3,.75,1.03,RD);for(let z=-2.9;z<3;z+=.5)k.poly([[z,.75],[z+.12,.75],[z+.4,1.03],[z+.28,1.03]],'#ffffff');
     k.rect(-.62,2.1,.75,1.03,RD);k.text('Schutz & Rettung Zürich',.76,.89,.125,'#ffffff',{w:700,max:2.55});
-    k.pane(-.66,.3,1.3,1.86);k.pane(1.42,2.5,1.3,1.86);k.star(.86,1.58,.31);k.text('AMBULANZ',.9,2.18,.27,RD,{max:2.9});k.rect(-1.55,-.86,.75,1.03,RD);k.text('144',-1.27,.885,.17,'#ffffff');k.shield(-1.35,1.115,.09)},
-   rear(k){k.chevron(-1.25,1.25,.45,1.0,RD,YE,.17);for(const s of[-1,1])k.pane(s*.42-.31,s*.42+.31,1.34,1.92);k.text('AMBULANZ',0,2.2,.19,RD);k.star(-.45,1.17,.13);k.text('144',.42,1.17,.17,RD)},
+    k.pane(-.66,.3,1.3,1.86);k.pane(1.42,2.5,1.3,1.86);k.star(.86,1.58,.31);k.text('AMBULANZ',1.15,2.18,.26,RD,{max:2.7});k.rect(-1.55,-.86,.75,1.03,RD);k.text('144',-1.27,.885,.17,'#ffffff');k.shield(-1.35,1.115,.09)},
+   rear(k){k.chevron(-1.25,1.25,.45,1.0,RD,YE,.17);for(const s of[-1,1])k.pane(s*.42-.31,s*.42+.31,1.34,1.92);k.text('AMBULANZ',0,2.2,.15,RD);k.star(-.45,1.17,.13);k.text('144',.42,1.17,.17,RD)},
    front(k){k.rect(-1.25,1.25,.44,.5,RD);k.text('AMBULANZ',0,2.2,.17,RD)},
    top(k){k.text('AMBULANZ',0,-2.56,.19,RD,{mirror:true,max:1.25});k.star(0,1.2,.6)}});
   bar(B,0,2.61,-.5,1.5,.3,.11,'#f7f7f2');for(const s of[-1,1]){lamp(B,s*.3,.87,-2.99,.16,.06);B.box(s*.72,2.6,2.62,.26,.03,.2,DARK,'paint').box(s*.72,2.63,2.62,.22,.09,.16,BLUE,'blue');B.box(s*.86,2.44,1.9,.05,.06,.3,'#eef0f0','glow')}

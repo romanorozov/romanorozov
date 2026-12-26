@@ -1,3 +1,0 @@
-# q-fluntern
-- **Toblerplatz, building 5885EB45** (centre x 1674, z -690): most of its walls and the flat roof are missing. Only pillars, the roof edge and floating rooftop boxes are drawn, seen from x 1647, z -706 and from above at x 1690, z -725. Cause not looked into; compare its triangles in data/b_1_-1.bin with what the building mesh or roof system draws.
-- **tools/site.mjs** lists only the first 140 streets of each data block without saying so. In Fluntern that hides everything south of about z -550 (Vorderberg, Gloriastrasse). Proposed: drop `.slice(0,140)` or print how many were left out.

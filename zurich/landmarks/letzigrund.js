@@ -19,7 +19,17 @@ function fill(c){const g=new Float32Array(GW*GW).fill(NaN);
   tri([-.6,LIFT,-4],at(q,...A[0]),at(w,...B[0]));
   for(let i=0;i<m;i++){const a=at(q,...A[i]),b=at(w,...B[i]),d=at(w,...B[i+1]),e=at(q,...A[i+1]);tri(a,b,d);tri(a,d,e)}}
  return g}
-export default {id:'letzigrund',name:'Stadion Letzigrund',x:-2567,z:-1031,radius:1100,hide:[{id:'C1FCBE2D'}],floorR:GR-1,
+// --- what stops the bike: rails with a gap at every second column, the restaurant's glass, the feet of the columns ---
+const QA=9,QZ=27,RD=-EDGE+.25,TW=[1,-1,.35,-.6,.8];
+const spot=(k,d)=>{const i=Math.floor(k),f=k-i,a=CUTS[i%N],b=CUTS[(i+1)%N],m=j=>a[j]*(1-f)+b[j]*f;return[m(0)+m(3)*d,m(9)+LIFT,m(1)+m(4)*d]};
+const RAILS=[];{const span=(a,b,n)=>{for(let i=0;i<n;i++)RAILS.push([spot(a+(b-a)*i/n,RD),spot(a+(b-a)*(i+1)/n,RD)])};
+ span(QZ,31.6,2);for(let k=32;k<128;k+=8)span(k+.4,k+7.6,3);span(128.4,N+QA,2)}
+const SOLID=RAILS.map(([a,b])=>[a[0],a[2],b[0],b[2],.05]);
+for(const d of[4.5,-5])[9,13,18,23].forEach((k,i,L)=>{const a=spot(k,d),b=spot(L[i+1]??QZ,d);SOLID.push([a[0],a[2],b[0],b[2],.15])});
+for(const k of[QA,QZ]){const a=spot(k,-5),b=spot(k,4.5);SOLID.push([a[0],a[2],b[0],b[2],.2])}
+for(let i=0;i<31;i++){const k=i*4,q=CUTS[k],w=TW[i%5];if(k>QA&&k<QZ)continue;const f=(d,t)=>[q[0]+q[3]*d-q[4]*t,q[1]+q[4]*d+q[3]*t];SOLID.push([...f(-1.5,-w-.3),...f(1.9,1.3*w+.3),.3])}
+for(const e of SOLID){e[0]-=2567;e[2]-=2567;e[1]-=1031;e[3]-=1031}
+export default {id:'letzigrund',name:'Stadion Letzigrund',x:-2567,z:-1031,radius:1100,hide:[{id:'C1FCBE2D'}],floorR:GR-1,solid:SOLID,
 floor(x,z){if(!grid)return;const u=x+2567+GR,v=z+1031+GR,i=Math.floor(u),j=Math.floor(v),k=j*GW+i,a=u-i,b=v-j,h=(grid[k]*(1-a)+grid[k+1]*a)*(1-b)+(grid[k+GW]*(1-a)+grid[k+GW+1]*a)*b;return h===h?h+base:undefined},
 build(ctx,kit){
  const T=kit.THREE,b=new kit.Builder(),G=new T.Group(),c=CUTS.map(([x,z,y,nx,nz,o,oy,i,iy,H,F,out])=>({x,z,y,nx,nz,o,oy,i,iy,H:H+LIFT,F,out}));
@@ -61,15 +71,14 @@ build(ctx,kit){
     diffuseColor.rgb=mix(diffuseColor.rgb*(.75+.25*step(.3,f)),sc,on);}`,'totalEmissiveRadiance+=diffuseColor.rgb*uNight*.10;'))}
  {const t=[];for(let k=0;k<N;k++){const q=c[k],w=c[(k+1)%N];t.push(P(k,F(q),-.8),P(k+1,F(w),-.8),P(k+1,F(w),Y0),P(k,F(q),-.8),P(k+1,F(w),Y0),P(k,F(q),Y0))}b.face(t,'#3f4a55','matte')}
  // rails along the concourse edge
- const rail=(d,h)=>{const m=d+.03,n=d-.03;for(const[a,e,y0,y1]of[[m,m,h-.05,h],[n,n,h,h-.05],[m,n,h,h]])band(q=>[a,q.H+y0],q=>[e,q.H+y1],'#5b5f60','metal')};
- rail(-EDGE+.25,1.05);rail(-EDGE+.25,.6);
- for(let k=0;k<N;k++){const q=P(k,-EDGE+.25,c[k].H);b.box(q[0],q[1],q[2],.05,1.05,.05,'#5b5f60','metal')}
+ for(const[a,e]of RAILS){const l=Math.hypot(e[0]-a[0],e[2]-a[2]),n=Math.round(l/2.5);
+  b.at((a[0]+e[0])/2,(a[1]+e[1])/2,(a[2]+e[2])/2,Math.atan2(a[2]-e[2],e[0]-a[0]),()=>{b.box(0,1,0,l+.05,.05,.06,'#5b5f60','metal').box(0,.55,0,l,.05,.04,'#5b5f60','metal');for(let i=0;i<=n;i++)b.box(-l/2+l*i/n,-.1,0,.05,1.1,.05,'#5b5f60','metal')})}
 
  // --- 31 pairs of columns and the masts that carry their line on into the sky ---
  const V3=(a)=>new T.Vector3(...a);
  const blade=(A,B,wa,wb,ta,tb,col)=>{const ax=B.clone().sub(A).normalize(),cor=(p,w,t)=>{const u=w.clone().addScaledVector(ax,-w.dot(ax)),l=w.length();u.setLength(l);const n=ax.clone().cross(u).setLength(t);return[[-1,-1],[1,-1],[1,1],[-1,1]].map(([i,j])=>p.clone().addScaledVector(u,i).addScaledVector(n,j).toArray())};
   const a=cor(A,wa,ta),e=cor(B,wb,tb),t=[];for(let i=0;i<4;i++){const j=(i+1)%4;t.push(a[i],a[j],e[j],a[i],e[j],e[i])}b.face(t,col,'copper')};
- for(let i=0;i<31;i++){const k=i*4,q=c[k],n=V3([q.nx,0,q.nz]),t=V3([-q.nz,0,q.nx]),sw=[1,-1,.35,-.6,.8][i%5],at=(d,s,y)=>V3([q.x,y,q.z]).addScaledVector(n,d).addScaledVector(t,s),top=q.y-1.4;
+ for(let i=0;i<31;i++){const k=i*4,q=c[k],n=V3([q.nx,0,q.nz]),t=V3([-q.nz,0,q.nx]),sw=TW[i%5],at=(d,s,y)=>V3([q.x,y,q.z]).addScaledVector(n,d).addScaledVector(t,s),top=q.y-1.4;
   const turn=a=>n.clone().multiplyScalar(Math.cos(a)).addScaledVector(t,Math.sin(a));
   blade(at(-1.5,-1.0*sw-.3,q.H-.3),at(.2,.7*sw,top),turn(.9*sw).multiplyScalar(.36),turn(-.5*sw).multiplyScalar(.62),.2,.24,RUST);
   blade(at(1.9,1.3*sw+.3,q.H-.3),at(.9,-.6*sw,top),turn(-1.1*sw).multiplyScalar(.3),turn(.5*sw).multiplyScalar(.5),.16,.2,RUST2);
@@ -80,7 +89,7 @@ build(ctx,kit){
   b.cyl(q.x+q.nx*.3,q.y-.05,q.z+q.nz*.3,.8,.7,.3,'#5c5a55','metal',8)}
 
  // --- main stand on the north-west side: glazed restaurant and boxes under the roof ---
- const win=new kit.Builder(),A=9,Z=27,wall=(d,flip)=>{for(let k=A;k<Z;k++){const q=c[k],w=c[k+1],p=P(k,d,q.H),r=P(k+1,d,w.H),l=Math.hypot(r[0]-p[0],r[2]-p[2]),s=(p[0]+r[0])/2,z=(p[2]+r[2])/2,top=Math.min(q.y,w.y)-1.45,ry=Math.atan2((q.nx+w.nx)*(flip?-1:1),(q.nz+w.nz)*(flip?-1:1));
+ const win=new kit.Builder(),A=QA,Z=QZ,wall=(d,flip)=>{for(let k=A;k<Z;k++){const q=c[k],w=c[k+1],p=P(k,d,q.H),r=P(k+1,d,w.H),l=Math.hypot(r[0]-p[0],r[2]-p[2]),s=(p[0]+r[0])/2,z=(p[2]+r[2])/2,top=Math.min(q.y,w.y)-1.45,ry=Math.atan2((q.nx+w.nx)*(flip?-1:1),(q.nz+w.nz)*(flip?-1:1));
    b.at(s,Math.min(q.H,w.H),z,ry,()=>{const h=top-Math.min(q.H,w.H);win.at(s,Math.min(q.H,w.H),z,ry,()=>win.box(0,0,0,l+.02,h,.08,'#4a5a60','glass'));b.box(0,3.9,.02,l+.04,.45,.3,'#4b4a47','metal').box(0,0,.02,l+.04,.25,.2,'#4b4a47','metal');for(let j=0;j<3;j++)b.box(-l/2+j*l/3,0,.06,.07,h,.14,'#3b3d3d','metal')})}};
  wall(4.5,false);wall(-5,true);
  for(const k of[A,Z]){const q=c[k],p=P(k,-.25,q.H);b.at(p[0],p[1],p[2],Math.atan2(q.nx,q.nz),()=>b.box(0,0,0,.35,q.y-1.4-q.H,9.7,RUST2,'copper'))}

@@ -428,6 +428,19 @@
    "name": "Fraumünster"
   },
   {
+   "id": "freitag",
+   "file": "landmarks/freitag.js",
+   "x": -1391,
+   "z": -1376,
+   "radius": 1300,
+   "hide": [
+    {
+     "id": "79EC9CA1"
+    }
+   ],
+   "name": "Freitag-Turm und Frau Gerolds Garten"
+  },
+  {
    "id": "grossmuenster",
    "file": "landmarks/grossmuenster.js",
    "x": 487,
@@ -439,6 +452,40 @@
     }
    ],
    "name": "Grossmünster"
+  },
+  {
+   "id": "hardau",
+   "file": "landmarks/hardau.js",
+   "x": -2121,
+   "z": -850,
+   "radius": 2200,
+   "hide": [
+    {
+     "id": "BD06B9DA"
+    },
+    {
+     "id": "44C6C64B"
+    },
+    {
+     "id": "037F1A32"
+    },
+    {
+     "id": "0DD85893"
+    },
+    {
+     "id": "10E5BA35"
+    },
+    {
+     "id": "57E23326"
+    },
+    {
+     "id": "6ADD0929"
+    },
+    {
+     "id": "0CA5ECFB"
+    }
+   ],
+   "name": "Hardau und Lochergut"
   },
   {
    "id": "hauptbahnhof",
@@ -1969,6 +2016,123 @@
   }
  ],
  "quarters": [
+  {
+   "id": "q-altstetten",
+   "file": "quarters/q-altstetten.js",
+   "x": -3920,
+   "z": -1713,
+   "name": "Altstetten",
+   "finds": [
+    {
+     "id": "altstetten-goldschale",
+     "title": "Mind the bowl",
+     "caption": "In October 1906 a track worker’s pickaxe hit something hard near here: a Bronze Age bowl of 907 grams of gold. It is in the Landesmuseum now.",
+     "hint": "Near the station somebody is digging, and something in the hole is much too shiny.",
+     "x": -3829.53,
+     "z": -1886.7,
+     "r": 9
+    },
+    {
+     "id": "altstetten-broetlibahn",
+     "title": "Last call for buns",
+     "caption": "On 7 August 1847 Switzerland’s first railway line opened from Zurich to Baden, right through Altstetten. It is still named after Baden’s pastries, the Spanisch Brötli.",
+     "hint": "A very small locomotive has stopped on Altstetterstrasse. It smells of butter.",
+     "x": -3857.28,
+     "z": -1770.11,
+     "r": 9
+    },
+    {
+     "id": "altstetten-bahnhofstrasse",
+     "title": "The other Bahnhofstrasse",
+     "caption": "Altstetterstrasse used to be called Bahnhofstrasse, too. In 1934 Altstetten joined Zurich, and one of those was enough.",
+     "hint": "On Altstetterstrasse a man on a ladder is changing his address.",
+     "x": -3873.04,
+     "z": -1680.5,
+     "r": 9
+    },
+    {
+     "id": "altstetten-abstimmung",
+     "title": "1,730 to 185",
+     "caption": "Altstetten voted to join the city by 1,730 to 185, and has belonged to Zurich since 1 January 1934. One of the 185 would like a recount.",
+     "hint": "On Pfarrhausstrasse two ballot boxes are still open.",
+     "x": -3911.41,
+     "z": -1504.16,
+     "r": 8
+    },
+    {
+     "id": "altstetten-vermesser",
+     "title": "747 hectares and one tape measure",
+     "caption": "Altstetten is the largest quarter of Zurich, and its western end. The surveyor began in good spirits.",
+     "hint": "South of Lindenplatz, a yellow tape is going nowhere fast.",
+     "x": -3892.37,
+     "z": -1474.59,
+     "r": 8
+    },
+    {
+     "id": "altstetten-samstagsmarkt",
+     "title": "Saturday on Lindenplatz",
+     "caption": "Every Saturday there is a market on Lindenplatz, the quarter’s own village square. The dog is in charge of the cheese.",
+     "hint": "A green and white awning on the square where tram and gossip stop.",
+     "x": -3853,
+     "z": -1511,
+     "r": 10
+    },
+    {
+     "id": "altstetten-pfandhaus",
+     "title": "One village, slightly used",
+     "caption": "The Habsburgs got Altstetten in 1173 and later pawned it, being short of cash. In 1432 it came to Zurich.",
+     "hint": "In a shop window on Badenerstrasse: a church, six houses and a price tag.",
+     "x": -3912.91,
+     "z": -1600.05,
+     "r": 8
+    },
+    {
+     "id": "altstetten-katzenleiter",
+     "title": "Third floor, no lift",
+     "caption": "Half of Altstetten’s cats have their own staircase. This one has forgotten why she came down.",
+     "hint": "Eisenbahnerstrasse: look for the smallest stairs in the street.",
+     "x": -3601.44,
+     "z": -1803.69,
+     "r": 8
+    },
+    {
+     "id": "altstetten-waschplan",
+     "title": "The laundry treaty",
+     "caption": "Tuesday is Frau Keller’s washing day. It has been since 1974. These are not Frau Keller’s socks.",
+     "hint": "Between the railwaymen’s blocks a washing line has become a border.",
+     "x": -3611.89,
+     "z": -1750.08,
+     "r": 8
+    },
+    {
+     "id": "altstetten-fuchs",
+     "title": "Paper goes out on Tuesdays",
+     "caption": "City foxes know the collection calendar better than their neighbours do.",
+     "hint": "By the bins on Saumackerstrasse, late guests are reading the label.",
+     "x": -3697.34,
+     "z": -1742.25,
+     "r": 8
+    },
+    {
+     "id": "altstetten-fondue",
+     "title": "He who loses his bread",
+     "caption": "… buys the next bottle. House rules, whatever the weather. The bread has been in there since quarter past seven.",
+     "hint": "On Baslerstrasse somebody is stirring a pot on a very low balcony.",
+     "x": -3805.73,
+     "z": -1783.45,
+     "r": 8
+    },
+    {
+     "id": "altstetten-zwerge",
+     "title": "Annual general meeting",
+     "caption": "Item 4: the hedge. Item 5: who moved Ruedi? Allotment gnomes meet once a year, and the minutes run to forty pages.",
+     "hint": "On Saumackerstrasse eleven red hats are in session. Do not raise your hand.",
+     "x": -3745.9,
+     "z": -1550.11,
+     "r": 7
+    }
+   ]
+  },
   {
    "id": "q-altwiedikon",
    "file": "quarters/q-altwiedikon.js",
@@ -4114,8 +4278,8 @@
      "title": "One G to go",
      "caption": "The quarter only got the name Weinegg in 1953. Before that, all of this was simply Riesbach, a village that joined the city in 1893.",
      "hint": "A painter on a ladder in Weineggstrasse has not finished a word.",
-     "x": 2098.7,
-     "z": 1582.4,
+     "x": 2099.1,
+     "z": 1582.6,
      "r": 10
     },
     {
@@ -4141,8 +4305,8 @@
      "title": "Whoever drops the bread",
      "caption": "… pays for the wine, says the table. The cat on the pavement says the rule is fine as it is.",
      "hint": "Look up: a thread of cheese hangs over Hammerstrasse.",
-     "x": 2310.3,
-     "z": 1493.4,
+     "x": 2203.4,
+     "z": 1469.4,
      "r": 10
     },
     {
@@ -4157,10 +4321,10 @@
     {
      "id": "weinegg-katzenleiter",
      "title": "Equal access",
-     "caption": "Zurich builds ladders so its cats can come and go as they please. In Hammerstrasse the mouse handed in an application as well.",
-     "hint": "Two ladders on one wall in Hammerstrasse, one much smaller.",
-     "x": 2263.1,
-     "z": 1483.6,
+     "caption": "Zurich builds ladders so its cats can come and go as they please. In Weineggstrasse the mouse handed in an application as well.",
+     "hint": "Two ladders on one wall in Weineggstrasse, one much smaller.",
+     "x": 2212.2,
+     "z": 1657.3,
      "r": 10
     },
     {
@@ -4438,6 +4602,11 @@
  ],
  "systems": [
   {
+   "id": "alps",
+   "file": "systems/alps.js",
+   "order": 8
+  },
+  {
    "id": "bike-player",
    "file": "systems/bike-player.js",
    "order": 60
@@ -4451,6 +4620,11 @@
    "id": "boat-limmat",
    "file": "systems/boat-limmat.js",
    "order": 41
+  },
+  {
+   "id": "christmas-market",
+   "file": "systems/christmas-market.js",
+   "order": 45
   },
   {
    "id": "city-map",
@@ -4514,6 +4688,11 @@
    "order": 40
   },
   {
+   "id": "railings-walls",
+   "file": "systems/railings-walls.js",
+   "order": 47
+  },
+  {
    "id": "roofs",
    "file": "systems/roofs.js",
    "order": 40
@@ -4545,6 +4724,11 @@
    "id": "street-lamps",
    "file": "systems/street-lamps.js",
    "order": 42
+  },
+  {
+   "id": "touch",
+   "file": "systems/touch.js",
+   "order": 7
   },
   {
    "id": "traffic-brain",

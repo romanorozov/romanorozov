@@ -97,7 +97,7 @@ const finds=[
   b.at(1.42,0,.15,-.25,()=>{for(const s of[-1,1])b.tube([[s*.42,-.05,.1],[s*.12,1.95,-.05]],.022,'#8d683f','wood',6);b.tube([[0,-.05,-.5],[0,1.9,-.06]],.02,'#8d683f','wood',6);b.box(0,.66,.07,.98,.04,.08,'#8d683f','wood').box(0,.7,.06,.94,1.06,.03,'#26352f','wood');
    [['See','Badi'],['Frieda','Bahn'],['Käse','Gabel'],['Zürich','teuer']].forEach(([p,q],i)=>{b.text(p,-.24,1.6-i*.22,.095,{size:.1,color:'#f4f1e6',font:F});b.text(q,.21,1.6-i*.22,.095,{size:q.length>7?.075:.095,color:'#f2d67a',font:F});b.box(-.02,1.6-i*.22,.092,.05,.008,.004,'#f4f1e6')})});return b}},
 
-{id:'weinegg-name',title:'One G to go',caption:'The quarter only got the name Weinegg in 1953. Before that, all of this was simply Riesbach, a village that joined the city in 1893.',hint:'A painter on a ladder in Weineggstrasse has not finished a word.',x:2098.7,z:1582.4,ry:2.73,build(kit){const b=mk(kit);
+{id:'weinegg-name',title:'One G to go',caption:'The quarter only got the name Weinegg in 1953. Before that, all of this was simply Riesbach, a village that joined the city in 1893.',hint:'A painter on a ladder in Weineggstrasse has not finished a word.',x:2099.1,z:1582.6,ry:2.73,build(kit){const b=mk(kit);
   b.box(0,2.05,.12,3.0,.78,.06,'#7a5233','wood').box(0,2.1,.15,2.88,.68,.03,'#23407a','paint');
   b.text('WEINEG',-.27,2.45,.19,{size:.4,color:'#ffffff',weight:700});b.text('G',1.13,2.45,.19,{size:.4,color:'#4f6ca6',weight:700});
   b.at(-.1,1.45,.16,0,()=>{b.box(0,0,0,1.7,.4,.04,'#d8cfb8','wood');b.text('RIESBACH',0,.2,.03,{size:.24,color:'#8b8470',weight:700});b.box(0,.185,.045,1.55,.035,.008,'#b8322c')},1,0,-.07);
@@ -136,7 +136,7 @@ const finds=[
   b.at(1.2,.14,.85,.5,()=>{b.cyl(0,-.13,0,.14,.14,.28,'#5d8f86','metal',16);b.tube([[.12,-.06,0],[.3,.1,0],[.42,.16,0]],.02,'#5d8f86','metal',7);b.at(.42,.16,0,0,()=>b.cone(0,0,0,.001,.001,'#5d8f86').cyl(0,-.01,0,.02,.06,.05,'#5d8f86','metal',12),1,0,-1.1);b.tube([[-.12,-.05,0],[-.26,.06,0],[-.15,.24,0],[0,.16,0]],.014,'#5d8f86','metal',6,true)},1,0,-1.35);b.cyl(1.55,.004,1.05,.26,.26,.006,'#7fa3ad','glass',14);
   b.box(-.98,-.2,.1,.05,1.05,.04,'#8d683f','wood').box(-.98,.62,.13,.86,.4,.03,'#f4eedd','wood');b.text('Bitte nicht füttern.',-.98,.9,.155,{size:.085,color:'#2f5f39',font:F});b.text('Sie hatte schon.',-.98,.76,.155,{size:.085,color:'#b8322c',font:F});return b}},
 
-{id:'weinegg-fondue',title:'Whoever drops the bread',caption:'… pays for the wine, says the table. The cat on the pavement says the rule is fine as it is.',hint:'Look up: a thread of cheese hangs over Hammerstrasse.',x:2310.3,z:1493.4,ry:2.93,build(kit){const b=mk(kit);
+{id:'weinegg-fondue',title:'Whoever drops the bread',caption:'… pays for the wine, says the table. The cat on the pavement says the rule is fine as it is.',hint:'Look up: a thread of cheese hangs over Hammerstrasse.',x:2203.4,z:1469.4,ry:2.93,build(kit){const b=mk(kit);
   b.at(0,2.35,0,0,()=>{b.box(0,-.14,.62,2.9,.14,1.28,'#d9d4c8','stone');for(const s of[-1,1])b.slab([[-.0,-.14],[0,-.6],[.12,-.6],[.12,-.14]],.05,.5,'#c9c3b5','stone');for(const[p,q]of[[[-1.4,1.2],[1.4,1.2]],[[-1.4,.05],[-1.4,1.2]],[[1.4,.05],[1.4,1.2]]]){b.tube([[p[0],.92,p[1]],[q[0],.92,q[1]]],.024,'#2d3a34','metal',6).tube([[p[0],.08,p[1]],[q[0],.08,q[1]]],.015,'#2d3a34','metal',5);const n=Math.round(Math.hypot(q[0]-p[0],q[1]-p[1])/.14);for(let i=0;i<=n;i++)b.box(p[0]+(q[0]-p[0])*i/n,.08,p[1]+(q[1]-p[1])*i/n,.012,.85,.012,'#2d3a34','metal')}
    for(const x of[-.75,.75]){b.box(x,.5,1.3,.8,.16,.18,'#8c4a2f','wood');for(let i=0;i<6;i++)ell(b,x-.32+i*.13,.72,1.31,.09,.1,.1,['#c2322b','#4c7a34','#d94f5c'][i%3],'leaf',6)}
    b.box(0,0,.03,.95,2.05,.05,'#6d8272','wood').box(0,.08,.06,.78,1.9,.02,'#ffdf9e','light');
@@ -160,14 +160,14 @@ const finds=[
   b.at(-1.55,0,1.4,2.2,()=>{b.tube([[0,.02,-.2],[0,.025,.05],[0,.05,.14],[0,.13,.19]],.03,'#c9b08a','matte',7,true);ell(b,0,.11,-.03,.055,.1,.1,'#b5764a','matte',12);for(const s of[-1,1]){b.at(s*.052,.11,-.03,0,()=>b.at(0,0,0,PI/2,()=>b.torus(0,0,0,.055,.012,'#7d4a2a','matte',14)));b.tube([[s*.012,.14,.19],[s*.03,.22,.23]],.005,'#c9b08a','matte',4);b.sphere(s*.03,.225,.232,.01,'#222','paint',5)}b.box(0,.03,-.235,.11,.035,.006,'#fff')},1.3);
   panel(b,-.55,.5,-.1,1.25,.42,'#17479e','#8b9094');b.text('Igel-Kindsgi',-.55,.77,-.07,{size:.13,color:'#ffffff',weight:700});b.text('im Gänsemarsch, bitte',-.55,.6,-.07,{size:.07,color:'#f2d67a'});return b}},
 
-{id:'weinegg-katzenleiter',title:'Equal access',caption:'Zurich builds ladders so its cats can come and go as they please. In Hammerstrasse the mouse handed in an application as well.',hint:'Two ladders on one wall in Hammerstrasse, one much smaller.',x:2263.1,z:1483.6,ry:2.93,build(kit){const b=mk(kit),w='#a9814f';
+{id:'weinegg-katzenleiter',title:'Equal access',caption:'Zurich builds ladders so its cats can come and go as they please. In Weineggstrasse the mouse handed in an application as well.',hint:'Two ladders on one wall in Weineggstrasse, one much smaller.',x:2212.2,z:1657.3,ry:2.63,build(kit){const b=mk(kit),w='#a9814f';
   // window with a flap
   b.box(1.05,2.35,.07,1.05,1.25,.1,'#f4f1ea','wood').box(1.05,2.43,.12,.85,1.08,.02,'#ffdf9e','light').box(1.05,2.43,.14,.04,1.08,.02,'#f4f1ea','wood').box(1.05,2.9,.14,.85,.04,.02,'#f4f1ea','wood').box(1.05,2.26,.2,1.3,.07,.36,'#c9c3b5','stone');for(const s of[-1,1]){b.box(1.05+s*.82,2.35,.08,.5,1.25,.05,'#4c7a5c','wood');for(let i=0;i<9;i++)b.box(1.05+s*.82,2.43+i*.125,.115,.4,.05,.02,'#5d8f6c','wood')}
   // zigzag ramp for the cat
   const ramp=(x0,y0,x1,y1,z)=>{const L=Math.hypot(x1-x0,y1-y0),a=Math.atan2(y1-y0,x1-x0);b.at((x0+x1)/2,(y0+y1)/2,z,0,()=>{b.box(0,-.02,0,L,.03,.22,w,'wood');const n=Math.floor(L/.16);for(let i=0;i<n;i++)b.box(-L/2+.08+i*.16,.01,0,.025,.02,.2,'#7d5932','wood')},1,0,a)};
-  ramp(-1.05,-.02,.75,.78,.32);ramp(.75,.8,-.75,1.52,.32);ramp(-.75,1.54,.6,2.3,.32);for(const[x,y]of[[.82,.76],[-.84,1.5]]){b.box(x,y,.3,.34,.035,.42,w,'wood');b.tube([[x,y-.3,.02],[x,y,.42]],.014,'#4b4f52','metal',5)}
+  ramp(-1.05,-.02,.2,.78,.32);ramp(.2,.8,-.75,1.52,.32);ramp(-.75,1.54,.6,2.3,.32);for(const[x,y]of[[.25,.76],[-.84,1.5]]){b.box(x,y,.3,.34,.035,.42,w,'wood');b.tube([[x,y-.3,.02],[x,y,.42]],.014,'#4b4f52','metal',5)}
   // the cat, stuck on a decision
-  b.at(-.05,1.21,.33,-1.35,()=>cat(b,0,0,0,0,'#6d6a68'));cat(b,1.2,2.33,.26,-.2,'#d98a3c',{lie:1});
+  b.at(-.27,1.18,.33,-1.35,()=>cat(b,0,0,0,0,'#6d6a68'));cat(b,1.2,2.33,.26,-.2,'#d98a3c',{lie:1});
   // mouse hole, ladder and mouse
   b.at(-1.35,0,.02,0,()=>{b.at(0,.62,.03,0,()=>{b.cyl(0,-.012,0,.095,.095,.03,'#e9dfc4','wood',14).cyl(0,.012,0,.07,.07,.014,'#1a1512','matte',14)},1,PI/2);b.box(0,.5,.08,.24,.02,.14,w,'wood');for(const s of[-1,1])b.tube([[s*.045,0,.4],[s*.04,.55,.12]],.008,w,'wood',5);for(let i=0;i<10;i++)b.box(0,.04+i*.05,.38-i*.0255,.09,.01,.012,w,'wood');
    b.at(0,.23,.31,PI,()=>{ell(b,0,.05,0,.035,.055,.035,'#a39a92','matte',8);ell(b,0,.12,.01,.028,.028,.036,'#a39a92','matte',8);for(const s of[-1,1]){b.sphere(s*.028,.147,0,.021,'#d9b3ab','matte',7);b.tube([[s*.025,.07,.01],[s*.03,.1,.05]],.007,'#a39a92','matte',4)}b.tube([[0,.01,-.03],[.05,-.05,-.06],[.02,-.12,-.05]],.005,'#d9b3ab','matte',4,true);b.box(0,.05,-.055,.055,.06,.04,'#c2322b','paint')});
@@ -211,7 +211,7 @@ const C='#f7f0dc',S=[
 // towards Burgwies and Balgrist
 [2452.5,1509.4,2.33,'Quartierlädeli Rüebli','Lebensmittel','#e07b28','#ffffff','#f3efe2'],[2484.4,1541.1,2.4,'Zur letzten Schiene','Beiz','#23407a','#f1d9a0'],[2513.7,1564.4,2.4,'Modellbahn Spur H-Null','Modellbau','#2c3a2f','#ffd98a'],[2674.5,1718.2,2.34,'Gelateria Due Palline','Gelateria','#f2c9d0','#7a2f46','#ffffff'],[2703.6,1752.5,2.22,'Musikhaus Kammerton','Musikinstrumente','#1d1d22','#e3b545'],[2748.6,1850.5,1.97,'Blumen Baldgesund','Blumen','#4c7a5c',C,'#e6eef0'],[2780.6,1912.4,2.18,'Café Gipsbein','Café','#f4f1e6','#b8322c','#cfe0ea'],
 // Hammerstrasse
-[1907,1405.8,2.93,'Weinhandlung Kerner & Kern','Weinhandlung','#5b1f33','#f1d9a0'],[1930.4,1410.9,2.93,'Nagelprobe','Eisenwaren','#3b4448','#ffb84a'],[1975.3,1402.2,-.21,'Töpferei Scherbeglück','Keramik','#b5663f',C],[2005,1427.8,2.93,'Hammer & Amboss','Kunstschmiede','#26282b','#e07b28'],[2044.2,1417.3,-.22,'Yoga Hinterhof','Yogastudio','#dfe8d8','#3f5f45'],[2086.9,1446.6,2.92,'Käserei Lochfrei','Käserei','#e3b545','#3a2414','#f3e2a8'],[2140.6,1440,-.21,'Kinderhort Chnopf','Hort','#6fb0bf','#ffffff'],[2219.5,1473.2,2.92,'Tierpraxis Pfötli','Tierarzt','#ffffff','#2f7a4a'],
+[1907,1405.8,2.93,'Weinhandlung Kerner & Kern','Weinhandlung','#5b1f33','#f1d9a0'],[1930.4,1410.9,2.93,'Nagelprobe','Eisenwaren','#3b4448','#ffb84a'],[1975.3,1402.2,-.21,'Töpferei Scherbeglück','Keramik','#b5663f',C],[2005,1427.8,2.93,'Hammer & Amboss','Kunstschmiede','#26282b','#e07b28'],[2044.2,1417.3,-.22,'Yoga Hinterhof','Yogastudio','#dfe8d8','#3f5f45'],[2086.9,1446.6,2.92,'Käserei Lochfrei','Käserei','#e3b545','#3a2414','#f3e2a8'],[2140.6,1440,-.21,'Kinderhort Chnopf','Hort','#6fb0bf','#ffffff'],[2242.8,1478.4,2.92,'Tierpraxis Pfötli','Tierarzt','#ffffff','#2f7a4a'],
 // Zollikerstrasse
 [1781,1874,2.21,'Galerie Weitwinkel','Galerie','#f4f1e6','#1d1d22'],[1838.1,1982.8,-1.74,'Confiserie Trüffelzwerg','Confiserie','#4a2a35','#f2d5d8','#f2d5d8'],[1828.9,2081.5,1.78,'Antiquariat Goldschnitt','Antiquariat','#3f3a5a','#e3c878']];
 const shops=S.map(([x,z,r,name,kind,color,text,awning],i)=>({x:+(x+Math.sin(r)).toFixed(1),z:+(z+Math.cos(r)).toFixed(1),name,kind,color,text,...(awning&&{awning}),...(i%3===0&&{blade:true})}));
@@ -221,7 +221,7 @@ export default{id:'q-weinegg',name:'Weinegg',x:2402,z:2091,finds,shops,lines:[
 'De Elfer chunnt grad. Oder isch das d Frieda?',
 'Bim Balgrist bitte langsam, da lauft jede zweit a Chrücke.',
 'Obe bi de Räbe isch d Ussicht gratis. De Wii nöd.',
-'S Büsi vo de Hammerstrass hät en eigeni Leitere. Ich han kei Lift.',
+'S Büsi a de Weineggstrass hät en eigeni Leitere. Ich han kei Lift.',
 'Im Botanischen Garten ist heute Tropenwetter. Draussen leider auch.',
 'Drei Kuppeln, und trotzdem findet mein Mann den Eingang nicht.',
 'Entschuldigung, welche Klinik suchen Sie? Wir hätten einige.',

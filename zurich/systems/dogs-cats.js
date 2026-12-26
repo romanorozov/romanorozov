@@ -92,7 +92,7 @@ export default{id:'dogs-cats',order:63,
   this.scan=(this.scan||0)-dt;if(this.scan<=0){this.scan=.25;for(const t of ctx.world.tiles.values()){if(t.state!==1||this.tiles.has(t))continue;const g=t.g.position,ex=max(g.x-P.x,P.x-g.x-250,0),ez=max(g.z-P.z,P.z-g.z-250,0);if(hypot(ex,ez)<110){this.homes(t);if(!ctx.cfg.shot)break}}}
   this.adopt();for(const d of this.dogs)this.dog(d,D);const night=ctx.time.hour<6||ctx.time.hour>22,wet=ctx.weather.rain>.3;
   for(const[t,S]of this.tiles){const g=t.g.position,q=hypot(max(g.x-P.x,P.x-g.x-250,0),max(g.z-P.z,P.z-g.z-250,0));if(S.obj)S.obj.visible=q<150;if(q<80)for(const c of S.cats)if(abs(c.x-P.x)<80&&abs(c.z-P.z)<80&&!((wet||night)&&c.ph%1<.6))this.cat(c,D)}
-  if(ctx.cfg.sheet){const m=ctx.cfg.sheet,L=C.position,y=ctx.world.ground(L.x,L.z);for(let i=0;i<11;i++){const k=i<6?i:6,o={yaw:.5,sit:m==='sit'?1:0,lie:m==='lie'?1:0,A:m==='walk'||m==='run'?1:0,run:m==='run'?1:0,ph:i*1.1,wag:.5,c:i<6?i:i-6};this.draw(k,L.x-2.6+(i<6?i*1.05:.3+(i-6)*.95),y+(i<6?.0:.62),L.z-(i<6?3.4:2.6),i<6?1.15:.9,1,o)}}
+  if(ctx.cfg.sheet){const L=C.position,m=['walk','sit','lie','run'][floor(L.x/10)%4],y=ctx.world.ground(L.x,L.z);for(let i=0;i<11;i++){const k=i<6?i:6,o={yaw:.5,sit:m==='sit'?1:0,lie:m==='lie'?1:0,A:m==='walk'||m==='run'?1:0,run:m==='run'?1:0,ph:i*1.1,wag:.5,c:i<6?i:i-6};this.draw(k,L.x-2.6+(i<6?i*1.05:.3+(i-6)*.95),y+(i<6?.0:.62),L.z-(i<6?3.4:2.6),i<6?1.15:.9,1,o)}}
   for(const f of this.F){const m=f.m;m.count=f.n;m.visible=f.n>0;if(f.n)for(const[a,e]of[[m.instanceMatrix,16],[f.a,4],[f.b,4],[f.c,1]]){a.clearUpdateRanges();a.addUpdateRange(0,f.n*e);a.needsUpdate=true}}
   this.lead.geometry.instanceCount=this.ln;this.lead.visible=this.ln>0;if(this.ln)for(const a of this.LA)a.needsUpdate=true}
 };

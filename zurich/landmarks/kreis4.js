@@ -34,19 +34,19 @@ export default{id:'kreis4',name:'Volkshaus, Helvetiaplatz und St. Jakob',x:OX,z:
  // ---- is a point outside of everything we draw? (looks at the official roofs from above) ----
  const roofs=[];for(const id in DATA){const r=DATA[id].r;for(let i=0;i<r.length;i+=9)roofs.push(r.slice(i,i+9))}
  const free=(x,z,y)=>{for(const q of roofs){const d=(q[5]-q[8])*(q[0]-q[6])+(q[6]-q[3])*(q[2]-q[8]);if(Math.abs(d)<1e-4)continue;const u=((q[5]-q[8])*(x-q[6])+(q[6]-q[3])*(z-q[8]))/d,v=((q[8]-q[2])*(x-q[6])+(q[0]-q[6])*(z-q[8]))/d,w=1-u-v;if(u>=0&&v>=0&&w>=0&&u*q[1]+v*q[4]+w*q[7]>y)return false}return true};
- const inW=(t,s,y)=>{for(let i=0;i<t.length;i+=6){const d=(t[i+3]-t[i+5])*(t[i]-t[i+4])+(t[i+4]-t[i+2])*(t[i+1]-t[i+5]);if(Math.abs(d)<1e-5)continue;const u=((t[i+3]-t[i+5])*(s-t[i+4])+(t[i+4]-t[i+2])*(y-t[i+5]))/d,v=((t[i+5]-t[i+1])*(s-t[i+4])+(t[i]-t[i+4])*(y-t[i+5]))/d;if(u>=-.001&&v>=-.001&&u+v<=1.001)return true}return false};
+ const inW=(t,s,y)=>{for(let i=0;i<t.length;i+=6){const d=(t[i+3]-t[i+5])*(t[i]-t[i+4])+(t[i+4]-t[i+2])*(t[i+1]-t[i+5]);if(Math.abs(d)<1e-5)continue;const u=((t[i+3]-t[i+5])*(s-t[i+4])+(t[i+4]-t[i+2])*(y-t[i+5]))/d,v=((t[i+5]-t[i+1])*(s-t[i+4])+(t[i]-t[i+4])*(y-t[i+5]))/d;if(u>=-.02&&v>=-.02&&u+v<=1.02)return true}return false};
  const used=[];
  for(const id in DATA){const D=DATA[id],church=id==='B0FF1289',col=church?SAND:PLASTER;
   for(let i=0;i<D.r.length;i+=9){const q=D.r.slice(i,i+9);if(church&&Math.max(q[1],q[4],q[7])>46)continue;const p=[[q[0],q[1],q[2]],[q[3],q[4],q[5]],[q[6],q[7],q[8]]],ny=(q[5]-q[2])*(q[6]-q[0])-(q[3]-q[0])*(q[8]-q[2]);
-   const flat=Math.max(q[1],q[4],q[7])-Math.min(q[1],q[4],q[7])<.25;if(ny<0)p.reverse();put(flat?'stone':'tile',flat?'#8e8a80':church?'#8d4b38':'#84503f',...p)}
+   const flat=Math.max(q[1],q[4],q[7])-Math.min(q[1],q[4],q[7])<.25;if(ny<0)p.reverse();put(flat?'stone':'tile',flat?'#8e8a80':church?'#74402f':'#6b4538',...p)}
   for(const{f,t}of D.w){if(church&&f[4]>46)continue;const{L,P}=line(...f);if(L<.05)continue;const low=f[4]<4;
    for(let i=0;i<t.length;i+=6){const y=v=>low&&v<f[4]+.3?v-1.2:v,a=[P(t[i],y(t[i+1]),0),P(t[i+2],y(t[i+3]),0),P(t[i+4],y(t[i+5]),0)],c=(t[i+2]-t[i])*(t[i+5]-t[i+1])-(t[i+4]-t[i])*(t[i+3]-t[i+1]);if(c<0)a.reverse();put('stone',col,...a)}
-   const ok=(s,y,w,h)=>{for(const[e,g]of[[-1,0],[1,0],[-1,1],[1,1],[0,1]])if(!inW(t,s+e*(w/2+.25),y+g*(h+.25)))return false;const p=P(s,0,.7);if(!free(p[0],p[2],y+h*.5))return false;for(const u of used)if(Math.hypot(u[0]-p[0],u[2]-p[2])<(u[3]+w)/2&&Math.abs(u[1]-y)<Math.max(1.2,(u[4]+h)/2))return false;used.push([p[0],y,p[2],w,h]);return true};
-   const out=y=>{const p=P(L/2,0,.6);return free(p[0],p[2],y)},st=church?DRESS:TRIM;
+   const ok=(s,y,w,h)=>{for(const[e,g]of[[-1,0],[1,0],[-1,1],[1,1],[0,1]])if(!inW(t,s+e*(w/2+.25),y+g*(h+.25)))return false;const p=P(s,0,2);if(!free(p[0],p[2],y+h*.5))return false;for(const u of used)if(Math.hypot(u[0]-p[0],u[2]-p[2])<(u[3]+w)/2&&Math.abs(u[1]-y)<Math.max(1.2,(u[4]+h)/2))return false;used.push([p[0],y,p[2],w,h]);return true};
+   const out=y=>{const p=P(L/2,0,2);return free(p[0],p[2],y)},st=church?DRESS:TRIM;
    // coping on sloping gable edges, cornice under level eaves
    const E=new Map();for(let i=0;i<t.length;i+=6)for(const[j,k]of[[0,2],[2,4],[4,0]]){const p=[t[i+j],t[i+j+1]],q=[t[i+k],t[i+k+1]],K=[p,q].map(v=>v.map(n=>n.toFixed(1)).join()).sort().join('|');E.set(K,E.has(K)?null:[p,q])}
-   if(L>1.2)for(const e of E.values()){if(!e)continue;const[p,q]=e[0][0]<e[1][0]?e:[e[1],e[0]],ds=q[0]-p[0],dy=q[1]-p[1];if(ds<.6||Math.min(p[1],q[1])<f[4]+3)continue;const mid=P((p[0]+q[0])/2,0,.6),ym=(p[1]+q[1])/2;if(inW(t,(p[0]+q[0])/2,ym+.4)||!free(mid[0],mid[2],ym-.4))continue;
-     const d=church?.24:.3,h=.34,B=(s,y,dd)=>P(s,y,dd),u=[[p[0],p[1]],[q[0],q[1]]],lo=.24;put('stone',st,B(u[0][0],u[0][1]-h,d),B(u[1][0],u[1][1]-h,d),B(u[1][0],u[1][1]+lo,d),B(u[0][0],u[0][1]+lo,d));put('stone',st,B(u[0][0],u[0][1]+lo,d),B(u[1][0],u[1][1]+lo,d),B(u[1][0],u[1][1]+lo,-.3),B(u[0][0],u[0][1]+lo,-.3));put('stone',st,B(u[0][0],u[0][1]-h,0),B(u[1][0],u[1][1]-h,0),B(u[1][0],u[1][1]-h,d),B(u[0][0],u[0][1]-h,d));put('stone',st,B(u[1][0],u[1][1]+lo,-.3),B(u[0][0],u[0][1]+lo,-.3),B(u[0][0],u[0][1]-.1,-.3),B(u[1][0],u[1][1]-.1,-.3));
+   if(L>1.2)for(const e of E.values()){if(!e)continue;const[p,q]=e[0][0]<e[1][0]?e:[e[1],e[0]],ds=q[0]-p[0],dy=q[1]-p[1];if(ds<.6||!church&&Math.abs(dy)>.3||Math.min(p[1],q[1])<f[4]+3)continue;const mid=P((p[0]+q[0])/2,0,2),ym=(p[1]+q[1])/2;if(inW(t,(p[0]+q[0])/2,ym+.4)||!free(mid[0],mid[2],ym-.4))continue;
+     const d=church?.24:.3,h=.34,B=(s,y,dd)=>P(s,y,dd),u=[[p[0],p[1]],[q[0],q[1]]],lo=church?.24:-.02;put('stone',st,B(u[0][0],u[0][1]-h,d),B(u[1][0],u[1][1]-h,d),B(u[1][0],u[1][1]+lo,d),B(u[0][0],u[0][1]+lo,d));put('stone',st,B(u[0][0],u[0][1]+lo,d),B(u[1][0],u[1][1]+lo,d),B(u[1][0],u[1][1]+lo,-.3),B(u[0][0],u[0][1]+lo,-.3));put('stone',st,B(u[0][0],u[0][1]-h,0),B(u[1][0],u[1][1]-h,0),B(u[1][0],u[1][1]-h,d),B(u[0][0],u[0][1]-h,d));put('stone',st,B(u[1][0],u[1][1]+lo,-.3),B(u[0][0],u[0][1]+lo,-.3),B(u[0][0],u[0][1]-.1,-.3),B(u[1][0],u[1][1]-.1,-.3));
      if(church&&Math.abs(dy)>1.5){const n=Math.floor(ds/1.7);for(let k=1;k<=n;k++){const z=k/(n+.5),c=P(p[0]+ds*z,0,.02);b.sphere(c[0],p[1]+dy*z+.42,c[2],.2,DRESS,'stone',7)}const hi=dy>0?q:p,c=P(hi[0],0,-.02);b.cyl(c[0],hi[1]+.2,c[2],.2,.12,.7,DRESS,'stone',8).sphere(c[0],hi[1]+1.05,c[2],.26,DRESS,'stone',8)}}
    if(low&&L>1&&out(5.6))block(P,-.06,L+.06,f[4]-1.2,church?CG+.9:VG+.75,0,.1,'stone',church?'#a89c84':'#a39b8b','ft');
    if(!church){
@@ -74,19 +74,20 @@ export default{id:'kreis4',name:'Volkshaus, Helvetiaplatz und St. Jakob',x:OX,z:
   block(P,s-1.6,s+1.6,g+2.56,g+2.7,.46,.62,'wood','#4d3524','ftu');block(P,s-2.6,s+2.6,g-.6,g+.1,0,1.1,'stone','#a9a294','fst');
   const at=(P,s,y,d,str,o)=>{const p=P(s,y,d),q=P(s,y,d+1);b.at(p[0],y,p[2],Math.atan2(q[0]-p[0],q[2]-p[2]),()=>b.text(str,0,0,0,o))};
   at(P,s,9.72,.24,'VOLKSHAUS',{size:.62,color:'#3a342a',font:'Georgia,serif'});at(P,s,8.55,.47,'1910',{size:.3,color:'#4b4335',font:'Georgia,serif'});
-  const N=line(...DATA.AF523E34.w.find(w=>w.f[5]>24&&Math.abs(w.f[0]+7.43)<.02).f);at(N.P,N.L/2,12.75,.1,'VOLKSHAUS',{size:.7,color:'#3a342a',font:'Georgia,serif'});
+  const N=line(...DATA.AF523E34.w.find(w=>w.f[5]>24&&Math.abs(w.f[0]+7.43)<.02).f);at(N.P,N.L/2,12.75,.17,'VOLKSHAUS',{size:.7,color:'#3a342a',font:'Georgia,serif'});
   // striped sun blinds of the restaurant towards Helvetiaplatz
   const n=Math.round((N.L-1)/3.55),bw=(N.L-.6)/n;for(let i=1;i<n-1;i++){const c=.3+(i+.5)*bw;for(let k=0;k<6;k++){const a=c-1.45+k*2.9/6,e=a+2.9/6,m=k%2?'#efe8d6':'#8f3a30';put('paint',m,N.P(a,7.55,1.45),N.P(e,7.55,1.45),N.P(e,8.75,.2),N.P(a,8.75,.2));put('paint',m,N.P(e,7.53,1.45),N.P(a,7.53,1.45),N.P(a,8.73,.2),N.P(e,8.73,.2));put('paint',m,N.P(a,7.3,1.46),N.P(e,7.3,1.46),N.P(e,7.55,1.46),N.P(a,7.55,1.46))}}}
  // ---- St. Jakob: tower with clocks and belfry, eight-sided lantern, copper spire ----
- const[cx,cz]=CT;for(let k=0;k<4;k++){const a=CA+k*PI/2,R=4.36,P=side(cx+Math.sin(a)*R,cz+Math.cos(a)*R,a),H=4.36;
-  for(const[y,h,d]of[[19.2,.4,.28],[31.2,.5,.34],[39.1,.35,.26],[44.5,.65,.6]])block(P,-H-d,H+d,y,y+h,-.5,d,'stone',DRESS);
-  for(const e of[-1,1])for(const[y0,y1]of[[3,19.2],[19.6,31.2],[31.7,39.1],[39.45,44.5]])block(P,e*(H-.45)-.55,e*(H-.45)+.55,y0,y1,-.3,.16,'stone','#b7a27c','fs');
-  for(const y of[12.5,22.5,26.6])win(P,0,y,.9,2.2,{arch:1,m:0,f:.24,st:DRESS});
-  for(const s of[-2.1,0,2.1])win(P,s,33,1.35,4.6,{arch:1,lou:1,f:.26,d:.24,st:DRESS,gl:'#2a2622'});
+ const[cx,cz]=CT;for(let k=0;k<4;k++){const a=CA+k*PI/2,R=4.36,P=side(cx+Math.sin(a)*R,cz+Math.cos(a)*R,a),H=4.36;let F=4.4;for(const{f}of DATA.B0FF1289.w){const l=line(...f),m=l.P(l.L/2,0,0),n=l.P(l.L/2,0,1);if(l.L>4&&f[5]>30&&f[5]<36&&(n[0]-m[0])*Math.sin(a)+(n[2]-m[2])*Math.cos(a)>.96&&Math.hypot(m[0]-cx,m[2]-cz)<8)F=Math.max(F,(m[0]-cx)*Math.sin(a)+(m[2]-cz)*Math.cos(a))}const Q=side(cx+Math.sin(a)*F,cz+Math.cos(a)*F,a);
+  for(const[y,h,d]of[[19.2,.4,.2],[33.9,.5,.3]])block(Q,-3.15-d*.4,3.15+d*.4,y,y+h,-.3,d,'stone',DRESS);
+  for(const[y,h,d]of[[39.1,.35,.26],[44.5,.65,.6]])block(P,-H-d,H+d,y,y+h,-.5,d,'stone',DRESS);
+  for(const e of[-1,1])for(const[y0,y1]of[[34.4,39.1],[39.45,44.5]])block(P,e*(H-.45)-.55,e*(H-.45)+.55,y0,y1,-.3,.16,'stone','#b7a27c','fs');
+  for(const y of[12.5,22.5,26.6])win(Q,0,y,.9,2.2,{arch:1,m:0,f:.24,st:DRESS});
+  for(const s of[-2.1,0,2.1])win(P,s,35.2,1.35,3.5,{arch:1,lou:1,f:.26,d:.24,st:DRESS,gl:'#2a2622'});
   const c=P(0,41.9,.2);b.at(c[0],41.9,c[2],a,()=>b.cyl(0,0,0,.01,.01,.01,DRESS).torus(0,0,.02,1.98,.16,DRESS,'stone',32).clock(0,0,.08,1.9,{face:'#17181a',mark:'#d9ae4a',hand:'#e6bd58'}));
   b.at(P(0,0,.25)[0],45.15,P(0,0,.25)[2],a,()=>b.balustrade(0,0,0,8.6,1.05,SAND,.5));
   const q=P(-H+.05,0,.05);b.box(q[0],45.1,q[2],.85,1.5,.85,DRESS,'stone').spire(q[0],46.6,q[2],.55,2.6,DRESS,'stone',4).sphere(q[0],49.25,q[2],.17,'#d9ae4a','gold',8);
-  if(!k){const g=gnd(P(0,0,2)[0],P(0,0,2)[2]);block(P,-2.7,2.7,g-1,g+5.7,-.2,.7,'stone','#b7a27c','fst');win(P,0,g+.35,2.7,4.3,{arch:1,m:0,d:.95,f:.4,st:DRESS,gl:'#3a2a1e',lou:0});block(P,-1.3,1.3,g+.3,g+3.2,.7,.8,'wood','#5d3c26','ft');for(const s of[-.02,.6,-.64])block(P,s,s+.04,g+.35,g+3.15,.8,.84,'matte','#33241a','f');
+  if(!k){const P=Q,g=gnd(P(0,0,2)[0],P(0,0,2)[2]);block(P,-2.7,2.7,g-1,g+5.7,-.2,.7,'stone','#b7a27c','fst');win(P,0,g+.35,2.7,4.3,{arch:1,m:0,d:.95,f:.4,st:DRESS,gl:'#3a2a1e',lou:0});block(P,-1.3,1.3,g+.3,g+3.2,.7,.8,'wood','#5d3c26','ft');for(const s of[-.02,.6,-.64])block(P,s,s+.04,g+.35,g+3.15,.8,.84,'matte','#33241a','f');
    put('stone',DRESS,P(-3.1,g+5.7,.95),P(3.1,g+5.7,.95),P(0,g+7.5,.95));put('stone',DRESS,P(3.1,g+5.7,.95),P(3.1,g+5.7,0),P(0,g+7.5,0),P(0,g+7.5,.95));put('stone',DRESS,P(-3.1,g+5.7,0),P(-3.1,g+5.7,.95),P(0,g+7.5,.95),P(0,g+7.5,0));block(P,-3.1,3.1,g+5.55,g+5.72,0,1.02,'stone',DRESS);
    for(let i=0;i<3;i++)block(P,-2.9-i*.3,2.9+i*.3,g-.8,g+.33-i*.11,0,1.5+i*.35,'stone','#a89f8c','fst');const e=P(0,0,.98);b.at(e[0],g+6.2,e[2],a,()=>b.text('ST. JAKOB',0,0,0,{size:.36,color:'#3b2f1f',font:'Georgia,serif'}))}}
  b.at(cx,0,cz,CA,()=>{b.cyl(0,44.9,0,3.35,3.35,1.1,DRESS,'stone',8);b.cyl(0,46,0,3.02,3.02,9,SAND,'stone',8);b.cyl(0,54.5,0,3.15,3.6,.7,DRESS,'stone',8);
@@ -104,11 +105,11 @@ export default{id:'kreis4',name:'Volkshaus, Helvetiaplatz und St. Jakob',x:OX,z:
    for(let q=0;q<2;q++)b.box(-1.9-q*.02,q*.3-.1,-.3+q*.05,.55,.28,.38,['#3f7f4a','#2f6690'][q],'paint')})}};
  const na=Math.atan2(-.548,.837);row(11.5,na,0);row(20.5,na+PI,2);
  // ---- Denkmal der Arbeit, Karl Geiser (set up 1964): bronze group on a low stone base ----
- {const x=-47,z=-38,y=gnd(x,z),B='#5a4a34',J=(r,p)=>{b.tube(p,r,B,'copper',8);for(const q of p)b.sphere(...q,r*1.02,B,'copper',8)};
+ {const x=-47,z=-38,y=gnd(x,z),B='#40362a',J=(r,p)=>{b.tube(p,r,B,'copper',8);for(const q of p)b.sphere(...q,r*1.02,B,'copper',8)};
   b.at(x,y,z,-2.2+PI*.5,()=>{b.box(0,-1,0,5.4,1.12,3.4,'#a8a294','stone').box(0,.12,0,4.2,.75,2.2,'#bdb6a6','stone');
-   const fig=(X,Z,ry,H,o={})=>b.at(X,.87,Z,ry,()=>{const w=o.woman;for(const e of[-1,1]){const st=e*(o.step??.22);if(!w)J(.085,[[e*.11,.98,0],[e*.13,.52,st*.55+.06],[e*.13,.08,st]]);b.box(e*.13,0,st+.07,.11,.09,.29,B,'copper')}
-    if(w)b.lathe(0,.12,0,[[.27,0],[.25,.35],[.2,.72],[.15,.98]],B,'copper',12);b.lathe(0,.9,0,w?[[.17,0],[.18,.08],[.13,.26],[.17,.42],[.16,.55],[.06,.63],[.055,.72]]:[[.16,0],[.17,.08],[.155,.22],[.215,.45],[.2,.57],[.075,.66],[.065,.75]],B,'copper',12);
-    b.at(0,1.76,.02,0,()=>b.sphere(0,0,0,.118,B,'copper',10).box(0,-.03,.1,.03,.05,.05,B,'copper').dome(0,.02,-.02,w?.14:.126,B,'copper',10));if(w)b.sphere(0,1.76,-.13,.075,B,'copper',7);
+   const fig=(X,Z,ry,H,o={})=>b.at(X,.87,Z,ry,()=>{const w=o.woman;for(const e of[-1,1]){const st=e*(o.step??.3);if(!w)J(.085,[[e*.11,.98,0],[e*.13,.52,st*.55+.06],[e*.13,.08,st]]);b.box(e*.13,0,st+.07,.11,.09,.29,B,'copper')}
+    if(w)b.lathe(0,.12,0,[[.27,0],[.25,.35],[.2,.72],[.15,.98]],B,'copper',12);b.lathe(0,.9,0,w?[[.17,0],[.18,.08],[.13,.26],[.17,.42],[.16,.55],[.075,.62],[.065,.72]]:[[.16,0],[.17,.08],[.155,.22],[.215,.45],[.2,.57],[.095,.65],[.08,.75]],B,'copper',12);
+    b.at(0,1.71,.03,0,()=>b.sphere(0,0,0,.118,B,'copper',10).box(0,-.03,.1,.03,.05,.05,B,'copper').dome(0,.02,-.02,w?.14:.126,B,'copper',10));if(w)b.sphere(0,1.71,-.12,.075,B,'copper',7);
     for(const[e,q]of[[-1,o.l],[1,o.r]]){const h=q||[e*.3,.86,.05];J(.058,[[e*.2,1.42,0],[(e*.2+h[0])/2+e*.09,(1.42+h[1])/2,h[2]/2-.05],h])}},H);
    fig(-1.2,.1,.25,1.18,{l:[-.34,.95,.2],r:[.36,1.12,.28]});fig(.05,-.15,0,1.12,{woman:1,l:[-.34,1.05,.2],r:[.26,.95,.25]});fig(1.25,.1,-.2,1.2,{step:-.24,l:[-.3,1.1,.28],r:[.33,.92,.1]});fig(.52,.55,-.05,.74,{step:.14,l:[-.24,1.35,-.1]});
    b.text('DENKMAL DER ARBEIT',0,.5,1.12,{size:.17,color:'#4a4336',font:'Georgia,serif'})})}
@@ -116,14 +117,14 @@ export default{id:'kreis4',name:'Volkshaus, Helvetiaplatz und St. Jakob',x:OX,z:
  const cv=document.createElement('canvas');cv.width=cv.height=2048;const g=cv.getContext('2d');g.fillStyle='#0c0b10';g.fillRect(0,0,2048,2048);let ux=8,uy=8,rh=0;
  const M=[{p:[],u:[]},{p:[],u:[]}],room=(w,h)=>{if(ux+w>2040){ux=8;uy+=rh+8;rh=0}const r=[ux,uy];ux+=w+8;rh=Math.max(rh,h);return r};
  const quad=(m,P,s,y,d,w,h,r,W,H)=>{const q=[[-1,-1],[1,-1],[1,1],[-1,-1],[1,1],[-1,1]];for(const[a,c]of q){m.p.push(...P(s+a*w/2,y+c*h/2,d));m.u.push((r[0]+(a+1)/2*W)/2048,1-(r[1]+(1-c)/2*H)/2048)}};
- const glow=(c,fn)=>{g.lineCap=g.lineJoin='round';for(const[w,bl,al,s]of[[9,26,.55,c],[6,12,.9,c],[2.2,0,1,'#fff6ee']]){g.save();g.globalAlpha=al;g.shadowColor=c;g.shadowBlur=bl;g.strokeStyle=s;g.lineWidth=w;fn();g.restore()}};
+ const glow=(c,fn)=>{g.lineCap=g.lineJoin='round';for(const[w,bl,al,s]of[[7,16,.4,c],[4.5,4,1,c],[1.4,0,.65,'#fff0e0']]){g.save();g.globalAlpha=al;g.shadowColor=c;g.shadowBlur=bl;g.strokeStyle=s;g.lineWidth=w;fn();g.restore()}};
  const icon={glass:(x,y)=>{g.beginPath();g.moveTo(x-38,y-40);g.lineTo(x+38,y-40);g.lineTo(x,y+6);g.closePath();g.moveTo(x,y+6);g.lineTo(x,y+46);g.moveTo(x-22,y+46);g.lineTo(x+22,y+46);g.moveTo(x+8,y-20);g.lineTo(x+34,y-58);g.stroke()},kebab:(x,y)=>{g.beginPath();g.moveTo(x,y-58);g.lineTo(x,y+56);for(let i=0;i<5;i++){const w=36-i*6;g.moveTo(x-w,y-38+i*18);g.lineTo(x+w,y-34+i*18)}g.stroke()},note:(x,y)=>{g.beginPath();g.ellipse(x-20,y+36,15,11,0,0,7);g.moveTo(x-5,y+34);g.lineTo(x-5,y-44);g.quadraticCurveTo(x+34,y-34,x+28,y);g.stroke()},pizza:(x,y)=>{g.beginPath();g.moveTo(x-40,y-34);g.quadraticCurveTo(x,y-56,x+40,y-34);g.lineTo(x,y+48);g.closePath();g.moveTo(x-4,y-20);g.arc(x-10,y-20,6,0,7);g.moveTo(x+18,y-8);g.arc(x+12,y-8,6,0,7);g.stroke()},cat:(x,y)=>{g.beginPath();g.arc(x,y+6,32,0,7);g.moveTo(x-30,y-6);g.lineTo(x-28,y-46);g.lineTo(x-8,y-26);g.moveTo(x+30,y-6);g.lineTo(x+28,y-46);g.lineTo(x+8,y-26);g.moveTo(x-46,y+8);g.lineTo(x-14,y+12);g.moveTo(x+46,y+8);g.lineTo(x+14,y+12);g.stroke()}};
  const wide=SPOTS.filter(s=>s[3]<13),step=Math.max(1,Math.floor(wide.length/NEON.length));
  NEON.forEach((n,i)=>{const sp=wide[i*step];if(!sp)return;const x=sp[0]-OX,z=sp[1]-OZ,a=sp[2],y=gnd(x+Math.sin(a),z+Math.cos(a)),P=side(x,z,a),m=M[n.b?1:0];g.textAlign='center';g.textBaseline='middle';
   if(n.k==='v'){const ch=[...n.t],H=ch.length*74+50,W=112,r=room(W,H);g.font='600 66px "Helvetica Neue",Arial,sans-serif';glow(n.c,()=>{ch.forEach((c,k)=>g.strokeText(c,r[0]+W/2,r[1]+64+k*74));g.strokeRect(r[0]+9,r[1]+9,W-18,H-18)});
    const h=Math.min(5.6,ch.length*.52+.3),w=h*W/H,y0=y+4.9,Q=side(...[P(0,0,.35+w/2)].flatMap(p=>[p[0],p[2]]),a+PI/2),Q2=side(...[P(0,0,.35+w/2)].flatMap(p=>[p[0],p[2]]),a-PI/2);
    block(P,-.09,.09,y0-.05,y0+h+.05,.3,.4+w,'metal','#1d1c22');quad(m,Q,0,y0+h/2,.1,w,h,r,W,H);quad(m,Q2,0,y0+h/2,.1,w,h,r,W,H);for(const k of[.4,h-.4])block(P,-.03,.03,y0+k,y0+k+.06,0,.32,'metal','#2b2b30')}
-  else if(n.k==='h'){g.font='italic 700 84px Georgia,serif';const W=Math.ceil(g.measureText(n.t).width)+190,H=170,r=room(W,H);glow(n.c,()=>{g.strokeText(n.t,r[0]+W/2+58,r[1]+68)});glow(i%2?'#ff4f86':'#ffd9a0',()=>icon[n.i](r[0]+72,r[1]+82));g.font='600 32px "Helvetica Neue",Arial,sans-serif';g.fillStyle='#ffe9c8';g.fillText(n.s,r[0]+W/2+58,r[1]+140);
+  else if(n.k==='h'){g.font='italic 500 84px "Trebuchet MS",Verdana,sans-serif';g.letterSpacing='6px';const W=Math.ceil(g.measureText(n.t).width)+190,H=170,r=room(W,H);glow(n.c,()=>{g.strokeText(n.t,r[0]+W/2+58,r[1]+68)});glow(i%2?'#ff4f86':'#ffd9a0',()=>icon[n.i](r[0]+72,r[1]+82));g.letterSpacing='0px';g.font='600 32px "Helvetica Neue",Arial,sans-serif';g.fillStyle='#ffe9c8';g.fillText(n.s,r[0]+W/2+58,r[1]+140);
    const w=Math.min(5.2,W*.0066),h=w*H/W;block(P,-w/2-.05,w/2+.05,y+4.35,y+4.45+h,0,.16,'metal','#1d1c22');quad(m,P,0,y+4.4+h/2,.18,w,h,r,W,H)}
   else{ // cinema: canopy with bulbs, film titles, upright name
    const W=900,H=150,r=room(W,H);g.font='600 92px "Helvetica Neue",Arial,sans-serif';glow(n.c,()=>g.strokeText(n.t,r[0]+W/2,r[1]+80,W-40));const r2=room(900,190);g.fillStyle='#fff3d6';g.fillRect(r2[0],r2[1],900,190);g.fillStyle='#1b1512';g.font='700 58px "Helvetica Neue",Arial,sans-serif';g.fillText('DER LETZTE NACHTBUS',r2[0]+450,r2[1]+56);g.fillText('20.15   KEINE BREMSEN   22.30',r2[0]+450,r2[1]+134,860);
@@ -131,6 +132,6 @@ export default{id:'kreis4',name:'Volkshaus, Helvetiaplatz und St. Jakob',x:OX,z:
    block(P,-2.75,2.75,y0+1.45,y0+2.45,0,.2,'metal','#1d1c22');quad(m,P,0,y0+1.95,.22,5.4,.9,r,W,H)}});
  for(const[k,a]of A){const[mat,col]=k.split('|');b.face(a,col,mat)}
  const O=b.build(),tx=new THREE.CanvasTexture(cv);tx.colorSpace=THREE.SRGBColorSpace;tx.anisotropy=8;O.userData.neon=M.map(m=>{const q=new THREE.BufferGeometry();q.setAttribute('position',new THREE.Float32BufferAttribute(m.p,3));q.setAttribute('uv',new THREE.Float32BufferAttribute(m.u,2));q.computeVertexNormals();const mt=new THREE.MeshStandardMaterial({map:tx,emissiveMap:tx,emissive:'#ffffff',emissiveIntensity:.35,roughness:.4});O.add(new THREE.Mesh(q,mt));return mt});return O},
- update(dt,ctx,o){o.userData.tick?.();const n=o.userData.neon;if(!n)return;const k=.35+ctx_night(ctx)*1.75,t=ctx.time.elapsed||0;n[0].emissiveIntensity=k;const p=t%7;n[1].emissiveIntensity=k*(p>6.1&&Math.sin(t*43)>.1?.15:1)}
+ update(dt,ctx,o){o.userData.tick?.();const n=o.userData.neon;if(!n)return;const k=.35+ctx_night(ctx)*.95,t=ctx.time.elapsed||0;n[0].emissiveIntensity=k;const p=t%7;n[1].emissiveIntensity=k*(p>6.1&&Math.sin(t*43)>.1?.15:1)}
 };
 const ctx_night=ctx=>{const h=ctx.time.hour;return ctx.day!==undefined&&typeof ctx.day==='number'?1-Math.min(1,Math.max(0,ctx.day)):h<6.5||h>19?1:0};

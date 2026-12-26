@@ -97,6 +97,8 @@ function floor(wx,wz){const dx=wx-O[0],dz=wz-O[1],x=dx*Cs-dz*Sn,z=dx*Sn+dz*Cs;
  for(let i=0;i<2;i++){const e=Math.max(Math.abs(x-(i?3:-20))-10.3,Math.abs(z+10)-5.8);if(e<.8)return e<0?2.72:2.72-e*.7}}
 
 export default{id:'letten',name:'Flussbad Oberer Letten',x:O[0],z:O[1],y:0,rot:ROT,radius:900,floorR:115,floor,
+ // walls: lifeguard hut (stilts) and bar, as closed rectangles
+ solid:[[HUT-1.15,-8.75,HUT+1.15,-6.45],[BAR-4.5,-10.85,BAR+4.5,-8.35]].flatMap(([a,c,d,e])=>[[a,c,d,c],[d,c,d,e],[d,e,a,e],[a,e,a,c]].map(q=>[...world(q[0],q[1]),...world(q[2],q[3]),.1])),
  clear:[...Array.from({length:14},(_,i)=>[22+i*8,-7,6]),[-26,-10,8],[-13,-10,8],[0,-10,8],[9,-10,8]].map(([x,z,r])=>{const p=world(x,z);return{x:+p[0].toFixed(1),z:+p[1].toFixed(1),r}}),
  build(ctx,kit){const fall=z=>3.1+(175-z)*.0343,Y=z=>{const p=world(-44.08+z*.0313,z),v=ctx.world.ground(...p);return Math.abs(v-fall(z))<2.5?v:fall(z)};
   // straight line through the road level at both ends of the arches

@@ -84,3 +84,11 @@ For testers (collected by the lead):
 - Docks: bikes at stations are only 'city' (rider rig has no cargo or tall bike).
 - q-unterstrass: five scenes 4,082-5,686 triangles; facts only from search summaries; few shop signs seen.
 - Letzigrund: no Baslerstrasse ramp; blue track, seat colours, mast height, name signs unconfirmed.
+- Uetliberg: stag shape and colour, TV mast banding, planet stones unconfirmed; the parked SZU train at the summit station may overlap a moving SZU train: test.
+- Fluntern: only ~10 shop signs checked; some doorsteps stand high on slopes; professor's window looks like a kiosk.
+- Docks: full cycle (E dock, A/D choose, E ride off) tested only at Limmatquai; try 5 more stations; pedestrians can walk through docks (systems/docks.js could offer `blocks` [x,z,r], already read by systems/pedestrians.js).
+- Zoo: 148k triangles in the game's count against 70k offline (unexplained, maybe shadow pass), 18 meshes; Masoala forest looks thin; gate, animal places, skylights invented.
+- Voices: pavement, station, climb and night lines and the phone layout untested; parked cars can hide a speaker; Swiss German for t-german; Tamil and Serbian unchecked by a native speaker.
+- Emergency: liveries not compared with photos; other traffic ignores them; horn never listened to.
+- Letten, Letzigrund etc. use the new `floor`/`solid`; other landmarks with terraces could too. Toblerplatz canopy (5885EB45) got an underside via CANOPY in js/worker.js.
+- Weinegg: cat ladder window above a real door, sign painter's board overlaps a door; Kinderspital, waterworks and word-test captions from memory (t-facts).

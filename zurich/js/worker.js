@@ -23,6 +23,8 @@ function terrain(h,ox,oz){const n=101,s=n+2,P=new Float32Array(s*s*3),Nn=new Int
 // wall colours by building kind (0 homes,1 old town,2 office,3 industry,4 house,5 church,6 shed,7 public,8 open roof,9 tower/tank,10 glasshouse)
 const PAL={0:[0xe9e1cf,0xdfd3b8,0xe8dcc4,0xd9d6cc,0xe6d9c9,0xcfc9bb,0xe3c9a8,0xd8cdbf,0xc9ccc4,0xeee9dd,0xd6b99a,0xc4b8a6],1:[0xeadfc8,0xe2c99a,0xdcb98a,0xe9d9c0,0xcfd3c4,0xd9b7a0,0xf0e9da,0xc9c2b0,0xb9c3b8,0xe4d2a4,0xc98f73,0xdfe0d8],2:[0x9aa3a8,0xb9bcb8,0x8a9298,0xc7c5bd,0x7e8a90,0xd2cfc6,0xa59f94],3:[0xb5aea2,0xa35f48,0x9a958c,0xc2bfb6,0x8f6a56,0xaab0b2],4:[0xefeae0,0xe8dcc4,0xe3cfa6,0xf2efe8,0xd8c4a8,0x9b7a58,0xdedbd2],5:[0xd8d2c2,0xcbbfa6,0xe6e0d2,0xb9ad98],6:[0xb8b2a6,0x8d7a64,0xcac6bc,0x7d6a55],7:[0xdcd8cd,0xcbc3b0,0xe4d8bb,0xb5b3ab,0xc9a98a],8:[0xaaa9a4],9:[0xb0aca4],10:[0xd5e2e0]};
 const RP=[0x9c5a42,0x8d4d3a,0xa8644a,0x7c4a3c,0x94604c,0x6e5147],RF=[0x8b8a85,0x9d9b93,0x787a78,0xa7a398,0x7d8a6a,0x6f7f5e];
+// houses whose flat roof reaches far beyond the walls: it needs an underside
+const CANOPY=new Set(['5885EB45']); // Toblerplatz
 function buildings(h,ox,oz,hide){const P=[],Nn=[],U=[],W=[],C=[],S=[],info=[];const v=h.bv,ix=h.bi;
  for(const b of h.b){const[vs,ts,nw,nr,cx,cz,y0,y1,ev,g,cl,lv,fc,rc,id]=b;if(cx<ox||cx>=ox+T||cz<oz||cz>=oz+T)continue;
   const wx=cx+h.cx*K,wz=cz+h.cz*K;const hid=hide.some(q=>q.id?id.startsWith(q.id):q.x!=null&&Math.hypot(q.x-wx,q.z-wz)<q.r);
@@ -30,7 +32,7 @@ function buildings(h,ox,oz,hide){const P=[],Nn=[],U=[],W=[],C=[],S=[],info=[];co
   const faces=new Map(),tri=[];const e0=ts*3;
   for(let t=0;t<nw+nr;t++){const a=pt(e0+t*3),c=pt(e0+t*3+1),d=pt(e0+t*3+2);let nx=(c[1]-a[1])*(d[2]-a[2])-(c[2]-a[2])*(d[1]-a[1]),ny=(c[2]-a[2])*(d[0]-a[0])-(c[0]-a[0])*(d[2]-a[2]),nz=(c[0]-a[0])*(d[1]-a[1])-(c[1]-a[1])*(d[0]-a[0]);const l=Math.hypot(nx,ny,nz);if(l<1e-4)continue;nx/=l;ny/=l;nz/=l;
    let f=null;if(t<nw||Math.abs(ny)<.08){const q=Math.hypot(nx,nz)||1,ax=nx/q,az=nz/q,k0=ax*a[0]+az*a[2];for(const g of faces.values())if(g.ax*ax+g.az*az>.996&&Math.abs(g.ax*a[0]+g.az*a[2]-g.k)<.35){f=g;break}if(!f)faces.set(faces.size,f={ax,az,k:k0,u0:1e9,u1:-1e9,lo:1e9});for(const p of[a,c,d]){const u=p[0]*f.az-p[2]*f.ax;f.u0=Math.min(f.u0,u);f.u1=Math.max(f.u1,u);f.lo=Math.min(f.lo,p[1]);(f.pts??=[]).push(u,p[1])}}
-   tri.push([a,c,d,nx,ny,nz,f])}
+   tri.push([a,c,d,nx,ny,nz,f]);if(ny>.985&&CANOPY.has(id)){const n=p=>[p[0],p[1]-.25,p[2]];tri.push([n(a),n(d),n(c),0,-1,0,null])}}
   // height of each wall: the lower of its two upper corners (eaves for a gable)
   for(const f of faces.values()){const top=U=>{let m=-1e9;for(let i=0;i<f.pts.length;i+=2)if(Math.abs(f.pts[i]-U)<.4)m=Math.max(m,f.pts[i+1]);return m};f.top=Math.min(top(f.u0),top(f.u1))}
   for(const[a,c,d,nx,ny,nz,f]of tri){if(f&&!f.p){f.p=a}
