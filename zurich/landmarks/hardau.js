@@ -3,7 +3,7 @@
 const HX=-2121,HZ=-850,A1=-.5753,A2=-.309;
 const LX=626,LZ=560,LY=-.43;                         // Lochergut seen from the Hardau
 const TOWERS=[[30.8,-31.2,87,31],[-40.65,-11.2,78.6,28],[17.7,54.35,70.6,25],[10.1,-127.9,59.4,21]];   // x, z, roof edge, storeys
-const RED={wall:'#684538',band:'#7c5240',rib:'#5e3c30',slab:'#8a6655',glass:'#28343b',frame:'#3a2a25',back:'#5d3427'};
+const RED={wall:'#754f42',band:'#8a6252',rib:'#6a463b',slab:'#977463',glass:'#28343b',frame:'#3a2a25',back:'#5d3427'};
 const GREY={wall:'#96938a',band:'#b9b5a9',rib:'#a6a298',slab:'#c4c0b4',glass:'#2d3a42',frame:'#e4e0d5',back:'#817e76'};
 // Lochergut's blocks along its own axis: west, east, north, south (m), roof
 const BLOCKS=[[-27.3,-13.4,-78.7,-61,23.4],[-17.5,-3.3,-61,-46.9,34],[-20,-4.2,-46.9,-29.4,44.2],[-10.2,3.8,-29.4,-15.7,52.6],[-12.5,3.6,-15.7,2,60.6],[-2.7,11.3,2,16.1,58.2],[-5.7,6.9,16.1,34.7,53],[6.9,13.3,16.1,31.2,50]];
@@ -67,6 +67,6 @@ build(ctx,kit){
    for(let k=0;k<3;k++){const px=-w*.36+k*1.7,pz=d*.32;b.box(px,top,pz,1,.6,1,'#8c6e52','wood');b.geo(new kit.THREE.IcosahedronGeometry(.75,0),'#4f7340','leaf',new kit.THREE.Matrix4().makeTranslation(px,top+1.2,pz))}})})});
  // materials of our own: window glass that stays dark at night, and rooms where somebody is at home
  const T=kit.THREE,keys=Object.keys(b.p),G=b.build();
- const gl=kit.patch(new T.MeshStandardMaterial({vertexColors:true,roughness:.08,metalness:.5}),{}),rm=kit.patch(new T.MeshStandardMaterial({vertexColors:true,roughness:.15,metalness:.25}),{color:'diffuseColor.rgb*=mix(.32,1.,uNight);',emit:'totalEmissiveRadiance+=vColor.rgb*uNight*1.5;'});
+ const gl=kit.patch(new T.MeshStandardMaterial({vertexColors:true,roughness:.1,metalness:.3}),{}),rm=kit.patch(new T.MeshStandardMaterial({vertexColors:true,roughness:.15,metalness:.25}),{color:'diffuseColor.rgb=mix(vec3(.03,.045,.055),diffuseColor.rgb,uNight);',emit:'totalEmissiveRadiance+=vColor.rgb*uNight*1.5;'});
  keys.forEach((k,i)=>{const m=G.children[i];if(k==='hglass')m.material=gl;if(k==='room')m.material=rm;if(k==='hglass'||k==='room'||k==='leaf')m.castShadow=false});
  return G}};

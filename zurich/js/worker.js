@@ -13,8 +13,19 @@ async function load(cx,cz){const k=cx+'_'+cz;if(B.has(k))return B.get(k);const p
  for(let i=0;i<H.length;i++)H[i]=H[i]*.02+h.tmin;
  // levelled places
  for(const[x,z,r0,r1,y,only]of LEVELS){const lx=x-cx*K,lz=z-cz*K;if(lx<-r1||lz<-r1||lx>K+r1||lz>K+r1)continue;const st=K/(N-1),i0=Math.max(0,Math.ceil((lx-r1)/st)),i1=Math.min(N-1,Math.floor((lx+r1)/st)),j0=Math.max(0,Math.ceil((lz-r1)/st)),j1=Math.min(N-1,Math.floor((lz+r1)/st));for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){const d=Math.hypot(i*st-lx,j*st-lz);if(d>r1)continue;const q=j*N+i,T=y,v=H[q];if(only==='cut'&&v<T||only==='fill'&&v>T)continue;let w=d<=r0?1:1-(d-r0)/(r1-r0);w=w*w*(3-2*w);H[q]=v+(T-v)*w}}
- h.H=H;h.bv=A.bv;h.bi=A.bi;h.p=A.p;h.s=A.s;return h})();B.set(k,p);return p}
+ h.H=H;h.bv=A.bv;h.bi=A.bi;h.p=A.p;h.s=A.s;seat(h);return h})();B.set(k,p);return p}
 const hs=(H,x,z)=>{x=Math.max(0,Math.min(N-1.001,x/GS));z=Math.max(0,Math.min(N-1.001,z/GS));const i=x|0,j=z|0,f=x-i,g=z-j,q=j*N+i;return(H[q]*(1-f)+H[q+1]*f)*(1-g)+(H[q+N]*(1-f)+H[q+N+1]*f)*g};
+// Houses on a slope: the high ground hidden inside a house must not spill out through the wall on its low side (the grid is only 2.5 m fine).
+// Grid points just inside such a wall, or right at it, come down to the ground in front of it, never below the foot of the house.
+function seat(h){const H=h.H,O=H.slice(),v=h.bv,ix=h.bi,IN=3.3,OUT=2.9;let c=0;
+ for(const b of h.b){const[vs,ts,nw]=b;let foot=1e9;const W=[];
+  for(let t=0;t<nw;t++){const p=[0,1,2].map(q=>{const o=(vs+ix[(ts+t)*3+q])*3;return[v[o]/50-100,v[o+1]/50+h.by,v[o+2]/50-100]});let m=null,L=1;for(let q=0;q<3;q++){const A=p[q],E=p[(q+1)%3],l=Math.hypot(E[0]-A[0],E[2]-A[2]);if(l>L){L=l;m=[A,E]}foot=Math.min(foot,A[1])}if(!m)continue;
+   const[a,e,d]=p;let nx=(e[1]-a[1])*(d[2]-a[2])-(e[2]-a[2])*(d[1]-a[1]),nz=(e[0]-a[0])*(d[1]-a[1])-(e[1]-a[1])*(d[0]-a[0]);const n=Math.hypot(nx,nz);if(n<1e-3)continue;nx/=n;nz/=n;const X=(m[0][0]+m[1][0])/2,Z=(m[0][2]+m[1][2])/2;if(X<0||Z<0||X>K||Z>K||Math.min(a[1],e[1],d[1])>hs(O,X,Z)+.5)continue;W.push(m[0][0],m[0][2],m[1][0],m[1][2],nx,nz)}
+  for(let i=0;i<W.length;i+=6){const x0=W[i],z0=W[i+1],dx=W[i+2]-x0,dz=W[i+3]-z0,l=Math.hypot(dx,dz),nx=W[i+4],nz=W[i+5];const a0=Math.max(1,Math.floor((Math.min(x0,x0+dx)-IN)/GS)),a1=Math.min(N-2,Math.ceil((Math.max(x0,x0+dx)+IN)/GS)),b0=Math.max(1,Math.floor((Math.min(z0,z0+dz)-IN)/GS)),b1=Math.min(N-2,Math.ceil((Math.max(z0,z0+dz)+IN)/GS));
+   for(let j=b0;j<=b1;j++)for(let k=a0;k<=a1;k++){const x=k*GS-x0,z=j*GS-z0,u=(x*dx+z*dz)/l,w=x*nx+z*nz;if(w>OUT||w<-IN||u<-.4||u>l+.4)continue;const q=j*N+k,at=d=>hs(O,x0+dx*u/l+nx*d,z0+dz*u/l+nz*d),f1=at(4.2),f2=at(6),flat=Math.abs(f1-f2)<.45;if(w>.7&&!flat)continue;
+    // in front of the wall lies a street: its height reaches up to the wall
+    const g=Math.max(foot+.25,(flat?f1:at(3.4))+.05),e=w>.7?.12:.6;if(O[q]-g>e&&H[q]>g){H[q]=g;c++}}}}
+ return c}
 function terrain(h,ox,oz){const n=101,s=n+2,P=new Float32Array(s*s*3),Nn=new Int8Array(s*s*4),I=[];
  for(let j=0;j<s;j++)for(let i=0;i<s;i++){const a=Math.max(0,Math.min(n-1,i-1)),b=Math.max(0,Math.min(n-1,j-1)),x=ox+a*GS,z=oz+b*GS,q=(j*s+i)*3,sk=a!==i-1||b!==j-1;P[q]=x;P[q+2]=z;P[q+1]=hs(h.H,x,z)-(sk?6:0);
   const e=2.5,nx=hs(h.H,x-e,z)-hs(h.H,x+e,z),nz=hs(h.H,x,z-e)-hs(h.H,x,z+e),l=Math.hypot(nx,5,nz),m=(j*s+i)*4;Nn[m]=nx/l*127;Nn[m+1]=5/l*127;Nn[m+2]=nz/l*127}
@@ -34,16 +45,25 @@ function buildings(h,ox,oz,hide){const P=[],Nn=[],U=[],W=[],C=[],S=[],info=[];co
    let f=null;if(t<nw||Math.abs(ny)<.08){const q=Math.hypot(nx,nz)||1,ax=nx/q,az=nz/q,k0=ax*a[0]+az*a[2];for(const g of faces.values())if(g.ax*ax+g.az*az>.996&&Math.abs(g.ax*a[0]+g.az*a[2]-g.k)<.35){f=g;break}if(!f)faces.set(faces.size,f={ax,az,k:k0,u0:1e9,u1:-1e9,lo:1e9});for(const p of[a,c,d]){const u=p[0]*f.az-p[2]*f.ax;f.u0=Math.min(f.u0,u);f.u1=Math.max(f.u1,u);f.lo=Math.min(f.lo,p[1]);(f.pts??=[]).push(u,p[1])}}
    tri.push([a,c,d,nx,ny,nz,f]);if(ny>.985&&CANOPY.has(id)){const n=p=>[p[0],p[1]-.25,p[2]];tri.push([n(a),n(d),n(c),0,-1,0,null])}}
   // height of each wall: the lower of its two upper corners (eaves for a gable)
-  for(const f of faces.values()){const top=U=>{let m=-1e9;for(let i=0;i<f.pts.length;i+=2)if(Math.abs(f.pts[i]-U)<.4)m=Math.max(m,f.pts[i+1]);return m};f.top=Math.min(top(f.u0),top(f.u1))}
+  for(const f of faces.values()){const top=U=>{let m=-1e9;for(let i=0;i<f.pts.length;i+=2)if(Math.abs(f.pts[i]-U)<.4)m=Math.max(m,f.pts[i+1]);return m};f.top=Math.min(top(f.u0),top(f.u1));
+   // a side whose street lies a storey or more below the house's own ground gets that storey: doors stand on the street
+   f.g=g;if(f.u1-f.u0>3&&cl!==5){let q=0,n=0;for(const t of[.2,.5,.8]){const u=f.u0+(f.u1-f.u0)*t,x=(f.k+3.4)*f.ax+u*f.az,z=(f.k+3.4)*f.az-u*f.ax;if(x>1&&z>1&&x<K-1&&z<K-1){q+=hs(h.H,x,z);n++}}if(n){const d=g-q/n;if(d>2.1&&d<14)f.g=g-d}}}
   for(const[a,c,d,nx,ny,nz,f]of tri){if(f&&!f.p){f.p=a}
    if(hid)continue;const roof=!f,col=roof?(rc||(Math.abs(ny)<.985&&cl!==2&&cl!==3||cl===5?RP[s2*RP.length|0]:RF[s2*RF.length|0])):wc;
    for(const p of[a,c,d]){P.push(p[0],p[1],p[2]);Nn.push(nx*127,ny*127,nz*127,0);
     if(roof){const q=Math.hypot(nx,nz);if(q<.05)U.push(p[0],p[2]);else U.push((p[0]*nz-p[2]*nx)/q,p[1]/q);W.push(-1,Math.abs(ny),s2,cl)}
-    else{U.push(p[0]*f.az-p[2]*f.ax-f.u0,p[1]-g);W.push(f.u1-f.u0,Math.max(2.2,f.top-g),s,cl)}
+    else{U.push(p[0]*f.az-p[2]*f.ax-f.u0,p[1]-f.g);W.push(f.u1-f.u0,Math.max(2.2,f.top-f.g),s,cl)}
     C.push(col>>16&255,col>>8&255,col&255,255)}}
   for(const f of faces.values())if(f.p&&f.lo<g+3&&f.u1-f.u0>.25&&cl!==8){const k=f.ax*f.p[0]+f.az*f.p[2];info.push(k*f.ax+f.u0*f.az,k*f.az-f.u0*f.ax,k*f.ax+f.u1*f.az,k*f.az-f.u1*f.ax)}}
  return{pos:new Float32Array(P),nor:new Int8Array(Nn),uv:new Float32Array(U),wall:new Float32Array(W),col:new Uint8Array(C),solid:new Float32Array(info)}}
-function kerbs(h,ox,oz){const P=[],I=[];for(const k of h.k){const n=k.length/2;let run=null;
+// Kerbs that run across the carriageway of another street or a tram track (lanes that overlap in the map) are cut out. Once a block.
+function cutKerbs(h){if(h.kc)return;h.kc=true;const G=new Map(),C=20;
+ for(const r of h.r){const c=r[0],w=c===15?Math.max(1.95,r[1]/2-.9):r[1]/2-.7;if(!(c>=2&&c<=7||c===15)||r[3]&1||r[7]||w<.3)continue;const p=r[4];for(let i=0;i+3<p.length;i+=2){const s=[p[i],p[i+1],p[i+2]-p[i],p[i+3]-p[i+1],w];for(let a=Math.floor((Math.min(p[i],p[i+2])-w)/C);a<=(Math.max(p[i],p[i+2])+w)/C;a++)for(let b=Math.floor((Math.min(p[i+1],p[i+3])-w)/C);b<=(Math.max(p[i+1],p[i+3])+w)/C;b++){const k=a*9973+b;(G.get(k)||G.set(k,[]).get(k)).push(s)}}}
+ const on=(x,z)=>{const L=G.get(Math.floor(x/C)*9973+Math.floor(z/C));if(L)for(const s of L){const t=Math.max(0,Math.min(1,((x-s[0])*s[2]+(z-s[1])*s[3])/(s[2]*s[2]+s[3]*s[3]||1)));if(Math.hypot(s[0]+s[2]*t-x,s[1]+s[3]*t-z)<s[4])return true}return false};
+ const O=[];for(const k of h.k){let cur=[];let cut=false;const end=()=>{let l=0;for(let i=0;i+3<cur.length;i+=2)l+=Math.hypot(cur[i+2]-cur[i],cur[i+3]-cur[i+1]);if(l>(cut?45:0))O.push(cur);cur=[]};for(let i=0;i+3<k.length;i+=2){const x=k[i],z=k[i+1],dx=k[i+2]-x,dz=k[i+3]-z,n=Math.max(1,Math.ceil(Math.hypot(dx,dz)/12)),B=[];let any=false;for(let q=0;q<n;q++){const t=(q+.5)/n;any=(B[q]=on((x+dx*t)/10,(z+dz*t)/10))||any}
+   if(!any){if(!cur.length)cur.push(x,z);cur.push(x+dx,z+dz);continue}for(let q=0;q<n;q++){if(B[q]){cut=true;end();continue}if(!cur.length)cur.push(x+dx*q/n,z+dz*q/n);cur.push(x+dx*(q+1)/n,z+dz*(q+1)/n)}}end()}
+ h.k=O}
+function kerbs(h,ox,oz){cutKerbs(h);const P=[],I=[];for(const k of h.k){const n=k.length/2;let run=null;
   for(let i=0;i<n;i++){const x=k[i*2]/10,z=k[i*2+1]/10,ins=x>=ox&&x<ox+T&&z>=oz&&z<oz+T;const a=Math.max(0,i-1),b=Math.min(n-1,i+1);let dx=k[b*2]-k[a*2],dz=k[b*2+1]-k[a*2+1];const l=Math.hypot(dx,dz)||1;dx/=l;dz/=l;const y=hs(h.H,x,z),w=.09,q=P.length/3;
    P.push(x-dz*w,y-.05,z+dx*w,x-dz*w,y+.1,z+dx*w,x+dz*w,y+.1,z-dx*w,x+dz*w,y-.05,z-dx*w);
    if(run!==null&&(ins||run))for(let e=0;e<3;e++)I.push(q-4+e,q+e,q-3+e,q-3+e,q+e,q+1+e);run=ins}}

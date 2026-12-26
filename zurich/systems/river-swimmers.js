@@ -22,10 +22,10 @@ const LOOK={
  jump(h,a){a%3===1?put(1.3,1.3,.05,.05,1.1,1.1,2,2,-2.2,-2.2,.1,-.2,.3,0,.4):put(.3,.3,2.2+.35*sin(h*2.4),2.4-.35*sin(h*2.4),.2,.2,.2,-.15,-.35,-.1,.1);return[a%3===2?-.12:.06,0]},
  under(){put(.1,.1,1.4,1.4,.3,.3,.2,-.1,-.4,-.2,.1,.2);return[0,0]},
  climb(h){const s=sin(h*.8);put(1.7+.5*s,1.7-.5*s,.1,.1,.8,.8,.5+.5*s,.5-.5*s,-.7-.5*s,-.7+.5*s,.05,.1,.1);return[-.08,0]},
- breast(h){const k=.5+.5*cos(h*.55),q=1-k;put(.35,.35,1.3+1.65*k,1.3+1.65*k,1.1*q,1.1*q,.5*q,.5*q,-1.3*q,-1.3*q,.4*q,.85+.12*q);return[-1.2,-.03+.05*q]},
- crawl(h){const a=-h*.62;put(a,a+PI,.12,.12,.35,.35,.16*sin(h*2),-.16*sin(h*2),-.1,-.1,.03,.12,0,.9*max(0,sin(h*.62)));return[-1.5,0]},
- bag(h){put(2.45,2.45,.05,.05,.35,.35,.14*sin(h*1.2),-.14*sin(h*1.2),-.25,-.25,.06,.75,0,.35*sin(h*.11),.12);return[-1.22,.0]},
- float(h){put(.95,.95,.02,.02,1.15,1.15,.3+.06*sin(h*.3),.24,-.2,-.25,.08,-.55,.12,.3*sin(h*.13),.45);return[1.24,.0]},
+ breast(h){const k=.5+.5*cos(h*.55),q=1-k;put(.35,.35,1.3+1.65*k,1.3+1.65*k,1.1*q,1.1*q,.5*q,.5*q,-1.3*q,-1.3*q,.4*q,.85+.12*q);return[-1.2,.03+.05*q]},
+ crawl(h){const a=-h*.62;put(a,a+PI,.12,.12,.35,.35,.16*sin(h*2),-.16*sin(h*2),-.1,-.1,.03,.12,0,.9*max(0,sin(h*.62)));return[-1.5,.04]},
+ bag(h){put(2.45,2.45,.05,.05,.35,.35,.14*sin(h*1.2),-.14*sin(h*1.2),-.25,-.25,.06,.75,0,.35*sin(h*.11),.12);return[-1.22,.05]},
+ float(h){put(.95,.95,.02,.02,1.15,1.15,.3+.06*sin(h*.3),.24,-.2,-.25,.08,-.55,.12,.3*sin(h*.13),.45);return[1.24,.05]},
  tread(h){put(.9,.9,.75+.4*sin(h*.5),.75+.4*sin(h*.5),.4,.4,.5,.3,-.8,-.9,.2,.05,0,.6*sin(h*.1));return[-.12,.0]},
  cold(h){put(.85,.75,.05,.05,1.7,1.8,.1,.1,-.1,-.1,.05,-.05,.05,.35*sin(h*.12),.75);return[0,-.16+.015*sin(h*.5)]}};
 const WET={breast:1,crawl:1,bag:1,float:1,tread:1,cold:1},SPEED={walk:1.15,breast:.62,crawl:1.05,bag:.85,float:.8};
@@ -48,7 +48,7 @@ export default{id:'river-swimmers',order:46,
   ladder(E,2.5,.55,-5.5,PI);ladder(E,14.5,.55,-5.5,PI);ladder(E,-5,.55,9,-PI/2);
   const W=new kit.Builder(); // three sauna cabins, windows glowing
   for(let i=0;i<3;i++)W.at(4.6+i*4.6,.55,-1.65,PI,()=>{W.box(0,0,0,3.7,2.35,2.5,'#7c5a3a','wood');for(let k=0;k<11;k++)W.box(-1.8+k*.36,.02,1.26,.03,2.3,.03,'#5f432a','wood');W.box(0,2.35,.15,4.1,.12,3.1,'#4a4f52','metal').box(0,2.47,.15,4,.05,3,'#eaf0f4','matte');W.box(-1.05,.06,1.27,.86,1.95,.06,'#a67a4c','wood').box(-1.05,1.05,1.31,.4,.7,.02,'#ffc477','light').box(-.74,.95,1.33,.04,.3,.05,'#2c2620','wood');W.box(.75,.85,1.27,1.75,1.05,.05,'#4b3726','wood').box(.75,.92,1.305,1.6,.9,.02,'#ffb765','light');W.cyl(1.25,2.4,-.5,.09,.09,1.15,'#33383a','metal',10).cone(1.25,3.6,-.5,.16,.14,'#33383a','metal',10)});
-  W.at(9.2,2.72,-3.05,PI,()=>W.text('SAUNA AM SEE',0,.12,.06,{size:.24,color:'#f4f1e6',bg:'#23464a'}));for(const x of[2.1,6.9,11.5])W.box(x,1.5,-3.05,.5,.05,.05,'#4b3726','wood').box(x,1.02,-3.1,.42,.5,.03,['#d8452f','#f4f1e6','#2f7fb8'][x/4|0],'matte');
+  W.at(9.2,3.05,-3.42,PI,()=>W.text('SAUNA AM SEE',0,.2,.06,{size:.24,color:'#f4f1e6',bg:'#23464a'}));for(const x of[2.1,6.9,11.5])W.box(x,1.5,-3.05,.5,.05,.05,'#4b3726','wood').box(x,1.02,-3.1,.42,.5,.03,['#d8452f','#f4f1e6','#2f7fb8'][x/4|0],'matte');
   W.at(16.4,.55,-1.4,()=>W.lathe(0,0,0,[[0,.03],[.5,.03],[.6,.7],[.64,.7],[.54,0],[0,0]].reverse(),'#9c6d3b','wood',18).cyl(0,.6,0,.58,.58,.02,'#7fb0bd','glass',18));
   const U=new kit.Builder();planks(U,-3.2,3.2,-2.1,2.1,.1);for(const x of[-2.7,0,2.7])U.at(x,-.36,0,()=>U.geo?.(new THREE.CylinderGeometry(.22,.22,4,10).rotateX(PI/2),'#3f7fae','paint'));ladder(U,3.2,.1,0,PI/2);
   const mk=(b,o,r)=>{const g=b.build();g.position.set(o[0],0,o[1]);g.rotation.y=r;g.visible=false;this.ctx.scene.add(g);return g};return{E:mk(E,EO,ER),W:mk(W,EO,ER),U:mk(U,UO,UR)}},
@@ -67,7 +67,7 @@ export default{id:'river-swimmers',order:46,
    for(const[x,z,r]of[[61.5,-6.4,.6],[62.6,-6.9,-2.2],[70.6,-6.2,1.2],[70,-7.2,-.4],[39,-6.6,2],[72.3,5.3,2.8]]){const c=let_(x,z),v=V();B.add(v,c[0],z>0?.04:D,c[1],LR+r,0,0,0,0,R()<.5?REST.hips:REST.stand,pick())}
    // down the canal and back along the towpath
    const J=.04,gy=(x,z)=>w.terrain(...let_(x,z)),y1=gy(28,1.5),y2=gy(106,1.5);
-   go(track(L,[106.5,6.2,J],[['ready',2.5],['jump',106,10.6],['under',104.5,11.4],['breast',99,12.6],['bag',62,13.4],['float',36,12.2],['breast',26.7,9.6],['climb',26.5,8,J],['stand',4],['walk',27,4.9,J],['walk',28.5,1.5,y1],['walk',106,1.5,y2],['walk',106.5,4.9,J],['walk',106.5,8,J]],let_),15,[0,1,2,6,7,4,3,5],{bag:1,off:1.7});
+   go(track(L,[106.5,6.2,J],[['ready',2.5],['jump',106,10.6],['under',104.5,11.4],['breast',99,12.6],['bag',62,13.4],['float',36,12.2],['breast',26.7,9.6],['climb',26.5,8,J],['stand',4],['walk',27,4.8,J],['climb',27,3.4,y1],['walk',28.5,1.5,y1],['walk',106,1.5,y2],['walk',106.5,3.4,y2],['climb',106.5,4.8,J],['walk',106.5,8,J]],let_),15,[0,1,2,6,7,4,3,5],{bag:1,off:1.7});
    go(track(L,[80,14],[['crawl',-18,15.4],['crawl',-20,17.4],['breast',78,18.6],['breast',80,14]],let_),6,[5,0,1,4,6,2],{off:1});
    // the Kornhausbrücke: over the parapet, 8 m down, out again behind the bridge
    const bd=w.ground(...let_(-43.6,14)),yb=bd>5?bd:9.2,gx=gy(-62,1.5);this.yb=yb;
@@ -122,4 +122,4 @@ export default{id:'river-swimmers',order:46,
   this.board.forEach((f,i)=>f?.commit(nB[i]));this.pad?.commit(this.sups.length);this.bag?.commit(nb);B.end()},
  drops(dt){if(!this.dl)return;const O=this.O??=new THREE.Object3D();let n=0;for(const d of this.dr){if(d.a>3)continue;d.a+=dt;d.vy-=G*dt;d.x+=d.vx*dt;d.y+=d.vy*dt;d.z+=d.vz*dt;if(d.y<d.L-.03){d.a=9;continue}O.position.set(d.x,d.y,d.z);O.scale.set(d.s,d.s*(1+min(1.6,abs(d.vy)*.3)),d.s);O.updateMatrix();this.drop.setMatrixAt(n++,O.matrix)}this.drop.count=n;this.drop.visible=n>0;this.dl=n>0;this.drop.instanceMatrix.needsUpdate=true},
  vapour(dt,ctx){const wd=.15+ctx.kit.U.wind.value*.5,day=.3+.7*(ctx.day??1);if(this.steam)for(const s of this.steam){s.t=(s.t??Math.abs(sin(s[0]*7))*1.5)-dt;if(s.t<0){s.t=3.2/s[3]/2;const q=this.puffs.find(q=>q.userData.a>1);if(q){q.position.set(s[0]+.1*sin(this.clock*9),s[1],s[2]+.1*cos(this.clock*7));q.userData.a=0;q.userData.s=s[4];q.visible=true}}}
-  for(const q of this.puffs){const u=q.userData;if(u.a>1)continue;u.a+=dt/3.4;if(u.a>1){q.visible=false;continue}q.position.x+=dt*wd;q.position.z-=dt*wd*.4;q.position.y+=dt*.55*(1-u.a*.5);q.scale.setScalar(u.s*(.7+2.6*u.a));q.material.opacity=.55*(1-u.a)*min(1,u.a*7);q.material.color.setScalar(day)}}};
+  for(const q of this.puffs){const u=q.userData;if(u.a>1)continue;u.a+=dt/3.4;if(u.a>1){q.visible=false;continue}q.position.x+=dt*wd;q.position.z-=dt*wd*.4;q.position.y+=dt*.55*(1-u.a*.5);q.scale.setScalar(u.s*(.7+2.6*u.a));q.material.opacity=.85*(1-u.a)*min(1,u.a*7);q.material.color.setScalar(day)}}};

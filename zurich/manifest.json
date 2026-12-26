@@ -787,6 +787,119 @@
    "name": "Lindenhof"
   },
   {
+   "id": "lucy",
+   "file": "landmarks/lucy.js",
+   "x": 84,
+   "z": 67,
+   "radius": 1500,
+   "name": "Lucy, the Christmas lights"
+  },
+  {
+   "id": "mfo-park",
+   "file": "landmarks/mfo-park.js",
+   "x": 139.1,
+   "z": -4337.3,
+   "radius": 1100,
+   "hide": [
+    {
+     "id": "8A2F2DFB"
+    },
+    {
+     "id": "ED6FB892"
+    }
+   ],
+   "clear": [
+    {
+     "x": 123.42933581434386,
+     "z": -4376.773032363633,
+     "r": 2
+    },
+    {
+     "x": 27.4,
+     "z": -4620.4,
+     "r": 4.5
+    }
+   ],
+   "name": "MFO-Park"
+  },
+  {
+   "id": "oerlikon-rennbahn",
+   "file": "landmarks/oerlikon-rennbahn.js",
+   "x": 985,
+   "z": -4070,
+   "radius": 1000,
+   "hide": [
+    {
+     "id": "3E43DA5A"
+    },
+    {
+     "id": "14263E5B"
+    },
+    {
+     "id": "97846D5B"
+    },
+    {
+     "id": "DA4DC512"
+    },
+    {
+     "id": "E2EA1EE2"
+    }
+   ],
+   "clear": [
+    {
+     "x": 968,
+     "z": -4090,
+     "r": 42
+    },
+    {
+     "x": 985,
+     "z": -4060,
+     "r": 46
+    },
+    {
+     "x": 996,
+     "z": -4042,
+     "r": 42
+    }
+   ],
+   "name": "Offene Rennbahn Oerlikon"
+  },
+  {
+   "id": "oerlikon",
+   "file": "landmarks/oerlikon.js",
+   "x": 1004,
+   "z": -4277,
+   "radius": 1300,
+   "hide": [
+    {
+     "id": "3663AAF3"
+    },
+    {
+     "id": "06BBC08E"
+    },
+    {
+     "id": "0DA7951F"
+    },
+    {
+     "id": "1BFB1B8E"
+    },
+    {
+     "id": "DA2B412C"
+    },
+    {
+     "id": "C105A4F0"
+    }
+   ],
+   "clear": [
+    {
+     "x": 922,
+     "z": -4210,
+     "r": 19
+    }
+   ],
+   "name": "Hallenstadion"
+  },
+  {
    "id": "opernhaus",
    "file": "landmarks/opernhaus.js",
    "x": 711,
@@ -969,6 +1082,51 @@
     }
    ],
    "name": "Rathaus"
+  },
+  {
+   "id": "rote-fabrik",
+   "file": "landmarks/rote-fabrik.js",
+   "x": -60,
+   "z": 3260,
+   "radius": 1000,
+   "hide": [
+    {
+     "id": "9E3C2C20"
+    },
+    {
+     "id": "37F69235"
+    },
+    {
+     "id": "A249066B"
+    },
+    {
+     "id": "D4CB836A"
+    },
+    {
+     "id": "417ECF61"
+    },
+    {
+     "id": "E59DFE35"
+    }
+   ],
+   "clear": [
+    {
+     "x": 3,
+     "z": 3257,
+     "r": 11
+    },
+    {
+     "x": -6,
+     "z": 3281.5,
+     "r": 4.5
+    },
+    {
+     "x": -7,
+     "z": 3222,
+     "r": 5
+    }
+   ],
+   "name": "Rote Fabrik"
   },
   {
    "id": "schiffbau",
@@ -2044,8 +2202,8 @@
      "title": "Straight from the brand name",
      "caption": "Affoltern means apple tree. The name was written down as Afaltraha in the 9th century.",
      "hint": "Beside the old village church in Unteraffoltern, look for red among the leaves.",
-     "x": -2242.8,
-     "z": -5687,
+     "x": -2242.6,
+     "z": -5688.3,
      "r": 10
     },
     {
@@ -2070,9 +2228,9 @@
      "id": "affoltern-autobus",
      "title": "The first bus, second edition",
      "caption": "A private motor bus ran from here to Zurich from 1910. The city took it over in 1931.",
-     "hint": "Schauenbergstrasse near Zehntenhausplatz: a very small vehicle with a very serious driver.",
-     "x": -2444.6,
-     "z": -5066.4,
+     "hint": "Wehntalerstrasse, in front of the school: a very small vehicle with a very serious driver.",
+     "x": -1781.7,
+     "z": -4637,
      "r": 10
     },
     {
@@ -2150,6 +2308,123 @@
    ]
   },
   {
+   "id": "q-albisrieden",
+   "file": "quarters/q-albisrieden.js",
+   "x": -3975,
+   "z": -156,
+   "name": "Albisrieden",
+   "finds": [
+    {
+     "id": "albisrieden-eingemeindung",
+     "title": "Yesterday a cow, today a city cow",
+     "caption": "Albisrieden joined the city on 1 January 1934. In 1931, 92 per cent had voted yes. The hens had already packed.",
+     "hint": "In the old village street, someone with a bell is waiting for the tram.",
+     "x": -4126.3,
+     "z": -84.5,
+     "r": 10
+    },
+    {
+     "id": "albisrieden-dorfbach",
+     "title": "Back after seventy years",
+     "caption": "The village stream vanished into the sewers for seventy years. In 1991 it was let out again, and has not stopped talking since.",
+     "hint": "Bachwiesenstrasse: a small harbour, a very small fleet.",
+     "x": -4005.3,
+     "z": -319,
+     "r": 10
+    },
+    {
+     "id": "albisrieden-muehle",
+     "title": "The miller’s night shift",
+     "caption": "Albisrieden’s old mill stands on Wydlerweg and can be visited. The mice have never needed a ticket.",
+     "hint": "Something big and wooden wants to turn on Wydlerweg.",
+     "x": -3974,
+     "z": -248,
+     "r": 10
+    },
+    {
+     "id": "albisrieden-quellwasser",
+     "title": "Notes of moss, a long finish",
+     "caption": "Albisrieden has 38 fountains, and 13 of them run with spring water. Someone is tasting all of them in order.",
+     "hint": "A connoisseur is at work on Altstetterstrasse. The menu has one drink.",
+     "x": -4033.2,
+     "z": -271.6,
+     "r": 10
+    },
+    {
+     "id": "albisrieden-wappen",
+     "title": "A little higher on the left",
+     "caption": "The arms are a gold cross on blue, taken from the canons of the Grossmünster, who owned land here in the ninth century.",
+     "hint": "Wet paint on Albisriederstrasse, near the old village.",
+     "x": -4053.1,
+     "z": -150.4,
+     "r": 10
+    },
+    {
+     "id": "albisrieden-kirche",
+     "title": "Some assembly required",
+     "caption": "The village church went up from 1816 to 1818, to plans by Hans Conrad Stadler. This is how we imagine the first model.",
+     "hint": "Within sight of the old church stands a much smaller one.",
+     "x": -4062.7,
+     "z": -119.5,
+     "r": 10
+    },
+    {
+     "id": "albisrieden-fondue",
+     "title": "Nur no es Rüehrli",
+     "caption": "Whoever loses their bread in the pot pays for the next round. The cat has lost nothing yet.",
+     "hint": "Follow the smell of cheese up Triemlistrasse.",
+     "x": -3983.2,
+     "z": 28.6,
+     "r": 10
+    },
+    {
+     "id": "albisrieden-fuchs",
+     "title": "Table for one, by the bins",
+     "caption": "Foxes know Zurich’s bin days better than most tenants. This one has brought a napkin.",
+     "hint": "Hallerweg, between the bins: a guest in a red coat.",
+     "x": -4126.9,
+     "z": -228.2,
+     "r": 10
+    },
+    {
+     "id": "albisrieden-coiffeur",
+     "title": "Next customer, please whisper",
+     "caption": "Only the wall clock is still working. The customer went home in 45 minutes, half done.",
+     "hint": "A window on Albisriederstrasse where the scissors have gone quiet.",
+     "x": -3875.3,
+     "z": -197.7,
+     "r": 10
+    },
+    {
+     "id": "albisrieden-zucchetti",
+     "title": "It was only two weeks’ holiday",
+     "caption": "Every garden plot keeps one zucchetti that nobody dares to pick any more. Neighbours have stopped opening the door.",
+     "hint": "In der Wässeri, something green has outgrown its bed.",
+     "x": -3947.4,
+     "z": 43.9,
+     "r": 10
+    },
+    {
+     "id": "albisrieden-chatzeleitere",
+     "title": "Second floor, please use the stairs",
+     "caption": "The Chatzeleitere is Swiss architecture at its most serious: planned, screwed on, and mostly used for sitting in the way.",
+     "hint": "On Bockhornstrasse the smallest staircase has a traffic jam.",
+     "x": -4067.7,
+     "z": -289.3,
+     "r": 10
+    },
+    {
+     "id": "albisrieden-schlitten",
+     "title": "Waiting for the season",
+     "caption": "He took his sledge out of the cellar at the first cool breeze. That was in August.",
+     "hint": "On Hagenbuchrain, a man in a woolly hat believes in winter.",
+     "x": -4056.8,
+     "z": 57.3,
+     "r": 10
+    }
+   ]
+  },
+  {
    "id": "q-altstetten",
    "file": "quarters/q-altstetten.js",
    "x": -3920,
@@ -2159,7 +2434,7 @@
     {
      "id": "altstetten-goldschale",
      "title": "Mind the bowl",
-     "caption": "In October 1906 a track worker’s pickaxe hit something hard near here: a Bronze Age bowl of 907 grams of gold. It is in the Landesmuseum now.",
+     "caption": "In October 1906 a track worker’s pickaxe hit something hard in Altstetten: a Bronze Age bowl of 907 grams of gold. It is in the Landesmuseum now.",
      "hint": "Near the station somebody is digging, and something in the hole is much too shiny.",
      "x": -3832.02,
      "z": -1884.46,
@@ -2177,7 +2452,7 @@
     {
      "id": "altstetten-bahnhofstrasse",
      "title": "The other Bahnhofstrasse",
-     "caption": "Altstetterstrasse used to be called Bahnhofstrasse, too. In 1934 Altstetten joined Zurich, and one of those was enough.",
+     "caption": "Altstetterstrasse used to be called Bahnhofstrasse. Zurich already had one of those, with better watches.",
      "hint": "On Altstetterstrasse a man on a ladder is changing his address.",
      "x": -3873.04,
      "z": -1680.5,
@@ -2232,7 +2507,7 @@
      "id": "altstetten-waschplan",
      "title": "The laundry treaty",
      "caption": "Tuesday is Frau Keller’s washing day. It has been since 1974. These are not Frau Keller’s socks.",
-     "hint": "Between the railwaymen’s blocks a washing line has become a border.",
+     "hint": "On Eisenbahnerstrasse a washing line has become a border.",
      "x": -3611.19,
      "z": -1752.98,
      "r": 8
@@ -3086,6 +3361,123 @@
    ]
   },
   {
+   "id": "q-hirslanden",
+   "file": "quarters/q-hirslanden.js",
+   "x": 2616,
+   "z": 1198,
+   "name": "Hirslanden",
+   "finds": [
+    {
+     "id": "hirslanden-hirse",
+     "title": "The field that named itself",
+     "caption": "Hirslanden means millet land. Its coat of arms still shows an ear with three grains, and the sparrows still approve.",
+     "hint": "Golden plumes under a blue shield, on the uphill side of Witikonerstrasse.",
+     "x": 2484.2,
+     "z": 1253.2,
+     "r": 10
+    },
+    {
+     "id": "hirslanden-muehle",
+     "title": "Quality control",
+     "caption": "The old Hirslanden mill still stands in the village core. The night shift was always feline.",
+     "hint": "Flour sacks and a millstone near the old mill on Forchstrasse.",
+     "x": 2540.7,
+     "z": 1560.3,
+     "r": 10
+    },
+    {
+     "id": "hirslanden-abstimmung",
+     "title": "Seventy-six ayes, twenty-four grumbles",
+     "caption": "76 percent voted to join Zurich, and in 1893 the village became city. He is counting again, just in case.",
+     "hint": "A hundred ballots on a wall on Freiestrasse, and one man who doubts them.",
+     "x": 2197.2,
+     "z": 1360,
+     "r": 10
+    },
+    {
+     "id": "hirslanden-strom",
+     "title": "Do not unplug",
+     "caption": "In March 1894 the city's first electric trams rolled out of the Burgwies depot, which came with its own power station.",
+     "hint": "A very small tram charging on Forchstrasse, across from the depot.",
+     "x": 2592.2,
+     "z": 1597.9,
+     "r": 10
+    },
+    {
+     "id": "hirslanden-knechte",
+     "title": "The farmhands left their boots",
+     "caption": "The farmhands' house by the mill is a neighbourhood meeting place today. The coffee is on, the geraniums are in size 44.",
+     "hint": "Flowering footwear beside the Quartiertreff, just off Forchstrasse.",
+     "x": 2529.7,
+     "z": 1602.1,
+     "r": 10
+    },
+    {
+     "id": "hirslanden-forchbahn",
+     "title": "Summit fever, horizontal phase",
+     "caption": "The Forchbahn has carried hikers home through Hirslanden since 1912. He conquered the Forch. The Forch won on points.",
+     "hint": "Snoring from a bench at the upper end of Forchstrasse.",
+     "x": 2666.3,
+     "z": 1652.5,
+     "r": 10
+    },
+    {
+     "id": "hirslanden-coiffeur",
+     "title": "A short break, sides only",
+     "caption": "The barber dozed off at the left ear. The customer is too polite to mention it.",
+     "hint": "Look into the salon window on Freiestrasse.",
+     "x": 2136,
+     "z": 1267,
+     "r": 10
+    },
+    {
+     "id": "hirslanden-schach",
+     "title": "Mate in three crumbs",
+     "caption": "He plays white. She plays whatever she has not eaten yet.",
+     "hint": "A slow game on Hofackerstrasse, one player with wings.",
+     "x": 1947.7,
+     "z": 1273.9,
+     "r": 10
+    },
+    {
+     "id": "hirslanden-marder",
+     "title": "Connoisseur of ignition cables",
+     "caption": "Every Zurich hillside has its marten. This one asks for the wine list.",
+     "hint": "A car on Kapfstrasse that will not start tomorrow.",
+     "x": 2481.8,
+     "z": 1106.8,
+     "r": 10
+    },
+    {
+     "id": "hirslanden-waschplan",
+     "title": "The other constitution",
+     "caption": "In a Zurich house the laundry-room key passes from hand to hand. Never on a Wednesday, never early, never forgotten.",
+     "hint": "Socks at half mast on Hegibachstrasse.",
+     "x": 2079.3,
+     "z": 1035.9,
+     "r": 10
+    },
+    {
+     "id": "hirslanden-schneemann",
+     "title": "He summers in the freezer",
+     "caption": "The sledge waits outside for January. He prefers to wait inside.",
+     "hint": "A humming chest and a pair of runners on the steep Kapfstrasse.",
+     "x": 2533.1,
+     "z": 1170.6,
+     "r": 10
+    },
+    {
+     "id": "hirslanden-fenster",
+     "title": "Security system, model 1938",
+     "caption": "Cushion, binoculars, notebook. No alarm in the street has ever been faster.",
+     "hint": "You will not find her window on Witikonerstrasse. She will find you.",
+     "x": 2415.5,
+     "z": 1207.8,
+     "r": 10
+    }
+   ]
+  },
+  {
    "id": "q-hochschulen",
    "file": "quarters/q-hochschulen.js",
    "x": 900,
@@ -3545,6 +3937,123 @@
    ]
   },
   {
+   "id": "q-leimbach",
+   "file": "quarters/q-leimbach.js",
+   "x": -1496,
+   "z": 4370,
+   "name": "Leimbach",
+   "finds": [
+    {
+     "id": "leimbach-papier",
+     "title": "A long read",
+     "caption": "The mill opened in 1857 to spin cotton. From 1904 it was rebuilt to make paper, and today it is full of flats.",
+     "hint": "By the wall of the old spinning mill at Manegg, look for something that keeps unrolling.",
+     "x": -1249.46,
+     "z": 3843.79,
+     "r": 10
+    },
+    {
+     "id": "leimbach-narr",
+     "title": "It wasn’t me",
+     "caption": "Manegg Castle, up in the woods here, burned down in 1409. In Gottfried Keller’s novella “Der Narr auf Manegg” a fool is to blame.",
+     "hint": "Rellstabstrasse, on the uphill side. Follow the smell of smoke and the sound of bells.",
+     "x": -1673.94,
+     "z": 4258.5,
+     "r": 10
+    },
+    {
+     "id": "leimbach-minnesang",
+     "title": "Verse forty of one hundred and forty",
+     "caption": "Manegg Castle belonged to the Manesse family until 1393. The famous song manuscript, the Codex Manesse, bears their name.",
+     "hint": "High on Frymannstrasse, somebody is singing under a window.",
+     "x": -1666.88,
+     "z": 4143.12,
+     "r": 10
+    },
+    {
+     "id": "leimbach-teehuettli",
+     "title": "Two teas and a rope, please",
+     "caption": "On the edge of the Fallätsche stands a real tea hut. It belongs to the Alpenclub Steile Wand and has been there since 1906.",
+     "hint": "By the Falletsche school there is a mountain only as high as your bicycle bell.",
+     "x": -1593.14,
+     "z": 4375.43,
+     "r": 10
+    },
+    {
+     "id": "leimbach-sandkasten",
+     "title": "Geology, second lesson",
+     "caption": "The Fallätsche is a great bowl that erosion has cut into the Uetliberg range. The school next door is named after it.",
+     "hint": "Across from the Falletsche school, someone is moving a mountain with a spoon.",
+     "x": -1612.59,
+     "z": 4361.39,
+     "r": 10
+    },
+    {
+     "id": "leimbach-hochregal",
+     "title": "Third aisle, forty up",
+     "caption": "In 1968 Leimbach got what was then the largest mechanical high-bay warehouse in Europe. Some people here still stack that way.",
+     "hint": "Behind the little works building on Leimbachstrasse: look up at the jam.",
+     "x": -1346.28,
+     "z": 4427.37,
+     "r": 10
+    },
+    {
+     "id": "leimbach-perron",
+     "title": "The seven-fourteen of yesterday",
+     "caption": "He came down from the Albis ridge with a full basket and sat down for just a moment.",
+     "hint": "Near the station on Leimbachstrasse, a bench and a gentle snore.",
+     "x": -1385.67,
+     "z": 4447.55,
+     "r": 10
+    },
+    {
+     "id": "leimbach-fuchs",
+     "title": "Collection is on Thursday",
+     "caption": "The woods start at the last house. The foxes have read the waste calendar.",
+     "hint": "In the Bruderwies, where the bins stand, a tail is showing.",
+     "x": -1435.8,
+     "z": 4374.84,
+     "r": 10
+    },
+    {
+     "id": "leimbach-katzenleiter",
+     "title": "Private staircase, no visitors",
+     "caption": "Four landings, no handrail, one very slow resident. The Swiss cat ladder follows its own building code.",
+     "hint": "On Tuschgenweg, look along the wall instead of the path.",
+     "x": -1685.82,
+     "z": 4699.72,
+     "r": 10
+    },
+    {
+     "id": "leimbach-fondue",
+     "title": "Whoever drops the bread",
+     "caption": "House rule number one: lose your bread, wash the pot. Number two: the balcony door stays shut, the curtains smell enough.",
+     "hint": "On Leimbachstrasse, near the bend, a red pot on a small balcony.",
+     "x": -1568.24,
+     "z": 4721.6,
+     "r": 10
+    },
+    {
+     "id": "leimbach-stotzig",
+     "title": "Optimist, model year December",
+     "caption": "“Stotzig” is Swiss German for steep, and Stotzweg and Stotzstrasse live up to it. All that is missing is the snow.",
+     "hint": "On Stotzweg somebody has been ready since autumn.",
+     "x": -1605,
+     "z": 4737.89,
+     "r": 10
+    },
+    {
+     "id": "leimbach-waschplan",
+     "title": "Tuesday belongs to Frau Hösli",
+     "caption": "You can change your canton, your car and your religion. The laundry rota of a Zurich block of flats is harder.",
+     "hint": "On Wegackerstrasse, socks in strict order of size.",
+     "x": -1555.76,
+     "z": 4236.59,
+     "r": 10
+    }
+   ]
+  },
+  {
    "id": "q-lindenhof",
    "file": "quarters/q-lindenhof.js",
    "x": 183,
@@ -3700,8 +4209,8 @@
      "title": "One horsepower, no timetable app",
      "caption": "From 1882 to 1896 a horse tram joined Riesbach with the main station. Delays were blamed on oats.",
      "hint": "Hooves, not wheels, on Seefeldstrasse.",
-     "x": 1133,
-     "z": 1408.9,
+     "x": 1136.6,
+     "z": 1435.1,
      "r": 10
     },
     {
@@ -3752,10 +4261,10 @@
     {
      "id": "muehlebach-schlitten",
      "title": "Waiting since the last proper winter",
-     "caption": "A Davos sledge, parked in Olivengasse in hope. The geraniums have moved in on a temporary lease.",
-     "hint": "Two curved runners on the slope at Olivengasse.",
-     "x": 1534.8,
-     "z": 1003.5,
+     "caption": "A Davos sledge, parked in Mainaustrasse in hope. The geraniums have moved in on a temporary lease.",
+     "hint": "Two curved runners by a wall in Mainaustrasse.",
+     "x": 1206.4,
+     "z": 1324.2,
      "r": 10
     },
     {
@@ -4116,6 +4625,240 @@
      "hint": "A low, slow note on Stüssihofstatt, and a cat with an opinion.",
      "x": 457.6,
      "z": 78,
+     "r": 10
+    }
+   ]
+  },
+  {
+   "id": "q-schwamendingen",
+   "file": "quarters/q-schwamendingen.js",
+   "x": 2548,
+   "z": -3527,
+   "name": "Schwamendingen-Mitte",
+   "finds": [
+    {
+     "id": "schwamendingen-vorspann",
+     "title": "Two horsepower, eight hooves",
+     "caption": "Schwamendingen’s farmers hired out horses and oxen to help carts over the Zürichberg. The original breakdown service.",
+     "hint": "Somebody is parked in front of the old inn without a permit, chewing.",
+     "x": 2539.6,
+     "z": -3467.6,
+     "r": 10
+    },
+    {
+     "id": "schwamendingen-hirschen",
+     "title": "Off duty",
+     "caption": "The Hirschen on Schwamendingerplatz dates from 1738. After all those years on the sign, the stag has come down for one himself.",
+     "hint": "The old inn by the square. Look for antlers at table height.",
+     "x": 2536.5,
+     "z": -3485.4,
+     "r": 10
+    },
+    {
+     "id": "schwamendingen-tram",
+     "title": "It’ll be along any minute",
+     "caption": "Schwamendingen got a tram in 1906 and lost it to the bus in 1931. The next one came in 1986. He kept his place.",
+     "hint": "A very patient gentleman on Schwamendingerplatz.",
+     "x": 2580,
+     "z": -3536,
+     "r": 10
+    },
+    {
+     "id": "schwamendingen-gartenstadt",
+     "title": "Water twice a week",
+     "caption": "City architect A. H. Steiner’s 1948 plan made Schwamendingen a garden city: rows of houses with green in between. It seems to be taking.",
+     "hint": "Between the long houses on Saatlenstrasse, someone is watering a whole quarter.",
+     "x": 2523.3,
+     "z": -3530.1,
+     "r": 10
+    },
+    {
+     "id": "schwamendingen-ueberlandpark",
+     "title": "Put a lid on it",
+     "caption": "Since May 2025 the Ueberlandpark runs along the roof of the motorway tunnel: about 950 metres long, 30 wide and 8 up in the air.",
+     "hint": "On Saatlenstrasse a child has solved the traffic, in cardboard.",
+     "x": 2473.9,
+     "z": -3571,
+     "r": 10
+    },
+    {
+     "id": "schwamendingen-1934",
+     "title": "Citizen Cow",
+     "caption": "On 1 January 1934 the village of Schwamendingen joined the city of Zurich. Farming went on into the 1940s, now with an address.",
+     "hint": "West along Winterthurerstrasse, the city’s newest resident is being registered.",
+     "x": 2431.4,
+     "z": -3459.4,
+     "r": 10
+    },
+    {
+     "id": "schwamendingen-samichlaus",
+     "title": "Home for his feet",
+     "caption": "Schwamendingen’s old church is first named as Saint Nicholas’s in 1481. The saint drops by out of season, for the footbath.",
+     "hint": "By the old church: a donkey, a red coat and one bucket.",
+     "x": 2706.6,
+     "z": -3426.8,
+     "r": 10
+    },
+    {
+     "id": "schwamendingen-zwerge",
+     "title": "Collective gnome bargaining",
+     "caption": "The garden gnomes of Aprikosenstrasse demand more garden, less wind and one apricot each.",
+     "hint": "A very short demonstration on Aprikosenstrasse.",
+     "x": 2474.6499999999996,
+     "z": -3715.05,
+     "r": 10
+    },
+    {
+     "id": "schwamendingen-buesileiter",
+     "title": "Express and local",
+     "caption": "One cat ladder, two cats, no passing place. Someone will have to reverse.",
+     "hint": "Look up the wall on Stettbachstrasse.",
+     "x": 2735.6,
+     "z": -3396,
+     "r": 10
+    },
+    {
+     "id": "schwamendingen-fuchs",
+     "title": "Night shift, wrong bag",
+     "caption": "In Zurich, rubbish goes in the paid-for Züri-Sack. The fox has read the rules and is waiting for you to break them.",
+     "hint": "By the bins at Heerenwiesen, an inspector with a tail.",
+     "x": 2710,
+     "z": -3666.7,
+     "r": 10
+    },
+    {
+     "id": "schwamendingen-coiffeur",
+     "title": "Half a shave",
+     "caption": "The barber on Winterthurerstrasse only closed his eyes to concentrate. That was at ten.",
+     "hint": "A red-white-blue pole and a gentle snore on Winterthurerstrasse.",
+     "x": 2596.4,
+     "z": -3471.2,
+     "r": 10
+    },
+    {
+     "id": "schwamendingen-schach",
+     "title": "Check, since Tuesday",
+     "caption": "Table three on Schwamendingerplatz. White is thinking, Black is asleep, the pigeon is winning.",
+     "hint": "Two pensioners and a referee with feathers, in the middle of the square.",
+     "x": 2557,
+     "z": -3541,
+     "r": 10
+    }
+   ]
+  },
+  {
+   "id": "q-seebach",
+   "file": "quarters/q-seebach.js",
+   "x": 482,
+   "z": -5443,
+   "name": "Seebach",
+   "finds": [
+    {
+     "id": "seebach-eva",
+     "title": "The stoker is not amused",
+     "caption": "From 1905 the Oerlikon engine works ran electric trains from Seebach to Wettingen on 15,000 volts. In 1909 steam came back and the wires came down.",
+     "hint": "A very small locomotive with very big plans, close to Seebach station.",
+     "x": 464.73,
+     "z": -5007.47,
+     "r": 10
+    },
+    {
+     "id": "seebach-katzenbach",
+     "title": "Written by the cat",
+     "caption": "Seebach is named after its stream. The stream itself changed its name later: today it is the Katzenbach.",
+     "hint": "Someone with paws has been correcting a sign on the Katzenbachstrasse.",
+     "x": 630.4,
+     "z": -5528.71,
+     "r": 10
+    },
+    {
+     "id": "seebach-tram1897",
+     "title": "Next stop: Glattbrugg, 1908",
+     "caption": "The tram from Zurich via Oerlikon reached Seebach in 1897. From 1908 to 1930 it even went on to Glattbrugg.",
+     "hint": "By the terminus, a tram made of cardboard is ready to depart.",
+     "x": 837.03,
+     "z": -5379.71,
+     "r": 10
+    },
+    {
+     "id": "seebach-ja",
+     "title": "One lonely Nei",
+     "caption": "In 1931 Seebach voted by an overwhelming majority to join Zurich. On 1 January 1934 the village woke up as part of the city.",
+     "hint": "Slips of paper are still being counted on the Seebacherstrasse.",
+     "x": 373.37,
+     "z": -5527.29,
+     "r": 10
+    },
+    {
+     "id": "seebach-giger",
+     "title": "The gnome from the late show",
+     "caption": "H.-R.-Giger-Weg was named in 2016 after the artist who dreamed up Alien and lived and worked in Seebach until 2014. The gnomes have adapted.",
+     "hint": "Something ribbed and shiny is watering geraniums beside H.-R.-Giger-Weg.",
+     "x": 1100.56,
+     "z": -5512.83,
+     "r": 10
+    },
+    {
+     "id": "seebach-voliere",
+     "title": "Full board, please",
+     "caption": "The Voliere Seebach is an aviary by the Katzenbach. Word has got around among the sparrows.",
+     "hint": "A queue with tiny suitcases outside the aviary.",
+     "x": 747.95,
+     "z": -5574.5,
+     "r": 10
+    },
+    {
+     "id": "seebach-honig",
+     "title": "Honesty box, guarded by 40,000",
+     "caption": "On the Honigstrasse the honey sells itself. Exact change is appreciated, and so is walking slowly.",
+     "hint": "Follow the humming along the street with the sweetest name in Seebach.",
+     "x": 423.66,
+     "z": -5873.66,
+     "r": 10
+    },
+    {
+     "id": "seebach-schlitten",
+     "title": "He left in March",
+     "caption": "A hat, a carrot, three pieces of coal and a sledge nobody has collected. The Buhnrain keeps its winters.",
+     "hint": "Something was forgotten at the foot of the Buhnhügel.",
+     "x": 271.7,
+     "z": -5479.09,
+     "r": 10
+    },
+    {
+     "id": "seebach-waschplan",
+     "title": "Tuesday, 14 to 17, Frau Unbekannt",
+     "caption": "The laundry plan is the oldest constitution in the house. One sock has gone missing, and there will be a letter.",
+     "hint": "Washing in the breeze and a very strict piece of paper, Katzenbachstrasse.",
+     "x": 688.55,
+     "z": -5456.41,
+     "r": 10
+    },
+    {
+     "id": "seebach-fondue",
+     "title": "Whoever drops the bread",
+     "caption": "...washes up. That is the law from here to Geneva, and the cat on the ladder has come as a witness.",
+     "hint": "A low balcony on the Höhenring smells of Gruyère and white wine.",
+     "x": 477.88,
+     "z": -5184.44,
+     "r": 10
+    },
+    {
+     "id": "seebach-fuchs",
+     "title": "He knows the collection days",
+     "caption": "Foxes have been city dwellers in Zurich for decades. This one sorts his glass, paper and cervelat.",
+     "hint": "By the bins on the Köschenrütistrasse somebody with a brush tail is reading.",
+     "x": -5.13,
+     "z": -5579.2,
+     "r": 10
+    },
+    {
+     "id": "seebach-coiffeur",
+     "title": "Just closing his eyes for a moment",
+     "caption": "Coiffeur Traugott has no appointment until four. The customer has no hair since noon.",
+     "hint": "Look for the striped pole on the Schaffhauserstrasse, and ride quietly.",
+     "x": 926.49,
+     "z": -5535.9,
      "r": 10
     }
    ]
@@ -4868,7 +5611,7 @@
     {
      "id": "witikon-direkt",
      "title": "Still waiting for the direct bus",
-     "caption": "For decades Witikon asked for a bus straight into the city centre without changing. It came in December 2017. Nobody has told him.",
+     "caption": "Again and again Witikon asked for a bus straight into the city centre without changing. It came in December 2017. Nobody has told him.",
      "hint": "Someone very patient near the stops in the centre of Witikon.",
      "x": 3766,
      "z": 1584.1,
@@ -4895,7 +5638,7 @@
     {
      "id": "witikon-kuh",
      "title": "Head of the only industry",
-     "caption": "As late as 1923 the count found not one industrial worker in Witikon. The village lived from its fields and its forest.",
+     "caption": "As late as 1923 Witikon had not one industrial worker. The village lived from its fields and its forest.",
      "hint": "Near the Meyerhof barn, somebody is being milked.",
      "x": 4251.35,
      "z": 1452.12,
@@ -4996,8 +5739,8 @@
      "title": "The feet were converted first",
      "caption": "Until Wollishofen’s own church was consecrated in 1702, its farmers walked to Kilchberg for the sermon.",
      "hint": "A row of tired boots beside the old church.",
-     "x": -288,
-     "z": 3329.6,
+     "x": -286,
+     "z": 3329,
      "r": 10
     },
     {
@@ -5151,6 +5894,11 @@
    "id": "night",
    "file": "systems/night.js",
    "order": 75
+  },
+  {
+   "id": "opening",
+   "file": "systems/opening.js",
+   "order": 1
   },
   {
    "id": "overhead-wires",

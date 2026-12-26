@@ -61,16 +61,18 @@ export default{id:'photo',order:95,on:false,
  zoom(q){this.mm=cl(this.mm*q,...MM);this.lens()},
  hide(b){this.hidden=b;this.root.classList.toggle('clean',b);if(b){this.tip.textContent=matchMedia('(pointer:coarse)').matches?'Tap the picture to bring the controls back':'H brings the controls back';this.tip.classList.remove('gone');this.tipT=2.2}},
  /** the part of the window that ends up in the picture */
- frame(){const W=innerWidth,H=innerHeight;if(this.film!=='card')return{x:0,y:0,w:W,h:H};return cardRect(W,H-(this.barH||130)).pic},
+ frame(){const W=innerWidth,H=innerHeight;if(this.film!=='card')return{x:0,y:0,w:W,h:H};return cardRect(W,H-this.below()).pic},
+ /** height at the foot of the window kept free of the postcard: the controls, and on an upright phone the arrows */
+ below(){return(this.barH||130)+(innerWidth<innerHeight&&getComputedStyle(this.pad).display!=='none'?118:0)},
  /** focal length on 35 mm film: the short side of the picture is 24 mm */
- lens(){const k=this.ctx.camera,W=innerWidth,H=innerHeight;if(this.bar.offsetHeight)this.barH=this.bar.offsetHeight+16;const F=this.frame();k.fov=2*atan(12/this.mm*H/min(F.w,F.h))/RAD;k.near=.08*max(1,this.mm/24);
+ lens(){const k=this.ctx.camera,W=innerWidth,H=innerHeight;if(this.bar.offsetHeight){this.barH=this.bar.offsetHeight+16;this.pad.style.bottom=this.barH+8+'px'}const F=this.frame();k.fov=2*atan(12/this.mm*H/min(F.w,F.h))/RAD;k.near=.08*max(1,this.mm/24);
   const ox=W/2-(F.x+F.w/2),oy=H/2-(F.y+F.h/2);if(abs(ox)+abs(oy)>1)k.setViewOffset(W,H,ox,oy,W,H);else k.clearViewOffset();k.updateProjectionMatrix();this.show()},
  /** controls and overlay follow the state */
  show(){const t=this.ctx.time;for(const b of this.filmB)b.setAttribute('aria-pressed',b.dataset.v===this.film);for(const b of this.seasonB)b.setAttribute('aria-pressed',b.dataset.v===t.season);this.gridT.setAttribute('aria-pressed',this.grid);this.riderT.setAttribute('aria-pressed',this.rider);
   this.mmIn.value=log(this.mm/MM[0])/log(MM[1]/MM[0]);this.mmOut.textContent=round(this.mm)+' mm';this.rollIn.value=this.roll;this.rollOut.textContent=this.roll?abs(this.roll)+'° '+(this.roll>0?'left':'right'):'Level';this.hourIn.value=t.hour;this.hourOut.textContent=clock(t.hour);
   if(this.sky!==t.season){this.sky=t.season;const su=t.season==='summer',L=[];for(let h=0;h<=24;h+=.5){const D=(su?21.6:-22.6)*RAD,A=(h-(su?13.53:12.52))*15*RAD,a=Math.asin(sin(47.37*RAD)*sin(D)+cos(47.37*RAD)*cos(D)*cos(A))/RAD;L.push(a<-9?'#1d2b52':a<-3?'#46548c':a<3?'#e08a4e':a<10?'#f3c877':'#a9d3ee')}this.hourIn.style.setProperty('--track',`linear-gradient(90deg,${L.join()})`)}
   const c=this.over,W=innerWidth,H=innerHeight,d=min(2,devicePixelRatio||1);c.width=W*d;c.height=H*d;const g=c.getContext('2d');g.scale(d,d);
-  if(this.film==='card'){const R=cardRect(W,H-(this.barH||130));g.fillStyle='#0b151dc4';g.beginPath();g.rect(0,0,W,H);g.rect(R.x,R.y,R.w,R.h);g.fill('evenodd');paintCard(g,R,this.place,t.season)}
+  if(this.film==='card'){const R=cardRect(W,H-this.below());g.fillStyle='#0b151dc4';g.beginPath();g.rect(0,0,W,H);g.rect(R.x,R.y,R.w,R.h);g.fill('evenodd');paintCard(g,R,this.place,t.season)}
   if(this.grid)paintGrid(g,this.frame())},
  shift(x,y,z){const c=this.ctx,w=c.world,k=c.camera.position,o=c.player.pos,q={x:k.x+x,z:k.z+z};let Y=k.y+y;if(Y-w.ground(q.x,q.z,Y)<8)w.collide(q,.3); // low down the walls hold, higher up the camera flies over the roofs
   const dx=q.x-o.x,dy=Y-o.y,dz=q.z-o.z,l=hypot(dx,dy,dz),s=l>REACH?REACH/l:1;k.set(o.x+dx*s,o.y+dy*s,o.z+dz*s);k.y=max(k.y,w.ground(k.x,k.z,k.y+.5)+.25)},
@@ -86,7 +88,7 @@ export default{id:'photo',order:95,on:false,
   r.copyFramebufferToTexture(this.tex);const U=this.mat.uniforms;U.m.value=this.tex;U.res.value.copy(s);U.film.value=Object.keys(FILMS).indexOf(this.film);U.s.value=s.y/900;r.render(this.pass,this.pcam)},
  shoot(){if(!this.on||!this.print.hidden)return null;const c=this.ctx,r=c.renderer,W=innerWidth,H=innerHeight,F=this.frame(),card=this.film==='card',pr=r.getPixelRatio(),T={low:1600,medium:2200,high:2800}[c.quality.name]||2000;
   const S=min(T/max(F.w,F.h),3600/max(W,H),r.capabilities.maxTextureSize/max(W,H)),out=document.createElement('canvas'),g=out.getContext('2d');
-  try{r.setPixelRatio(1);r.setSize(round(W*S),round(H*S),false);this.draw();const R=card?cardRect(W,H-(this.barH||130)):F;out.width=round(R.w*S);out.height=round(R.h*S);g.drawImage(c.canvas,F.x*S,F.y*S,F.w*S,F.h*S,(F.x-R.x)*S,(F.y-R.y)*S,F.w*S,F.h*S);
+  try{r.setPixelRatio(1);r.setSize(round(W*S),round(H*S),false);this.draw();const R=card?cardRect(W,H-this.below()):F;out.width=round(R.w*S);out.height=round(R.h*S);g.drawImage(c.canvas,F.x*S,F.y*S,F.w*S,F.h*S,(F.x-R.x)*S,(F.y-R.y)*S,F.w*S,F.h*S);
    if(card){g.scale(S,S);g.translate(-R.x,-R.y);paintCard(g,R,this.place,c.time.season)}}
   finally{r.setPixelRatio(pr);r.setSize(W,H,false);this.draw()}
   this.out=out;this.img.src=out.toDataURL('image/jpeg',.93);this.copyB.textContent='Copy picture';this.print.hidden=false;this.print.classList.toggle('card',card);this.flash.classList.remove('go');void this.flash.offsetWidth;this.flash.classList.add('go');c.input.keys.clear();

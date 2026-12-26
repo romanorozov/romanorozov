@@ -59,7 +59,7 @@ export default{id:'railings-walls',order:47,
   const off=p=>this.lane(p.x,p.z,(r,d)=>r.c<9&&!(r.f&5)&&d<r.w/2+(r.c<8&&r.w>5?1.6:.1));let a=0,b=q.length-1;while(a<b&&off(q[a]))a++;while(b>a&&off(q[b]))b--;q=q.slice(a,b+1);if(q.length<7)return;yield;
   const m=q[q.length>>1];for(const f of w.floors)if(f.id!=='railings-walls'&&abs(m.x-f.x)<f.r&&abs(m.z-f.z)<f.r&&f.at(m.x,m.z,w.terrain(m.x,m.z)+1)>w.terrain(m.x,m.z)+.25)return;
   const h0=max(.7,s.w/2),wood=this.inWood(m.x,m.z),R=this.ctx.kit.rng(round(m.x*7+m.z*13)),n=q.length;
-  for(let i=0;i<n;i++){const p=q[i];if(i%4===0){const g=(sx,sz)=>{const d=this.ray(p.x,p.z,sx,sz,h0+1.3);return d<h0+1.25?[max(.05,d-.02),1]:[h0,0]};[p.l,p.wl]=g(p.dz,-p.dx);[p.r,p.wr]=g(-p.dz,p.dx);if(i%16===0)yield}else{const o=q[i-i%4];p.l=o.l;p.r=o.r;p.wl=o.wl;p.wr=o.wr}}
+  for(let i=0;i<n;i++){const p=q[i];if(i%4===0){const g=(sx,sz)=>{const d=this.ray(p.x,p.z,sx,sz,h0+1.3);return d<h0+1.25?[max(.05,d-.02),1]:[h0,0]};[p.l,p.wl]=g(p.dz,-p.dx);[p.r,p.wr]=g(-p.dz,p.dx);{const t=w.terrain(p.x,p.z);for(const[k,f,S]of[['l','wl',-1],['r','wr',1]]){const W=p[k];for(let e=.4;e<=W;e+=.2)if(w.terrain(p.x-p.dz*S*e,p.z+p.dx*S*e)>t+.38){p[k]=max(.55,e-.1);if(p[k]<W)p[f]=0;break}}}if(i%16===0)yield}else{const o=q[i-i%4];p.l=o.l;p.r=o.r;p.wl=o.wl;p.wr=o.wr}}
   for(const k of['l','r']){const v=q.map((_,i)=>{let z=9;for(let e=-4;e<=4;e++)z=min(z,q[max(0,min(n-1,i+e))][k]);return z});q.forEach((p,i)=>p[k]=v[i])}
   if(q.filter(p=>p.l+p.r<.9).length>n*.3)return;
   const H=q.map(p=>{const t=w.terrain(p.x,p.z);let h=t;for(const e of[-p.l*.9,p.r*.9])h=max(h,w.terrain(p.x-p.dz*e,p.z+p.dx*e));return min(h,t+.45)});
@@ -87,14 +87,14 @@ export default{id:'railings-walls',order:47,
     if(wide<2.6&&S<0&&!q.some((p,i)=>i%8===0&&w.terrain(p.x+p.dz*(p.l+1.4),p.z-p.dx*(p.l+1.4))<Z[i]-.8)&&(wood||R()<.6))continue;
     const pc=wood?LARCH:iron,pk=wood?WOOD:IRON,pr=wood?.05:.021;for(let i=1;i<n;i+=6){const p=q[i];if(p.l+p.r<1.1||this.wallNear(p.x-p.dz*S*(p[ke]-.12),p.z+p.dx*S*(p[ke]-.12),.02)){post=null;continue}const e=S*(p[ke]+(p[kw]?-.1:wood?.05:.12)),x=p.x-p.dz*e,z=p.z+p.dx*e,y=Z[i]+(p[kw]||wood?0:.1),t=[x,y,z],drop=w.terrain(p.x-p.dz*S*(p[ke]+1.4),p.z+p.dx*S*(p[ke]+1.4))<Z[i]-.8;
      if(!p[kw]||wood)M.bar([x,y-.25,z],[x,y+.93,z],pr,pc,pk);else M.bar([x,y+.86,z],[x-p.dz*S*.1,y+.8,z+p.dx*S*.1],.01,pc,pk,3);
-     if(post){M.bar([post[0],post[1]+.93,post[2]],[x,y+.93,z],wood?.045:.024,pc,pk,wood?6:5);if(!p[kw])M.bar([post[0],post[1]+.48,post[2]],[x,y+.48,z],wood?.035:.012,pc,pk);if(drop&&!wood)for(let k=1;k<12;k++){const u=k/12,X=post[0]+(x-post[0])*u,V=post[1]+(y-post[1])*u,W=post[2]+(z-post[2])*u;M.bar([X,V+.06,W],[X,V+.92,W],.008,pc,pk,3,M.D)}}
+     if(post){M.bar([post[0],post[1]+.93,post[2]],[x,y+.93,z],wood?.045:.024,pc,pk,wood?6:5);if(!p[kw])M.bar([post[0],post[1]+.48,post[2]],[x,y+.48,z],wood?.035:.012,pc,pk);if(drop&&!wood&&!p[kw])for(let k=1;k<12;k++){const u=k/12,X=post[0]+(x-post[0])*u,V=post[1]+(y-post[1])*u,W=post[2]+(z-post[2])*u;M.bar([X,V+.06,W],[X,V+.92,W],.008,pc,pk,3,M.D)}}
      post=t}yield}},
  // ---- gardens along a street
  *gardens(M,s,side,c){const w=this.ctx.world,q=this.sample(s.p,ST),n=q.length;if(n<14)return;const F=s.w/2+(s.c===7?.8:2.15),R=this.ctx.kit.rng(round(q[0].x*3+q[0].z*11)*2+side),pt=[];
   for(let i=0;i<n;i++){const p=q[i],nx=-p.dz*side,nz=p.dx*side;pt.push({x:p.x+nx*F,z:p.z+nz*F,nx,nz,dx:p.dx*side,dz:p.dz*side,hd:99})}
-  for(let i=0;i<n;i+=2){const p=pt[i],d=this.ray(p.x,p.z,p.nx,p.nz,17);p.hd=d<16.9?d:99;if(pt[i+1])pt[i+1].hd=p.hd;if(i%12===0)yield}
-  if(!pt.some(p=>p.hd<17))return;
-  for(let i=0;i<n;i++){const p=pt[i];let h=99;for(let e=-18;e<=18;e+=2)h=min(h,pt[max(0,min(n-1,i+e))].hd);p.ok=h<17&&p.hd>1.9;let near=99;for(let e=-4;e<=4;e+=2)near=min(near,pt[max(0,min(n-1,i+e))].hd);p.room=min(3,near-.25);if(p.room<1.4)p.ok=false;
+  for(let i=0;i<n;i+=2){const p=pt[i],d=this.ray(p.x,p.z,p.nx,p.nz,27);p.hd=d<26.9?d:99;if(pt[i+1])pt[i+1].hd=p.hd;if(i%12===0)yield}
+  if(!pt.some(p=>p.hd<27))return;
+  for(let i=0;i<n;i++){const p=pt[i];let h=99;for(let e=-18;e<=18;e+=2)h=min(h,pt[max(0,min(n-1,i+e))].hd);p.ok=h<27&&p.hd>1.9;let near=99;for(let e=-4;e<=4;e+=2)near=min(near,pt[max(0,min(n-1,i+e))].hd);p.room=min(3,near-.25);if(p.room<1.4)p.ok=false;
    if(p.ok&&(i&1)&&i<n-1&&!pt[i-1].ok)p.ok=false;else if(p.ok)p.ok=!this.wallNear(p.x+p.nx*.4,p.z+p.nz*.4,1)&&!this.lane(p.x+p.nx*.35,p.z+p.nz*.35,(r,d)=>d<r.w/2+(r.c<8?1.95:r.c>=15?1.6:.9))&&!this.thing(p.x+p.nx*.3,p.z+p.nz*.3);if(i%6===0)yield}
   for(const p of pt)if(p.ok){p.y=w.terrain(p.x,p.z);p.up=w.terrain(p.x+p.nx*p.room,p.z+p.nz*p.room)-p.y}
   let a=0;while(a<n){if(!pt[a].ok){a++;continue}let b=a;while(b+1<n&&pt[b+1].ok)b++;

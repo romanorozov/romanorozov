@@ -102,3 +102,9 @@ Night (for t-speed too):
 - Night unchecked: red tower lamps, rain, car bodies behind headlights, summer at 17.5 and 20 h.
 - Dolder: hotel 75.6k triangles, 14 meshes; terrain humps cover part of the terrace wall (a line in js/levels.js could flatten); sleepers partly buried; colours, cars, middle stops estimated; summer rink and platforms not photographed.
 - Kreis 4: facades, portal, church colours, monument from memory; two windows of St. Jakob overlap; script neon hard to read at an angle; triangles unmeasured.
+- Touch: no real phone or gamepad tried; pull-down roll-back untested; gamepad landing from the map not seen to finish.
+- Quarters in general (Affoltern, Wollishofen and others): most shop signs only placed by the tool, few seen; ride past some with --at. Ground at house walls was changed (js/worker.js seat): check that scenes and doorsteps still sit on the ground.
+- Muehlebach: horse's feedbag and snowman's sign not photographed; lanterns at night; customs from memory (t-facts).
+- Olivengasse near x 1535, z 1003: the ground at the house wall lies clearly below the carriageway edge, so things by the wall are half hidden.
+- Railings/walls: riding the stairs, wall collisions, night untested; seen only with few systems on. Weinbergstrasse near (540,-930): parked cars stick out over a steep bank where a retaining wall stands in reality: check it.
+- Photo mode: real drag, pinch, WASD input, clipboard copy, phone sharing and 'high' quality untested. NOTE: inside a claude.ai artifact, downloads/clipboard/share may be blocked: needs a fallback (show the picture to save by hand).

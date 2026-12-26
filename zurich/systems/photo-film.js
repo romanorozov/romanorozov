@@ -23,8 +23,8 @@ export function paintCard(g,R,place,season){const P=R.pic,w=P.w,t=w>P.h?w:w*1.32
  // cream board with a little age at the rim
  g.beginPath();g.rect(R.x,R.y,R.w,R.h);g.rect(P.x,P.y,P.w,P.h);g.fillStyle='#f4ecd8';g.fill('evenodd');g.save();g.clip('evenodd');const q=g.createRadialGradient(R.x+R.w/2,R.y+R.h/2,R.h*.55,R.x+R.w/2,R.y+R.h/2,R.w*.62);q.addColorStop(0,'#b98f4a00');q.addColorStop(1,'#b98f4a38');g.fillStyle=q;g.fillRect(R.x,R.y,R.w,R.h);g.restore();
  g.lineWidth=t*.0012;g.strokeStyle='#5b46387a';g.strokeRect(P.x,P.y,P.w,P.h);
- // lettering: red script-like italics with a cream edge, climbing gently
- g.save();g.translate(P.x+t*.05,P.y+t*.098);g.rotate(-.07);g.lineJoin='round';g.textBaseline='alphabetic';
+ // lettering: red script-like italics with a cream edge, climbing gently; low on the card, so that towers and sky stay free
+ g.save();g.translate(P.x+t*.05,P.y+P.h-t*.185);g.rotate(-.07);g.lineJoin='round';g.textBaseline='alphabetic';
  const word=(s,x,y,z)=>{g.font=`italic 700 ${z}px ${SERIF}`;g.fillStyle=g.strokeStyle='#3a1a1a8c';g.lineWidth=z*.13;g.strokeText(s,x+z*.035,y+z*.05);g.strokeStyle='#fbf3df';g.strokeText(s,x,y);g.fillStyle='#bf2a1e';g.fillText(s,x,y);return g.measureText(s).width};
  const y=t*.128,Z=t*.152;g.font=`italic 700 ${Z}px ${SERIF}`;const L=g.measureText('Zürich').width,x0=t*.035;
  const sw=(d,c)=>{g.beginPath();g.moveTo(x0+Z*.02,y+Z*.2+d);g.bezierCurveTo(x0+L*.3,y+Z*.06+d,x0+L*.7,y+Z*.1+d,x0+L*1.06,y+Z*.17+d);g.bezierCurveTo(x0+L*.7,y+Z*.17+d,x0+L*.3,y+Z*.15+d,x0+Z*.02,y+Z*.2+d);g.closePath();c()};
@@ -64,7 +64,6 @@ export const CSS=`
 #photo .flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}#photo .flash.go{animation:photo-flash .4s ease-out}
 @keyframes photo-flash{0%{opacity:.85}100%{opacity:0}}@keyframes photo-print{from{transform:translateY(24px) scale(.96);opacity:0}}
 @media(prefers-reduced-motion:reduce){#photo .flash.go,#photo .print img{animation:none}}
-@media(pointer:coarse){#photo .pad{position:absolute;left:12px;right:12px;bottom:calc(100% - 100vh + 210px);display:grid;grid-template:"a w d . e" 50px "a s d . q" 50px/50px 50px 50px 1fr 50px;gap:6px;pointer-events:none}#photo .pad button{pointer-events:auto;touch-action:none;background:#14212ba6;padding:0}#photo .KeyW{grid-area:w}#photo .KeyA{grid-area:a}#photo .KeyS{grid-area:s}#photo .KeyD{grid-area:d}#photo .KeyE{grid-area:e}#photo .KeyQ{grid-area:q}}
-@media(max-width:860px){#photo .bar{flex-direction:column;gap:10px;padding:12px}#photo .line{flex-wrap:wrap;gap:8px 14px}#photo .line .film{flex:1 0 100%}#photo .film button{flex:1 1 auto;padding:0 7px}#photo .take{flex-direction:row-reverse;justify-content:center;position:relative}#photo .leave{position:absolute;left:0}#photo .shut{width:52px;height:52px}#photo .pad{bottom:266px}#photo .sl.hour{flex:1 0 100%}}
-@media(max-height:460px){#photo .pad{bottom:150px}}
+@media(pointer:coarse){#photo .pad{position:absolute;left:12px;right:12px;display:grid;grid-template:". w . . e" 50px "a s d . q" 50px/50px 50px 50px 1fr 50px;gap:6px;pointer-events:none}#photo .pad button{pointer-events:auto;touch-action:none;background:#14212ba6;padding:0}#photo .KeyW{grid-area:w}#photo .KeyA{grid-area:a}#photo .KeyS{grid-area:s}#photo .KeyD{grid-area:d}#photo .KeyE{grid-area:e}#photo .KeyQ{grid-area:q}}
+@media(max-width:860px){#photo .bar{flex-direction:column;gap:10px;padding:12px}#photo .line{flex-wrap:wrap;gap:8px 14px}#photo .line .film{flex:1 0 100%}#photo .film button{flex:1 1 auto;padding:0 7px}#photo .take{flex-direction:row-reverse;justify-content:center;position:relative}#photo .leave{position:absolute;left:0}#photo .shut{width:52px;height:52px}#photo .sl.hour{flex:1 0 100%}}
 `;

@@ -49,14 +49,14 @@ const GOODS={
  wool(b,r){for(let i=0;i<9;i++)b.dome(-1.22+i*.305,1.13,1.06,.11,pick(r,['#b3473d','#3a6a80','#d9cdb4','#c08a34','#55704f']),'matte',9,1.25).sphere(-1.22+i*.305,1.29,1.06,.04,'#eee7d6','matte',6);for(let i=0;i<9;i++)b.box(-1.2+i*.3,1.35,-.75,.2,.75+r()*.15,.05,pick(r,['#7c2a28','#284e60','#8d846e','#8a6020','#3c5238']),'glow')},
  raclette(b,r){for(const x of[-.85,.1])b.cyl(x,1.13,1.02,.2,.2,.11,'#e6c25a','matte',18).cyl(x,1.24,1.02,.18,.18,.01,'#f3d98a','matte',18).tube([[x+.27,1.13,1],[x+.27,1.5,1],[x-.1,1.5,1]],.014,'#3a3a3a','metal',5).box(x-.02,1.44,1,.34,.03,.16,'#ff5a1c','light');for(let i=0;i<6;i++)b.cyl(.55+i%3*.24,1.13+floor(i/3)*.02,1.08,.1,.11,.015,'#efeadd','paint',12);for(let i=0;i<8;i++)b.cyl(-1.15+i*.33,1.5,-.7,.14,.14,.09,'#9c7424','glow',14)},
 };
-export function hut(b,r,{g,name,col='#6f4a2c',bg='#23402c'}){const Q=['#5f3f25','#6f4a2c','#65452a'],br='#6a3b14';
+export function hut(b,r,{g,name,col='#7f664c',bg='#23402c'}){const Q=['#6b5540','#7f664c','#756049'],br='#6a3b14';
  b.box(0,-.7,0,W,.82,D,'#4a3526','wood');for(let i=0;i<15;i++)b.box(-W/2+.1+i*.2,.1,D/2-.06,.19,.97,.06,i%3?col:Q[i%3],'wood');b.box(0,1.07,D/2+.02,W+.12,.06,.56,'#8a6038','wood');
  b.box(0,.12,-D/2+.05,W,2.3,.08,col,'wood').box(0,.9,-D/2+.11,W-.18,1.48,.02,br,'glow');for(const s of[-1,1])b.box(s*(W/2-.04),.12,0,.08,2.3,D-.12,Q[1],'wood').box(s*(W/2-.1),1.1,-.1,.02,1.25,D-.5,'#54300f','glow').box(s*(W/2-.05),.1,D/2-.04,.12,2.32,.12,'#4f3520','wood').at(s*(W/2-.12),1.95,D/2-.04,0,()=>b.box(0,0,0,.07,.5,.07,'#4f3520','wood'),1,0,s*-.75);
  b.box(0,2.24,D/2-.04,W,.18,.12,'#4f3520','wood').box(0,2.33,0,W-.2,.05,.24,'#ffca82','light').box(0,1.44,-.75,W-.2,.035,.4,'#5b3818','glow').box(0,1.82,-.86,W-.2,.03,.25,'#5b3818','glow');
  b.gable(0,2.42,0,W,.8,D,'#54402f','wood',.36,col);b.box(0,3.2,0,W+.74,.05,.12,'#3f2f22','wood');
  GOODS[g](b,r);b.at((r()-.5)*1.2,.12,-.15,(r()-.5)*.4,()=>figure(b,{...people(r),bust:0}));
  const e=2.42-.36*.8/(D/2)-.02,z=D/2+.37;garland(b,r,[[-W/2-.36,e,z],[W/2+.36,e,z]]);for(const s of[-1,1])garland(b,r,[[s*(W/2+.36),e,z],[s*(W/2+.36),3.2,0]],{every:3});
- b.at(0,e+.13,z-.02,0,()=>{b.box(0,0,-.03,2.4,.4,.05,'#3b2a1c','wood').text(name,0,.2,.01,{size:.2,color:'#fbe9c4',bg,font:'Georgia,serif',glow:.28})});oct(b,0,3.42,0,.17,WARM,'glow',1.3)}
+ b.at(0,e+.13,z-.02,0,()=>{b.box(0,0,-.03,2.4,.4,.05,'#3b2a1c','wood').text(name,0,.2,.01,{size:.2,color:'#fbe9c4',bg,font:'Georgia,serif',glow:.28})});b.at(0,3.5,0,0,()=>star3(b,.24))}
 /** many-pointed paper star of radius R */
 export function star3(b,R,col='#ffb03e'){b.sphere(0,0,0,R*.36,col,'glow',8);const D=[];for(let i=0;i<18;i++){const y=1-2*(i+.5)/18,q=Math.sqrt(1-y*y),a=i*2.39996;D.push([sin(a)*q,y,cos(a)*q])}for(const d of D){const v=new THREE.Vector3(...d),M=new THREE.Matrix4().compose(v.clone().multiplyScalar(R*.62),new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),v),new THREE.Vector3(1,1,1));b.geo(new THREE.ConeGeometry(R*.15,R*.76,4),col,'glow',M)}}
 /** flat five-pointed star with a tail of lights, facing +z */
@@ -76,6 +76,9 @@ export function stage(b,r){const S=[],N=new Needles(r);b.cyl(0,-.6,0,3.75,3.75,1
  N.done(b);b.at(0,6,0,0,()=>fir(b,r,2.2,.72,130));b.at(0,8.35,0,0,()=>star3(b,.42));
  b.box(0,.02,3.8,2.9,.42,.06,'#6e1b20').text('Singing Christmas Tree',0,.23,3.84,{size:.22,color:'#ffe9bd',font:'Georgia,serif',glow:.3});
  for(let i=0;i<9;i++){const a=.6+i*.09+(i%2)*.1,s=i%2?1:-1,h=.25+r()*.3,c=pick(r,['#a3202a','#c99a2e','#1f5e3a','#2f4f73']);b.at(sin(a*s)*4.1,0,cos(a*s)*4.1,r()*3,()=>b.box(0,0,0,.4,h,.36,c,'paint').box(0,-.01,0,.07,h+.03,.38,'#f0e2bd','paint'))}return S}
+/** the same paints and woods, standing in the light of the lanterns after dark */
+const lit=(k,q,o={})=>kit.patch(new THREE.MeshStandardMaterial({vertexColors:true,roughness:.85,...o}),{color:kit.MAT[k].userData.snip.color,vert:k==='leaf'?'transformed.xz+=sin(uTime*1.7+position.yx*1.3+position.zz)*.02*uWind;':'',emit:`totalEmissiveRadiance+=diffuseColor.rgb*vec3(1.,.8,.55)*uNight*${q.toFixed(2)};`});
+export const LIT={matte:lit('matte',.42),paint:lit('paint',.5,{roughness:.35}),wood:lit('wood',.16),leaf:lit('leaf',.75,{side:THREE.DoubleSide})},SHOW=lit('matte',.8);
 /** cut crystals that flash as one rides past */
 export const CRYSTAL=kit.patch(new THREE.MeshStandardMaterial({roughness:.12,metalness:.35,vertexColors:true,flatShading:true}),{emit:'{vec3 V=normalize(cameraPosition-wp);float s=pow(abs(sin(dot(wn,V)*23.+h31(floor(wp*4.))*40.+uTime*.9)),18.);totalEmissiveRadiance+=mix(vec3(.75,.88,1.),vec3(1.,.8,.55),h31(floor(wp*4.)+7.))*(s*2.6+.1)*(.25+.75*uNight);}'});
 export function crystalTree(b,r){const T=fir(b,r,13,3.7,760),c=new kit.Builder();T.forEach((p,i)=>{if(i%3===0){oct(c,p[0]*1.01,p[1]-.13,p[2]*1.01,.075,'#dfeaf5','paint',1.7);c.tube([[p[0]*1.01,p[1],p[2]*1.01],[p[0]*1.01,p[1]-.02,p[2]*1.01]],.004,'#ccd','paint',3)}else oct(b,p[0],p[1]+.02,p[2],.035,WARM)});b.at(0,13.3,0,0,()=>star3(b,.62,'#ffe6b0'));b.cyl(0,-.5,0,2.1,2.0,.95,'#8a8780','stone',20);garland(b,r,Array.from({length:25},(_,i)=>[sin(i/12*PI)*2.05,.48,cos(i/12*PI)*2.05]),{len:.24});

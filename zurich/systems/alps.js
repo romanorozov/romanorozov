@@ -28,9 +28,9 @@ void main(){vec3 n=normalize(vN);vec2 p=vW.xz;float y=vW.y,px=vD*.0016;
  // gullies and ribs in the high rock
  float hi=smoothstep(700.,1500.,y),e=130.;vec2 g=vec2(n2((p+vec2(e,0.))/330.),n2((p+vec2(0.,e))/330.))-n2(p/330.);vec2 g2=vec2(n2((p+vec2(300.,0.))/900.),n2((p+vec2(0.,300.))/900.))-n2(p/900.);
  vec3 nn=normalize(n-vec3(g.x*.75+g2.x*.6,0.,g.y*.75+g2.y*.6)*hi);
- vec3 meadow=mix(vec3(.085,.135,.038),vec3(.15,.155,.06),smoothstep(.45,.75,b)*(1.-smoothstep(250.,500.,y)));
+ vec3 meadow=mix(vec3(.075,.112,.036),vec3(.13,.13,.055),smoothstep(.45,.75,b)*(1.-smoothstep(250.,500.,y)));
  meadow=mix(meadow,vec3(.115,.125,.055),smoothstep(1000.,1700.,y));
- float wood=smoothstep(.5,.62,a*.45+b*.25+c*.2+min(steep*3.2,.34)+smoothstep(120.,420.,y)*.07)*(1.-smoothstep(1150.,1450.,y+c*200.))*(1.-min(vK.x*1.3,1.));
+ float wood=smoothstep(.5,.62,a*.45+b*.25+c*.2+min(steep*4.,.42)+smoothstep(120.,420.,y)*.07)*(1.-smoothstep(1150.,1450.,y+c*200.))*(1.-min(vK.x*1.3,1.));
  vec3 col=mix(meadow,mix(vec3(.026,.046,.018),vec3(.04,.042,.032),win),wood);
  col=mix(col,vec3(.17,.16,.14),vK.x*.42*(.6+.8*c));
  float r=smoothstep(.16,.34,1.-nn.y+(c-.5)*.12)*smoothstep(500.,1100.,y);
@@ -41,7 +41,7 @@ void main(){vec3 n=normalize(vN);vec2 p=vW.xz;float y=vW.y,px=vD*.0016;
  s*=1.-wood*.72*(1.-.35*smoothstep(500.,1100.,y)*win);col=mix(col,vec3(.8,.84,.9),s);
  vec3 L=lit(col,nn,y);
  if(vK.y>.01){vec3 v=normalize(vW-cameraPosition);float f=.04+.96*pow(1.-clamp(abs(v.y)+.05,0.,1.),4.);vec3 R=mix(hor,zen,.42);
-  vec3 h=normalize(sunD-v);float gl=pow(max(h.y,0.),1400.)*2.;vec3 wa=mix(amb*vec3(.03,.075,.085),R,f*.5)*(.93+.14*n2(p/vec2(900.,260.)))+sunC*gl*.12;L=mix(L,wa,smoothstep(.35,.65,vK.y));}
+  vec3 h=normalize(sunD-v);float gl=pow(max(h.y,0.),1400.)*2.;vec3 wa=mix(lit(vec3(.028,.125,.15),vec3(0.,1.,0.),0.),R,f*.55)*(.93+.14*n2(p/vec2(900.,260.)))+sunC*gl*.12;L=mix(L,wa,smoothstep(.35,.65,vK.y));}
  gl_FragColor=vec4(L,veil(y));
 #include <tonemapping_fragment>
 #include <colorspace_fragment>
@@ -52,12 +52,12 @@ const PV=`attribute vec4 tone;varying vec4 vT;varying float vA,vY;uniform float 
 #include <fog_pars_vertex>
 void main(){vec3 transformed=position;float d=distance(position.xz,cameraPosition.xz);transformed.y-=max(0.,d*d-6.4e7)*6.8e-8;vY=position.y;vT=tone;
  vec4 mvPosition=viewMatrix*vec4(transformed,1.);gl_Position=projectionMatrix*mvPosition;gl_Position.z=gl_Position.w*.9999994;
- float s=px*mix(15.,11.,night)/d;gl_PointSize=max(s,1.3);vA=min(s*s/1.69,1.);vA=mix(vA*.8,min(1.,vA*1.6)*step(.3,tone.a),night);mvPosition.xyz*=HAZE;
+ float s=px*mix(15.,11.,night)/d;gl_PointSize=max(s,1.3);vA=min(s*s/1.69,1.);vA=mix(vA*.6,min(1.,vA*1.6)*step(.3,tone.a),night);mvPosition.xyz*=HAZE;
 #include <fog_vertex>
 }`;
 const PF=`varying vec4 vT;varying float vA,vY;uniform float night;
 ${LIGHT}
-void main(){vec3 L=lit(vT.rgb,vec3(0.,.8,-.6),vY)+mix(vec3(1.,.55,.22),vec3(1.,.8,.55),fract(vT.a*7.))*night*.55*(.5+vT.a);gl_FragColor=vec4(L,vA*veil(vY));
+void main(){vec3 L=lit(vT.rgb*.7,vec3(0.,.8,-.6),vY)+mix(vec3(1.,.45,.12),vec3(1.,.68,.34),fract(vT.a*7.))*night*night*.5*(.5+vT.a);gl_FragColor=vec4(L,vA*veil(vY));
 #include <tonemapping_fragment>
 #include <colorspace_fragment>
 #include <fog_fragment>
@@ -84,7 +84,7 @@ export default{id:'alps',order:8,
   for(let b=0;b<BA;b+=SEC){const g=new THREE.BufferGeometry();g.setAttribute('position',pos);g.setAttribute('nrm',nrm);g.setAttribute('kind',kind);const bx=new THREE.Box3(),v=new THREE.Vector3();for(let j=b*4;j<=(b+SEC)*4;j+=8)for(const i of[0,40,90,150,210,NR-1])bx.expandByPoint(v.fromArray(P,(i*NA+j%NA)*3).setY(-900)),bx.expandByPoint(v.setY(3300));g.boundingBox=bx;g.boundingSphere=bx.getBoundingSphere(new THREE.Sphere());const o=new THREE.Mesh(g,m);o.frustumCulled=false;o.matrixAutoUpdate=false;o.renderOrder=1001;o.userData.b=b;this.mesh.push(o);this.root.add(o)}
   const q=()=>{const st=ctx.quality.name==='low'?2:1;if(st===this.st)return;this.st=st;for(const o of this.mesh){o.geometry.dispose();o.geometry.setIndex(index(o.userData.b,st))}};q();ctx.on('quality',q);
   // houses along the lake and in the valleys: pale specks by day, lights by night
-  {const r=ctx.kit.rng(1291),X=[],T=[],walls=[[.62,.58,.5],[.7,.68,.63],[.5,.46,.4],[.3,.16,.11],[.34,.2,.14]];for(let i=109;i>=0;i--)for(let j=0;j<NA;j++){const q=i*NA+j,b=(fl[q]&7)/7;if(!b||hid[(i>>2)*BA+(j>>2)])continue;const k=(j+1)%NA,p=q-j+k,ar=(R[q+NA]-R[q])*R[q]*(j<1120?.125:.6875)*RAD/1e6;let n=ar*b*b*230;n=Math.floor(n)+(r()<n%1?1:0);while(n-->0&&X.length<78000){const u=r(),v=r(),L=a=>(P[q*3+a]*(1-u)+P[p*3+a]*u)*(1-v)+(P[(q+NA)*3+a]*(1-u)+P[(p+NA)*3+a]*u)*v;X.push(L(0),L(1)+5,L(2));T.push(...walls[r()*5|0],r())}}
+  {const r=ctx.kit.rng(1291),X=[],T=[],walls=[[.36,.33,.28],[.42,.4,.36],[.28,.25,.21],[.2,.1,.07],[.23,.12,.085]];for(let i=109;i>=0;i--)for(let j=0;j<NA;j++){const q=i*NA+j,b=(fl[q]&7)/7;if(!b||hid[(i>>2)*BA+(j>>2)])continue;const k=(j+1)%NA,p=q-j+k,ar=(R[q+NA]-R[q])*R[q]*(j<1120?.125:.6875)*RAD/1e6;let n=ar*b*b*110;n=Math.floor(n)+(r()<n%1?1:0);while(n-->0&&X.length<78000){const u=r(),v=r(),L=a=>(P[q*3+a]*(1-u)+P[p*3+a]*u)*(1-v)+(P[(q+NA)*3+a]*(1-u)+P[(p+NA)*3+a]*u)*v;X.push(L(0),L(1)+5,L(2));T.push(...walls[r()*5|0],r())}}
    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(X,3));g.setAttribute('tone',new THREE.Float32BufferAttribute(T,4));const p=this.dots=new THREE.Points(g,mat(PV,PF));p.frustumCulled=false;p.renderOrder=1002;this.root.add(p)}
   ctx.scene.add(this.root);this.fr=new THREE.Frustum();this.pm=new THREE.Matrix4()},
  update(dt,ctx){const U=this.U,S=ctx.sys['sky-weather']?.U,sun=ctx.sun,cam=ctx.camera,d=ctx.sunDir,alt=Math.asin(d.y)/RAD;

@@ -19,12 +19,12 @@ function gnome(b,x,y,z,ry,col,hat='#c22f28',o={}){b.at(x,y,z,ry,()=>{for(const s
   b.lathe(0,.17,.055,[[0,0],[.045,.05],[.07,.12],[.045,.16]],'#f3efe4','matte',9);b.cyl(0,.4,0,.088,.084,.03,hat,'matte',11).cone(0,.43,-.005,.082,.24,hat,'matte',11)})}
 
 const finds=[
-{id:'altstetten-goldschale',title:'Mind the bowl',caption:'In October 1906 a track worker’s pickaxe hit something hard near here: a Bronze Age bowl of 907 grams of gold. It is in the Landesmuseum now.',hint:'Near the station somebody is digging, and something in the hole is much too shiny.',...at(-3834.4,-1885.5,1.16,2.6),r:9,build(kit){const b=make(kit),r=kit.rng('gold');
+{id:'altstetten-goldschale',title:'Mind the bowl',caption:'In October 1906 a track worker’s pickaxe hit something hard in Altstetten: a Bronze Age bowl of 907 grams of gold. It is in the Landesmuseum now.',hint:'Near the station somebody is digging, and something in the hole is much too shiny.',...at(-3834.4,-1885.5,1.16,2.6),r:9,build(kit){const b=make(kit),r=kit.rng('gold');
   // spoil heap with a ring of earth around the hole
   for(let i=0;i<26;i++){const a=i/26*PI*2,q=.95+r()*.16;ell(b,Math.cos(a)*q*1.15,.02+r()*.04,.55+Math.sin(a)*q*.72,.2+r()*.09,.11+r()*.09,.17+r()*.06,['#6d4f35','#7b5b3d','#5d432d'][i%3],'matte',6)}
   b.cyl(0,.015,.55,1.0,1.0,.03,'#3f2d1f','matte',20);ell(b,-1.6,.05,-.3,.75,.62,.55,'#6d4f35','matte',9);
   // the bowl, tipped towards the street: bosses in rows, plain moons and animals left out
-  b.at(.05,.2,.6,0,()=>{b.lathe(0,0,0,[[0,0],[.12,.012],[.22,.07],[.285,.17],[.3,.27],[.31,.28],[.29,.27],[.27,.17],[.2,.085],[0,.03]],'#f0bb3a','gold',28);for(const[y,q,n]of[[.07,.226,20],[.12,.262,24],[.17,.288,26],[.22,.297,28]])for(let i=0;i<n;i++){const a=(i+(y*50%2)/2)/n*PI*2;b.sphere(Math.cos(a)*q,y,Math.sin(a)*q,.0135,'#ffd765','gold',5)}},1,-.5);
+  b.at(.05,.2,.6,0,()=>{b.lathe(0,0,0,[[0,0],[.12,.012],[.22,.07],[.285,.17],[.3,.27],[.31,.28],[.29,.27],[.27,.17],[.2,.085],[0,.03]],'#f0bb3a','gold',28);for(const[y,q,n]of[[.09,.243,18],[.15,.278,20],[.21,.296,22]])for(let i=0;i<n;i++){const a=(i+(y*50%2)/2)/n*PI*2;b.sphere(Math.cos(a)*q,y,Math.sin(a)*q,.0135,'#ffd765','gold',4)}},1,-.5);
   person(b,-.72,0,-.35,.75,{coat:'#e8e1cf',legs:'#4a4336',hat:'felt',hatCol:'#3d3529',beard:'#54381f',nod:.35,hands:[[-.3,1.62,.05],[.12,1.02,.32]]});b.box(-.72,1.05,-.13,.09,.34,.02,'#5b4028');
   b.at(1.0,.0,-.2,-.5,()=>{b.at(0,0,0,0,()=>{b.cyl(0,0,0,.022,.026,1.05,'#a9814f','wood',8);b.tube([[-.36,.92,0],[-.17,1.02,0],[0,1.05,0],[.17,1.02,0],[.36,.92,0]],.03,'#6c7276','metal',7,true)},1,-.18)});
   for(const z of[-.75,-.95])b.box(0,.12,z,4,.08,.05,'#8b8f91','metal');for(let i=0;i<7;i++)b.box(-1.8+i*.6,0,-.85,.2,.12,.62,'#5a402b','wood');
@@ -37,12 +37,12 @@ const finds=[
    for(const s of[-1,1]){wheel(b,.28,.41,s*.44,.41);wheel(b,-.35,.25,s*.44,.25);wheel(b,-.88,.25,s*.44,.25);b.at(0,0,s*.52,0,()=>b.box(-.33,.38,0,1.2,.05,.03,'#b9bec0','metal'));lie(b,-.82,.46,s*.45,.09,.3,K)}
    for(const s of[-1,1])lie(b,-1.08,.5,s*.22,.07,.14,'#6d4a2d','wood',10);[[-.68,2.15,.1],[-.5,2.36,.15],[-.2,2.56,.19],[.18,2.72,.22]].forEach(p=>ell(b,p[0],p[1],0,p[2]*1.25,p[2],p[2],'#eceae4','matte',9))});
   b.at(1.45,.17,0,0,()=>{b.box(0,.38,0,1.15,.1,.78,'#8c2f26','paint');for(const s of[-1,1]){b.box(0,.48,s*.37,1.15,.22,.04,'#a63a2e','paint').box(s*.56,.48,0,.04,.22,.74,'#a63a2e','paint');for(const x of[-.34,.34])wheel(b,x,.22,s*.44,.22,'#e6dcc4')}
-   for(let i=0;i<24;i++)b.at(-.42+(i%6)*.168,.56+Math.floor(i/12)*.09,-.2+(Math.floor(i/6)%2)*.36+(i>11?.03:0),i*.7,()=>{b.box(0,0,0,.15,.085,.15,i%3?'#d9984a':'#c98238');b.box(0,.085,0,.09,.012,.09,'#f0c47c')})});
+   for(let i=0;i<18;i++)b.at(-.42+(i%6)*.168,.56+Math.floor(i/12)*.09,-.2+(Math.floor(i/6)%2)*.36+(i>11?.03:0),i*.7,()=>{b.box(0,0,0,.15,.085,.15,i%3?'#d9984a':'#c98238');b.box(0,.085,0,.09,.012,.09,'#f0c47c')})});
   board(b,'Spanisch Brötli',1.45,.79,.42,1.0,.18,{size:.115,color:'#8c1a12'});
   person(b,.35,0,1.15,.1,{coat:'#26384f',legs:'#26384f',hat:'felt',hatCol:'#26384f',beard:'#6a4a30',hands:[[-.3,1.6,.12],[.3,1.02,.16]]});b.cyl(-.3,1.62,1.27,.016,.016,.3,'#a9814f','wood',7).at(-.3,2.0,1.29,0,()=>b.at(0,0,0,0,()=>b.cyl(0,0,0,.14,.14,.02,'#c8322a','paint',16),1,PI/2));
   pigeon(b,1.0,0,1.05,2.4);pigeon(b,1.5,0,1.25,-2.2,'#9a8d84');return b}},
 
-{id:'altstetten-bahnhofstrasse',title:'The other Bahnhofstrasse',caption:'Altstetterstrasse used to be called Bahnhofstrasse, too. In 1934 Altstetten joined Zurich, and one of those was enough.',hint:'On Altstetterstrasse a man on a ladder is changing his address.',...at(-3873.1,-1680.5,1.63,.06),r:9,build(kit){const b=make(kit);
+{id:'altstetten-bahnhofstrasse',title:'The other Bahnhofstrasse',caption:'Altstetterstrasse used to be called Bahnhofstrasse. Zurich already had one of those, with better watches.',hint:'On Altstetterstrasse a man on a ladder is changing his address.',...at(-3873.1,-1680.5,1.63,.06),r:9,build(kit){const b=make(kit);
   const sign=(t,x,y,z,rz=0)=>b.at(x,y,z,0,()=>{b.box(0,-.17,0,1.95,.34,.03,'#f4f1e6','paint').box(0,-.15,.012,1.9,.3,.03,'#1d4a94','paint');b.text(t,0,0,.034,{size:.2,color:'#ffffff',bg:'#1d4a94',weight:700})},1,0,rz);
   sign('Altstetterstrasse',.72,2.75,.05);b.at(-.72,0,.75,0,()=>{for(const s of[-1,1])b.box(s*.22,-.3,0,.05,3.25,.07,'#b08a55','wood');for(let i=0;i<9;i++)b.box(0,.2+i*.3,0,.42,.035,.045,'#c49d63','wood')},1,-.2);
   // he stands on the fourth rung, looking down at the street
@@ -93,7 +93,7 @@ const finds=[
   b.box(-1.95,-.2,.22,.5,.42,.34,'#a5563c','stone');for(let i=0;i<9;i++)ell(b,-2.12+(i%3)*.17,.3+(i%2)*.07,.14+Math.floor(i/3)*.09,.08,.1,.07,i%2?'#4a7a35':'#5f9042','leaf',6);for(let i=0;i<5;i++)b.sphere(-2.12+i*.085,.42+(i%2)*.05,.3,.032,'#d5394a','matte',6);
   plaque(b,'Treppenhaus K. Büsi\nBitte Pfoten abputzen',-2.85,1.45,.03,{size:.085});return b}},
 
-{id:'altstetten-waschplan',title:'The laundry treaty',caption:'Tuesday is Frau Keller’s washing day. It has been since 1974. These are not Frau Keller’s socks.',hint:'Between the railwaymen’s blocks a washing line has become a border.',...at(-3614.1,-1753.7,1.33,3),r:8,build(kit){const b=make(kit),r=kit.rng('wasch');for(const s of[-1,1]){b.cyl(s*1.9,-.4,0,.035,.035,2.5,'#5c6f68','metal',8).box(s*1.9,2.05,0,.05,.05,.7,'#5c6f68','metal')}for(const z of[-.3,.3])b.tube([[-1.9,2.08,z],[-.9,2.0,z],[0,1.97,z],[.9,2.0,z],[1.9,2.08,z]],.007,'#e8e4d8','matte',4);
+{id:'altstetten-waschplan',title:'The laundry treaty',caption:'Tuesday is Frau Keller’s washing day. It has been since 1974. These are not Frau Keller’s socks.',hint:'On Eisenbahnerstrasse a washing line has become a border.',...at(-3614.1,-1753.7,1.33,3),r:8,build(kit){const b=make(kit),r=kit.rng('wasch');for(const s of[-1,1]){b.cyl(s*1.9,-.4,0,.035,.035,2.5,'#5c6f68','metal',8).box(s*1.9,2.05,0,.05,.05,.7,'#5c6f68','metal')}for(const z of[-.3,.3])b.tube([[-1.9,2.08,z],[-.9,2.0,z],[0,1.97,z],[.9,2.0,z],[1.9,2.08,z]],.007,'#e8e4d8','matte',4);
   const peg=(x,y,z)=>b.box(x,y-.03,z+.012,.018,.075,.03,'#d9b04a','wood'),cloth=(pts,z,c)=>{b.slab(pts,z,.014,c,'matte')};
   // the sheet, shirts in the back, socks in front
   cloth([[-1.75,2.03],[-.55,1.97],[-.52,1.0],[-1.78,1.05]],-.3,'#dfe9f0');for(const x of[-1.7,-1.15,-.6])peg(x,2.0,-.3);
@@ -176,7 +176,7 @@ export default{id:'q-altstetten',name:'Altstetten',x:-3920,z:-1713,finds,shops,l
 'Am Samschtig uf em Lindeplatz triffsch eifach alli.',
 'Ich gang schnäll i d Stadt. Ja, ich weiss, mir sind scho i de Stadt.',
 'Wänn’s Zmittag lüütet, isch d Suppe scho uf em Tisch.',
-'Mein Urgrossvater hat 1934 Nein gestimmt. Er sagt es heute noch, vom Foto herab.',
+'Mein Urgrossvater hat gegen Zürich gestimmt. Er sagt es heute noch, vom Foto herab.',
 'Grab im Garte ja nöd z tüüf, süsch chunnt s Landesmuseum.',
 'Von hier ist man in ein paar Minuten am Hauptbahnhof. Aber warum sollte man?',
 'Wer hat am Dienstag meine Wäsche abgehängt?',

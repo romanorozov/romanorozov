@@ -1,7 +1,10 @@
 // Figures and small props for the Altstetten scenes (same family as the ones in Niederdorf). Everything looks towards +z.
 const PI=Math.PI;
-const ell=(b,x,y,z,rx,ry,rz,col,mat='matte',s=8)=>{const T=b.kitT;return b.geo(new T.SphereGeometry(1,s,Math.ceil(s*.7)),col,mat,new T.Matrix4().makeScale(rx,ry,rz).setPosition(x,y,z))};
-const make=kit=>{const b=new kit.Builder();b.kitT=kit.THREE;return b};
+const ell=(b,x,y,z,rx,ry,rz,col,mat='matte',s=8)=>{const T=b.kitT,m=Math.max(rx,ry,rz);s=Math.min(s,m<.04?5:m<.075?6:m<.11?7:9);return b.geo(new T.SphereGeometry(1,s,Math.ceil(s*.6)),col,mat,new T.Matrix4().makeScale(rx,ry,rz).setPosition(x,y,z))};
+const make=kit=>{const b=new kit.Builder();b.kitT=kit.THREE;
+ // small balls need few facets: a button is not a globe
+ b.sphere=(x,y,z,r,col,mat='matte',n=8)=>ell(b,x,y,z,r,r,r,col,mat,r<.022?4:n);
+ const tube=b.tube;b.tube=(p,r,col,mat,n=6,smooth)=>tube.call(b,p,r,col,mat,r<.012?3:r<.03?Math.min(n,4):Math.min(n,6),smooth);return b};
 const limb=(b,p,r,col)=>{b.tube(p,r,col,'matte',6);for(let i=1;i<p.length-1;i++)b.sphere(...p[i],r,col,'matte',6)};
 /** a person; o: sit, coat, legs, skin, hair, bald, hat, scarf, beard, apron, nod, hands [[x,y,z] left, right] */
 function person(b,x,y,z,ry,o={}){const{sit,coat='#3d5a73',legs='#2c3038',skin='#dba987',hair='#4b3524',shoe='#2a211c',nod=0}=o,H=sit?.5:.9;b.at(x,y,z,ry,()=>{

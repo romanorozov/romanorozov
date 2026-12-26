@@ -44,28 +44,28 @@ const finds=[
   b.box(-1.2,0,.6,.5,.05,.4,'#7a5233','wood');for(let i=0;i<5;i++)b.box(-1.2+(i%2)*.03,.05+i*.065,.6,.42,.06,.3,['#8c2f28','#2f5a53','#d8cfb8','#23407a','#b98a3a'][i],'matte');cat(b,-1.2,.375,.6,.5,'#6d6a66');
   plaque(b,'Kuh, vermutlich',-.3,.62,.74,{size:.075,bg:'#f4f1e6',color:'#333'});return b}},
 
-{id:'muehlebach-roesslitram',title:'One horsepower, no timetable app',caption:'From 1882 to 1896 a horse tram joined Riesbach with the main station. Delays were blamed on oats.',hint:'Hooves, not wheels, on Seefeldstrasse.',x:1133,z:1408.9,ry:-1.03,build(kit){const b=make(kit),L='#3a2418';
+{id:'muehlebach-roesslitram',title:'One horsepower, no timetable app',caption:'From 1882 to 1896 a horse tram joined Riesbach with the main station. Delays were blamed on oats.',hint:'Hooves, not wheels, on Seefeldstrasse.',x:1136.6,z:1435.1,ry:2.16,build(kit){const b=make(kit),L='#3a2418';
   horse(b,-.2,.85,'#9a5a32','#2c1c14');b.torus&&b.at(.62,1.3,.85,PI/2,()=>b.torus(0,0,0,.33,.055,L,'matte',14),1,.45);
   b.box(-.2,1.49,.85,.5,.05,.5,'#23407a').box(-.2,1.2,1.15,.46,.32,.02,'#23407a').text('TRAM',-.2,1.26,1.18,{size:.13,color:'#f4f1e6',weight:700});rope(b,[.6,1.2,1.16],[-1.05,1.05,1.16],.02,L);
-  b.at(1.3,1.42,.85,0,()=>b.cyl(0,0,0,.12,.15,.26,'#c9ae7c','matte',10),1,0,-.3);rope(b,[1.2,1.65,.95],[1,1.98,.9],.012,L);
+  b.at(1.12,1.44,.85,0,()=>b.cyl(0,0,0,.12,.15,.26,'#c9ae7c','matte',10),1,0,-.3);rope(b,[1.08,1.66,.95],[.8,1.96,.92],.012,L);
   person(b,-1.45,0,.8,.5,{coat:'#25365c',legs:'#25365c',beard:'#8a6a4a',hands:[[-.25,.95,.1],[.18,1.35,.32]]});b.at(-1.45,1.72,.8,.5,()=>b.cyl(0,0,0,.125,.13,.09,'#25365c','matte',14).box(0,0,.14,.18,.015,.1,'#111','paint').box(0,.03,.128,.05,.04,.01,'#e0bd6a','gold'));
   b.sphere(-1.2,1.4,1.04,.045,'#e0bd6a','gold',10);
-  b.cyl(1.72,-.2,.35,.04,.04,2.6,'#3a4348','metal',8).box(1.72,1.95,.38,.8,.42,.03,'#23407a','paint').text('Rösslitram',1.72,2.17,.41,{size:.12,color:'#fff'}).text('Haltestelle · 1882',1.72,2.03,.41,{size:.07,color:'#fff'});
+  b.cyl(1.72,-.2,.35,.04,.04,2.6,'#3a4348','metal',8).box(1.72,1.95,.38,.8,.42,.03,'#23407a','paint').text('Rösslitram',1.72,2.18,.41,{size:.1,color:'#fff'}).text('Haltestelle · 1882',1.72,2.04,.41,{size:.055,color:'#fff'});
   for(let i=0;i<4;i++)b.sphere(-1.08+(i%2)*.09,.03,.75+Math.floor(i/2)*.09,.055,'#6b4f2a','matte',7);return b}},
 
 {id:'muehlebach-1893',title:'Under new management',caption:'Riesbach was its own municipality until 1893, when it joined the city of Zurich. The clerk is still handing over the keys.',hint:'A ladder and a changed sign on Mühlebachstrasse.',x:1187.1,z:1147.5,ry:2.29,build(kit){const b=make(kit);
-  b.box(.15,1.9,.05,1.9,.5,.05,'#23407a','paint').text('Stadt Zürich',.15,2.03,.09,{size:.25,color:'#fff',weight:700});for(const s of[-1,1])b.sphere(.15+s*.88,2.15,.09,.025,'#d9dde0','metal',7);
-  for(const s of[-1,1])rope(b,[.75+s*.22,-.1,.9],[.75+s*.2,2.1,.14],.026,'#a9814f');for(let i=0;i<7;i++)b.box(.75,.16+i*.28,.8-i*.097,.42,.035,.05,'#a9814f','wood');
-  b.at(-.95,.0,.42,.12,()=>{b.box(0,.0,0,1.5,.44,.05,'#e9e2cf','wood').box(0,.03,.012,1.42,.38,.05,'#f4eedd').text('Gemeinde Riesbach',0,.14,.045,{size:.15,color:'#3b2a1a',font:'serif'})},1,-.18);
-  person(b,.75,.73,.68,PI,{coat:'#4a5a44',legs:'#3b3a35',hat:'felt',hands:[[-.24,1.35,.3],[.24,1.3,.32]]});
-  person(b,-.55,0,1.05,.35,{coat:'#26262a',legs:'#26262a',beard:'#6b5136',hands:[[-.25,.9,.1],[.2,1.2,.4]]});b.cyl(-.55,1.77,1.05,.17,.17,.015,'#1a1a1c','paint',16).cyl(-.55,1.78,1.05,.11,.115,.25,'#1a1a1c','paint',16);
-  b.at(-.23,1.02,1.4,.35,()=>{b.torus(0,.1,0,.07,.01,'#c9a045','gold',14);for(let i=-2;i<3;i++)b.at(i*.03,.04,0,0,()=>b.box(0,-.15,0,.014,.15,.012,'#c9a045','gold').box(.018,-.15,0,.035,.035,.01,'#c9a045','gold'),1,0,i*.18)});
-  crate(b,1.5,0,.6,.55,.4,.42);for(let i=0;i<5;i++)b.box(1.3+i*.1,.06,.6,.075,.48-(i%2)*.06,.3,['#7a2d28','#3b4a63','#7d6a3a','#36543f','#5a3a55'][i]);b.text('1257–1893',1.5,.12,.84,{size:.08,color:'#3b2412'});return b}},
+  b.box(-.15,1.95,.05,2.1,.5,.05,'#23407a','paint').text('Stadt Zürich',-.15,2.1,.09,{size:.2,color:'#fff',weight:700});for(const s of[-1,1])b.sphere(-.15+s*.98,2.2,.09,.025,'#d9dde0','metal',7);
+  for(const s of[-1,1])rope(b,[1.2+s*.22,-.1,.9],[1.2+s*.2,2.1,.14],.026,'#a9814f');for(let i=0;i<7;i++)b.box(1.2,.16+i*.28,.8-i*.097,.42,.035,.05,'#a9814f','wood');
+  b.at(-.95,.0,.42,.12,()=>{b.box(0,.0,0,1.5,.44,.05,'#e9e2cf','wood').box(0,.03,.012,1.42,.38,.05,'#f4eedd').text('Gemeinde Riesbach',0,.14,.045,{size:.115,color:'#3b2a1a',font:'serif'})},1,-.18);
+  person(b,1.2,.73,.68,PI,{coat:'#4a5a44',legs:'#3b3a35',hat:'felt',hands:[[-.24,1.3,.3],[.3,1.38,.45]]});
+  person(b,-1.95,0,.85,.35,{coat:'#26262a',legs:'#26262a',beard:'#6b5136',hands:[[-.25,.9,.1],[.2,1.2,.4]]});b.cyl(-1.95,1.77,.85,.17,.17,.015,'#1a1a1c','paint',16).cyl(-1.95,1.78,.85,.11,.115,.25,'#1a1a1c','paint',16);
+  b.at(-1.63,1.02,1.2,.35,()=>{b.torus(0,.1,0,.07,.01,'#c9a045','gold',14);for(let i=-2;i<3;i++)b.at(i*.03,.04,0,0,()=>b.box(0,-.15,0,.014,.15,.012,'#c9a045','gold').box(.018,-.15,0,.035,.035,.01,'#c9a045','gold'),1,0,i*.18)});
+  crate(b,1.85,0,.6,.55,.4,.42);for(let i=0;i<5;i++)b.box(1.65+i*.1,.06,.6,.075,.48-(i%2)*.06,.3,['#7a2d28','#3b4a63','#7d6a3a','#36543f','#5a3a55'][i]);b.text('1257–1893',1.85,.12,.84,{size:.065,color:'#3b2412'});return b}},
 
 {id:'muehlebach-luechtzgi',title:'Two by two, please',caption:'Kindergarten children in Zurich walk to school in bright reflective bibs, so that nobody overlooks them. The ducks consider it sensible.',hint:'Something small and orange waits near Schulhaus Mühlebach.',x:1241.8,z:1204.8,ry:-.96,build(kit){const b=make(kit);
   duck(b,1.15,.95,PI/2-.3,1.35,'#8a6a45','#7a5a3a');for(let i=0;i<4;i++)for(const s of[-1,1])duck(b,.55-i*.36,.95+s*.13,PI/2+(i===2&&s>0?-1.4:s*.08),.72,i%2?'#e9cf62':'#d9bb4d',i%2?'#efd873':'#e3c95c');duck(b,-1.35,.75,-.9,.72,'#e9cf62','#efd873');
   b.cyl(1.55,-.2,.35,.035,.035,2.7,'#8d979b','metal',8);b.at(1.55,2,.4,0,()=>b.slab([[-.36,0],[.36,0],[0,.63]],.0,.02,'#c9302c','paint').slab([[-.26,.055],[.26,.055],[0,.51]],.012,.02,'#fbfbf8','paint'));ell(b,1.55,2.12,.425,.08,.055,.012,'#1a1a1a');b.sphere(1.6,2.2,.425,.04,'#1a1a1a','matte',7).box(1.65,2.185,.42,.05,.015,.01,'#1a1a1a');
-  b.box(-.35,1.35,.05,1.35,.62,.04,'#6d4a2f','wood').box(-.35,1.39,.065,1.27,.54,.04,'#2c4a3c').text('Zweierreihe!',-.35,1.68,.095,{size:.16,color:'#f4f1e6'}).text('Luege · Lose · Laufe',-.35,1.48,.095,{size:.095,color:'#ffe08a'});
+  b.box(-.35,1.35,.05,1.35,.62,.04,'#6d4a2f','wood').box(-.35,1.39,.065,1.27,.54,.04,'#2c4a3c').text('Zweierreihe!',-.35,1.68,.095,{size:.125,color:'#f4f1e6'}).text('Luege · Lose · Laufe',-.35,1.48,.095,{size:.075,color:'#ffe08a'});
   b.at(-1.35,0,.42,.3,()=>{b.box(0,0,0,.34,.36,.2,'#d8432e').box(0,.18,.105,.35,.2,.02,'#a82e20').box(0,.16,.12,.05,.06,.02,'#e0bd6a','gold').sphere(.23,.06,.05,.06,'#79a63c','paint',8)});return b}},
 
 {id:'muehlebach-alphorn',title:'Neighbourly at sixteen feet',caption:'House rules say no loud music after ten at night. They say nothing about a window that is too small for an alphorn.',hint:'Follow the long wooden tube in Florastrasse.',x:1198,z:1221,ry:.36,build(kit){const b=make(kit),y=1.55;
@@ -92,15 +92,15 @@ const finds=[
   cat(b,.93,1.125,.24,.2,'#6d6a66');cat(b,-.98,2.045,.24,.4,'#c98241',{lie:1});b.box(.95,2.7,.2,.3,.06,.2,'#c33a2d');
   // the lift that never worked: a basket, a rope and one very patient passenger
   b.cyl(1.5,3.3,.0,.03,.03,.02,'#3a4348');b.box(1.5,3.25,.3,.05,.06,.6,'#3a4348','metal');rope(b,[1.5,3.25,.55],[1.5,.7,.55],.012);for(const s of[-1,1])rope(b,[1.5,.7,.55],[1.5+s*.2,.28,.55],.01);b.lathe(1.5,.03,.55,[[0,0],[.18,0],[.23,.22],[.21,.22],[.17,.03],[0,.03]],'#c49a5c','matte',14);cat(b,1.5,.06,.54,.1,'#eee6d6');
-  b.box(1.5,1.55,.03,.42,.3,.03,'#f4f1e6').text('LIFT',1.5,1.71,.06,{size:.1,color:'#8c2f28',weight:700}).text('ausser Betrieb',1.5,1.6,.06,{size:.045,color:'#333'});b.box(-.35,0,.55,.32,.05,.16,'#4f7fa8','paint').box(-.35,.045,.55,.26,.015,.11,'#8a4f35');return b}},
+  b.box(1.5,1.55,.03,.42,.3,.03,'#f4f1e6').text('LIFT',1.5,1.71,.06,{size:.1,color:'#8c2f28',weight:700}).text('ausser Betrieb',1.5,1.6,.06,{size:.036,color:'#333'});b.box(-.35,0,.55,.32,.05,.16,'#4f7fa8','paint').box(-.35,.045,.55,.26,.015,.11,'#8a4f35');return b}},
 
-{id:'muehlebach-schlitten',title:'Waiting since the last proper winter',caption:'A Davos sledge, parked in Olivengasse in hope. The geraniums have moved in on a temporary lease.',hint:'Two curved runners on the slope at Olivengasse.',x:1534.8,z:1003.5,ry:.7,build(kit){const b=make(kit),W='#c79a5a';
+{id:'muehlebach-schlitten',title:'Waiting since the last proper winter',caption:'A Davos sledge, parked in Mainaustrasse in hope. The geraniums have moved in on a temporary lease.',hint:'Two curved runners by a wall in Mainaustrasse.',x:1206.4,z:1324.2,ry:-1.41,build(kit){const b=make(kit),W='#c79a5a';
   b.at(-.25,.0,.7,.12,()=>{for(const s of[-1,1]){b.tube([[-.75,.02,s*.2],[.55,.02,s*.2],[.78,.12,s*.2],[.84,.3,s*.2],[.72,.38,s*.2]],.022,W,'wood',6,true);b.box(-.05,-.005,s*.2,1.2,.012,.03,'#8d979b','metal');for(const x of[-.55,0,.5])b.box(x,.02,s*.2,.04,.3,.035,W,'wood')}for(const x of[-.55,0,.5])b.box(x,.29,0,.05,.035,.46,W,'wood');for(let i=0;i<5;i++)b.box(-.05,.325,-.18+i*.09,1.35,.022,.06,'#d8b274','wood');
    b.text('DAVOS',.1,.35,.215,{size:.05,color:'#7a2d28'});for(const[x,c]of[[-.45,'#d8322c'],[-.05,'#e8577a'],[.35,'#d8322c']]){b.lathe(x,.35,0,[[0,0],[.09,0],[.13,.2],[.14,.2],[.12,.22],[0,.2]],'#b5653f','matte',12);for(let i=0;i<9;i++){const a=i*2.4,q=.03+.013*i;ell(b,x+Math.cos(a)*q,.6+(i%3)*.05,Math.sin(a)*q,.06,.05,.06,'#4f8a46','leaf',6);if(i%2)b.sphere(x+Math.cos(a)*q*1.2,.7+(i%3)*.04,Math.sin(a)*q*1.2,.045,c,'matte',6)}}
    b.tube([[.8,.25,-.2],[1.05,.06,0],[1.3,.02,.15],[1.2,.02,.35]],.012,'#c9302c','matte',5,true)});
   // the snowman's belongings, kept for him
   b.cyl(1.25,-.005,.55,.32,.34,.015,'#a9c3d2','glass',18);b.cyl(1.2,.01,.5,.17,.17,.015,'#1a1a1c','matte',14).cyl(1.2,.02,.5,.1,.11,.19,'#1a1a1c','matte',14);b.at(1.42,.04,.68,.8,()=>b.cone(0,0,0,.025,.17,'#e8782a','matte',8),1,PI/2);for(let i=0;i<4;i++)b.sphere(1.1+i*.09,.025,.76-(i%2)*.05,.02,'#1a1a1c','matte',6);
-  b.box(-1.55,-.1,.35,.06,1.15,.06,'#7a5a36','wood').box(-1.45,.85,.39,.7,.26,.03,'#f4eedd','wood').text('Bin gleich zurück.',-1.45,1.0,.42,{size:.065,color:'#23407a'}).text('Der Schneemann',-1.45,.9,.42,{size:.055,color:'#23407a'});cat(b,-1.1,0,.75,.5,'#d8d2c4');return b}},
+  b.box(-1.55,-.1,.35,.06,1.15,.06,'#7a5a36','wood').box(-1.45,.85,.39,.7,.26,.03,'#f4eedd','wood').text('Bin gleich zurück.',-1.45,1.0,.42,{size:.062,color:'#23407a'}).text('Der Schneemann',-1.45,.9,.42,{size:.045,color:'#23407a'});cat(b,-1.1,0,.75,.5,'#d8d2c4');return b}},
 
 {id:'muehlebach-raebeliechtli',title:'A light vegetable',caption:'In November Zurich children carve turnips into lanterns and carry them through the dark: the Räbeliechtli parade. Come back at night.',hint:'Violet turnips glimmer in Feldeggstrasse.',x:1304.1,z:1098.7,ry:1.59,build(kit){const b=make(kit);
   const raebe=(x,y,z,s,k)=>b.at(x,y,z,k*.3,()=>{b.lathe(0,-.15,0,[[0,0],[.03,.02],[.1,.07],[.145,.15],[.14,.22],[.09,.27]],'#f3e6ea','matte',12).lathe(0,.045,0,[[.147,-.04],[.15,0],[.142,.045],[.092,.085],[0,.08]],'#8c3f7c','matte',12);
@@ -146,7 +146,7 @@ const S=[
 [1219.3,1344.7,.6,'Osteria del Fico','restaurant','#4b5a34','#f6e9c4',1],
 [1186.4,1364.6,.43,'Concept Store Überfluss','fashion','#1c1c1e','#f1ede4'],
 [1156.7,1377.2,.36,'Chocolaterie Schmelzpunkt','chocolate','#4a2418','#f0cf98',1],
-[1140.3,1399.8,-2.72,'Yoga Hund Abe','yoga','#6b8f86','#ffffff'],
+[1148.5,1381,.42,'Yoga Hund Abe','yoga','#6b8f86','#ffffff'],
 [1168,1130.9,2.3,'Schuhmacher Sohlenheil','shoemaker','#6d3b22','#f6e3bd'],
 [1229.2,1202.6,2.18,'Quartierlädeli Mühlirad','grocery','#2f6b45','#fff6d8',1],
 [1178.5,1175.4,-2.82,'Nähatelier Chnopf','sewing','#8c3f5c','#ffe9ef'],
