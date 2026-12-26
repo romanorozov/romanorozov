@@ -30,7 +30,7 @@ build(ctx,kit){
 
  // --- concourse, retaining wall to the lower training grounds, stands ---
  // where the ground outside lies much lower the terrace reaches out over the bank
- const rim=q=>{const t=Math.min(1,Math.max(0,q.H-q.out-.9));return q.o-.5+4.2*t*t*(3-2*t)};
+ const rim=q=>{const t=Math.min(1,Math.max(0,q.H-q.out-.9));return q.o-.5+5*t*t*(3-2*t)};
  band(q=>[rim(q),q.H],q=>[-EDGE,q.H],'#a5a199','stone');
  band(q=>[rim(q),Math.min(q.out,q.H)-2],q=>[rim(q),q.H],'#a8a59c','stone');
  const rows=19,F=q=>-Math.max(q.F,EDGE+12),Y0=1.15;
@@ -63,8 +63,8 @@ build(ctx,kit){
   b.cyl(q.x+q.nx*.3,q.y-.05,q.z+q.nz*.3,.8,.7,.3,'#5c5a55','metal',8)}
 
  // --- main stand on the north-west side: glazed restaurant and boxes under the roof ---
- const A=9,Z=27,wall=(d,flip)=>{for(let k=A;k<Z;k++){const q=c[k],w=c[k+1],p=P(k,d,q.H),r=P(k+1,d,w.H),l=Math.hypot(r[0]-p[0],r[2]-p[2]),s=(p[0]+r[0])/2,z=(p[2]+r[2])/2,top=Math.min(q.y,w.y)-1.45,ry=Math.atan2((q.nx+w.nx)*(flip?-1:1),(q.nz+w.nz)*(flip?-1:1));
-   b.at(s,Math.min(q.H,w.H),z,ry,()=>{const h=top-Math.min(q.H,w.H);b.box(0,0,0,l+.02,h,.08,'#4a5a60','glass').box(0,3.9,.02,l+.04,.45,.3,'#4b4a47','metal').box(0,0,.02,l+.04,.25,.2,'#4b4a47','metal');for(let j=0;j<3;j++)b.box(-l/2+j*l/3,0,.06,.07,h,.14,'#3b3d3d','metal')})}};
+ const win=new kit.Builder(),A=9,Z=27,wall=(d,flip)=>{for(let k=A;k<Z;k++){const q=c[k],w=c[k+1],p=P(k,d,q.H),r=P(k+1,d,w.H),l=Math.hypot(r[0]-p[0],r[2]-p[2]),s=(p[0]+r[0])/2,z=(p[2]+r[2])/2,top=Math.min(q.y,w.y)-1.45,ry=Math.atan2((q.nx+w.nx)*(flip?-1:1),(q.nz+w.nz)*(flip?-1:1));
+   b.at(s,Math.min(q.H,w.H),z,ry,()=>{const h=top-Math.min(q.H,w.H);win.at(s,Math.min(q.H,w.H),z,ry,()=>win.box(0,0,0,l+.02,h,.08,'#4a5a60','glass'));b.box(0,3.9,.02,l+.04,.45,.3,'#4b4a47','metal').box(0,0,.02,l+.04,.25,.2,'#4b4a47','metal');for(let j=0;j<3;j++)b.box(-l/2+j*l/3,0,.06,.07,h,.14,'#3b3d3d','metal')})}};
  wall(4.5,false);wall(-5,true);
  for(const k of[A,Z]){const q=c[k],p=P(k,-.25,q.H);b.at(p[0],p[1],p[2],Math.atan2(q.nx,q.nz),()=>b.box(0,0,0,.35,q.y-1.4-q.H,9.7,RUST2,'copper'))}
 
@@ -91,5 +91,7 @@ build(ctx,kit){
   b.box(0,.25,.24,10.7,5.6,.04,'#0d2f6b','light');b.text('Stadion\nLetzigrund',0,3.05,.31,{size:1.25,color:'#ffffff',glow:1})})}
  // name on low weathering-steel walls at the south and east approaches
  for(const[k,d,y]of SIGNS){const p=P(k,d,y),q=c[k];b.at(p[0],p[1],p[2],Math.atan2(q.nx,q.nz),()=>{b.box(0,-1.5,0,10.5,3.1,.35,RUST,'copper');b.text('STADION LETZIGRUND',0,.95,.2,{size:.62,color:'#f1e9dc',glow:.6})})}
+ // the restaurant glows evenly after dark, brighter towards its ceilings
+ {const w=win.build();w.traverse(o=>{if(o.isMesh)o.material=kit.patch(new T.MeshStandardMaterial({vertexColors:true,roughness:.06,metalness:.55}),{emit:'totalEmissiveRadiance+=vec3(1.,.66,.34)*uNight*(.1+.22*fract((wp.y-3.4)/3.95))*(.75+.5*n3(wp*vec3(.35,.1,.35)));'})});G.add(w)}
  G.add(b.build());return G}};
 const SIGNS=[[101,22,8.4],[60,24,8]];

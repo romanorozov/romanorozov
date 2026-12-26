@@ -2,7 +2,7 @@
 // Every wall and roof comes from the official 3D city model (dolder-data.js); this file dresses them.
 import {SHELL} from './dolder-data.js';
 const X0=2712,Z0=-15,Y0=186.87,{hypot,round,abs,max,min,floor,PI,atan2,cos,sin}=Math;
-const CREAM='#efe5cd',STONE='#cfc0a0',JURA='#d3c3a3',TIMBER='#6d4128',TILE='#8a4a34',COPPER='#7d4a35',PALE='#ddd3be',ALU='#cbb68e',GLASS='#33424a',WHITE='#f3eee0';
+const CREAM='#efe5cd',STONE='#cfc0a0',JURA='#d3c3a3',TIMBER='#50352a',TILE='#6e4638',COPPER='#5f463a',PALE='#ddd3be',ALU='#cbb68e',GLASS='#33424a',WHITE='#f3eee0';
 
 /** triangles of a shell, sorted into roofs, undersides and wall planes */
 function read(id){const T=SHELL[id],roof=[],under=[],planes=[];
@@ -26,29 +26,33 @@ export default {id:'dolder',name:'The Dolder Grand',x:X0,z:Z0,y:Y0,radius:1500,
   const wall=(P,y0,y1,col,mat,o=0)=>{for(const t of P.t){const q=cut(t,y0,y1);if(q.length>2)tri(col,mat,...q.map(([u,y])=>{const[x,z]=P.at(u,o);return[x,y,z]}))}};
   const on=(P,fn)=>{const[x,z]=P.at(0);b.at(x,0,z,P.ry,fn)};
   const strip=(P,u0,u1,y0,y1,o,col,mat)=>{const a=P.at(u0,o),c=P.at(u1,o);tri(col,mat,[a[0],y0,a[1]],[c[0],y0,c[1]],[c[0],y1,c[1]],[a[0],y1,a[1]])};
+  // a moulding on the wall: front, both ends and the top
+  const rib=(P,u0,u1,y0,y1,d,col,mat)=>{const v=(u,o,y)=>{const p=P.at(u,o);return[p[0],y,p[1]]};strip(P,u0,u1,y0,y1,d,col,mat);tri(col,mat,v(u0,0,y0),v(u0,d,y0),v(u0,d,y1),v(u0,0,y1));tri(col,mat,v(u1,d,y0),v(u1,0,y0),v(u1,0,y1),v(u1,d,y1));if(u1-u0>y1-y0){const y=y0>16?y0:y1;tri(col,mat,...(y===y1?[v(u0,d,y),v(u1,d,y),v(u1,0,y),v(u0,0,y)]:[v(u0,0,y),v(u1,0,y),v(u1,d,y),v(u0,d,y)]))}};
+  // round-headed window with a stone surround
+  const archW=(P,u,y,w,h)=>{const O=(k,o)=>{const a=[[-w/2-k,y],[w/2+k,y]];for(let i=0;i<=8;i++){const t=i/8*PI;a.push([cos(t)*(w/2+k),y+h-w/2+sin(t)*(w/2+k)])}return a.map(([d,yy])=>{const p=P.at(u+d,o);return[p[0],yy,p[1]]})},A=O(0,.03),B=O(0,.13),C=O(.17,.13),D=O(.17,0);tri(GLASS,'glass',...A);for(let i=1;i<A.length-1;i++){tri(JURA,'stone',B[i],C[i],C[i+1],B[i+1]);tri(JURA,'stone',C[i],D[i],D[i+1],C[i+1])}{const i=A.length-1;tri(JURA,'stone',B[i],C[i],C[0],B[0]);tri(JURA,'stone',C[i],D[i],D[0],C[0])}
+   strip(P,u-.04,u+.04,y,y+h,.06,WHITE,'matte');strip(P,u-w/2,u+w/2,y+h-w/2-.04,y+h-w/2+.04,.062,WHITE,'matte');rib(P,u-w/2-.2,u+w/2+.2,y-.14,y,.24,JURA,'stone')};
   const roofs=(S,pick)=>{for(const{p,n}of S.roof){const[c,m]=pick(p,n);tri(c,m,...p)}};
 
   // ---------- 1899
   {const S=read('A7B056C3');
    roofs(S,(p,n)=>{const y=max(...p.map(q=>q[1]));return n[1]>.985?['#a39a8a','stone']:y>21.5?[COPPER,'copper']:[TILE,'tile']});for(const{p}of S.under)tri('#8b5f41','wood',...p);
    // [sill, height, width] of each floor
-   const F=[[-6.1,1.3,1.1],[-3,1.6,1.15],[.75,2.45,1.35,1],[4.7,1.9,1.15],[7.8,1.9,1.15],[10.95,1.6,1.1],[14.25,1.6,1.05],[17.75,1.5,1],[21.9,1.4,.85],[24.7,1.2,.8]],BAND=[10.35,13.7,17.15,20.6,24.1,27.4];
+   const F=[[-6.1,1.3,1.1],[-3,1.6,1.15],[.75,2.2,1.35,1],[4.7,1.9,1.15],[7.8,1.9,1.15],[10.95,1.6,1.1],[14.25,1.6,1.05],[17.75,1.5,1],[21.9,1.4,.85],[24.7,1.2,.8]],BAND=[10.35,13.7,17.15,20.6,24.1,27.4];
    for(const P of S.planes){const w=P.u1-P.u0;wall(P,-20,.35,STONE,'stone');wall(P,.35,60,CREAM,'matte');if(w<.9)continue;const holes=[];
     on(P,()=>{
-     for(const[r0,r1]of P.runs(.2,.5))b.box((r0+r1)/2,.2,.05,r1-r0,.2,.14,JURA,'stone');
-     for(const[r0,r1]of P.runs(4,4.2))b.box((r0+r1)/2,4,.05,r1-r0,.2,.14,JURA,'stone');
+     for(const[r0,r1]of P.runs(.2,.5))rib(P,r0,r1,.2,.4,.12,JURA,'stone');
+     for(const[r0,r1]of P.runs(4,4.2))rib(P,r0,r1,4,4.2,.12,JURA,'stone');
      F.forEach(([y,h,ww,arch],f)=>{for(const[r0,r1]of P.runs(y-.25,y+h/2,y+h+.2)){const l=r1-r0,n=floor((l-.3)/(ww+1.15))||(l>ww+.35?1:0);const did=[];for(let i=0;i<n;i++){const u=r0+l*(i+.5)/n,[x,z]=P.at(u,.4);if(g(x,z)>y-.05)continue;did.push(u);holes.push([u-ww/2-.12,u+ww/2+.12,y-.2,y+h+.15]);const fr=f>4?TIMBER:JURA;
         const q=(a,c,d,e,o,col,m)=>strip(P,u+a,u+c,d,e,o,col,m);
-        if(arch){b.window(u,y,0,ww,h,{arch:'round',frame:JURA,bars:1,glass:GLASS});continue}
-        q(-ww/2,ww/2,y,y+h,.02,GLASS,'glass');for(const s of[-1,1])b.box(u+s*(ww/2+.06),y-.05,.05,.13,h+.1,.14,fr,f>4?'wood':'stone');b.box(u,y+h,.06,ww+.3,.14,.18,fr,f>4?'wood':'stone');b.box(u,y-.14,.09,ww+.36,.12,.24,fr,f>4?'wood':'stone');
-        q(-.04,.04,y,y+h,.05,WHITE,'matte');q(-ww/2,ww/2,y+h*.68,y+h*.68+.07,.052,WHITE,'matte');for(const s of[-1,1])q(s*ww/2-.05,s*ww/2+.05,y,y+h,.048,WHITE,'matte')}
+        if(arch){archW(P,u,y,ww,h);continue}
+        q(-ww/2,ww/2,y,y+h,.02,GLASS,'glass');{const m=f>4?'wood':'stone';for(const s of[-1,1])rib(P,u+s*(ww/2+.06)-.065,u+s*(ww/2+.06)+.065,y,y+h,.12,fr,m);rib(P,u-ww/2-.15,u+ww/2+.15,y+h,y+h+.14,.15,fr,m);rib(P,u-ww/2-.18,u+ww/2+.18,y-.13,y,.21,fr,m)}q(-.04,.04,y,y+h,.05,WHITE,'matte');q(-ww/2,ww/2,y+h*.68,y+h*.68+.07,.052,WHITE,'matte');for(const s of[-1,1])q(s*ww/2-.05,s*ww/2+.05,y,y+h,.048,WHITE,'matte')}
        // wooden balconies on the two main floors
-       if((f===3||f===4)&&P.nz>.4&&did.length>=3){const m=did.length>>1,a=did[max(0,m-1)]-1,c=did[min(did.length-1,m+1)]+1,L=c-a,cx=(a+c)/2,fy=y-.42;b.box(cx,fy,.62,L,.13,1.25,TIMBER,'wood').box(cx,fy+1.02,1.18,L,.09,.12,TIMBER,'wood');for(const s of[-1,1])b.box(cx+s*(L/2-.05),fy+.13,.65,.08,.94,1.1,'#87553a','wood');
-         const k=round(L/.24);for(let i=0;i<=k;i++)strip(P,a+L*i/k-.06,a+L*i/k+.06,fy+.1,fy+1.03,1.17,i&1?'#87553a':'#7a4a31','wood');for(let i=0;i<3;i++)b.at(a+.4+(L-.8)*i/2,fy-.75,.02,0,()=>b.slab([[0,0],[.1,0],[.1,.75],[0,.75]],1,.95,TIMBER,'wood'),1,-.0)}}});
+       if((f===3||f===4)&&P.nz>.4&&did.length>=3){const m=did.length>>1,a=did[max(0,m-1)]-1,c=did[min(did.length-1,m+1)]+1,L=c-a,cx=(a+c)/2,fy=y-.42;b.box(cx,fy,.62,L,.13,1.25,TIMBER,'wood').box(cx,fy+1.02,1.18,L,.09,.12,TIMBER,'wood');for(const s of[-1,1])b.box(cx+s*(L/2-.05),fy+.13,.65,.08,.94,1.1,'#6a4735','wood');
+         const k=round(L/.24);for(let i=0;i<=k;i++)strip(P,a+L*i/k-.06,a+L*i/k+.06,fy+.1,fy+1.03,1.17,i&1?'#6a4735':'#5c3d2e','wood');for(let i=0;i<3;i++)b.at(a+.4+(L-.8)*i/2,fy-.75,.02,0,()=>b.slab([[0,0],[.1,0],[.1,.75],[0,.75]],1,.95,TIMBER,'wood'),1,-.0)}}});
      // half-timber on the top floors
-     BAND.forEach((y0,k)=>{const y1=BAND[k+1]??30;for(const[r0,r1]of P.runs(y0+.05,y0+.6)){const l=r1-r0;if(l<.7)continue;b.box((r0+r1)/2,y0,.05,l,.24,.16,TIMBER,'wood');const n=max(1,round(l/1.12));let prev=null;
+     BAND.forEach((y0,k)=>{const y1=BAND[k+1]??30;for(const[r0,r1]of P.runs(y0+.05,y0+.6)){const l=r1-r0;if(l<.7)continue;rib(P,r0,r1,y0,y0+.24,.13,TIMBER,'wood');const n=max(1,round(l/1.12));let prev=null;
        for(let i=0;i<=n;i++){const u=min(r1-.09,max(r0+.09,r0+l*i/n));let t=y0;while(t<y1-.1&&P.has(u,t+.2))t+=.2;const hit=holes.some(q=>u>q[0]-.05&&u<q[1]+.05&&t>q[2]&&y0<q[3]);
-        if(!hit&&t>y0+.5)b.box(u,y0+.2,.04,.17,t-y0-.15,.12,TIMBER,'wood');else if(hit){const q=holes.find(q=>u>q[0]-.05&&u<q[1]+.05&&t>q[2]&&y0<q[3]);if(q[2]>y0+.4)b.box(u,y0+.2,.03,.15,q[2]-y0-.2,.1,TIMBER,'wood')}
+        if(!hit&&t>y0+.5)rib(P,u-.085,u+.085,y0+.24,t,.1,TIMBER,'wood');else if(hit){const q=holes.find(q=>u>q[0]-.05&&u<q[1]+.05&&t>q[2]&&y0<q[3]);if(q[2]>y0+.4)rib(P,u-.075,u+.075,y0+.24,q[2]+.05,.08,TIMBER,'wood')}
         if(prev&&!hit&&!prev.hit){const e=min(t,prev.t,y0+2.6);if(e>y0+1.2&&!holes.some(q=>q[1]>prev.u&&q[0]<u&&q[3]>y0&&q[2]<e)){const s=i&1?1:-1,a=s>0?prev.u:u,c=s>0?u:prev.u;const A=P.at(a,.09),B=P.at(a+s*.17,.09),C1=P.at(c,.09),D=P.at(c-s*.17,.09);const v=[[A[0],y0+.24,A[1]],[B[0],y0+.24,B[1]],[C1[0],e,C1[1]],[D[0],e,D[1]]];tri(TIMBER,'wood',...(s>0?v:v.reverse()))}}
         prev={u,t,hit}}}})})}
    // gilded balls and weather vanes on the three spires
@@ -76,10 +80,10 @@ export default {id:'dolder',name:'The Dolder Grand',x:X0,z:Z0,y:Y0,radius:1500,
   for(const id of['A5072A05','73053A75']){const S=read(id);roofs(S,(p,n)=>n[1]>.97?['#8e9a6c','matte']:['#b4aa94','stone']);for(const{p}of S.under)tri(PALE,'matte',...p);
    for(const P of S.planes){wall(P,-30,60,JURA,'stone');const w=P.u1-P.u0;if(w<.5||P.y1-P.y0<2)continue;const[mx,mz]=P.at((P.u0+P.u1)/2,.8),t=max(g(mx,mz),P.y0),n=max(1,round(w/1.9)),l=w/n;
     if(P.y1-t>.8)on(P,()=>{for(const[a,c]of P.runs(P.y1-.35,P.y1-.1))b.box((a+c)/2,P.y1-.3,.08,c-a+.1,.32,.2,PALE,'stone')});
-    for(let s=t+.55;s+2.5<P.y1&&s<t+8;s+=3.6)for(let i=0;i<n;i++){const u=P.u0+l*(i+.5),h=min(.62,l*.33);if(![-h,h].every(d=>P.has(u+d,s)&&P.has(u+d,s+2.3)))continue;strip(P,u-h,u+h,s,s+2.3,.03,GLASS,'glass');on(P,()=>{b.box(u-h-.07,s-.1,.1,.12,2.5,.24,PALE,'stone');b.box(u,s+2.3,.1,h*2+.2,.12,.24,PALE,'stone')})}}}
+    for(let s=t+.55;s+2.5<P.y1&&s<t+8;s+=3.6)for(let i=0;i<n;i++){const u=P.u0+l*(i+.5),h=min(.62,l*.33);if(![-h,h].every(d=>P.has(u+d,s)&&P.has(u+d,s+2.3)))continue;strip(P,u-h,u+h,s,s+2.3,.03,GLASS,'glass');rib(P,u-h-.13,u-h,s-.1,s+2.3,.22,PALE,'stone');rib(P,u-h-.13,u+h+.1,s+2.3,s+2.42,.22,PALE,'stone')}}}
 
   // ---------- terrace: retaining wall with balustrade, parasols, planters
-  {const E=[[-47,33.5],[-39,38.6],[-29,41.2],[-20,40.9],[-12,38.8],[-4,37],[4,37],[12,37.2],[20,35.6]];for(let i=1;i<E.length;i++){const[a,c]=E[i-1],[d,e]=E[i],l=hypot(d-a,e-c);b.at((a+d)/2,0,(c+e)/2,atan2(-(e-c),d-a),()=>{b.box(0,-8.5,0,l+.15,8.3,.6,JURA,'stone').box(0,-.2,0,l+.2,.16,.8,PALE,'stone').balustrade(0,-.04,0,l-.4,1,PALE,.42).box(-l/2,-.04,0,.5,1.15,.5,PALE,'stone')});b.at(a,1.1,c,0,()=>b.sphere(0,.2,0,.17,'#ffdca4','glow',9))}
+  {const E=[[-47,33.5],[-39,38.6],[-29,41.2],[-20,40.9],[-12,38.8],[-4,37],[4,37],[12,37.2],[20,35.6]];for(let i=1;i<E.length;i++){const[a,c]=E[i-1],[d,e]=E[i],l=hypot(d-a,e-c);b.at((a+d)/2,0,(c+e)/2,atan2(-(e-c),d-a),()=>{b.box(0,-8.5,0,l+.15,8.3,.6,JURA,'stone').box(0,-.2,0,l+.2,.16,.8,PALE,'stone').box(0,.92,0,l-.4,.13,.34,PALE,'stone');const m=round(l/.45);for(let i=0;i<m;i++)b.cyl(-l/2+(i+.5)*l/m,-.04,0,.1,.06,.96,PALE,'stone',5,true);b.box(-l/2,-.04,0,.5,1.15,.5,PALE,'stone')});b.at(a,1.1,c,0,()=>b.sphere(0,.2,0,.17,'#ffdca4','glow',9))}
    for(const[x,z]of[[-41,28],[-36.5,31],[-36,26],[-31.5,33.5],[-31,28.5],[-20,33.5],[-20.5,28.5],[-15,31.5],[-15,26],[-10,29]]){const y=g(x,z);b.at(x,y,z,R()*3,()=>{b.cyl(0,0,0,.36,.3,.06,'#4c4a45','metal',14).cyl(0,.05,0,.03,.03,2.75,'#a88a5c','wood',6).cyl(0,.72,0,.48,.48,.04,'#f1ead9','matte',18).cyl(0,2.35,0,1.6,.06,.62,'#f0e6cf','matte',8).cyl(0,2.22,0,1.6,1.6,.14,'#dcc9a0','matte',8,true);b.ring(4,.92,()=>b.box(0,.42,0,.46,.06,.46,'#8c6a44','wood').box(0,.45,.22,.46,.48,.05,'#8c6a44','wood').box(-.18,0,0,.04,.42,.42,'#5d4730','wood').box(.18,0,0,.04,.42,.42,'#5d4730','wood'),.4)})}
    for(const[x,z]of[[-44,31],[-34,37],[-26,38.5],[-16,37.5],[-6,34]]){b.at(x,g(x,z),z,0,()=>b.lathe(0,0,0,[[.35,0],[.5,.65],[.54,.7],[.46,.72]],'#b9a98a','stone',16).cyl(0,.65,0,.06,.05,.7,'#5b4a35','wood',6).sphere(0,1.65,0,.52,'#3f5d30','matte',10))}}
   // ---------- drive: flags and the name at the gate on Kurhausstrasse
@@ -94,7 +98,7 @@ export default {id:'dolder',name:'The Dolder Grand',x:X0,z:Z0,y:Y0,radius:1500,
   const o=b.build();
   // the screens: trees from the wood behind the hotel, cut out of sheet metal
   {const c=document.createElement('canvas');c.width=2048;c.height=512;const q=c.getContext('2d'),r=kit.rng('leaves');q.fillStyle='#fff';q.fillRect(0,0,2048,512);q.globalCompositeOperation='destination-out';
-   for(let i=0;i<1500;i++){const x=r()*2048,y=r()*512,s=9+r()*17,a=r()*3.2;for(const d of[-2048,0,2048]){q.save();q.translate(x+d,y);q.rotate(a);q.beginPath();q.ellipse(0,0,s,s*.42,0,0,7);q.fill();q.restore()}}
+   for(let i=0;i<2100;i++){const x=r()*2048,y=r()*512,s=13+r()*21,a=r()*3.2;for(const d of[-2048,0,2048]){q.save();q.translate(x+d,y);q.rotate(a);q.beginPath();q.ellipse(0,0,s,s*.42,0,0,7);q.fill();q.restore()}}
    q.globalCompositeOperation='source-over';q.strokeStyle='#fff';q.lineCap='round';const tree=(x,y,a,l,w)=>{if(w<3)return;const X=x+sin(a)*l,Y=y-cos(a)*l;for(const d of[-2048,0,2048]){q.lineWidth=w;q.beginPath();q.moveTo(x+d,y);q.lineTo(X+d,Y);q.stroke()}const n=r()<.35?3:2;for(let i=0;i<n;i++)tree(X,Y,a+(i-(n-1)/2)*.75+(r()-.5)*.4,l*(.7+r()*.2),w*.68)};for(let i=0;i<11;i++)tree((i+.5)*186+r()*60,530,(r()-.5)*.3,120+r()*60,20+r()*10);
    q.fillRect(0,0,2048,14);q.fillRect(0,498,2048,14);const t=new THREE.CanvasTexture(c);t.wrapS=THREE.RepeatWrapping;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;
    const G=new THREE.BufferGeometry();G.setAttribute('position',new THREE.Float32BufferAttribute(sP,3));G.setAttribute('normal',new THREE.Float32BufferAttribute(sN,3));G.setAttribute('uv',new THREE.Float32BufferAttribute(sU,2));

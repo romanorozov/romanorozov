@@ -59,7 +59,7 @@ async build(ctx,kit){
  const lb=(q,x,y,z,w,h,d,col,mat,sides='flrt')=>{const l=x-w/2,r=x+w/2,u=y+h,f=z+d/2,b=z-d/2,F={f:[[l,y,f],[r,y,f],[r,u,f],[l,u,f]],b:[[r,y,b],[l,y,b],[l,u,b],[r,u,b]],l:[[l,y,b],[l,y,f],[l,u,f],[l,u,b]],r:[[r,y,f],[r,y,b],[r,u,b],[r,u,f]],t:[[l,u,f],[r,u,f],[r,u,b],[l,u,b]]};for(const k of sides)q.face(F[k],col,mat);return q};
  const lean=(q,sides='flrt')=>{const o={box:(x,y,z,w,h,d,col,mat)=>(lb(q,x,y,z,w,h,d,col,mat,sides),o)};return o};
  const bar=(q,A,B,t,col)=>{const Q=[[A[0],A[1]-t,A[2]],[B[0],B[1]-t,B[2]],[B[0],B[1]+t,B[2]],[A[0],A[1]+t,A[2]]];q.face(Q,col,'matte').face([...Q].reverse(),col,'matte')};
- const arch=(m,w,spr,rise,k=14)=>=>{const p=[];for(let i=0;i<=k;i++){const t=i/k*PI;p.push([m+cos(t)*w/2,spr+sin(t)*rise])}return p};
+ const arch=(m,w,spr,rise,k=14)=>{const p=[];for(let i=0;i<=k;i++){const t=i/k*PI;p.push([m+cos(t)*w/2,spr+sin(t)*rise])}return p};
  // one bay of masonry: a slab with an arched hole, ring of cut stones on the faces given
  const masonry=(q,s0,s1,m,w,g,spr,rise,yt,z0,z1,faces)=>{const h=[...arch(m,w,spr,rise),[m-w/2,g-1.4],[m+w/2,g-1.4]];q.slab([[s0,g-1.5],[s1,g-1.5],[s1,yt(s1)],[s0,yt(s0)]],z1,z1-z0,LIME,'stone',[h]);
   for(const[z,d]of faces){const n=13,P=(t,e)=>[m+cos(t)*(w/2+e),spr+sin(t)*(rise+e),z+d*.07];for(let i=0;i<n;i++){const t0=i/n*PI,t1=(i+1)/n*PI-.014,e=i===6?.82:.62,Q=[P(t0,0),P(t0,e),P(t1,e),P(t1,0)];q.face(d>0?Q:Q.reverse(),CUT[i*7%4],'matte');const o=[P(t0,e),P(t1,e)],r=[...o.map(p=>[p[0],p[1],z]).reverse()];q.face(d>0?[o[0],r[1],r[0],o[1]]:[o[1],r[0],r[1],o[0]],CUT[i%4],'matte')}

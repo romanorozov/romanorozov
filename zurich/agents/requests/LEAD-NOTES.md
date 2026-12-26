@@ -75,3 +75,12 @@ For testers (collected by the lead):
 - Sound: nobody has listened to it (only levels and spectrograms); only the Grossmünster's bell notes are documented; tram squeal, gulls and birdsong never played in the test.
 - Letten: arch layout, deck, hut and court positions estimated; 26 meshes (limit 12); riders pass through deck, hut and bar.
 - Vans: 4,000-4,600 triangles each, bin lorry 6,700 (budget 2,500); lights at night not re-photographed; ERZ livery unconfirmed. Check that they appear in traffic (systems/traffic-brain.js).
+- Botanical garden: plantings of the smaller domes, door positions, framing, beds and pots guessed; night view older than the last trim. Domes stand at (1840,1650) per survey: check that city map, finds and other texts use this place, not (1721,1554).
+- Birds: only seen in winter daylight; check summer cygnets and gull hoods, night, the flying swan pair, birds coming to a stopped rider, pigeons clipping roofs; kites look tiny.
+- Viadukt: 143k triangles (budget 60k); western ramp invented, stairs to the path missing; truss shapes, facades, limestone unverified; ride the Letten path on top; Josefwiese empty.
+- Kiosks: machine types guessed; newspaper kiosks and the Edisonstrasse machine not seen in place; Limmatplatz sausage stand may touch the round building; huts ~5k triangles.
+- models/benches-bins.js: its `vending_machine` is no longer used; systems/kiosks.js chooses snack, ticket, parking or dog bag post for each mapped point. The map data drops the kind (OSM tag `vending`); keeping it in tools/build_tiles.py would replace this guess.
+- Europaallee: stone colours, bridge height, clock design, mast lights guessed; Zollhaus and the Kasernenstrasse side plain; SIHLPOST lettering faint by day; triangles unmeasured. The Negrellisteg cannot be ridden or walked (its deck was taken out of js/worker.js, list BUILT); give it a surface at 9.7 m if possible.
+- Docks: bikes at stations are only 'city' (rider rig has no cargo or tall bike).
+- q-unterstrass: five scenes 4,082-5,686 triangles; facts only from search summaries; few shop signs seen.
+- Letzigrund: no Baslerstrasse ramp; blue track, seat colours, mast height, name signs unconfirmed.

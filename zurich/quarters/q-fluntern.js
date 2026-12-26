@@ -68,7 +68,7 @@ const finds=[
   person(b,0,0,.6,0,{coat:'#8f2a2a',legs:'#e8e0cb',hat:'felt',hatCol:'#1d1c20',hair:'#5a4030',beard:'#5a4030',hands:[[-.2,1.18,.28],[.2,1.18,.28]]});for(let i=0;i<4;i++)b.sphere(0,1.02+i*.09,.78-Math.abs(i-2)*.006,.016,'#d9b24a','gold',6);
   const C=['#d43c4c','#f0b429','#e87a9a','#8a5bb0','#f4f0e4'];for(let i=0;i<7;i++)posy(-.3+i*.1,1.3+(i%2)*.1,.93+(i%3)*.05,1,C[i%5]);
   for(const s of[-1,1])b.at(s*.85,0,.7,0,()=>{b.cyl(0,0,0,.17,.21,.36,'#9aa2a5','metal',16).torus(0,.2,0,.0,.0,'#9aa2a5','metal',4);for(let i=0;i<8;i++)posy(Math.sin(i*2.4)*.12,.46+(i%3)*.08,Math.cos(i*2.4)*.12,1,C[(i+(s>0?2:0))%5])});
-  posy(0,2.02,.6,1.1,'#d43c4c');b.box(0,2.3,.15,1.9,.32,.04,'#1f4a37','paint').text('ZUNFT FLUNTERN 1895',0,2.46,.175,{size:.125,color:'#ecd48c',weight:700});for(const s of[-1,1])b.box(s*.9,0,.13,.05,2.62,.05,'#5b4630','wood')});return b}},
+  posy(0,2.02,.6,1.1,'#d43c4c');b.box(0,2.3,.15,1.9,.32,.04,'#1f4a37','paint').text('ZUNFT FLUNTERN 1895',0,2.46,.175,{size:.108,color:'#ecd48c',weight:700});for(const s of[-1,1])b.box(s*.9,0,.13,.05,2.62,.05,'#5b4630','wood')});return b}},
 {id:'fluntern-schnecke',title:'Mountain stage, final kilometre',caption:'Every road in Fluntern goes uphill. Some even do it in both directions.',hint:'Toblerplatz: a cyclist, a finish line and an unexpected winner.',x:1642,z:-711.5,ry:.89,build(kit){const b=make(kit);stage(b,3.4,1.6,()=>{for(const s of[-1,1])pole(b,-1.05+(s>0?2.45:0),.45,1.95,'#c23a2b');b.box(.18,1.72,.45,2.5,.34,.04,'#c23a2b','paint').text('ZIEL · BERGPREIS',.18,1.89,.475,{size:.2,color:'#fff',weight:700});
   // bicycle leaning on the wall
   b.at(-.55,0,.3,0,()=>{spokes(b,-.5,.34,0,.32);spokes(b,.5,.34,0,.32);const p=(a,c)=>b.tube([a,c],.018,'#2b8f7c','paint',7);p([-.5,.34,0],[-.05,.32,0]);p([-.5,.34,0],[-.16,.78,0]);p([-.05,.32,0],[-.18,.84,0]);p([-.05,.32,0],[.36,.76,0]);p([-.16,.78,0],[.34,.82,0]);p([.5,.34,0],[.33,.9,0]);b.box(-.2,.85,0,.24,.04,.09,'#2a211c').tube([[.32,.93,-.18],[.36,.95,0],[.32,.93,.18]],.014,'#2a211c','matte',6)});
@@ -124,7 +124,7 @@ S(1298.6,-632.6,'Teehaus Zweiter Aufguss','tea shop','#5d6b3a','#f4ecd0'),
 S(1183,-722.7,'Fahrschule Handbremse','driving school','#c8323a'),
 S(1108.2,-795.3,'Crêperie du Coteau','crêperie','#27457a','#fff',{awning:'#e9e2d0'}),
 S(1098.5,-804.4,'Schreibwaren Radiergummi','stationer','#b8506a'),
-S(1666.7,-697.6,'Tobler Take-away','snack bar','#e0a030','#2a1d12',{awning:'#e9c06a'}),
+S(1635.2,-708.3,'Tobler Take-away','snack bar','#e0a030','#2a1d12',{awning:'#e9c06a'}),
 S(1644.5,-715.2,'Hofladen am Platz','farm shop','#4d6a34','#fbf2d4'),
 S(1271.9,-428,'Pizza Planck','pizzeria','#a8322a','#fff',{blade:'ħ'}),
 S(1203.4,-443.4,'Mensa-Flucht','lunch bar','#2f3f4a','#f3d98a')

@@ -12,7 +12,7 @@ const STOPS=[[16,'Römerhof'],[430,'Titlisstrasse'],[872,'Waldhaus Dolder'],[129
 // running: gentle start and stop between two halts
 const run=(a,b,t)=>{t=clamp(t,0,1);const k=.12,v=1/(1-k);const f=t<k?v*t*t/2/k:t>1-k?1-v*(1-t)*(1-t)/2/k:v*(t-k/2);return a+(b-a)*f};
 const [S0,S1,S2,S3]=STOPS.map(s=>s[0]),up=t=>t<82?run(S0,S1,t/82):t<94?S1:t<180?run(S1,S2,(t-94)/86):t<194?S2:run(S2,S3,(t-194)/78),down=t=>t<78?run(S3,S2,t/78):t<88?S2:t<174?run(S2,S1,(t-88)/86):t<188?S1:run(S1,S0,(t-188)/82);
-const T0=()=>Date.now()/1000%600;
+const T0=()=>window.__cfg?.shot?134:Date.now()/1000%600;
 
 export default {id:'dolder-bahn',name:'Dolderbahn',x:X0,z:Z0,y:0,radius:1050,
  build(ctx,kit){const b=new kit.Builder(),{THREE}=kit,W=ctx.world,soup={};
@@ -25,7 +25,6 @@ export default {id:'dolder-bahn',name:'Dolderbahn',x:X0,z:Z0,y:0,radius:1050,
    for(let s=a+.5;s<c;s+=.95){const h=-.085,w=.12,l=.95;quad('#5c4a3a','wood',pos(s-w,o(s)-l,h),pos(s-w,o(s)+l,h),pos(s+w,o(s)+l,h),pos(s+w,o(s)-l,h))}}
   // bridge over Kurhausstrasse between two stone banks
   sweep(764,902,3,s=>[[-2,-4.2],[-2,.12],[-1.7,.12],[-1.7,-.12]],CONC,'stone');sweep(764,902,3,s=>[[1.7,-.12],[1.7,.12],[2,.12],[2,-4.2]].map(([o,h])=>[o,s>803&&s<841&&h<-1?-1:h]),CONC,'stone');
-  soup.fix=1;delete soup.fix;
   for(const o of[-1.85,1.85]){for(const h of[.6,1.1])b.tube(Array.from({length:22},(_,i)=>pos(796+i*2.4,o,h)),.03,'#5a6462','metal',5);for(let s=796;s<848;s+=2.4){const p=pos(s,o);b.cyl(p[0],p[1]+.1,p[2],.035,.035,1,'#5a6462','metal',6)}}
   // halts: low platform, shelter, name, lamps
   const board=(n,x,y,z,ry)=>b.at(x,y,z,ry,()=>b.box(0,0,0,2.9,.5,.06,'#1c3f94','paint').text(n,0,.25,.035,{size:.2,color:'#fff'}));
@@ -50,7 +49,6 @@ export default {id:'dolder-bahn',name:'Dolderbahn',x:X0,z:Z0,y:0,radius:1050,
    for(const z of[-.35,.35])c.tube([[-.9,3.4,z],[-1.7,4.1,z*.8],[-.95,4.85,z*.6]],.03,'#3b3f42','metal',5);c.box(-.95,4.85,0,.12,.05,1.4,'#3b3f42','metal');
    const G=c.build();G.rotation.order='YXZ';return G};
   const cars=[car(1),car(2)];
-  for(const k in soup){const[c,m]=k.split('|'),G=new THREE.BufferGeometry();G.setAttribute('position',new THREE.BufferAttribute(new Float32Array(soup[k].flat()),3));G.computeVertexNormals();
-   const n=G.attributes.normal.array;let up=0;b.geo(G,c,m)}
+  for(const k in soup){const[c,m]=k.split('|'),G=new THREE.BufferGeometry();G.setAttribute('position',new THREE.BufferAttribute(new Float32Array(soup[k].flat()),3));G.computeVertexNormals();b.geo(G,c,m)}
   const o=b.build();for(const c of cars)o.add(c);o.userData.bahn={cars,t:T0()};this.update(0,ctx,o);return o},
  update(dt,ctx,o){const u=o.userData.bahn;if(!u)return;u.t+=dt;if(window.__bahn!=null)u.t=window.__bahn;u.cars.forEach((c,i)=>{const t=(u.t+i*300)%600,going=t<300,s=going?up(t):down(t-300),f=q=>going?0:loop(q),a=pos(s-4.2,f(s-4.2)),b=pos(s+4.2,f(s+4.2));c.position.set((a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2);c.rotation.set(0,atan2(-(b[2]-a[2]),b[0]-a[0]),Math.atan2(b[1]-a[1],hypot(b[0]-a[0],b[2]-a[2])))})}};

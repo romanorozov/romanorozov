@@ -1091,6 +1091,139 @@
    "name": "Universität Zürich"
   },
   {
+   "id": "viadukt",
+   "file": "landmarks/viadukt.js",
+   "x": -883,
+   "z": -1610,
+   "radius": 1300,
+   "hide": [
+    {
+     "id": "F329EB3D"
+    },
+    {
+     "id": "93760A0B"
+    },
+    {
+     "id": "3CF597D9"
+    },
+    {
+     "id": "63557B4E"
+    },
+    {
+     "id": "94E88662"
+    },
+    {
+     "id": "C84349E1"
+    },
+    {
+     "id": "749A3236"
+    },
+    {
+     "id": "DCAE7564"
+    },
+    {
+     "id": "2EE371DC"
+    },
+    {
+     "id": "CB30E758"
+    },
+    {
+     "id": "448C5484"
+    },
+    {
+     "id": "7E1CD622"
+    },
+    {
+     "id": "17788A05"
+    },
+    {
+     "id": "67E75C44"
+    },
+    {
+     "id": "26D484D8"
+    },
+    {
+     "id": "1FED9398"
+    },
+    {
+     "id": "214E5497"
+    },
+    {
+     "id": "5A3FAEC2"
+    },
+    {
+     "id": "310573B7"
+    },
+    {
+     "id": "9A6043CE"
+    },
+    {
+     "id": "CAB291C9"
+    },
+    {
+     "id": "D8DD8212"
+    },
+    {
+     "id": "0C0D76C2"
+    },
+    {
+     "id": "FECA4B57"
+    },
+    {
+     "id": "77E2BA06"
+    },
+    {
+     "id": "02EC7AB4"
+    },
+    {
+     "id": "D62A741C"
+    },
+    {
+     "id": "20E63379"
+    },
+    {
+     "id": "906E8C8C"
+    },
+    {
+     "id": "EB75F27C"
+    },
+    {
+     "id": "342BD97A"
+    },
+    {
+     "id": "4B211912"
+    },
+    {
+     "id": "C4590948"
+    },
+    {
+     "id": "4EEADA2A"
+    },
+    {
+     "id": "F8F18F46"
+    },
+    {
+     "id": "09CA083F"
+    },
+    {
+     "id": "9BAD9F68"
+    },
+    {
+     "id": "54132B9D"
+    },
+    {
+     "id": "E0042DB1"
+    },
+    {
+     "id": "481E9D55"
+    },
+    {
+     "id": "E0810FEE"
+    }
+   ],
+   "name": "Im Viadukt"
+  },
+  {
    "id": "wasserkirche",
    "file": "landmarks/wasserkirche.js",
    "x": 429,
@@ -1256,6 +1389,24 @@
    }
   },
   {
+   "id": "bikes-parked",
+   "file": "models/bikes-parked.js",
+   "provides": [
+    "bike",
+    "cargo_bike_parked",
+    "escooter",
+    "bicycle_parking",
+    "motorcycle_parking"
+   ],
+   "variants": {
+    "bike": 12,
+    "cargo_bike_parked": 3,
+    "escooter": 2,
+    "bicycle_parking": 6,
+    "motorcycle_parking": 2
+   }
+  },
+  {
    "id": "birds",
    "file": "models/birds.js",
    "provides": [
@@ -1372,6 +1523,32 @@
    }
   },
   {
+   "id": "dogs-cats",
+   "file": "models/dogs-cats.js",
+   "provides": [
+    "dog",
+    "cat"
+   ],
+   "variants": {
+    "dog": 6,
+    "cat": 5
+   }
+  },
+  {
+   "id": "emergency",
+   "file": "models/emergency.js",
+   "provides": [
+    "police",
+    "ambulance",
+    "fire_engine"
+   ],
+   "variants": {
+    "police": 1,
+    "ambulance": 1,
+    "fire_engine": 1
+   }
+  },
+  {
    "id": "fountains",
    "file": "models/fountains.js",
    "provides": [
@@ -1429,6 +1606,18 @@
     "ship_paddle": 2,
     "ship_paddle_wheel": 1,
     "ship_modern": 2
+   }
+  },
+  {
+   "id": "signs",
+   "file": "models/signs.js",
+   "provides": [
+    "information",
+    "stop",
+    "give_way"
+   ],
+   "variants": {
+    "information": 2
    }
   },
   {
@@ -2686,6 +2875,114 @@
    ]
   },
   {
+   "id": "q-hoengg",
+   "file": "quarters/q-hoengg.js",
+   "x": -3035,
+   "z": -3226,
+   "name": "Höngg",
+   "finds": [
+    {
+     "id": "hoengg-wuemmet",
+     "title": "Grapes go in, feet go in",
+     "caption": "From about 1890 mildew and vine lice emptied Höngg’s vineyards. Vines returned from 1968, most visibly on the church hill.",
+     "hint": "Down the Chillesteig, below the church and its vines.",
+     "x": -3063.83,
+     "z": -3034.79,
+     "r": 9
+    },
+    {
+     "id": "hoengg-raebeliechtli",
+     "title": "One lantern will not arrive",
+     "caption": "In November the children of Höngg carry carved turnip lanterns, Räbeliechtli, in a star march to the church. The rabbit came for dinner.",
+     "hint": "Four little lights facing the church.",
+     "x": -3079.81,
+     "z": -3167.18,
+     "r": 9
+    },
+    {
+     "id": "hoengg-meierhof",
+     "title": "Meierhofplatz, singular",
+     "caption": "Medieval Höngg had two Meierhöfe: one was sold to Wettingen abbey, the other belonged to the Grossmünster. Neither side has let go.",
+     "hint": "A tug-of-war on Meierhofplatz, over a barrel.",
+     "x": -2907.54,
+     "z": -3148.21,
+     "r": 9
+    },
+    {
+     "id": "hoengg-tram-1898",
+     "title": "One adult, one goat",
+     "caption": "The tram has linked Höngg with Zurich since 1898. The conductor is still looking up the fare for horns.",
+     "hint": "By the houses on Limmattalstrasse, just before Meierhofplatz.",
+     "x": -2959.89,
+     "z": -3175.72,
+     "r": 9
+    },
+    {
+     "id": "hoengg-1934",
+     "title": "Last screw of independence",
+     "caption": "Höngg was its own municipality until 1934, when it joined the city of Zurich. He has been turning this screw very slowly since.",
+     "hint": "A ladder on Limmattalstrasse, west of the church.",
+     "x": -3233,
+     "z": -3192.78,
+     "r": 9
+    },
+    {
+     "id": "hoengg-katzenleiter",
+     "title": "No overtaking",
+     "caption": "Two cats, one ladder, and the right of way not regulated by the city.",
+     "hint": "Look up a little in the Schärrergasse, the narrow lane down from Regensdorferstrasse.",
+     "x": -3032,
+     "z": -3225.04,
+     "r": 7
+    },
+    {
+     "id": "hoengg-fuchs",
+     "title": "Table for one, by the bins",
+     "caption": "He reserved for the evening before collection day. He always does.",
+     "hint": "Behind Wieslergasse, next to the rubbish.",
+     "x": -3165.01,
+     "z": -3291.34,
+     "r": 7
+    },
+    {
+     "id": "hoengg-fondue",
+     "title": "Bread overboard",
+     "caption": "Whoever loses the bread buys the next bottle. The dog has never lost.",
+     "hint": "On a small balcony over Regensdorferstrasse; follow the dog’s eyes.",
+     "x": -3061.42,
+     "z": -3306.19,
+     "r": 9
+    },
+    {
+     "id": "hoengg-coiffeur",
+     "title": "Beauty sleep",
+     "caption": "The appointment was for half past two. The snoring started at twenty past.",
+     "hint": "A shop window with a striped pole on Limmattalstrasse, east of Meierhofplatz.",
+     "x": -2831.16,
+     "z": -3141.2,
+     "r": 8
+    },
+    {
+     "id": "hoengg-schach",
+     "title": "Pigeon takes queen",
+     "caption": "He plays strictly by the book. She walks across the board, knocks everything over and struts as if she had won.",
+     "hint": "A quiet game at a house wall on Ackersteinstrasse.",
+     "x": -2951.29,
+     "z": -3110.84,
+     "r": 8
+    },
+    {
+     "id": "hoengg-schlitten",
+     "title": "Gone to the mountains",
+     "caption": "A sledge, a scarf, a carrot, a puddle and a note. The snowman saw spring coming up the Vogtsrain.",
+     "hint": "Leaning on a house on the Vogtsrain, whatever the season.",
+     "x": -2841.43,
+     "z": -3338.68,
+     "r": 7
+    }
+   ]
+  },
+  {
    "id": "q-hottingen",
    "file": "quarters/q-hottingen.js",
    "x": 1848,
@@ -3739,6 +4036,123 @@
    ]
   },
   {
+   "id": "q-weinegg",
+   "file": "quarters/q-weinegg.js",
+   "x": 2402,
+   "z": 2091,
+   "name": "Weinegg",
+   "finds": [
+    {
+     "id": "weinegg-pony",
+     "title": "Management",
+     "caption": "Volunteers keep the Quartierhof Weinegg running, a working farm in the middle of Kreis 8. The pony keeps the volunteers running.",
+     "hint": "A straw hat is missing at the farm off Weineggstrasse.",
+     "x": 2093.9,
+     "z": 1645.1,
+     "r": 10
+    },
+    {
+     "id": "weinegg-reben",
+     "title": "The scarecrow has become a sommelier",
+     "caption": "The vineyard on the Burghölzli hill grows Räuschling, Riesling-Sylvaner and Blauburgunder, and rarer guests such as Kerner and Gewürztraminer.",
+     "hint": "A gentleman with very thin arms, by Südstrasse, below the Stephansburg.",
+     "x": 1961.6,
+     "z": 2034.7,
+     "r": 10
+    },
+    {
+     "id": "weinegg-tram",
+     "title": "Next stop: snack",
+     "caption": "The Burgwies depot of 1893 is the oldest surviving tram depot in Zurich, and the Tram-Museum has lived in it since 2007. The youngest vehicle is made of cardboard.",
+     "hint": "Someone rings a bell outside the old depot at Burgwies.",
+     "x": 2537.2,
+     "z": 1680.7,
+     "r": 10
+    },
+    {
+     "id": "weinegg-woerter",
+     "title": "Say the first thing you think",
+     "caption": "In the early 1900s, doctors at the Burghölzli read out words and timed the answers: the word-association test. “Zurich?” still gets “expensive” in under a second.",
+     "hint": "Two chairs and a stopwatch by the old main building of the Burghölzli.",
+     "x": 2506.7,
+     "z": 2247,
+     "r": 10
+    },
+    {
+     "id": "weinegg-name",
+     "title": "One G to go",
+     "caption": "The quarter only got the name Weinegg in 1953. Before that, all of this was simply Riesbach, a village that joined the city in 1893.",
+     "hint": "A painter on a ladder in Weineggstrasse has not finished a word.",
+     "x": 2098.7,
+     "z": 1582.4,
+     "r": 10
+    },
+    {
+     "id": "weinegg-skelett",
+     "title": "Number 206, please",
+     "caption": "The city’s own portrait calls Weinegg the quarter of the clinics. He has been in the waiting room for a while, all 206 bones of him.",
+     "hint": "A very thin patient on a bench near the church at Balgrist.",
+     "x": 2789.6,
+     "z": 2010.2,
+     "r": 10
+    },
+    {
+     "id": "weinegg-pflanze",
+     "title": "Please do not feed. She has eaten.",
+     "caption": "The Botanical Garden moved to Zollikerstrasse in 1977 and keeps the tropics under three domes. The gardener was last seen on Tuesday.",
+     "hint": "A rubber boot sticks out of something green below the glass domes.",
+     "x": 1827.5,
+     "z": 1688.7,
+     "r": 10
+    },
+    {
+     "id": "weinegg-fondue",
+     "title": "Whoever drops the bread",
+     "caption": "… pays for the wine, says the table. The cat on the pavement says the rule is fine as it is.",
+     "hint": "Look up: a thread of cheese hangs over Hammerstrasse.",
+     "x": 2310.3,
+     "z": 1493.4,
+     "r": 10
+    },
+    {
+     "id": "weinegg-igel",
+     "title": "School run, Südstrasse",
+     "caption": "Traffic is held in both directions. The snail had right of way and has agreed to waive it.",
+     "hint": "Someone very small holds up a very serious sign on Südstrasse.",
+     "x": 1968.9,
+     "z": 2047.9,
+     "r": 10
+    },
+    {
+     "id": "weinegg-katzenleiter",
+     "title": "Equal access",
+     "caption": "Zurich builds ladders so its cats can come and go as they please. In Hammerstrasse the mouse handed in an application as well.",
+     "hint": "Two ladders on one wall in Hammerstrasse, one much smaller.",
+     "x": 2263.1,
+     "z": 1483.6,
+     "r": 10
+    },
+    {
+     "id": "weinegg-teddy",
+     "title": "It was the button",
+     "caption": "The children’s hospital moved up to the Lengg in 2024. Teddies are seen without an appointment.",
+     "hint": "A very soft consultation near the new Kinderspital.",
+     "x": 2657.2,
+     "z": 2097.4,
+     "r": 10
+    },
+    {
+     "id": "weinegg-ente",
+     "title": "The lake, two ways",
+     "caption": "The waterworks in the Lengg turns water from Lake Zurich into drinking water. He has tried both and takes the bath.",
+     "hint": "A bathtub with an occupant, close to the Seewasserwerk Lengg.",
+     "x": 2680.5,
+     "z": 2603.1,
+     "r": 10
+    }
+   ]
+  },
+  {
    "id": "q-werd",
    "file": "quarters/q-werd.js",
    "x": -912,
@@ -4029,6 +4443,16 @@
    "order": 62
   },
   {
+   "id": "dogs-cats",
+   "file": "systems/dogs-cats.js",
+   "order": 63
+  },
+  {
+   "id": "emergency",
+   "file": "systems/emergency.js",
+   "order": 62
+  },
+  {
    "id": "finds",
    "file": "systems/finds.js",
    "order": 40
@@ -4067,6 +4491,11 @@
    "id": "ship-lake",
    "file": "systems/ship-lake.js",
    "order": 40
+  },
+  {
+   "id": "signs",
+   "file": "systems/signs.js",
+   "order": 46
   },
   {
    "id": "sky-weather",

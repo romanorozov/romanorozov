@@ -41,11 +41,11 @@ async build(ctx,kit){const{THREE}=kit,w=ctx.world;await w.exact(X,Z);const g0=w.
  const rot=-.1677; // the tracks run a little west of south
  for(const[f,z]of[[s1,37.6],[s2,44.6]])at(f(z),z,()=>{for(const q of[-.72,.72])b.box(q,-.2,0,.16,1.25,.2,'#5a6165','metal').tube([[q,.95,0],[q,-.1,1.3]],.07,'#5a6165','metal',6);for(let i=0;i<5;i++)b.box(-1+i*.5,.85,-.08,.5,.34,.16,i%2?'#f3f1ec':'#c8241f','paint')},rot);
  // platform beside the eastern track, laid in short pieces that follow the ground
- for(let i=0;i<14;i++){const z=-32+i*5.2,x=s2(z)+3.05;at(x,z,()=>{b.box(0,-.6,0,2.6,.95,5.24,'#a8a59d','stone').box(-1.2,.35,0,.2,.03,5.24,'#dedbd2','stone').box(-.72,.35,0,.1,.025,5.24,'#f1efe8','matte')},rot)}
- const pz=6,px=s2(pz)+3.05;at(px,pz,()=>{for(const z of[-9,-3,3,9])b.cyl(.55,.35,z,.08,.08,2.75,'#4b5559','metal',10).tube([[.55,2.6,z],[-.75,3.12,z]],.05,'#4b5559','metal',6);b.box(0,3.1,0,2.7,.14,21,'#5b656a','paint').box(0,3.05,0,2.3,.04,20.4,'#c8a878','wood');for(const z of[-6,0,6])b.box(0,2.99,z,.16,.06,1.4,'#fff0cf','glow');
+ const PH=Array.from({length:14},(_,i)=>{const z=-32+i*5.2;return G(s2(z)+3.05+SX,z+SZ)}).sort((a,b)=>a-b)[7];for(let i=0;i<14;i++){const z=-32+i*5.2,x=s2(z)+3.05;b.at(x+SX,PH,z+SZ,rot,()=>{b.box(0,-1.1,0,2.6,1.45,5.24,'#a8a59d','stone').box(-1.2,.35,0,.2,.03,5.24,'#dedbd2','stone').box(-.72,.35,0,.1,.025,5.24,'#f1efe8','matte')})}
+ const pz=6,px=s2(pz)+3.05;b.at(px+SX,PH,pz+SZ,rot,()=>{for(const z of[-9,-3,3,9])b.cyl(.55,.35,z,.08,.08,2.75,'#4b5559','metal',10).tube([[.55,2.6,z],[-.75,3.12,z]],.05,'#4b5559','metal',6);b.box(0,3.1,0,2.7,.14,21,'#5b656a','paint').box(0,3.05,0,2.3,.04,20.4,'#c8a878','wood');for(const z of[-6,0,6])b.box(0,2.99,z,.16,.06,1.4,'#fff0cf','glow');
   for(const z of[-6,6]){b.box(.55,.8,z,.12,.05,1.9,'#8c5a34','wood').box(.72,1.05,z,.05,.4,1.9,'#8c5a34','wood').box(.55,.35,z-.7,.3,.45,.06,'#4b5559','metal').box(.55,.35,z+.7,.3,.45,.06,'#4b5559','metal');}
   for(const s of[1,-1])b.at(0,0,s*10.62,s>0?0:PI,()=>{b.box(0,2.55,-.05,2.1,.46,.08,'#16357a','paint');sign(0,2.57,0,2.04,.42,'#16357a','#ffffff',[['Uetliberg']])});
-  b.at(-.05,0,0,-PI/2,()=>{b.box(0,2.5,-.05,3,.5,.08,'#16357a','paint');sign(0,2.52,0,2.9,.45,'#16357a','#ffffff',[['Uetliberg   813 m ü. M.']])})},rot);
+  b.at(-.05,0,0,-PI/2,()=>{b.box(0,2.5,-.05,3,.5,.08,'#16357a','paint');sign(0,2.52,0,2.9,.45,'#16357a','#ffffff',[['Uetliberg   813 m ü. M.']])})});
  way(33+SX+3,-60+SZ,.9,['Uto Kulm','Planetenweg','Felsenegg']);
  const o=b.build();
  // signs
@@ -61,4 +61,4 @@ function stag(b,v){const m='copper',c=BRZ;b.cyl(0,-.5,0,.75,.7,.62,'#8f8c84','st
   b.at(0,1.2,0,0,()=>b.sphere(0,0,0,1,c,m,12),[.235,.27,.68]);b.at(0,1.25,.42,0,()=>b.sphere(0,0,0,1,c,m,10),[.21,.29,.3]);b.tube([[0,1.35,-.62],[0,1.22,-.76]],.045,c,m,6);
   b.tube([[0,1.28,.5],[0,1.6,.68],[0,1.93,.76]],.12,c,m,8,true).at(0,2,.84,0,()=>b.sphere(0,0,0,1,c,m,10),[.115,.125,.19]).at(0,1.94,1.02,0,()=>b.sphere(0,0,0,1,c,m,8),[.065,.065,.14]);
   for(const s of[-1,1]){b.tube([[s*.09,2.05,.76],[s*.24,2.1,.7]],.035,c,m,5);const M=[[s*.06,2.1,.78],[s*.26,2.4,.62],[s*.5,2.72,.6],[s*.52,3.1,.72]];b.tube(M,.028,'#8d8362',m,5,true);
-   const tips=[[M[1],[s*.24,2.55,.98]],[M[1],[s*.02+s*.14,2.78,.6]],[M[2],[s*.78,2.92,.56]],[M[2],[s*.34,3.08,.5]]];for(const[a,e]of tips)b.tube([a,e],.02,'#8d8362',m,5);for(const e of[M[3],...tips.map(t=>t[1])])b.cyl(e[0],e[1],e[2],.03,.035,.03,'#4a4636',m,6).sphere(e[0],e[1]+.085,e[2],.065,'#ffe0a0','glow',8)}})}
+   const tips=[[M[1],[s*.24,2.55,.98]],[M[1],[s*.02+s*.14,2.78,.6]],[M[2],[s*.78,2.92,.56]],[M[2],[s*.34,3.08,.5]]];for(const[a,e]of tips)b.tube([a,e],.02,'#8d8362',m,5);for(const e of[M[3],...tips.map(t=>t[1])])b.cyl(e[0],e[1],e[2],.03,.035,.03,'#4a4636',m,6).sphere(e[0],e[1]+.1,e[2],.085,'#ffc56a','glow',8)}})}
