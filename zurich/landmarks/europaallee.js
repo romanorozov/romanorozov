@@ -32,7 +32,7 @@ const floor=(x,z,y)=>{if(!STAIRS.length||x<-487||x>-414||z<-865||z>-708)return;c
   for(let u=((a-c.a0)%TAU+TAU)%TAU;u<=c.turn;u+=TAU){const k=c.g+u*c.rise;if(k<top&&!(h>k))h=k}}
  return h};
 export default{id:'europaallee',floor,floorR:345,
- open:[[...S0,...N0,1.9]],   // the deck passes over the low wing of the Zentralstellwerk
+ open:[[...S0,...N0,1.9,8]],   // the deck passes over the low wing of the Zentralstellwerk
  name:'Europaallee und Sihlpost',x:OX,z:OZ,y:0,radius:900,
  hide:Object.keys(DATA).map(id=>({id})),
  clear:[{x:S0[0],z:S0[1],r:5.5},{x:N0[0],z:N0[1],r:5.5},...MAST.map(p=>({x:p[0],z:p[1],r:1.6}))],

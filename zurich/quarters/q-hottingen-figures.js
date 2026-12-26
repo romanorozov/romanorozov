@@ -1,11 +1,11 @@
 // Figures and small props for the Hottingen scenes (people, cats and glasses follow the hand of the Rathaus quarter).
 export const PI=Math.PI;
-export const ell=(b,x,y,z,rx,ry,rz,col,mat='matte',s=10)=>{const T=b.kitT,m=Math.max(rx,ry,rz);s=Math.min(s,m<.035?5:m<.075?7:m<.14?8:12);return b.geo(new T.SphereGeometry(1,s,Math.ceil(s*.7)),col,mat,new T.Matrix4().makeScale(rx,ry,rz).setPosition(x,y,z))};
+export const ell=(b,x,y,z,rx,ry,rz,col,mat='matte',s=10)=>{const T=b.kitT,m=Math.max(rx,ry,rz);s=Math.min(s,m<.035?4:m<.075?6:m<.14?8:10);return b.geo(new T.SphereGeometry(1,s,Math.ceil(s*.7)),col,mat,new T.Matrix4().makeScale(rx,ry,rz).setPosition(x,y,z))};
 /** a Builder that spends few triangles on small parts */
-export const make=kit=>{const b=new kit.Builder(),T=kit.THREE,few=(r,s)=>Math.min(s,r<.016?4:r<.035?6:r<.08?8:r<.2?12:18),{sphere,cyl,torus,tube}=b;b.kitT=T;
-  b.sphere=(x,y,z,r,c,m,s=14)=>sphere.call(b,x,y,z,r,c,m,Math.min(s,r<.016?4:r<.07?6:10));
+export const make=kit=>{const b=new kit.Builder(),T=kit.THREE,few=(r,s)=>Math.min(s,r<.016?3:r<.035?5:r<.08?6:r<.2?10:16),{sphere,cyl,torus,tube}=b;b.kitT=T;
+  b.sphere=(x,y,z,r,c,m,s=14)=>sphere.call(b,x,y,z,r,c,m,Math.min(s,r<.016?4:r<.07?5:9));
   b.cyl=(x,y,z,r0,r1,h,c,m,s=16,o=false)=>cyl.call(b,x,y,z,r0,r1,h,c,m,few(Math.max(r0,r1),s),o);
-  b.torus=(x,y,z,r,t,c,m,s=24,a=Math.PI*2)=>b.geo(new T.TorusGeometry(r,t,t<.02?4:6,Math.min(s,18),a),c,m,new T.Matrix4().setPosition(x,y,z));
+  b.torus=(x,y,z,r,t,c,m,s=24,a=Math.PI*2)=>b.geo(new T.TorusGeometry(r,t,t<.02?4:6,Math.min(s,r<.15?12:16),a),c,m,new T.Matrix4().setPosition(x,y,z));
   b.tube=(p,r,c,m,s=6,smooth=false)=>smooth?b.geo(new T.TubeGeometry(new T.CatmullRomCurve3(p.map(q=>new T.Vector3(...q))),Math.max(6,p.length*3),r,few(r,s)),c,m):tube.call(b,p,r,c,m,few(r,s));return b};
 export const limb=(b,p,r,col)=>{b.tube(p,r,col,'matte',7);for(let i=1;i<p.length-1;i++)b.sphere(...p[i],r,col,'matte',7)};
 /** a person; o: sit, coat, legs, skin, hair, bald, hat, scarf, beard, apron, nod, hands [[x,y,z] left, right] */

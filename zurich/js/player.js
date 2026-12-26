@@ -30,7 +30,7 @@ export class Player{
  still(){this.v=this.vy=this.steer=this.lean=this.slip=this._stuck=this._wet=this._rev=0;this._wt=9;this.air=false}
  /** back onto the nearest street, on the right-hand side, facing the way you were going if that is allowed */
  reset(){const p=this.pos,s=this.ctx.world.street(p.x,p.z,150,s=>s.c>=2&&s.c<=10)||this.cityStreet(p.x,p.z);if(!s)return;let{dx,dz}=s;const d=this.dir;if(!(s.f&2)&&d.x*dx+d.z*dz<0){dx=-dx;dz=-dz}const o=min(2.6,s.w*.27);
-  const q={x:s.x-dz*o,z:s.z+dx*o};this.ctx.world.collide(q,.6);this.place(q.x,q.z,atan2(-dx,-dz))}
+  const q={x:s.x-dz*o,y:0,z:s.z+dx*o};this.ctx.world.collide(q,.6);this.place(q.x,q.z,atan2(-dx,-dz))}
  /** nearest street in the whole-town plan, for places whose tiles are not here yet */
  cityStreet(x,z){const c=this.ctx.world.city;let b=null,bd=1e9;if(c)for(const e of c.edges){if(e[2]<2||e[2]>10)continue;const L=[...c.nodes[e[0]],...e[6],...c.nodes[e[1]]];if(hypot(L[0]-x,L[1]-z)>bd+600)continue;for(let i=0;i+3<L.length;i+=2){const dx=L[i+2]-L[i],dz=L[i+3]-L[i+1],l=hypot(dx,dz)||1,q=clamp(((x-L[i])*dx+(z-L[i+1])*dz)/l/l,0,1),X=L[i]+dx*q,Z=L[i+1]+dz*q,d=hypot(X-x,Z-z);if(d<bd){bd=d;b={x:X,z:Z,dx:dx/l,dz:dz/l,w:e[3],f:e[4],c:e[2],d}}}}return b}
  inPoly(L,x,z){x*=10;z*=10;for(const p of L){const b=p.bb??=(()=>{let a=1e9,b=-1e9,c=1e9,d=-1e9;for(const r of p)for(let i=0;i<r.length;i+=2){a=min(a,r[i]);b=max(b,r[i]);c=min(c,r[i+1]);d=max(d,r[i+1])}return[a,b,c,d]})();if(x<b[0]||x>b[1]||z<b[2]||z>b[3])continue;let o=false;for(const r of p)for(let i=0,n=r.length,j=n-2;i<n;j=i,i+=2)if(r[i+1]>z!==r[j+1]>z&&x<(r[j]-r[i])*(z-r[i+1])/(r[j+1]-r[i+1])+r[i])o=!o;if(o)return true}return false}
@@ -122,7 +122,7 @@ export class Player{
   if(this.view==='bars'){const row=this.pedalling*go*calm,st=this.stand,b=sin(this.crank*2)*(.009+.014*st)*row,side=sin(this.crank)*(.006+.035*st)*row,y=1.62+b+st*.09+(this._dip+this._shake*.011)*calm+this.wheelie*.16+this.stoppie*.2-abs(this.lean)*.1;
    const o=-.12+st*.1-this.wheelie*.22+this.stoppie*.14,r=side-sin(this.lean)*.55;c.position.set(p.x+d.x*o-d.z*r,p.y+y,p.z+d.z*o+d.x*r);
    c.rotation.set((this.pitch*.72+this.wheelie*.5-this.stoppie*.5)*f-.13+L.y+(this._dip*.35+this._shake*.0035)*calm,this.yaw+lk+sin(this.crank)*.004*st*row,(this.lean*.5+side*.35)*f*(calm<1?.5:1)+BUMPY(this.dist*.7+9)*this.rumble*.004*calm)}
-  else{const a=this.yaw+lk,R=4.6*cos(L.y*.8),X=sin(a),Z=cos(a);let r=.6;const q={x:0,z:0},w=this.ctx.world;for(;r<R;r+=.45){q.x=p.x+X*r;q.z=p.z+Z*r;if(w.collide(q,.28))break}r=min(R,max(.9,r-.35));
+  else{const a=this.yaw+lk,R=4.6*cos(L.y*.8),X=sin(a),Z=cos(a);let r=.6;const q={x:0,y:p.y,z:0},w=this.ctx.world;for(;r<R;r+=.45){q.x=p.x+X*r;q.z=p.z+Z*r;if(w.collide(q,.28))break}r=min(R,max(.9,r-.35));
    this._r=this._r==null||r<this._r?r:this._r+(r-this._r)*ease(3,dt);const t=this._t||=new THREE.Vector3();t.set(p.x+X*this._r,p.y+2.25+(4.6-this._r)*.12-this.pitch*2*f-L.y*3,p.z+Z*this._r);t.y=max(t.y,w.ground(t.x,t.z,p.y+.5)+.5);
    if(!this._c||this._c.distanceTo(t)>30)this._c=t.clone();const s=ease(this._drag||want||this._back>.05?22:9,dt);this._c.x+=(t.x-this._c.x)*s;this._c.z+=(t.z-this._c.z)*s;this._c.y+=(t.y-this._c.y)*ease(8,dt);c.position.copy(this._c);c.lookAt(p.x+d.x*2*f,p.y+1.25+max(0,L.y),p.z+d.z*2*f);c.rotateZ(this.lean*.15*f*calm)}
   const fv=(this.view==='bars'?70:58)+min(10,max(0,this.v)*.75)*calm;if(abs(c.fov-fv)>.05){c.fov+=(fv-c.fov)*ease(3,dt);c.updateProjectionMatrix()}}

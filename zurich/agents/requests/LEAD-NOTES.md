@@ -92,3 +92,7 @@ For testers (collected by the lead):
 - Emergency: liveries not compared with photos; other traffic ignores them; horn never listened to.
 - Letten, Letzigrund etc. use the new `floor`/`solid`; other landmarks with terraces could too. Toblerplatz canopy (5885EB45) got an underside via CANOPY in js/worker.js.
 - Weinegg: cat ladder window above a real door, sign painter's board overlaps a door; Kinderspital, waterworks and word-test captions from memory (t-facts).
+- Signs: positions of traffic signs and signposts by rule; plates may cross windows; pedestrian-zone and priority signs, night, riding speed unchecked.
+- Hoengg: eight scenes over 4,000 triangles (max 5,368); few shop signs seen.
+- Hottingen: four scenes over 4,000 triangles (max 5,012); few shop signs seen.
+- Parked bikes: racks heavy (3,500-6,900 triangles near, 2,200-4,400 far); night unchecked; 14% of racks are now single cargo bikes or e-scooters (js/registry.js Scatter).

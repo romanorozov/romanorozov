@@ -23,7 +23,11 @@ export{PT};
 export class Scatter{
  constructor(ctx){this.ctx=ctx;this.tiles=new Map();this.by=new Map();this.skip=[];ctx.world.onTile((e,t)=>{const k=t.i+'_'+t.j;if(e==='add')this.make(k,t);else{const L=this.tiles.get(k);this.tiles.delete(k);if(L)for(const q of L.keys()){const b=this.by.get(q);if(b){b.L.delete(k);b.dirty=true}}}})}
  make(k,t){const R=this.ctx.registry,by=new Map(),put=(n,v,x,y,z,r,s)=>{const q=n+'#'+v;let L=by.get(q);L||by.set(q,L=[]);L.push(x,y,z,r,s)};this.tiles.set(k,by);const clear=(x,z)=>this.skip.some(s=>Math.hypot(s.x-x,s.z-z)<s.r);
-  const P=t.pts;for(let i=0;i<P.length;i+=6){const n=PT[P[i]],x=P[i+1],z=P[i+3];if(!R.has(n)||n==='crossing'||clear(x,z))continue;const h=Math.abs(Math.sin(x*12.9898+z*78.233)*43758.5453)%1,m=R.models.get(n),nv=m.variants?.[n]??1;const v=n==='tree'?P[i+5]*3+(h*3|0):h*nv|0;put(n,v%nv,x,P[i+2],z,n==='tree'?h*6.28:P[i+4],n==='tree'?.75+h*.5:1)}
+  const P=t.pts,RACK=PT.indexOf('bicycle_parking');const beside=(x,z)=>{for(let i=0;i<P.length;i+=6)if(P[i]===RACK&&Math.hypot(P[i+1]-x,P[i+3]-z)<4.5)return true;return false};
+  for(let i=0;i<P.length;i+=6){let n=PT[P[i]];const x=P[i+1],z=P[i+3];if(!R.has(n)||n==='crossing'||clear(x,z)||n==='motorcycle_parking'&&beside(x,z))continue;let h=Math.abs(Math.sin(x*12.9898+z*78.233)*43758.5453)%1;
+   // now and then a single cargo bike or a pair of e-scooters stands where the map has a small rack
+   if(n==='bicycle_parking'&&h<.14){const o=h<.09?'cargo_bike_parked':'escooter';if(R.has(o)){n=o;h=h*311%1}}
+   const m=R.models.get(n),nv=m.variants?.[n]??1;const v=n==='tree'?P[i+5]*3+(h*3|0):h*nv|0;put(n,v%nv,x,P[i+2],z,n==='tree'?h*6.28:P[i+4],n==='tree'?.75+h*.5:1)}
   const W=t.wood;if(R.has('tree'))for(let i=0;i<W.length;i+=5)put(W[i]===3&&R.has('shrub')?'shrub':'tree',W[i]===3?0:W[i+4]<.3?3+(W[i+4]*10|0):W[i+4]*3|0,W[i+1],W[i+2],W[i+3],W[i+4]*6.28,.85+W[i+4]*.5);
   for(const[q,L]of by){let b=this.by.get(q);if(!b)this.by.set(q,b={L:new Map()});b.L.set(k,L);b.dirty=true}}
  /** every kind of thing is one batch for all tiles; a few kinds are filled per call */

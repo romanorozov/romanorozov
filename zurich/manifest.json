@@ -2028,8 +2028,8 @@
      "title": "Mind the bowl",
      "caption": "In October 1906 a track worker’s pickaxe hit something hard near here: a Bronze Age bowl of 907 grams of gold. It is in the Landesmuseum now.",
      "hint": "Near the station somebody is digging, and something in the hole is much too shiny.",
-     "x": -3829.53,
-     "z": -1886.7,
+     "x": -3832.02,
+     "z": -1884.46,
      "r": 9
     },
     {
@@ -2073,8 +2073,8 @@
      "title": "Saturday on Lindenplatz",
      "caption": "Every Saturday there is a market on Lindenplatz, the quarter’s own village square. The dog is in charge of the cheese.",
      "hint": "A green and white awning on the square where tram and gossip stop.",
-     "x": -3853,
-     "z": -1511,
+     "x": -3917,
+     "z": -1541,
      "r": 10
     },
     {
@@ -2100,8 +2100,8 @@
      "title": "The laundry treaty",
      "caption": "Tuesday is Frau Keller’s washing day. It has been since 1974. These are not Frau Keller’s socks.",
      "hint": "Between the railwaymen’s blocks a washing line has become a border.",
-     "x": -3611.89,
-     "z": -1750.08,
+     "x": -3611.19,
+     "z": -1752.98,
      "r": 8
     },
     {
@@ -3529,6 +3529,114 @@
    ]
   },
   {
+   "id": "q-muehlebach",
+   "file": "quarters/q-muehlebach.js",
+   "x": 1408,
+   "z": 1271,
+   "name": "Mühlebach",
+   "finds": [
+    {
+     "id": "muehlebach-kreuz",
+     "title": "Crossed purposes",
+     "caption": "Kreuzplatz is named after a cross that once stood here. This pilgrim has come a few centuries late and is asking for the tram.",
+     "hint": "A scallop shell and a stone cross by Kreuzplatz.",
+     "x": 1329.5,
+     "z": 950.1,
+     "r": 10
+    },
+    {
+     "id": "muehlebach-patumbah",
+     "title": "Hand luggage from Sumatra",
+     "caption": "Karl Grob came home from Sumatra rich from tobacco and built a villa in Zollikerstrasse, 1883 to 1885. He named it Patumbah, after his plantation.",
+     "hint": "Someone on Zollikerstrasse has packed far too much.",
+     "x": 1425.6,
+     "z": 1247.6,
+     "r": 10
+    },
+    {
+     "id": "muehlebach-kunst",
+     "title": "Attributed to somebody",
+     "caption": "The Swiss Institute for Art Research has worked in Villa Bleuler since 1993. The expert dates this cow to shortly after breakfast.",
+     "hint": "Near Villa Bleuler someone has their nose in a picture.",
+     "x": 1342.3,
+     "z": 1133.8,
+     "r": 10
+    },
+    {
+     "id": "muehlebach-roesslitram",
+     "title": "One horsepower, no timetable app",
+     "caption": "From 1882 to 1896 a horse tram joined Riesbach with the main station. Delays were blamed on oats.",
+     "hint": "Hooves, not wheels, on Seefeldstrasse.",
+     "x": 1133,
+     "z": 1408.9,
+     "r": 10
+    },
+    {
+     "id": "muehlebach-1893",
+     "title": "Under new management",
+     "caption": "Riesbach was its own municipality until 1893, when it joined the city of Zurich. The clerk is still handing over the keys.",
+     "hint": "A ladder and a changed sign on Mühlebachstrasse.",
+     "x": 1187.1,
+     "z": 1147.5,
+     "r": 10
+    },
+    {
+     "id": "muehlebach-luechtzgi",
+     "title": "Two by two, please",
+     "caption": "Kindergarten children in Zurich walk to school in bright reflective bibs, so that nobody overlooks them. The ducks consider it sensible.",
+     "hint": "Something small and orange waits near Schulhaus Mühlebach.",
+     "x": 1241.8,
+     "z": 1204.8,
+     "r": 10
+    },
+    {
+     "id": "muehlebach-alphorn",
+     "title": "Neighbourly at sixteen feet",
+     "caption": "House rules say no loud music after ten at night. They say nothing about a window that is too small for an alphorn.",
+     "hint": "Follow the long wooden tube in Florastrasse.",
+     "x": 1198,
+     "z": 1221,
+     "r": 10
+    },
+    {
+     "id": "muehlebach-zuegeltag",
+     "title": "He did say he would move",
+     "caption": "Traditional moving days in Zurich fall at the end of March and the end of September. The sofa is leaving; its owner has not been informed.",
+     "hint": "Look up in Wiesenstrasse, and do not stop underneath.",
+     "x": 1119,
+     "z": 1182.9,
+     "r": 10
+    },
+    {
+     "id": "muehlebach-katzenlift",
+     "title": "Lift out of order",
+     "caption": "Cat ladders are a Zurich speciality. The tenant on the first floor has asked the management for a lift, in writing, twice.",
+     "hint": "A zigzag of little planks in Ottenweg.",
+     "x": 1225.1,
+     "z": 1069.8,
+     "r": 10
+    },
+    {
+     "id": "muehlebach-schlitten",
+     "title": "Waiting since the last proper winter",
+     "caption": "A Davos sledge, parked in Olivengasse in hope. The geraniums have moved in on a temporary lease.",
+     "hint": "Two curved runners on the slope at Olivengasse.",
+     "x": 1534.8,
+     "z": 1003.5,
+     "r": 10
+    },
+    {
+     "id": "muehlebach-raebeliechtli",
+     "title": "A light vegetable",
+     "caption": "In November Zurich children carve turnips into lanterns and carry them through the dark: the Räbeliechtli parade. Come back at night.",
+     "hint": "Violet turnips glimmer in Feldeggstrasse.",
+     "x": 1304.1,
+     "z": 1098.7,
+     "r": 10
+    }
+   ]
+  },
+  {
    "id": "q-oberstrass",
    "file": "quarters/q-oberstrass.js",
    "x": 915,
@@ -4582,6 +4690,123 @@
    ]
   },
   {
+   "id": "q-wollishofen",
+   "file": "quarters/q-wollishofen.js",
+   "x": -452,
+   "z": 3299,
+   "name": "Wollishofen",
+   "finds": [
+    {
+     "id": "wollishofen-saffa",
+     "title": "Do it yourself, island edition",
+     "caption": "This island was heaped up for the SAFFA of 1958, the exhibition of Swiss women’s work. The federal vote took until 1971.",
+     "hint": "Two women and a wheelbarrow on the little island off the Landiwiese.",
+     "x": -44,
+     "z": 2598,
+     "r": 10
+    },
+    {
+     "id": "wollishofen-haumesser",
+     "title": "Three thousand years of washing-up",
+     "caption": "A Late Bronze Age settlement called Haumesser lies on the lake bed off Wollishofen. Somebody has to do the dishes.",
+     "hint": "A diver with a pot, on the lakeside meadow south of the harbour.",
+     "x": -48,
+     "z": 3122,
+     "r": 10
+    },
+    {
+     "id": "wollishofen-seide",
+     "title": "A change of thread",
+     "caption": "The Rote Fabrik was built in 1892 to weave silk and has been a culture centre since 1980. The looms were louder.",
+     "hint": "By the lakeside path at the red brick mill, someone is still weaving.",
+     "x": -31,
+     "z": 3174,
+     "r": 10
+    },
+    {
+     "id": "wollishofen-cassiopeia",
+     "title": "W is for Wollishofen",
+     "caption": "The 284-metre footbridge over the lake is named after Cassiopeia, the constellation that shares its crooked shape.",
+     "hint": "A telescope aimed at the sky where the lake path meets the long footbridge.",
+     "x": -8,
+     "z": 3313,
+     "r": 10
+    },
+    {
+     "id": "wollishofen-1893",
+     "title": "Still thinking it over",
+     "caption": "Wollishofen became part of the city in 1893, against its own will. This farmer has asked for a little more time.",
+     "hint": "A placard and a cow on Kilchbergstrasse, just west of the old church.",
+     "x": -358.4,
+     "z": 3356.6,
+     "r": 10
+    },
+    {
+     "id": "wollishofen-kilchberg",
+     "title": "The feet were converted first",
+     "caption": "Until Wollishofen’s own church was consecrated in 1702, its farmers walked to Kilchberg for the sermon.",
+     "hint": "A row of tired boots along the wall of the old church.",
+     "x": -305.75,
+     "z": 3332.25,
+     "r": 10
+    },
+    {
+     "id": "wollishofen-moraene",
+     "title": "Missed the last glacier",
+     "caption": "Moränenstrasse is named after the ridge of rubble an Ice Age glacier left behind. It left one passenger, too.",
+     "hint": "Somebody large and woolly is waiting on Moränenstrasse.",
+     "x": -554.8,
+     "z": 3642,
+     "r": 10
+    },
+    {
+     "id": "wollishofen-neubuehl",
+     "title": "Plans approved by the cat",
+     "caption": "Neubühl, built from 1930 to 1932, was a whole estate of flat roofs. One resident saw the advantage at once.",
+     "hint": "A tiny white house on the footpath through the Neubühl estate.",
+     "x": -290,
+     "z": 4461,
+     "r": 10
+    },
+    {
+     "id": "wollishofen-morgental",
+     "title": "The valley of the morning",
+     "caption": "Morgental means morning valley. The rooster takes this personally.",
+     "hint": "An alarm clock far too big for the bedside, at Morgental.",
+     "x": -508.7,
+     "z": 3324.7,
+     "r": 10
+    },
+    {
+     "id": "wollishofen-fuchs",
+     "title": "Exempt from charges",
+     "caption": "Zurich’s rubbish fee is built into the price of every Züri-Sack. The fox has never paid it.",
+     "hint": "White bags and a red tail on Etzelstrasse.",
+     "x": -435.9,
+     "z": 3080.8,
+     "r": 10
+    },
+    {
+     "id": "wollishofen-katzenleiter",
+     "title": "Oncoming traffic",
+     "caption": "Swiss cats have their own staircases, the Katzenleiter. The Highway Code is silent on who must back up.",
+     "hint": "Look up at the wall on Renggerstrasse.",
+     "x": -343.2,
+     "z": 3131.05,
+     "r": 10
+    },
+    {
+     "id": "wollishofen-eisbad",
+     "title": "Practising for the lake",
+     "caption": "He says you no longer feel it after two minutes. He has been saying so for ten.",
+     "hint": "A wooden tub on the lakeside lawn, with a duck in it.",
+     "x": -86,
+     "z": 3012,
+     "r": 10
+    }
+   ]
+  },
+  {
    "id": "sechselaeutenplatz",
    "file": "quarters/sechselaeutenplatz.js",
    "x": 645,
@@ -4686,6 +4911,11 @@
    "id": "pedestrians",
    "file": "systems/pedestrians.js",
    "order": 40
+  },
+  {
+   "id": "photo",
+   "file": "systems/photo.js",
+   "order": 95
   },
   {
    "id": "railings-walls",

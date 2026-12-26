@@ -41,7 +41,7 @@ void main(){vec3 n=normalize(vN);vec2 p=vW.xz;float y=vW.y,px=vD*.0016;
  s*=1.-wood*.72*(1.-.35*smoothstep(500.,1100.,y)*win);col=mix(col,vec3(.8,.84,.9),s);
  vec3 L=lit(col,nn,y);
  if(vK.y>.01){vec3 v=normalize(vW-cameraPosition);float f=.04+.96*pow(1.-clamp(abs(v.y)+.05,0.,1.),4.);vec3 R=mix(hor,zen,.42);
-  vec3 h=normalize(sunD-v);float gl=pow(max(h.y,0.),260.)*3.;vec3 wa=mix(amb*vec3(.03,.075,.085),R,f*.8)*(.93+.14*n2(p/vec2(900.,260.)))+sunC*gl*.25;L=mix(L,wa,smoothstep(.35,.65,vK.y));}
+  vec3 h=normalize(sunD-v);float gl=pow(max(h.y,0.),1400.)*2.;vec3 wa=mix(amb*vec3(.03,.075,.085),R,f*.5)*(.93+.14*n2(p/vec2(900.,260.)))+sunC*gl*.12;L=mix(L,wa,smoothstep(.35,.65,vK.y));}
  gl_FragColor=vec4(L,veil(y));
 #include <tonemapping_fragment>
 #include <colorspace_fragment>
@@ -78,7 +78,7 @@ export default{id:'alps',order:8,
   for(let j=0;j<NA;j++){for(let k=0;k<3;k++)M[(N+j)*4+k]=M[j*4+k];K[(N+j)*2]=K[j*2];K[(N+j)*2+1]=K[j*2+1]}
   const pos=new THREE.BufferAttribute(P,3),nrm=new THREE.BufferAttribute(M,4,true),kind=new THREE.BufferAttribute(K,2,true),V=()=>({value:new THREE.Vector3()}),n=v=>({value:v});
   this.U={sunC:V(),sunD:V(),amb:V(),zen:V(),hor:V(),alp:V(),alpS:n(new THREE.Vector4()),over:n(0),win:n(0),lay:n(0),px:n(500),night:n(0)};
-  const mat=(v,fr)=>{const m=new THREE.ShaderMaterial({vertexShader:v,fragmentShader:fr,defines:{HAZE:'.72'},fog:true,uniforms:{...THREE.UniformsUtils.clone(THREE.UniformsLib.fog),...this.U},depthWrite:false,blending:THREE.CustomBlending,blendSrc:THREE.SrcAlphaFactor,blendDst:THREE.OneMinusSrcAlphaFactor});return m};
+  const mat=(v,fr)=>{const m=new THREE.ShaderMaterial({vertexShader:v,fragmentShader:fr,defines:{HAZE:'.5'},fog:true,uniforms:{...THREE.UniformsUtils.clone(THREE.UniformsLib.fog),...this.U},depthWrite:false,blending:THREE.CustomBlending,blendSrc:THREE.SrcAlphaFactor,blendDst:THREE.OneMinusSrcAlphaFactor});return m};
   const m=mat(VERT,FRAG);this.mesh=[];this.root=new THREE.Group();this.root.name='alps';
   const index=(b0,st)=>{const I=[],quad=(a,b,c,d)=>I.push(a,b,c,b,d,c);for(let i=BR-1;i>=0;i--)for(let r=3;r>=0;r-=st){const i0=i*4+r-st+1;for(let b=b0;b<b0+SEC;b++){const h=hid[i*BA+b];if(h&&r<3)continue;const w=h?4:st,t=h?i*4:i0;for(let u=0;u<4;u+=w){const j=b*4+u,k=(j+w)%NA;quad(t*NA+j,t*NA+k,(t+w)*NA+j,(t+w)*NA+k)}}}for(let j=b0*4;j<(b0+SEC)*4;j++){const k=(j+1)%NA;quad(N+j,N+k,j,k)}return new THREE.BufferAttribute(new Uint32Array(I),1)};
   for(let b=0;b<BA;b+=SEC){const g=new THREE.BufferGeometry();g.setAttribute('position',pos);g.setAttribute('nrm',nrm);g.setAttribute('kind',kind);const bx=new THREE.Box3(),v=new THREE.Vector3();for(let j=b*4;j<=(b+SEC)*4;j+=8)for(const i of[0,40,90,150,210,NR-1])bx.expandByPoint(v.fromArray(P,(i*NA+j%NA)*3).setY(-900)),bx.expandByPoint(v.setY(3300));g.boundingBox=bx;g.boundingSphere=bx.getBoundingSphere(new THREE.Sphere());const o=new THREE.Mesh(g,m);o.frustumCulled=false;o.matrixAutoUpdate=false;o.renderOrder=1001;o.userData.b=b;this.mesh.push(o);this.root.add(o)}

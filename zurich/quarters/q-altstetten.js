@@ -19,7 +19,7 @@ function gnome(b,x,y,z,ry,col,hat='#c22f28',o={}){b.at(x,y,z,ry,()=>{for(const s
   b.lathe(0,.17,.055,[[0,0],[.045,.05],[.07,.12],[.045,.16]],'#f3efe4','matte',9);b.cyl(0,.4,0,.088,.084,.03,hat,'matte',11).cone(0,.43,-.005,.082,.24,hat,'matte',11)})}
 
 const finds=[
-{id:'altstetten-goldschale',title:'Mind the bowl',caption:'In October 1906 a track worker’s pickaxe hit something hard near here: a Bronze Age bowl of 907 grams of gold. It is in the Landesmuseum now.',hint:'Near the station somebody is digging, and something in the hole is much too shiny.',...at(-3833.2,-1888.3,1.16,4),r:9,build(kit){const b=make(kit),r=kit.rng('gold');
+{id:'altstetten-goldschale',title:'Mind the bowl',caption:'In October 1906 a track worker’s pickaxe hit something hard near here: a Bronze Age bowl of 907 grams of gold. It is in the Landesmuseum now.',hint:'Near the station somebody is digging, and something in the hole is much too shiny.',...at(-3834.4,-1885.5,1.16,2.6),r:9,build(kit){const b=make(kit),r=kit.rng('gold');
   // spoil heap with a ring of earth around the hole
   for(let i=0;i<26;i++){const a=i/26*PI*2,q=.95+r()*.16;ell(b,Math.cos(a)*q*1.15,.02+r()*.04,.55+Math.sin(a)*q*.72,.2+r()*.09,.11+r()*.09,.17+r()*.06,['#6d4f35','#7b5b3d','#5d432d'][i%3],'matte',6)}
   b.cyl(0,.015,.55,1.0,1.0,.03,'#3f2d1f','matte',20);ell(b,-1.6,.05,-.3,.75,.62,.55,'#6d4f35','matte',9);
@@ -44,7 +44,7 @@ const finds=[
 
 {id:'altstetten-bahnhofstrasse',title:'The other Bahnhofstrasse',caption:'Altstetterstrasse used to be called Bahnhofstrasse, too. In 1934 Altstetten joined Zurich, and one of those was enough.',hint:'On Altstetterstrasse a man on a ladder is changing his address.',...at(-3873.1,-1680.5,1.63,.06),r:9,build(kit){const b=make(kit);
   const sign=(t,x,y,z,rz=0)=>b.at(x,y,z,0,()=>{b.box(0,-.17,0,1.95,.34,.03,'#f4f1e6','paint').box(0,-.15,.012,1.9,.3,.03,'#1d4a94','paint');b.text(t,0,0,.034,{size:.2,color:'#ffffff',bg:'#1d4a94',weight:700})},1,0,rz);
-  sign('Altstetterstrasse',.25,2.75,.05);b.at(-.72,0,.75,0,()=>{for(const s of[-1,1])b.box(s*.22,-.3,0,.05,3.25,.07,'#b08a55','wood');for(let i=0;i<9;i++)b.box(0,.2+i*.3,0,.42,.035,.045,'#c49d63','wood')},1,-.2);
+  sign('Altstetterstrasse',.72,2.75,.05);b.at(-.72,0,.75,0,()=>{for(const s of[-1,1])b.box(s*.22,-.3,0,.05,3.25,.07,'#b08a55','wood');for(let i=0;i<9;i++)b.box(0,.2+i*.3,0,.42,.035,.045,'#c49d63','wood')},1,-.2);
   // he stands on the fourth rung, looking down at the street
   person(b,-.72,1.12,.82,.35,{coat:'#d9702a',legs:'#33465c',hat:'wool',hatCol:'#1d4a94',beard:'#8a6a48',nod:.18,hands:[[-.28,.95,.16],[.42,1.52,-.38]]});b.box(-.98,1.98,1.05,.05,.24,.05,'#a9814f','wood').box(-.98,2.2,1.05,.2,.08,.08,'#55595c','metal');
   sign('Bahnhofstrasse',1.05,.62,.5,.22);b.at(1.9,0,.95,-.6,()=>{b.box(0,0,0,.52,.24,.26,'#b8322c','paint').box(0,.24,0,.54,.03,.28,'#8d2620','paint');b.tube([[-.16,.26,0],[-.14,.38,0],[.14,.38,0],[.16,.26,0]],.014,'#d9dcdc','metal',6)});cat(b,.55,0,1.05,.35,'#4c4744');return b}},
@@ -56,13 +56,13 @@ const finds=[
 
 {id:'altstetten-vermesser',title:'747 hectares and one tape measure',caption:'Altstetten is the largest quarter of Zurich, and its western end. The surveyor began in good spirits.',hint:'South of Lindenplatz, a yellow tape is going nowhere fast.',...at(-3888.7,-1473,-1.98,4),r:8,build(kit){const b=make(kit),Y='#f0c52e',O='#ee7422';
   // the tape: loops and loops of it
-  const P=[];for(let i=0;i<=64;i++){const a=i*.42,q=.75-.007*i;P.push([.35+Math.cos(a)*q*(1+.15*Math.sin(i)),.03+i*.0045+.03*Math.sin(i*1.7),1.0+Math.sin(a)*q*.62])}for(let i=0;i<64;i++){const p=P[i],q=P[i+1],u=[p[0],p[1]+.05,p[2]],v=[q[0],q[1]+.05,q[2]];b.face([p,q,v,u],Y).face([q,p,u,v],'#fff3b8')}
+  const P=[];for(let i=0;i<=64;i++){const a=i*.42,q=.75-.007*i;P.push([.35+Math.cos(a)*q*(1+.15*Math.sin(i)),.03+i*.0045+.03*Math.sin(i*1.7),1.0+Math.sin(a)*q*.62])}for(let i=0;i<64;i++){const p=P[i],q=P[i+1],u=[p[0],p[1]+.05,p[2]],v=[q[0],q[1]+.05,q[2]];b.face([p,q,v,u],Y).face([q,p,u,v],'#f7d95c')}
   person(b,.35,.1,.85,.1,{sit:true,coat:O,legs:'#33465c',hair:'#6a4426',nod:.42,hands:[[-.09,.98,.25],[.09,.98,.25]]});b.box(.35,0,.82,.42,.52,.36,'#e8e1cf','wood');b.at(.35,.1,.85,.1,()=>{for(const y of[.66,.84])b.cyl(0,y,0,.196,.188,.045,'#e6ecd0','paint',10)});ell(b,.36,1.42,.87,.16,.12,.15,'#f4f1e6','paint',10);
   // tripod and theodolite
   b.at(-1.0,0,.5,0,()=>{for(let i=0;i<3;i++){const a=i/3*PI*2+.5;b.tube([[Math.cos(a)*.42,0,Math.sin(a)*.42],[Math.cos(a)*.05,1.3,Math.sin(a)*.05]],.024,Y,'wood',6)}b.cyl(0,1.28,0,.1,.1,.05,'#55595c','metal',12).box(0,1.33,0,.22,.09,.16,'#2f5f46','paint');for(const s of[-1,1])b.box(s*.1,1.42,0,.03,.22,.1,'#2f5f46','paint');b.at(0,1.55,0,.3,()=>b.at(0,0,0,0,()=>b.cyl(0,-.15,0,.045,.055,.32,'#26282a','paint',12),1,PI/2))});
-  for(let i=0;i<8;i++)b.box(1.45,i*.28,.3,.07,.28,.03,i%2?'#f4f1e6':'#c8322a','paint');post(b,-1.75,.15,1.3);board(b,'Gemessen:   3 ha\nFehlt noch: 744 ha',-1.62,1.36,.22,1.32,.42,{size:.12});pigeon(b,1.15,0,1.45,-.6);return b}},
+  for(let i=0;i<8;i++)b.box(1.45,i*.28,.3,.07,.28,.03,i%2?'#f4f1e6':'#c8322a','paint');post(b,-2.35,.15,1.3);board(b,'Gemessen: 3 ha\nFehlt noch: 744 ha',-2.35,1.36,.22,1.32,.42,{size:.12});pigeon(b,1.15,0,1.45,-.6);return b}},
 
-{id:'altstetten-samstagsmarkt',title:'Saturday on Lindenplatz',caption:'Every Saturday there is a market on Lindenplatz, the quarter’s own village square. The dog is in charge of the cheese.',hint:'A green and white awning on the square where tram and gossip stop.',x:-3853,z:-1511,ry:.35,r:10,build(kit){const b=make(kit),r=kit.rng('markt');
+{id:'altstetten-samstagsmarkt',title:'Saturday on Lindenplatz',caption:'Every Saturday there is a market on Lindenplatz, the quarter’s own village square. The dog is in charge of the cheese.',hint:'A green and white awning on the square where tram and gossip stop.',x:-3917,z:-1541,ry:1.0,r:10,build(kit){const b=make(kit),r=kit.rng('markt');
   for(const s of[-1,1])b.cyl(s*1.45,-.3,-.5,.03,.03,2.85,'#4b5a50','metal',8).cyl(s*1.45,-.3,.62,.03,.03,2.45,'#4b5a50','metal',8);
   for(let i=0;i<12;i++){const x=-1.62+i*.27,c=i%2?'#f3efe2':'#2f7a4a';b.face([[x,2.12,1.0],[x+.27,2.12,1.0],[x+.27,2.6,-.65],[x,2.6,-.65]],c).face([[x+.27,2.1,1.0],[x,2.1,1.0],[x,2.58,-.65],[x+.27,2.58,-.65]],c).box(x+.135,1.94,1.01,.27,.19,.015,c)}
   b.box(0,.7,.15,2.9,.05,.95,'#8d683f','wood').box(0,.05,.6,2.86,.65,.02,'#2f7a4a').box(0,.7,-.6,2.9,.04,.02,'#5d3d25');for(const s of[-1,1])b.box(s*1.35,-.2,.15,.08,.9,.85,'#6f5030','wood');
@@ -91,9 +91,9 @@ const finds=[
   b.box(1.0,3.3,.02,.42,.5,.05,'#f4f1e6','paint').box(1.0,3.34,.045,.32,.4,.02,'#33302c');b.at(1.0,3.7,.07,0,()=>b.box(0,-.4,0,.3,.38,.015,'#c9cfd0','paint'),1,-.5);
   b.at(.35,.79,.26,-PI/2+.3,()=>cat(b,0,.03,0,0,'#c98241'));cat(b,1.45,1.2,.28,.2,'#4c4744',{lie:true});cat(b,-1.35,2.35,.28,.4,'#e6ded0');cat(b,-1.95,0,.7,.5,'#8d8172');
   b.box(-1.95,-.2,.22,.5,.42,.34,'#a5563c','stone');for(let i=0;i<9;i++)ell(b,-2.12+(i%3)*.17,.3+(i%2)*.07,.14+Math.floor(i/3)*.09,.08,.1,.07,i%2?'#4a7a35':'#5f9042','leaf',6);for(let i=0;i<5;i++)b.sphere(-2.12+i*.085,.42+(i%2)*.05,.3,.032,'#d5394a','matte',6);
-  plaque(b,'Treppenhaus K. Büsi\nBitte Pfoten abputzen',2.0,1.5,.03,{size:.085});return b}},
+  plaque(b,'Treppenhaus K. Büsi\nBitte Pfoten abputzen',-2.85,1.45,.03,{size:.085});return b}},
 
-{id:'altstetten-waschplan',title:'The laundry treaty',caption:'Tuesday is Frau Keller’s washing day. It has been since 1974. These are not Frau Keller’s socks.',hint:'Between the railwaymen’s blocks a washing line has become a border.',...at(-3614.8,-1750.8,1.33,3),r:8,build(kit){const b=make(kit),r=kit.rng('wasch');for(const s of[-1,1]){b.cyl(s*1.9,-.4,0,.035,.035,2.5,'#5c6f68','metal',8).box(s*1.9,2.05,0,.05,.05,.7,'#5c6f68','metal')}for(const z of[-.3,.3])b.tube([[-1.9,2.08,z],[-.9,2.0,z],[0,1.97,z],[.9,2.0,z],[1.9,2.08,z]],.007,'#e8e4d8','matte',4);
+{id:'altstetten-waschplan',title:'The laundry treaty',caption:'Tuesday is Frau Keller’s washing day. It has been since 1974. These are not Frau Keller’s socks.',hint:'Between the railwaymen’s blocks a washing line has become a border.',...at(-3614.1,-1753.7,1.33,3),r:8,build(kit){const b=make(kit),r=kit.rng('wasch');for(const s of[-1,1]){b.cyl(s*1.9,-.4,0,.035,.035,2.5,'#5c6f68','metal',8).box(s*1.9,2.05,0,.05,.05,.7,'#5c6f68','metal')}for(const z of[-.3,.3])b.tube([[-1.9,2.08,z],[-.9,2.0,z],[0,1.97,z],[.9,2.0,z],[1.9,2.08,z]],.007,'#e8e4d8','matte',4);
   const peg=(x,y,z)=>b.box(x,y-.03,z+.012,.018,.075,.03,'#d9b04a','wood'),cloth=(pts,z,c)=>{b.slab(pts,z,.014,c,'matte')};
   // the sheet, shirts in the back, socks in front
   cloth([[-1.75,2.03],[-.55,1.97],[-.52,1.0],[-1.78,1.05]],-.3,'#dfe9f0');for(const x of[-1.7,-1.15,-.6])peg(x,2.0,-.3);
@@ -127,10 +127,10 @@ const finds=[
   b.box(0,-.2,.35,3.4,.26,2.3,'#6d4f35').box(0,.06,.35,3.32,.025,2.22,'#6f9d46');for(let i=0;i<17;i++){const x=-1.68+i*.21;b.box(x,.02,-.78,.1,.62,.025,'#f1ece0','wood').cone(x,.64,-.78,.07,.07,'#f1ece0','wood',4)}for(const y of[.18,.48])b.box(0,y,-.8,3.45,.05,.02,'#e2dccb','wood');
   b.at(0,.085,0,0,()=>{// chair's table: half a log, with a bell made of a flowerpot
    b.box(0,.14,-.38,1.3,.05,.26,'#a9814f','wood');for(const s of[-1,1])b.cyl(s*.5,0,-.38,.06,.07,.14,'#7a5233','wood',8);gnome(b,0,.06,-.58,0,'#a3262c');gnome(b,-.42,.03,-.58,.1,C[0],'#2f5f7a');gnome(b,.42,.03,-.58,-.1,C[1]);b.box(-.4,.19,-.36,.2,.05,.14,'#f6f2e2').lathe(.12,.19,-.34,[[.05,0],[.045,.02],[.03,.08],[0,.09]],'#c9a049','gold',10).box(.42,.19,-.35,.16,.012,.12,'#f6f2e2');
-   for(let i=0;i<8;i++){const row=i<4?0:1,k=i%4;gnome(b,-.95+k*.6+row*.2,0,.25+row*.52,PI+(k-1.5)*.22,C[(i*5+2)%6],i===6?'#3d7a42':'#c22f28',{up:i===1||i===4||i===7})}
-   for(const x of[-1.45,1.45]){b.cyl(x,0,.9,.035,.045,.16,'#f1ead8','matte',9).dome(x,.15,.9,.13,'#c8322a','paint',12,.75);for(let i=0;i<5;i++)b.sphere(x+Math.cos(i*1.3)*.09,.2+(i%2)*.015,.9+Math.sin(i*1.3)*.09,.018,'#f4f1e6','matte',5)}
+   for(let i=0;i<8;i++){const d=i%2?1:-1,k=i>>1;gnome(b,d*(1.22-k*.2-(k%2)*.12),0,-.22+k*.37,-d*(1.15-k*.12),C[(i*5+2)%6],i===6?'#3d7a42':'#c22f28',{up:i===1||i===4||i===7})}
+   for(const x of[-1.5,1.5]){b.cyl(x,0,1.1,.035,.045,.16,'#f1ead8','matte',9).dome(x,.15,1.1,.13,'#c8322a','paint',12,.75);for(let i=0;i<5;i++)b.sphere(x+Math.cos(i*1.3)*.09,.2+(i%2)*.015,1.1+Math.sin(i*1.3)*.09,.018,'#f4f1e6','matte',5)}
    for(let i=0;i<10;i++){const x=-1.55+i*.34;b.cyl(x,0,-.7,.007,.009,.3+(i%3)*.08,'#4a7a35','leaf',5).sphere(x,.32+(i%3)*.08,-.7,.05,['#e9d24c','#d5394a','#f4f1e6'][i%3],'matte',7)}});
-  for(const s of[-1,1])post(b,s*.78,-.86,1.3);board(b,'Generalversammlung\nTraktandum 4: Hecke',0,1.12,-.8,1.75,.46,{size:.15,color:'#2f5f3a'});cat(b,1.25,.085,.15,-1.2,'#8d8172',{lie:true});return b}}
+  for(const s of[-1,1])post(b,s*.78,-.86,1.3);board(b,'Generalversammlung\nTraktandum 4: Hecke',0,1.12,-.8,1.75,.46,{size:.15,color:'#2f5f3a'});cat(b,.05,.085,1.0,-1.2,'#8d8172',{lie:true});return b}}
 ];
 
 // wall x, z, outward heading; name, trade, board, letters, awning

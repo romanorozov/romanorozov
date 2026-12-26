@@ -17,7 +17,6 @@ export function fir(b,r,h,R,n,tips=[]){const N=new Needles(r);b.cyl(0,-.4,0,R*.0
 export function figure(b,{skin='#e3b592',coat='#2f4058',hat='#b81f24',scarf='#1f7a3d',hair='#5b3d25',bust,book,mug,cap,legs='#2b2d33'}={}){
  if(!bust){for(const s of[-1,1])b.cyl(s*.1,.08,0,.065,.085,.78,legs,'matte',7).box(s*.1,0,.04,.11,.1,.27,'#2a211c')}
  b.lathe(0,.78,0,[[.19,0],[.2,.25],[.215,.5],[.17,.62],[.07,.68]],coat,'matte',10);
- b.torus(0,0,0,0,0,coat);b.p.matte.pop();
  b.geo(new THREE.TorusGeometry(.1,.042,5,10),scarf,'matte',new THREE.Matrix4().makeRotationX(PI/2).setPosition(0,1.45,.01)).box(.06,1.13,.185,.085,.31,.03,scarf);
  b.sphere(0,1.6,0,.115,skin,'matte',10).sphere(0,1.615,-.025,.121,hair,'matte',8);
  for(const s of[-1,1])b.sphere(s*.042,1.62,.103,.013,'#201a18','matte',5).sphere(s*.065,1.575,.082,.026,'#d98a74','matte',5);b.box(-.011,1.585,.105,.022,.03,.025,skin);

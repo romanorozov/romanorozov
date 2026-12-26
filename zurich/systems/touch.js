@@ -26,7 +26,7 @@ html.thumbs,html.thumbs body{touch-action:none;-webkit-touch-callout:none;-webki
 #touch .ring{position:absolute;left:-75px;top:-75px;width:150px;height:150px;opacity:0;transition:opacity .2s;fill:none;stroke-linecap:round;filter:drop-shadow(0 1px 2px #0008);will-change:transform}
 #touch .ring.on{opacity:.85}#touch .ring path{stroke:#fff;stroke-width:3;opacity:.6}#touch .ring circle{fill:#fff}
 #touch .ring.hard circle{fill:#ffc800}#touch .ring.hard path{stroke:#ffc800;opacity:.9}#touch .ring.stop path{stroke:#ff6a55;opacity:1}#touch .ring.stop circle{opacity:0}
-#touch .how{position:absolute;left:50%;bottom:31%;transform:translateX(-50%);display:grid;grid-template-columns:auto auto;gap:7px 14px;width:max-content;max-width:calc(100vw - 48px);box-sizing:border-box;padding:12px 18px 13px;border-radius:3px;background:#14212be0;color:#fff;font-size:17px;line-height:1.3;transition:opacity .6s}
+#touch .how{position:absolute;left:50%;bottom:45%;transform:translateX(-50%);display:grid;grid-template-columns:auto auto;gap:7px 14px;width:max-content;max-width:calc(100vw - 48px);box-sizing:border-box;padding:12px 18px 13px;border-radius:3px;background:#14212be0;color:#fff;font-size:17px;line-height:1.3;transition:opacity .6s}
 #touch .how b{font-weight:700}#touch .how span,#touch .how b{transition:opacity .4s}#touch .how .used{opacity:.38}#touch .how.away{opacity:0}
 @media(orientation:landscape){#touch .how{bottom:24px;left:46%}}
 #ui.bare>#touch.thumb{opacity:1!important}#ui.bare>#touch button:not(.menu){visibility:hidden}#ui.bare>#touch .menu{opacity:.45}#ui.bare>#touch .how{display:none}
@@ -78,7 +78,7 @@ export default{id:'touch',order:7,
  up(id){this.F.delete(id);this.wait=.14;for(const f of this.F.values()){f.ax=f.x;f.ay=f.y}}, // lifting two fingers never happens at once: no pedal stroke in between
  drop(){this.F.clear();this.lift=null;for(const b of this.el?.querySelectorAll('.on')||[])b.classList.remove('on')},
  fingers(dt,want){const T=this.T,p=this.ctx.player,n=this.F.size;this.wait=max(0,this.wait-dt);let go=0,turn=0,stop=0,hard=false;
-  if(n===1&&!this.wait){const f=this.F.values().next().value,dx=f.x-f.ax,dy=f.y-f.ay,r=this.reach(),a=max(0,abs(dx)-5)/(r-5);turn=sign(dx)*min(1,a)**1.35;go=cl(1-(dy-EASY)/40,0,1);hard=dy<-HARD||!!this.hard&&dy<-HARD+24;f.shown=1}
+  if(n===1&&!this.wait){const f=this.F.values().next().value,dx=f.x-f.ax,dy=f.y-f.ay,r=this.reach(),a=max(0,abs(dx)-5)/(r-5);turn=sign(dx)*min(1,a)**1.2;go=cl(1-(dy-EASY)/40,0,1);hard=dy<-HARD||!!this.hard&&dy<-HARD+24;f.shown=1}
   if(n>1){const still=p.v<=.06;stop=still?(this.pull>60?1:0):1;if(!still&&p.v>.5)this.pull=0}
   if(hard&&!this.hard)buzz(8);this.hard=hard;if(hard)want.add('ShiftLeft');
   if(this.lift!=null&&(this.lift+=dt)>.24)want.add('KeyX'); // hop button held: front wheel up after landing

@@ -47,7 +47,7 @@ export default {id:'dolder',name:'The Dolder Grand',x:X0,z:Z0,y:Y0,radius:1500,
      F.forEach(([y,h,ww,arch],f)=>{for(const[r0,r1]of P.runs(y-.25,y+h/2,y+h+.2)){const l=r1-r0,n=floor((l-.3)/(ww+1.15))||(l>ww+.35?1:0);const did=[];for(let i=0;i<n;i++){const u=r0+l*(i+.5)/n,[x,z]=P.at(u,.4);if(g(x,z)>y-.05||buried('A7B056C3',[x,z],y+h))continue;did.push(u);holes.push([u-ww/2-.12,u+ww/2+.12,y-.2,y+h+.15]);const fr=f>4?TIMBER:JURA;
         const q=(a,c,d,e,o,col,m)=>strip(P,u+a,u+c,d,e,o,col,m);
         if(arch){archW(P,u,y,ww,h);continue}
-        q(-ww/2,ww/2,y,y+h,.02,GLASS,'glass');{const m=f>4?'wood':'stone';for(const s of[-1,1])rib(P,u+s*(ww/2+.06)-.065,u+s*(ww/2+.06)+.065,y,y+h,.12,fr,m);rib(P,u-ww/2-.15,u+ww/2+.15,y+h,y+h+.14,.15,fr,m);rib(P,u-ww/2-.18,u+ww/2+.18,y-.13,y,.21,fr,m)}q(-.04,.04,y,y+h,.05,WHITE,'matte');q(-ww/2,ww/2,y+h*.68,y+h*.68+.07,.052,WHITE,'matte');for(const s of[-1,1])q(s*ww/2-.05,s*ww/2+.05,y,y+h,.048,WHITE,'matte')}
+        q(-ww/2,ww/2,y,y+h,.02,GLASS,'glass');{const m=f>4?'wood':'stone';for(const s of[-1,1])rib(P,u+s*(ww/2+.06)-.065,u+s*(ww/2+.06)+.065,y,y+h,.12,fr,m);rib(P,u-ww/2-.15,u+ww/2+.15,y+h,y+h+.14,.15,fr,m);rib(P,u-ww/2-.18,u+ww/2+.18,y-.13,y,.21,fr,m)}q(-.04,.04,y,y+h,.05,WHITE,'matte');q(-ww/2,ww/2,y+h*.68,y+h*.68+.07,.052,WHITE,'matte');}
        // wooden balconies on the two main floors
        if((f===3||f===4)&&P.nz>.4&&did.length>=3){const m=did.length>>1,a=did[max(0,m-1)]-1,c=did[min(did.length-1,m+1)]+1,L=c-a,cx=(a+c)/2,fy=y-.42;b.box(cx,fy,.62,L,.13,1.25,TIMBER,'wood').box(cx,fy+1.02,1.18,L,.09,.12,TIMBER,'wood');for(const s of[-1,1])b.box(cx+s*(L/2-.05),fy+.13,.65,.08,.94,1.1,'#6a4735','wood');
          const k=round(L/.24);for(let i=0;i<=k;i++)strip(P,a+L*i/k-.06,a+L*i/k+.06,fy+.1,fy+1.03,1.17,i&1?'#6a4735':'#5c3d2e','wood');for(let i=0;i<3;i++)b.at(a+.4+(L-.8)*i/2,fy-.75,.02,0,()=>b.slab([[0,0],[.1,0],[.1,.75],[0,.75]],1,.95,TIMBER,'wood'),1,-.0)}}});
@@ -68,7 +68,7 @@ export default {id:'dolder',name:'The Dolder Grand',x:X0,z:Z0,y:Y0,radius:1500,
    // average the directions of neighbouring walls so that the balconies follow the curve without gaps
    const V=new Map(),key=p=>round(p[0]*4)+','+round(p[1]*4);for(const P of S.planes)for(const u of[P.u0,P.u1]){const k=key(P.at(u));if(!V.has(k))V.set(k,[]);V.get(k).push(P)}
    const out=(P,u,o)=>{const p=P.at(u),L=(V.get(key(p))||[]).filter(q=>q.nx*P.nx+q.nz*P.nz>.7);let x=P.nx,z=P.nz;for(const q of L){x+=q.nx;z+=q.nz}const l=hypot(x,z),c=(x*P.nx+z*P.nz)/l;return[p[0]+x/l*o/c,p[1]+z/l*o/c]};
-   for(const P of S.planes){let y=-20;for(const f of FL){wall(P,y,f-.4,y<-10?JURA:GLASS,y<-10?'stone':'glass');wall(P,f-.4,f+.1,PALE,'matte',.02);y=f+.1}wall(P,y,40,GLASS,'glass');
+   for(const P of S.planes){wall(P,-20,-10,JURA,'stone');wall(P,-10,60,GLASS,'glass');for(const f of FL)if(P.y1-P.y0>.6)wall(P,f-.4,f+.1,PALE,'matte',.03);
     if(P.u1-P.u0<.25)continue;
     for(const f of FL)for(const[a0,c0]of P.runs(f+.3,f+1.6)){const a=a0<P.u0+.1?P.u0:a0,c=c0>P.u1-.1?P.u1:c0,[mx,mz]=P.at((a+c)/2,1);if(c-a<.25||buried(id,[mx,mz],f+2))continue;
      const n=max(1,round((c-a)/2.2));for(let i=0;i<n;i++){const u=a+(c-a)*(i+.5)/n;strip(P,u-.05,u+.05,f+.1,f+2.9,.05,'#b9ab8d','metal')}
@@ -80,9 +80,9 @@ export default {id:'dolder',name:'The Dolder Grand',x:X0,z:Z0,y:Y0,radius:1500,
 
   // ---------- spa and entrance hall: sand-coloured Jura limestone with tall slots of glass
   for(const id of['A5072A05','73053A75']){const S=ALL[id];roofs(S,(p,n)=>n[1]>.97?['#8e9a6c','matte']:['#b4aa94','stone']);for(const{p}of S.under)tri(PALE,'matte',...p);
-   for(const P of S.planes){wall(P,-30,60,JURA,'stone');const w=P.u1-P.u0;if(w<.5||P.y1-P.y0<2)continue;const[mx,mz]=P.at((P.u0+P.u1)/2,.8),t=max(g(mx,mz),P.y0),n=max(1,round(w/1.9)),l=w/n;
+   for(const P of S.planes){wall(P,-30,60,JURA,'stone');const w=P.u1-P.u0;if(w<.5||P.y1-P.y0<2)continue;const[mx,mz]=P.at((P.u0+P.u1)/2,.8),t=max(g(mx,mz),P.y0),n=max(1,round(w/2.5)),l=w/n;
     if(P.y1-t>.8)on(P,()=>{for(const[a,c]of P.runs(P.y1-.35,P.y1-.1))b.box((a+c)/2,P.y1-.3,.08,c-a+.1,.32,.2,PALE,'stone')});
-    for(let s=t+.55;s+2.5<P.y1&&s<t+8;s+=3.6)for(let i=0;i<n;i++){const u=P.u0+l*(i+.5),h=min(.62,l*.33);if(![-h,h].every(d=>P.has(u+d,s)&&P.has(u+d,s+2.3)))continue;if(buried(id,P.at(u,.5),s+1.2))continue;strip(P,u-h,u+h,s,s+2.3,.03,GLASS,'glass');rib(P,u-h-.13,u-h,s-.1,s+2.3,.22,PALE,'stone');rib(P,u-h-.13,u+h+.1,s+2.3,s+2.42,.22,PALE,'stone')}}}
+    for(let s=t+.55;s+2.5<P.y1&&s<t+8;s+=3.6)for(let i=0;i<n;i++){const u=P.u0+l*(i+.5),h=min(.85,l*.34);if(![-h,h].every(d=>P.has(u+d,s)&&P.has(u+d,s+2.3)))continue;if(buried(id,P.at(u,.5),s+1.2))continue;strip(P,u-h,u+h,s,s+2.3,.03,GLASS,'glass');rib(P,u-h-.13,u-h,s-.1,s+2.3,.22,PALE,'stone');rib(P,u-h-.13,u+h+.1,s+2.3,s+2.42,.22,PALE,'stone')}}}
 
   // ---------- terrace: retaining wall with balustrade, parasols, planters
   {const E=[[-47,33.5],[-39,38.6],[-29,41.2],[-20,40.9],[-12,38.8],[-4,37],[4,37],[12,37.2],[20,35.6]];for(let i=1;i<E.length;i++){const[a,c]=E[i-1],[d,e]=E[i],l=hypot(d-a,e-c);b.at((a+d)/2,0,(c+e)/2,atan2(-(e-c),d-a),()=>{b.box(0,-8.5,0,l+.15,8.3,.6,JURA,'stone').box(0,-.2,0,l+.2,.16,.8,PALE,'stone').box(0,.92,0,l-.4,.13,.34,PALE,'stone');const m=round(l/.45);for(let i=0;i<m;i++)b.cyl(-l/2+(i+.5)*l/m,-.04,0,.1,.06,.96,PALE,'stone',5,true);b.box(-l/2,-.04,0,.5,1.15,.5,PALE,'stone')});b.at(a,1.1,c,0,()=>b.sphere(0,.2,0,.17,'#ffdca4','glow',9))}
@@ -90,7 +90,7 @@ export default {id:'dolder',name:'The Dolder Grand',x:X0,z:Z0,y:Y0,radius:1500,
    for(const[x,z]of[[-44,31],[-34,37],[-26,38.5],[-16,37.5],[-6,34]]){b.at(x,g(x,z),z,0,()=>b.lathe(0,0,0,[[.35,0],[.5,.65],[.54,.7],[.46,.72]],'#b9a98a','stone',16).cyl(0,.65,0,.06,.05,.7,'#5b4a35','wood',6).sphere(0,1.65,0,.52,'#3f5d30','matte',10))}}
   // ---------- drive: flags and the name at the gate on Kurhausstrasse
   [['#d52b1e',1],['#1f6fb5',2],['#f4efe2',3]].forEach(([c,k],i)=>{const x=57+i*4,z=-53.2-i*.3,y=g(x,z);b.cyl(x,y-.3,z,.07,.04,9.3,'#e8e6df','paint',8).sphere(x,y+9.05,z,.1,'#e0b04a','gold',8);b.at(x,y+7.1,z,.5,()=>{if(k===1)b.box(.85,0,0,1.6,1.6,.03,c,'matte').box(.85,.65,0,1,.3,.05,'#fff','matte').box(.85,.3,0,.3,1,.054,'#fff','matte');else if(k===2)b.slab([[.05,0],[1.65,0],[.05,1.6]],.02,.03,c,'matte').slab([[1.65,0],[1.65,1.6],[.05,1.6]],.02,.03,'#fff','matte');else b.box(.85,0,0,1.6,1.6,.03,c,'matte').text('D',.85,.8,.03,{size:.8,color:'#9a7a3c',font:'Georgia,serif',weight:400})})});
-  {const x=104.5,z=-41,y=g(x,z);b.at(x,y,z,.95,()=>{b.box(0,-.8,0,4.6,1.95,.45,JURA,'stone').box(0,1.15,0,4.75,.1,.6,PALE,'stone').text('THE DOLDER GRAND',0,.68,.24,{size:.25,color:'#5b4326',font:'Georgia,serif',weight:400}).box(0,-.02,.62,4.2,.06,.08,'#ffd79a','glow')})}
+  {const x=104.5,z=-41,y=g(x,z);b.at(x,y,z,.95,()=>{b.box(0,-.8,0,4.6,1.95,.45,JURA,'stone').box(0,1.15,0,4.75,.1,.6,PALE,'stone').text('THE DOLDER GRAND',0,.68,.24,{size:.25,color:'#5b4326',font:'Georgia,serif',weight:400}).box(0,1.02,.26,3.9,.05,.05,'#ffd79a','glow')})}
   // ---------- golf: three greens on the meadow below Kurhausstrasse
   [[-12,104,7.5,3],[62,122,8,1],[-62,138,8.5,2]].forEach(([x,z,r,nr],q)=>{const e=(a,k)=>r*k*(1+.16*sin(a*2+q)+.08*sin(a*3)),p=(a,k,o)=>{const X=x+sin(a)*e(a,k),Z=z+cos(a)*e(a,k)*.8;return[X,g(X,Z)+o,Z]};
    for(const[k,o,c]of[[1.22,.05,'#5f8a3c'],[1,.09,'#7fae4e']])for(let i=0;i<28;i++){const a=i/28*PI*2,d=(i+1)/28*PI*2;for(let j=0;j<4;j++){const u=k*j/4,v=k*(j+1)/4;tri(c,'matte',p(a,u,o),p(a,v,o),p(d,v,o),p(d,u,o))}}

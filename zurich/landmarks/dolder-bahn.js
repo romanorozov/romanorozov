@@ -5,7 +5,7 @@ const RED='#c3141b',RED2='#8f0f15',GOLD='#c9a255',DARK='#1d2124',STEEL='#b9bcbb'
 const D=[0];for(let i=1;i<RAIL.length;i++)D.push(D[i-1]+hypot(RAIL[i][0]-RAIL[i-1][0],RAIL[i][1]-RAIL[i-1][1]));const LEN=D.at(-1);
 const raw=s=>{let i=1;while(i<D.length-1&&D[i]<s)i++;const t=(s-D[i-1])/(D[i]-D[i-1]);return[mix(RAIL[i-1][0],RAIL[i][0],t),mix(RAIL[i-1][1],RAIL[i][1],t)]};
 /** middle of the line at s metres: place, height and the direction to the right */
-const at=s=>{const p=raw(s),a=raw(s-3),b=raw(s+3),l=hypot(b[0]-a[0],b[1]-a[1]),q=clamp(s/6,0,RISE.length-1.001),i=floor(q),t=q-i,P=k=>RISE[clamp(i+k,0,RISE.length-1)],A=P(-1),B=P(0),C=P(1),E=P(2);return{x:(p[0]*2+a[0]+b[0])/4,z:(p[1]*2+a[1]+b[1])/4,y:.5*(2*B+(C-A)*t+(2*A-5*B+4*C-E)*t*t+(3*B-A-3*C+E)*t*t*t)+.1,rx:-(b[1]-a[1])/l,rz:(b[0]-a[0])/l}};
+const at=s=>{const p=raw(s),a=raw(s-3),b=raw(s+3),l=hypot(b[0]-a[0],b[1]-a[1]),q=clamp(s/6,0,RISE.length-1.001),i=floor(q),t=q-i,P=k=>RISE[clamp(i+k,0,RISE.length-1)],A=P(-1),B=P(0),C=P(1),E=P(2);return{x:(p[0]*2+a[0]+b[0])/4,z:(p[1]*2+a[1]+b[1])/4,y:.5*(2*B+(C-A)*t+(2*A-5*B+4*C-E)*t*t+(3*B-A-3*C+E)*t*t*t)+.2,rx:-(b[1]-a[1])/l,rz:(b[0]-a[0])/l}};
 const loop=s=>-3.05*ss(576,592,s)*(1-ss(648,664,s)); // the second track lies to the left going up
 const pos=(s,o=0,h=0)=>{const p=at(s);return[p.x+p.rx*o-X0,p.y+h,p.z+p.rz*o-Z0]};
 const STOPS=[[16,'Römerhof'],[430,'Titlisstrasse'],[872,'Waldhaus Dolder'],[1296,'Dolder']];
@@ -20,7 +20,7 @@ export default {id:'dolder-bahn',name:'Dolderbahn',x:X0,z:Z0,y:0,radius:1050,
   const sweep=(s0,s1,st,prof,col,mat)=>{const n=max(1,Math.ceil((s1-s0)/st));let A;for(let i=0;i<=n;i++){const s=mix(s0,s1,i/n),B=prof(s).map(([o,h])=>pos(s,o,h));if(A)for(let k=0;k<B.length-1;k++)quad(col,mat,A[k],A[k+1],B[k+1],B[k]);A=B}};
   const on=(s,fn,o=0)=>{const p=pos(s,o),a=pos(s-2,o),c=pos(s+2,o);b.at(p[0],p[1],p[2],atan2(-(c[2]-a[2]),c[0]-a[0]),()=>fn(b))};
   // ballast, rails, rack, sleepers
-  const Lw=s=>1.5-min(0,loop(s));sweep(2,LEN-2,4,s=>[[-Lw(s)-.5,-.9],[-Lw(s),-.13],[1.5,-.13],[2,-.9]],BAL,'stone');
+  const Lw=s=>1.5-min(0,loop(s));sweep(2,LEN-2,4,s=>[[-Lw(s)-.5,-.9],[-Lw(s),-.18],[1.5,-.18],[2,-.9]],BAL,'stone');
   for(const[side,a,c]of[[0,3,LEN-3],[1,577,663]]){const o=s=>side?loop(s):0;for(const r of[-.5,.5])sweep(a,c,4,s=>[[o(s)+r-.035,-.1],[o(s)+r-.035,.03],[o(s)+r+.035,.03],[o(s)+r+.035,-.1]],STEEL,'metal');sweep(a,c,4,s=>[[o(s)-.05,-.1],[o(s)-.05,.07],[o(s)+.05,.07],[o(s)+.05,-.1]],'#5f5a52','metal');
    for(let s=a+.5;s<c;s+=.95){const h=-.085,w=.12,l=.95;quad('#5c4a3a','wood',pos(s-w,o(s)-l,h),pos(s-w,o(s)+l,h),pos(s+w,o(s)+l,h),pos(s+w,o(s)-l,h))}}
   // bridge over Kurhausstrasse between two stone banks
