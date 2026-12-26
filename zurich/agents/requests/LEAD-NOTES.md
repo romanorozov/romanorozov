@@ -108,3 +108,18 @@ Night (for t-speed too):
 - Olivengasse near x 1535, z 1003: the ground at the house wall lies clearly below the carriageway edge, so things by the wall are half hidden.
 - Railings/walls: riding the stairs, wall collisions, night untested; seen only with few systems on. Weinbergstrasse near (540,-930): parked cars stick out over a steep bank where a retaining wall stands in reality: check it.
 - Photo mode: real drag, pinch, WASD input, clipboard copy, phone sharing and 'high' quality untested. NOTE: inside a claude.ai artifact, downloads/clipboard/share may be blocked: needs a fallback (show the picture to save by hand).
+systems/water.js (or js/levels.js): on the towpath at Oberer Letten, in front of the sun deck (local x 60-75, z 0-3; about world -207,-1400), triangles of canal water lie on the path between the quay railing and the deck steps. Seen in summer from `--cam -213,3.6,-1392 --look -207,2.4,-1402`. The land cells next to the quay line there should stay dry / be raised to the coping.
+- Lucy: canopy ends near z 644 (short of Buerkliplatz); light patterns, tints and rope heights are estimates (t-facts); rain, snow and full set of systems untested.
+- MFO-Park: stairs and deck can't be climbed; open end, loggias, basin, goblets guessed; Oerliker Park's red pavilion missing (position unknown), tower is blue; night checked at low quality only.
+- Freitag/Frau Gerolds Garten: final bulb colours, summer planting and riding into the garden's walls unchecked; rear stairs' position guessed.
+- Altstetten: five scenes over 4,000 triangles (gnomes about 7,000, t-speed); most shop signs unseen; final checks without the full set of systems.
+- River swimmers: jumps and splashes never seen in a picture; steam faint by day; Seebad Enge deck invented and not rideable; possible double with landmarks/enge.js.
+## quarters.js sign depth
+- `js/quarters.js` `shop()`: on building 244B65CC (Herzogenmühlestrasse, about 2611,-3553) the drawn facade stands proud of the collision wall, so sign boards (0.14 m deep) vanish inside it while awnings show. I moved my three shops elsewhere. Proposed: push the sign out to the drawn facade, e.g. a short raycast along the wall normal, or an optional `out` field per shop.
+## facade hash precision
+- js/facade.glsl: `h31()` of large arguments (q0 up to 4095) loses single-precision bits, so `a,b,e` can differ between graphics cards.
+- systems/dogs-cats.js repeats that hash on the CPU to find window ledges. Proposal: compute a, b, e per wall in js/worker.js and pass them as attributes; the CPU could then read them too.
+- Generated facades: 88CA6D29 "Voliere Seebach" (x 750, z -5579) is an aviary but is drawn with garage doors. Proposal: treat it as mesh cages.
+- tools/shot.cjs: `--at 742,-5226 --heading 212` with all systems on timed out at page.screenshot (30 s) on the busy machine. Seebach was therefore only checked with base-sky and sky-weather.
+- Alps: peaks small at normal lens (true scale); ~510k triangles before culling (t-speed); faint lake seam from above; Lindenhof, high quality, overcast unchecked.
+- Open roofs (js/canopies.js, worker canopy()): 1568 with posts, 2217 underside only, new; look for posts in odd places (t-*).

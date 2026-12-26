@@ -27,8 +27,8 @@ const LOOK={
  bag(h){put(2.45,2.45,.05,.05,.35,.35,.14*sin(h*1.2),-.14*sin(h*1.2),-.25,-.25,.06,.75,0,.35*sin(h*.11),.12);return[-1.22,.05]},
  float(h){put(.95,.95,.02,.02,1.15,1.15,.3+.06*sin(h*.3),.24,-.2,-.25,.08,-.55,.12,.3*sin(h*.13),.45);return[1.24,.05]},
  tread(h){put(.9,.9,.75+.4*sin(h*.5),.75+.4*sin(h*.5),.4,.4,.5,.3,-.8,-.9,.2,.05,0,.6*sin(h*.1));return[-.12,.0]},
- cold(h){put(.85,.75,.05,.05,1.7,1.8,.1,.1,-.1,-.1,.05,-.05,.05,.35*sin(h*.12),.75);return[0,-.16+.015*sin(h*.5)]}};
-const WET={breast:1,crawl:1,bag:1,float:1,tread:1,cold:1},SPEED={walk:1.15,breast:.62,crawl:1.05,bag:.85,float:.8};
+ cold(h){put(.85,.75,.05,.05,1.7,1.8,.1,.1,-.1,-.1,.05,-.05,.05,.35*sin(h*.12),.75);return[0,.17+.015*sin(h*.5)]}};
+const WET={breast:1,crawl:1,bag:1,float:1,tread:1,cold:1},SPEED={tread:.35,walk:1.15,breast:.62,crawl:1.05,bag:.85,float:.8};
 /** steps: ['walk'|swimming, x,z,y] at the usual speed, ['stand'.., seconds], ['jump', x,z], ['under', x,z], ['climb', x,z,y] */
 function track(L,start,steps,at){let[x,z,y]=start,t=0;const S=[];for(const[m,...a]of steps){const s={m,t0:t,x0:x,z0:z,y0:y};if(a.length>1){[x,z]=a;y=m==='jump'||m==='under'||WET[m]?L:a[2]}s.x=x;s.z=z;s.y=y;const d=hypot(x-s.x0,z-s.z0);
   if(a.length===1)s.d=a[0];else if(m==='jump'){s.v=2.3;const h=s.y0-L+SH;s.d=(s.v+Math.sqrt(s.v*s.v+2*G*h))/G}else s.d=m==='under'?1.5:m==='climb'?2.6:d/SPEED[m];
@@ -88,9 +88,9 @@ export default{id:'river-swimmers',order:46,
    if(!win){for(const[x,z,r]of[[-2,-.4,.05],[-.6,-.5,-.1],[.9,.2,3.2]]){const c=uto(x,z);towel(c[0],.1,c[1],UR+r);lie(c[0],.1,c[1],UR+r)}for(const[x,r]of[[-2.2,PI],[-.9,PI],[2,PI]]){const c=uto(x,1.95);B.add(V(),c[0],.21,c[1],UR+r,-.05,0,.92,0,REST.bench,pick())}
     go(track(L,[2.4,-.6,.1],[['walk',1.4,-1.8,.1],['ready',1.6],['jump',1.2,-4],['under',1.8,-5],['breast',6,-4],['breast',5,0],['climb',2.7,0,.1],['stand',5],['walk',2.4,-.6,.1]],uto),4,[0,3,7,6]);go(track(L,[-6,-8],[['breast',8,-9],['breast',10,2],['crawl',-7,6],['crawl',-6,-8]],uto),5,[1,4,5,2,6]);
     this.sups.push([694,1186,8,22,.1,.9,0,0,0],[694,1186,8,22,.1,.85,1.1,1,2],[694,1186,8,22,.1,.95,3.9,0,1])}
-   else{const q=this.quay=this.edge(735,1207,-1);const at=frame([q[0],q[1]],q[2]);const Y=w.ground(...at(0,-1.2)); // +z = towards the water
-    const c=at(-1.7,-1);B.add(10,c[0],w.ground(...c),c[1],q[2]+PI+.5,0,0,0,0,REST.hug,pick());go(track(L,[1.6,2.6],[['cold',14],['tread',.2,4.6],['tread',8],['tread',1.6,2.6]],at),1,[9],{st:1});go(track(L,[-1.2,3.2],[['cold',20],['tread',-.6,3.6],['tread',4],['tread',-1.2,3.2]],at),1,[8],{st:1});
-    go(track(L,[.2,-1.1,Y],[['stand',6],['walk',.2,-.4,Y],['climb',.2,.6,L-SH+.1],['cold',16],['climb',.2,-.4,Y],['stand',5],['walk',.2,-1.1,Y]],at),1,[8],{st:1});const t=at(-2.8,-1.2),y=w.ground(...t);TT[1].push([t[0],y,t[1],.4,'#c8322c'])}}
+   else{const q=this.quay=this.edge(735,1207,-1);const at=frame([q[0],q[1]],q[2]); // +z = towards the water
+    const c=at(-1.7,-.55);B.add(10,c[0],w.ground(...c),c[1],q[2]+PI+.4,0,0,0,0,REST.hug,pick());const swim=(v,x,z,t)=>go(track(L,[x,z],[['cold',t],['tread',x-1.2,z+1.6],['tread',7],['tread',x,z]],at),1,[v],{st:1});
+    swim(9,1.8,5.6,16);swim(8,.7,6.1,21);swim(8,-2.2,7.4,12)}}
   else{for(let k=0,n=0;k<90&&n<24;k++){const x=905+R()*45,z=1858+R()*80;if(w.terrain(x,z)<.45||w.terrain(x-4,z+3)<.2||w.street(x,z,2.4)||w.wall?.(x,z,3))continue;if(this.seen?.some(s=>hypot(s[0]-x,s[1]-z)<3))continue;(this.seen??=[]).push([x,z]);n++;const r=R()<.7?.9+R()*.8:R()*6.3,m=1+(R()<.45);for(let i=0;i<m;i++){const X=x+cos(r)*i*1.3,Z=z-sin(r)*i*1.3,y=w.ground(X,Z)+.03;towel(X,y,Z,r);if(R()<.88)lie(X,y,Z,r)}}this.seen=null;
    this.sups.push([886,1893,4.5,20,.12,.8,0,0,3],[886,1893,4.5,20,.12,.75,2.2,1,0])}
   B.keep();TT.forEach((L,i)=>{const f=this.tow[i];if(!f)return;L.slice(0,24).forEach((t,k)=>{f.set(k,t[0],t[1],t[2],t[3]);f.color(k,t[4])});f.commit(min(24,L.length))})},

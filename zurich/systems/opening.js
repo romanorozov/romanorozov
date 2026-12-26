@@ -4,8 +4,8 @@
 // While it runs: ctx.mode==='opening', ctx.cameraOwner==='opening'. Emits: opening {open:false} once the rider has the bike.
 import * as THREE from 'three';
 const {min,max,exp,hypot}=Math,cl=(v,a,b)=>max(a,min(b,v)),mix=(a,b,t)=>a+(b-a)*t,ss=(a,b,v)=>{v=cl((v-a)/(b-a),0,1);return v*v*(3-2*v)};
-const START={at:[479.6,468],heading:323};       // Limmatquai by the Wasserkirche: Grossmuenster on the right, Fraumuenster across the river
-const FROM=[400,92,1130],OVER=[436,46,760];     // over the lake basin, then over the Quaibruecke; y above the lake
+const START={at:[478.6,468.75],heading:323};       // Limmatquai by the Wasserkirche: Grossmuenster on the right, Fraumuenster across the river
+const FROM=[408,70,1010],OVER=[436,46,760];     // over the lake basin, then over the Quaibruecke; y above the lake
 const AIM=[415,34,350];                         // between the towers of Grossmuenster, Fraumuenster and St. Peter
 const TOWERS=['grossmuenster','fraumuenster','st-peter','quaibruecke'];
 const LONG=9.5,SHORT=3.2,SHORT_FROM=.5;         // seconds, seconds, and where on the path the short one begins
@@ -38,8 +38,8 @@ export default{id:'opening',order:1,state:'off',
   const c1=b.clone(),c2=B,s=u,q=1-s,p=k.position;p.set(0,0,0).addScaledVector(a,q*q*q).addScaledVector(c1,3*q*q*s).addScaledVector(c2,3*q*s*s).addScaledVector(R.p,s*s*s);
   const left=hypot(p.x-R.p.x,p.z-R.p.z);if(left>4)p.y=max(p.y,w.terrain(p.x,p.z)+2.2);
   const M=this._m??=new THREE.Matrix4(),Q=this._q??=new THREE.Quaternion();M.lookAt(p,this._a??=V(...AIM),k.up);Q.setFromRotationMatrix(M);k.quaternion.copy(Q).slerp(R.q,ss(.5,.97,u));
-  const fov=mix(50,this.ctx.player.view==='bars'?70:58,ss(.35,1,u)),near=cl(left*.02,this.near0,4);if(Math.abs(k.fov-fov)>.01||Math.abs(k.near-near)>near*.03){k.fov=fov;k.near=near;k.updateProjectionMatrix()}
-  const r=this.ctx.sys['bike-player']?.rider;if(r&&this.ctx.player.view==='bars')r.visible=left>3.2;k.updateMatrixWorld()},
+  const fov=mix(43,this.ctx.player.view==='bars'?70:58,ss(.35,1,u)),near=cl(left*.02,this.near0,4);if(Math.abs(k.fov-fov)>.01||Math.abs(k.near-near)>near*.03){k.fov=fov;k.near=near;k.updateProjectionMatrix()}
+  const r=this.ctx.sys['bike-player']?.rider;if(this.ctx.player.view==='bars'){const on=left<.35;/* the last hand's breadth: bike-player.js puts the hands on the bars once nobody else owns the camera */if(this.state==='fly')this.ctx.cameraOwner=on?null:'opening';if(r)r.visible=on||left>3.2}k.updateMatrixWorld()},
  landed(){const c=this.ctx,A=c.registry.active;return TOWERS.every(id=>!c.man.landmarks.some(l=>l.id===id)||c.cfg.only&&!c.cfg.only.includes(id)||A.get(id)?.obj)},
  lift(){const e=this.cover;if(!e)return;this.cover=null;e.classList.add('gone');setTimeout(()=>e.remove(),1000)},
  update(raw,ctx){if(this.state==='off')return;const n=performance.now(),dt=ctx.cfg.manual?raw:min(.12,(n-this.now)/1000);this.now=n;const p=ctx.player;

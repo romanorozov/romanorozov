@@ -57,7 +57,7 @@ void main(){vec3 transformed=position;float d=distance(position.xz,cameraPositio
 }`;
 const PF=`varying vec4 vT;varying float vA,vY;uniform float night;
 ${LIGHT}
-void main(){vec3 L=lit(vT.rgb*.7,vec3(0.,.8,-.6),vY)+mix(vec3(1.,.45,.12),vec3(1.,.68,.34),fract(vT.a*7.))*night*night*.5*(.5+vT.a);gl_FragColor=vec4(L,vA*veil(vY));
+void main(){vec3 L=lit(vT.rgb*.42,normalize(vec3(sunD.x,.9,sunD.z)),vY)*vec3(1.1,1.,.85)+mix(vec3(1.,.45,.12),vec3(1.,.68,.34),fract(vT.a*7.))*night*night*.5*(.5+vT.a);gl_FragColor=vec4(L,vA*veil(vY));
 #include <tonemapping_fragment>
 #include <colorspace_fragment>
 #include <fog_fragment>
@@ -81,7 +81,7 @@ export default{id:'alps',order:8,
   const mat=(v,fr)=>{const m=new THREE.ShaderMaterial({vertexShader:v,fragmentShader:fr,defines:{HAZE:'.5'},fog:true,uniforms:{...THREE.UniformsUtils.clone(THREE.UniformsLib.fog),...this.U},depthWrite:false,blending:THREE.CustomBlending,blendSrc:THREE.SrcAlphaFactor,blendDst:THREE.OneMinusSrcAlphaFactor});return m};
   const m=mat(VERT,FRAG);this.mesh=[];this.root=new THREE.Group();this.root.name='alps';
   const index=(b0,st)=>{const I=[],quad=(a,b,c,d)=>I.push(a,b,c,b,d,c);for(let i=BR-1;i>=0;i--)for(let r=3;r>=0;r-=st){const i0=i*4+r-st+1;for(let b=b0;b<b0+SEC;b++){const h=hid[i*BA+b];if(h&&r<3)continue;const w=h?4:st,t=h?i*4:i0;for(let u=0;u<4;u+=w){const j=b*4+u,k=(j+w)%NA;quad(t*NA+j,t*NA+k,(t+w)*NA+j,(t+w)*NA+k)}}}for(let j=b0*4;j<(b0+SEC)*4;j++){const k=(j+1)%NA;quad(N+j,N+k,j,k)}return new THREE.BufferAttribute(new Uint32Array(I),1)};
-  for(let b=0;b<BA;b+=SEC){const g=new THREE.BufferGeometry();g.setAttribute('position',pos);g.setAttribute('nrm',nrm);g.setAttribute('kind',kind);const bx=new THREE.Box3(),v=new THREE.Vector3();for(let j=b*4;j<=(b+SEC)*4;j+=8)for(const i of[0,40,90,150,210,NR-1])bx.expandByPoint(v.fromArray(P,(i*NA+j%NA)*3).setY(-900)),bx.expandByPoint(v.setY(3300));g.boundingBox=bx;g.boundingSphere=bx.getBoundingSphere(new THREE.Sphere());const o=new THREE.Mesh(g,m);o.frustumCulled=false;o.matrixAutoUpdate=false;o.renderOrder=1001;o.userData.b=b;this.mesh.push(o);this.root.add(o)}
+  for(let b=0;b<BA;b+=SEC){const g=new THREE.BufferGeometry();g.setAttribute('position',pos);g.setAttribute('nrm',nrm);g.setAttribute('kind',kind);const bx=new THREE.Box3(),v=new THREE.Vector3();for(let j=b*4;j<=(b+SEC)*4;j+=8)for(const i of[0,40,90,150,210,NR-1])bx.expandByPoint(v.fromArray(P,(i*NA+j%NA)*3).setY(-900)),bx.expandByPoint(v.setY(3300));g.boundingBox=bx;g.boundingSphere=bx.getBoundingSphere(new THREE.Sphere());const o=new THREE.Mesh(g,m);o.frustumCulled=false;o.matrixAutoUpdate=false;o.renderOrder=1001;o.userData.b=b;const deg=k=>k*4<=1120?95+k*.5:235+(k*4-1120)*.6875;o.userData.c=[deg(b),deg(b+SEC)];this.mesh.push(o);this.root.add(o)}
   const q=()=>{const st=ctx.quality.name==='low'?2:1;if(st===this.st)return;this.st=st;for(const o of this.mesh){o.geometry.dispose();o.geometry.setIndex(index(o.userData.b,st))}};q();ctx.on('quality',q);
   // houses along the lake and in the valleys: pale specks by day, lights by night
   {const r=ctx.kit.rng(1291),X=[],T=[],walls=[[.36,.33,.28],[.42,.4,.36],[.28,.25,.21],[.2,.1,.07],[.23,.12,.085]];for(let i=109;i>=0;i--)for(let j=0;j<NA;j++){const q=i*NA+j,b=(fl[q]&7)/7;if(!b||hid[(i>>2)*BA+(j>>2)])continue;const k=(j+1)%NA,p=q-j+k,ar=(R[q+NA]-R[q])*R[q]*(j<1120?.125:.6875)*RAD/1e6;let n=ar*b*b*110;n=Math.floor(n)+(r()<n%1?1:0);while(n-->0&&X.length<78000){const u=r(),v=r(),L=a=>(P[q*3+a]*(1-u)+P[p*3+a]*u)*(1-v)+(P[(q+NA)*3+a]*(1-u)+P[(p+NA)*3+a]*u)*v;X.push(L(0),L(1)+5,L(2));T.push(...walls[r()*5|0],r())}}
@@ -94,4 +94,6 @@ export default{id:'alps',order:8,
   const g=ss(alt,-4.5,-1.5)*(1-ss(alt,2,6))*(1-U.over.value);U.alp.value.set(1.15,.4,.3).multiplyScalar(g);U.alpS.value.set(d.x,.12,d.z,0);const l=Math.hypot(d.x,.12,d.z)||1;U.alpS.value.multiplyScalar(1/l);U.alpS.value.w=THREE.MathUtils.lerp(2300,300,ss(alt,-4,.5));
   U.win.value=ctx.time.season==='summer'?0:1;U.night.value=ctx.kit.U.night.value;U.px.value=ctx.renderer.domElement.height/(2*Math.tan(cam.fov*RAD/2));
   // the camera's far plane is nearer than the Alps: cull by the four sides only
+  // a line of sight crosses the sectors turning away from the camera's own bearing: draw the sectors farthest from that bearing first
+  {const t=Math.atan2(cam.position.x-CX,CZ-cam.position.z)/RAD;for(const o of this.mesh){const c=o.userData.c,e=Math.abs(((c[0]+c[1])/2-t)%360+720)%360,h=(c[1]-c[0])/2;o.renderOrder=1001-Math.max(0,Math.min(e,360-e)-h)/200}}
   cam.updateMatrixWorld();this.fr.setFromProjectionMatrix(this.pm.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse));for(const o of this.mesh){let v=true;const b=o.geometry.boundingBox;for(let i=0;i<4&&v;i++){const p=this.fr.planes[i],n=p.normal;v=n.x*(n.x>0?b.max.x:b.min.x)+n.y*(n.y>0?b.max.y:b.min.y)+n.z*(n.z>0?b.max.z:b.min.z)+p.constant>-2500}o.visible=v||!!ctx.cfg.shot&&!this.seen}this.seen=true}};

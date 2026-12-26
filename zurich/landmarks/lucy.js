@@ -68,7 +68,7 @@ build(ctx,kit){const R=kit.rng(11550),G=new THREE.Group(),pos=[],dat=[],L=[],W=[
   if(i)run+=Math.hypot(x-SPANS[i-1][0],z-SPANS[i-1][1]);
   const top=g+14.4,len=a+b,sag=len*.045,P=u=>{const f=(u+b)/len;return[px+nx*u,top-4*sag*f*(1-f),pz+nz*u]};
   ends[0].push([P(a),wa<0]);ends[1].push([P(-b),wb<0]);
-  for(let k=0;k<5;k++){const f=k/4*2-1,u=(a-b)/2+f*(Math.min(len,26)/2-.6);Q.push(px+nx*u,g+.12,pz+nz*u);QU.push(run,f);if(i&&k){const c=i*5+k;QI.push(c-6,c-5,c-1,c-5,c,c-1)}}
+  for(let k=0;k<9;k++){const f=k/4-1,u=(a-b)/2+f*(Math.min(len,26)/2-.6);Q.push(px+nx*u,g+s[6][k]/100+.16,pz+nz*u);QU.push(run,f);if(i&&k){const c=i*9+k;QI.push(c-10,c-9,c-1,c-9,c,c-1)}}
   for(let k=0;k<12;k++)line(P(-b+len*k/12),P(-b+len*(k+1)/12),1);
   const mid=(a-b)/2,half=Math.min(9.6,len/2-2.2);
   for(let t=0;t<THREADS;t++){const u=mid+((t+.5+(R()-.5)*.7)/THREADS*2-1)*half,q=P(u),low=g+7.3+R()*1.6,no=i*THREADS+t;

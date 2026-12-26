@@ -3,17 +3,17 @@
 import * as THREE from 'three';
 import {BREEDS,CAT,petGeometry,petMaterial} from '../models/dogs-cats.js';
 const {sin,cos,PI,min,max,abs,hypot,atan2,floor,sign}=Math,cl=(v,a,b)=>max(a,min(b,v)),turn=(a,b)=>atan2(sin(b-a),cos(b-a)),R=Math.random,f32=Math.fround,fr=v=>f32(v-floor(v));
-const h31=(x,y,z)=>{x=fr(f32(x)*.1031);y=fr(f32(y)*.1031);z=fr(f32(z)*.1031);const d=f32(x*(z+31.32)+y*(y+31.32)+z*(x+31.32));x=f32(x+d);y=f32(y+d);z=f32(z+d);return fr(f32(x+y)*z)};
+const K=f32(.1031),Q=f32(31.32),h31=(x,y,z)=>{x=fr(f32(f32(x)*K));y=fr(f32(f32(y)*K));z=fr(f32(f32(z)*K));const d=f32(f32(f32(x*f32(z+Q))+f32(y*f32(y+Q)))+f32(z*f32(x+Q)));x=f32(x+d);y=f32(y+d);z=f32(z+d);return fr(f32(f32(x+y)*z))}; // step by step in single precision, like the graphics card
 const NAMES=['Luna','Balu','Rocky','Nala','Kira','Bäri','Milo','Lola'],CHUMM=['chumm!','chumm zrugg!','da ane!','fertig jetzt, chumm!'];
 const PICK=[0,1,1,2,3,3,4,4,5,1,2,0],PACE=[1,1,1.15,.9,.9,1];
 /** the painted windows of one wall, as js/facade.glsl lays them out: {u,v,w,iy} = middle and sill height above the foot of the wall */
-function windows(W,H,s,cls,wx,wz,col){const q0=floor(s*4095+.5),a=h31(q0,3,7),b=h31(q0*.37,11,5),e=h31(q0*.71,1,19),ss=(p,q,v)=>{v=cl((v-p)/(q-p),0,1);return v*v*(3-2*v)},inner=ss(3300,1700,hypot(wx+450,wz+400));
+function windows(W,H,s,cls,wx,wz,col){const q0=floor(s*4095+.5),a=h31(q0,3,7),b=h31(f32(q0)*f32(.37),11,5),e=h31(f32(q0)*f32(.71),1,19),ss=(p,q,v)=>{v=cl((v-p)/(q-p),0,1);return v*v*(3-2*v)},inner=ss(3300,1700,hypot(wx+450,wz+400));
  const timber=col[0]>col[2]*2.2&&col[0]<.4;let st=cls===1?0:cls===0?(H>8.5&&H<24&&a<inner*.82?(b>.8?2:1):H<26&&b<.6?3:4):timber||a<.16?8:9;
  let gh=2.8,ff=2.8,bay=2.5,w=1.1,h=1.35,S=.9;if(st===0){gh=3.1;ff=2.85;bay=1.95+a*.6;w=.92;h=1.5;S=.8}else if(st<=2){gh=3.9;ff=3.35;bay=2.15+a*.5;w=1.08;h=1.95;S=.72}else if(st===3){bay=2.7+a;w=1.45+(e>=.5?.35:0);h=1.4}else if(st===4){gh=ff=3;bay=3.3+a*1.2;w=2.1+a*.7;h=2.25;S=.12}else if(st===8){gh=2.7;ff=2.6;bay=2.2+a*.5;w=1;h=1.15;S=.95}else{bay=2.6+a*.9;w=1.05+(e>=.6?.3:0);h=1.3}
  const nf=max(0,floor((H-gh-.3)/ff+.35)),top=st===1||st===2?.6:.3,fh=nf?(H-gh-top)/nf:ff,shops=(st===0&&e<.62||(st===1||st===2)&&e<.42||st===3&&e<.07)&&W>4.6&&gh>2.9;if(!nf)gh=min(gh,H-.05);
  const n=floor((W-.9)/bay+.35),out=[];if(n<1||W<=1.7||gh<2.05||st===4)return{L:out,st};const B=(W-.9)/n;w=min(w,B-.08);let bd=0;if(n>1.5&&W>6&&nf>1.5&&((st===1||st===2)&&a<.75||st===3&&e<.75))bd=1;
- for(let iy=0;iy<=min(nf,2);iy++){if(!iy&&shops)continue;for(let ix=0;ix<n;ix++){if(!iy&&W>5&&ix===floor(e*n*.999)&&gh>2.4)continue;const has=j=>bd&&j>(st<=2?1.5:.5)&&j<=nf&&h31(ix,q0*.31,floor(W))<(st<=2?.24:.42);if(has(iy)||has(iy+1))continue;out.push({u:.45+(ix+.5)*B,v:(iy?gh+(iy-1)*fh:0)+S+(!iy&&st<=2?.35:0),w,iy})}}
- return{L:out,st,door:W>5&&!shops?.45+(floor(e*n*.999)+.5)*B:null}}
+ for(let iy=0;iy<=min(nf,2);iy++){if(!iy&&shops)continue;for(let ix=0;ix<n;ix++){if(!iy&&W>5&&ix===floor(e*n*.999)&&gh>2.4)continue;const has=j=>bd&&j>(st<=2?1.5:.5)&&j<=nf&&h31(ix,f32(q0)*f32(.31),floor(W))<(st<=2?.24:.42);if(has(iy)||has(iy+1))continue;out.push({u:.45+(ix+.5)*B,v:(iy?gh+(iy-1)*fh:0)+S+(!iy&&st<=2?.35:0),w,iy})}}
+ return{L:out,st,shops,door:W>5&&!shops?.45+(floor(e*n*.999)+.5)*B:null}}
 export default{id:'dogs-cats',order:63,
  init(ctx){this.ctx=ctx;this.t=0;this.tick=0;this.dogs=[];this.tiles=new Map();this.pv={x:0,z:0,v:0};this.O=new THREE.Object3D();this.O.rotation.order='YXZ';this.D=new THREE.Vector3();this.cool=6;this.bell=0;this.frame=0;
   const mk=(B,cap)=>{const g=petGeometry(B).clone(),m=new THREE.InstancedMesh(g,petMaterial(B),cap),A=(k,n)=>{const a=new THREE.InstancedBufferAttribute(new Float32Array(cap*n),n);a.setUsage(THREE.DynamicDrawUsage);g.setAttribute(k,a);return a};m.instanceMatrix.setUsage(THREE.DynamicDrawUsage);m.count=0;m.visible=false;m.frustumCulled=false;m.castShadow=m.receiveShadow=true;m.customDepthMaterial=petMaterial(B).userData.depth;ctx.scene.add(m);return{m,B,cap,n:0,u:petGeometry(B).userData,a:A('ga',4),b:A('gb',4),c:A('gc',1)}};
@@ -39,7 +39,7 @@ export default{id:'dogs-cats',order:63,
    const order=F.L.map((q,k)=>[h31(k,x0,z0),q]).sort((a,b)=>a[0]-b[0]).map(q=>q[1]),V=q=>g0+q.v-gy(q.u);
    // a ladder up to a window
    const reach=order.find(q=>{const v=V(q);return v>1.15&&v<(clear>2?4.9:2.6)&&clear>1});
-   if(!old&&reach&&clear>1&&r<.13){const q=reach,v=V(q),y=gy(q.u);if(this.ladder(b,{ry,at,gy,cov},q,v,y,Wd,r2,F.door)){made++;S.ladders.push([...at(q.u,0),v,nx,nz]);used.push(mid);const e=r3<.62;if(e)put(q.u+(r2-.5)*.1,.2,y+v+.02,along,r2<.5?'sit':'lie');continue}}
+   if(!old&&!F.shops&&reach&&clear>1&&r<.13){const q=reach,v=V(q),y=gy(q.u);if(this.ladder(b,{ry,at,gy,cov},q,v,y,Wd,r2,F.door)){made++;S.ladders.push([...at(q.u,0),v,nx,nz]);used.push(mid);const e=r3<.62;if(e)put(q.u+(r2-.5)*.1,.2,y+v+.02,along,r2<.5?'sit':'lie');continue}}
    // a raised garden bed with lavender in front of the wall
    if(suburb&&clear>2.2&&r<.19&&Wd>5){const free=[.25,.5,.75].map(k=>k*Wd).find(u=>(F.door==null||abs(u-F.door)>2.3)&&cov(u-1.3,.8)&&cov(u+1.3,.8));if(free!=null){const y=min(gy(free-1.2,.8),gy(free+1.2,.8)),[x,z]=at(free,.52);b.at(x,y,z,ry,()=>{for(let k=0;k<3;k++)for(let c=0;c<5;c++){const h=h31(k*3+c,x0,z0),wd=.56;b.box((c-2)*wd+(k%2?.02:-.02),-.3+k*.29,.4,wd-.012,.278,.2+.03*h,['#a39d8f','#8f8a7e','#b0a998','#989388'][floor(h*4)],'stone')}b.box(0,-.3,-.06,2.76,.8,.74,'#4b3d2f','matte');b.box(0,.565,.4,2.86,.05,.27,'#b5afa1','stone');for(const s of[-1,1])b.box(s*1.38,-.3,-.05,.16,.87,.74,'#9a9487','stone');
       for(let k=0;k<11;k++){const h=h31(k,z0,x0),X=-1.2+k*.24,Z=-.2+h*.28;b.sphere(X,.6,Z,.1+.03*h,'#6f7f62','matte',6);for(let c=0;c<4;c++)b.cone(X+(c-1.5)*.055,.64,Z+((c*7+k)%3-1)*.06,.022,.27+.07*h,'#8068b4','matte',4)}});made++;used.push(mid);put(free+(r3-.5)*1.7,.93,y+.62,along,r2<.45?'lie':'sit');continue}}

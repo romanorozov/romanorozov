@@ -48,7 +48,7 @@ function gnome(b,x,y,z,ry,o={}){b.at(x,y,z,ry,()=>{for(const s of[-1,1])ell(b,s*
   ell(b,0,.37,.01,.085,.085,.08,'#e2ab8b','paint');ell(b,0,.3,.065,.085,.1,.05,'#f3efe6','paint');ell(b,0,.365,.095,.024,.022,.024,'#d98d74','paint',7);for(const s of[-1,1])b.sphere(s*.035,.395,.08,.011,'#17120f','paint',5);
   b.at(0,.415,0,0,()=>b.cyl(0,-.01,0,.1,.092,.03,o.hat||'#c2322b','paint',12).cone(0,.015,0,.092,.25,o.hat||'#c2322b','paint',12),1,-.12);
   const up=!!o.sign;for(const s of[-1,1]){const h=s>0&&up?[.2,.36,.07]:o.fist&&s<0?[-.2,.44,.05]:[s*.19,.17,.07];b.tube([[s*.1,.27,0],[s*.18,.24,.04],h],.034,o.coat||'#2f5d9c','paint',7);b.sphere(...h,.036,'#e2ab8b','paint',7)}
-  if(up){b.cyl(.2,0,.09,.011,.011,.8,'#b08a5a','wood',6).box(.2,.72,.09,o.w||.46,.26,.018,'#f4efe2','wood').text(o.sign,.2,.85,.107,{size:o.ts||.085,color:o.tc||'#b3261e',weight:800})}},o.k||1)}
+  if(up){b.cyl(.2,0,.09,.011,.011,.8,'#b08a5a','wood',6).box(.2,.72,.09,o.w||.46,.26,.018,'#f4efe2','wood').text(o.sign,.2,.85,.107,{size:(o.ts||.085)*.8,color:o.tc||'#b3261e',weight:800})}},o.k||1)}
 /** a small tree for models */
 const mini=(b,x,y,z,k=1,c='#4e8a3e')=>{b.cyl(x,y,z,.008*k,.01*k,.07*k,'#6d4a2d','wood',5);ell(b,x,y+.1*k,z,.045*k,.055*k,.045*k,c,'matte',7)};
 export{PI,ell,make,limb,person,cat,pigeon,glass,table,crate,bay,plaque,beast,fox,gnome,mini};

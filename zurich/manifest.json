@@ -240,6 +240,76 @@
    "name": "The Dolder Grand"
   },
   {
+   "id": "enge-arboretum",
+   "file": "landmarks/enge-arboretum.js",
+   "x": -60,
+   "z": 1150,
+   "radius": 700,
+   "hide": [],
+   "clear": [
+    {
+     "x": -37.6,
+     "z": 1104,
+     "r": 4
+    },
+    {
+     "x": -104,
+     "z": 1211,
+     "r": 3
+    },
+    {
+     "x": -90,
+     "z": 1226,
+     "r": 3
+    },
+    {
+     "x": -112.5,
+     "z": 1188,
+     "r": 3
+    },
+    {
+     "x": -88,
+     "z": 1152,
+     "r": 3
+    },
+    {
+     "x": -103,
+     "z": 1140,
+     "r": 3
+    }
+   ],
+   "name": "Arboretum"
+  },
+  {
+   "id": "enge-bahnhof",
+   "file": "landmarks/enge-bahnhof.js",
+   "x": -480,
+   "z": 990,
+   "radius": 900,
+   "hide": [],
+   "name": "Bahnhof Enge"
+  },
+  {
+   "id": "enge",
+   "file": "landmarks/enge.js",
+   "x": -580.3,
+   "z": 1182.7,
+   "radius": 1800,
+   "hide": [
+    {
+     "id": "F5E1066C"
+    }
+   ],
+   "clear": [
+    {
+     "x": -552,
+     "z": 1181,
+     "r": 7
+    }
+   ],
+   "name": "Kirche Enge"
+  },
+  {
    "id": "eth",
    "file": "landmarks/eth.js",
    "x": 761,
@@ -337,6 +407,66 @@
     }
    ],
    "name": "Europaallee und Sihlpost"
+  },
+  {
+   "id": "fifa",
+   "file": "landmarks/fifa.js",
+   "x": 2812,
+   "z": -985.2,
+   "radius": 1100,
+   "hide": [
+    {
+     "id": "3C6A07B2"
+    }
+   ],
+   "clear": [
+    {
+     "x": 2848.372034227119,
+     "z": -1011.6967002885508,
+     "r": 32
+    },
+    {
+     "x": 2812,
+     "z": -985.2,
+     "r": 34
+    },
+    {
+     "x": 2775.627965772881,
+     "z": -958.7032997114493,
+     "r": 32
+    },
+    {
+     "x": 2750.2826836282943,
+     "z": -934.0534179062299,
+     "r": 17
+    },
+    {
+     "x": 2881.5064492921715,
+     "z": -949.2298247600212,
+     "r": 37
+    },
+    {
+     "x": 2853.2170893377456,
+     "z": -928.6212800911484,
+     "r": 37
+    },
+    {
+     "x": 2824.9277293833197,
+     "z": -908.0127354222756,
+     "r": 37
+    },
+    {
+     "x": 2784.7907852980884,
+     "z": -1085.3881162379316,
+     "r": 32
+    },
+    {
+     "x": 2750.8435533527772,
+     "z": -1060.6578626352841,
+     "r": 32
+    }
+   ],
+   "name": "Home of FIFA"
   },
   {
    "id": "fountains",
@@ -823,6 +953,34 @@
    "name": "MFO-Park"
   },
   {
+   "id": "mobimo",
+   "file": "landmarks/mobimo.js",
+   "x": -1779,
+   "z": -1648,
+   "radius": 1800,
+   "hide": [
+    {
+     "id": "0A974ED3"
+    },
+    {
+     "id": "D7559550"
+    }
+   ],
+   "clear": [
+    {
+     "x": -1783,
+     "z": -1648,
+     "r": 27
+    },
+    {
+     "x": -1767,
+     "z": -1677,
+     "r": 5
+    }
+   ],
+   "name": "Mobimo Tower und Technopark"
+  },
+  {
    "id": "oerlikon-rennbahn",
    "file": "landmarks/oerlikon-rennbahn.js",
    "x": 985,
@@ -1124,6 +1282,11 @@
      "x": -7,
      "z": 3222,
      "r": 5
+    },
+    {
+     "x": 1,
+     "z": 3245,
+     "r": 2.5
     }
    ],
    "name": "Rote Fabrik"
@@ -1155,6 +1318,105 @@
     }
    ],
    "name": "Sechseläutenplatz"
+  },
+  {
+   "id": "seefeld-casino",
+   "file": "landmarks/seefeld-casino.js",
+   "x": 1207,
+   "z": 2262,
+   "radius": 700,
+   "clear": [
+    {
+     "x": 1207,
+     "z": 2262,
+     "r": 4
+    }
+   ],
+   "name": "Zürichhorn"
+  },
+  {
+   "id": "seefeld-corbusier",
+   "file": "landmarks/seefeld-corbusier.js",
+   "x": 1034.5,
+   "z": 1880.4,
+   "radius": 800,
+   "hide": [
+    {
+     "id": "93B56674"
+    }
+   ],
+   "clear": [
+    {
+     "x": 1034.5,
+     "z": 1880.4,
+     "r": 12
+    }
+   ],
+   "name": "Pavillon Le Corbusier"
+  },
+  {
+   "id": "seefeld-heureka",
+   "file": "landmarks/seefeld-heureka.js",
+   "x": 1142.7,
+   "z": 2216.2,
+   "radius": 380,
+   "clear": [
+    {
+     "x": 1142.7,
+     "z": 2216,
+     "r": 5
+    }
+   ],
+   "name": "Heureka"
+  },
+  {
+   "id": "seefeld",
+   "file": "landmarks/seefeld.js",
+   "x": 1129.2,
+   "z": 2021.5,
+   "radius": 700,
+   "hide": [
+    {
+     "id": "EAC71246"
+    },
+    {
+     "id": "505299E1"
+    },
+    {
+     "id": "9BE9A80D"
+    },
+    {
+     "id": "B8373279"
+    }
+   ],
+   "clear": [
+    {
+     "x": 1097.012130499464,
+     "z": 2019.9408152718572,
+     "r": 4
+    },
+    {
+     "x": 1113.9,
+     "z": 2000,
+     "r": 3.2
+    },
+    {
+     "x": 1136.5,
+     "z": 2005,
+     "r": 4.5
+    },
+    {
+     "x": 1129.5,
+     "z": 2021,
+     "r": 6
+    },
+    {
+     "x": 1141,
+     "z": 2014,
+     "r": 2.5
+    }
+   ],
+   "name": "Chinagarten"
   },
   {
    "id": "st-peter",
@@ -1262,6 +1524,90 @@
     }
    ],
    "name": "Bahnhof Stadelhofen"
+  },
+  {
+   "id": "swissmill",
+   "file": "landmarks/swissmill.js",
+   "x": -864,
+   "z": -1821,
+   "radius": 2200,
+   "hide": [
+    {
+     "id": "237349B9"
+    },
+    {
+     "id": "A5955D27"
+    },
+    {
+     "id": "E578D458"
+    },
+    {
+     "id": "A6AA5E6A"
+    },
+    {
+     "id": "A373595C"
+    },
+    {
+     "id": "BA9442A6"
+    },
+    {
+     "id": "6A792030"
+    }
+   ],
+   "name": "Swissmill und Löwenbräu-Areal"
+  },
+  {
+   "id": "toni-hardbruecke",
+   "file": "landmarks/toni-hardbruecke.js",
+   "x": -1480,
+   "z": -1480,
+   "radius": 1300,
+   "hide": [],
+   "clear": [],
+   "name": "Hardbrücke"
+  },
+  {
+   "id": "toni-rampe",
+   "file": "landmarks/toni-rampe.js",
+   "x": -1932,
+   "z": -2043,
+   "radius": 900,
+   "hide": [],
+   "clear": [
+    {
+     "x": -1929,
+     "z": -2043,
+     "r": 20
+    },
+    {
+     "x": -1958,
+     "z": -2052,
+     "r": 17
+    },
+    {
+     "x": -1898,
+     "z": -2035,
+     "r": 18
+    }
+   ],
+   "name": "Rampe Toni-Areal"
+  },
+  {
+   "id": "toni",
+   "file": "landmarks/toni.js",
+   "x": -1974,
+   "z": -1840,
+   "radius": 1800,
+   "hide": [
+    {
+     "id": "FCD700ED"
+    },
+    {
+     "id": "2AC6A614"
+    }
+   ],
+   "clear": [],
+   "name": "Toni-Areal"
   },
   {
    "id": "uetliberg-gipfel",
@@ -2319,8 +2665,8 @@
      "title": "Yesterday a cow, today a city cow",
      "caption": "Albisrieden joined the city on 1 January 1934. In 1931, 92 per cent had voted yes. The hens had already packed.",
      "hint": "In the old village street, someone with a bell is waiting for the tram.",
-     "x": -4126.3,
-     "z": -84.5,
+     "x": -4127.1,
+     "z": -83.6,
      "r": 10
     },
     {
@@ -2373,8 +2719,8 @@
      "title": "Nur no es Rüehrli",
      "caption": "Whoever loses their bread in the pot pays for the next round. The cat has lost nothing yet.",
      "hint": "Follow the smell of cheese up Triemlistrasse.",
-     "x": -3983.2,
-     "z": 28.6,
+     "x": -3981.4,
+     "z": 30.3,
      "r": 10
     },
     {
@@ -2418,8 +2764,8 @@
      "title": "Waiting for the season",
      "caption": "He took his sledge out of the cellar at the first cool breeze. That was in August.",
      "hint": "On Hagenbuchrain, a man in a woolly hat believes in winter.",
-     "x": -4056.8,
-     "z": 57.3,
+     "x": -4057.6,
+     "z": 58.2,
      "r": 10
     }
    ]
@@ -3478,6 +3824,123 @@
    ]
   },
   {
+   "id": "q-hirzenbach",
+   "file": "quarters/q-hirzenbach.js",
+   "x": 3607,
+   "z": -3375,
+   "name": "Hirzenbach",
+   "finds": [
+    {
+     "id": "hirzenbach-hochhaus",
+     "title": "Top floor, still available",
+     "caption": "Schwamendingen’s first tower blocks went up here in Hirzenbach in the mid-1950s. The pigeon would like to know about the view.",
+     "hint": "A very small tower in front of the shops on Hirzenbachstrasse.",
+     "x": 3835.6,
+     "z": -3454.3,
+     "r": 10
+    },
+    {
+     "id": "hirzenbach-hirz",
+     "title": "Hirz, present",
+     "caption": "“Hirz” is an old word for Hirsch, the stag. The Hirzenbach school opened in 1959, and one pupil is still in the first row.",
+     "hint": "On the verge of Grosswiesenstrasse, south of the school: look for antlers.",
+     "x": 3703,
+     "z": -3408.5,
+     "r": 10
+    },
+    {
+     "id": "hirzenbach-endstation",
+     "title": "You have arrived. Again.",
+     "caption": "Line 9 ends in Hirzenbach, so it is impossible to miss the stop. He is on his third attempt.",
+     "hint": "Where the number 9 turns round, someone is not getting off.",
+     "x": 3937,
+     "z": -3388.5,
+     "r": 10
+    },
+    {
+     "id": "hirzenbach-helen-keller",
+     "title": "W-A-T-E-R",
+     "caption": "This path is named after Helen Keller, the deafblind writer. In 1887, at a pump, she understood her first word. The page spells it in Braille.",
+     "hint": "By the footpath behind the tram loop, an old pump is running.",
+     "x": 3991.5,
+     "z": -3377.5,
+     "r": 10
+    },
+    {
+     "id": "hirzenbach-flughafen",
+     "title": "Now boarding, Dübendorfstrasse",
+     "caption": "Since December 2010 line 12 has linked nearby Stettbach station with the airport. She left early to be sure of a seat for the flamingo.",
+     "hint": "Pink neck, straw hat, large suitcase: Dübendorfstrasse.",
+     "x": 3665.7,
+     "z": -3043.4,
+     "r": 10
+    },
+    {
+     "id": "hirzenbach-kreis12",
+     "title": "A clean cut",
+     "caption": "In 1971 Schwamendingen, Hirzenbach included, was cut from Kreis 11 and became Kreis 12. Everyone still says their piece was smaller.",
+     "hint": "Cake outside the church on Altwiesenstrasse.",
+     "x": 3568.1,
+     "z": -3242.4,
+     "r": 10
+    },
+    {
+     "id": "hirzenbach-waschplan",
+     "title": "Wash day diplomacy",
+     "caption": "Hirzenbach was largely built by housing cooperatives: share the lawn, share the laundry room, and never, ever take someone else’s Tuesday.",
+     "hint": "Socks turning on a lawn along Altwiesenstrasse.",
+     "x": 3430.5,
+     "z": -3280,
+     "r": 10
+    },
+    {
+     "id": "hirzenbach-fondue",
+     "title": "Fondue has no season",
+     "caption": "House rule: lose your bread and you do the washing-up. He has now done it until March.",
+     "hint": "A smell of cheese on Grosswiesenstrasse, whatever the thermometer says.",
+     "x": 3475.9,
+     "z": -3416.1,
+     "r": 10
+    },
+    {
+     "id": "hirzenbach-katzenlift",
+     "title": "The lift is being serviced",
+     "caption": "Eleventh floor, no lift, one cat. The neighbours have found a solution and the cat has found a way to look down on them.",
+     "hint": "Look up the foot of the tower on Grosswiesenstrasse.",
+     "x": 3887.2,
+     "z": -3395.5,
+     "r": 10
+    },
+    {
+     "id": "hirzenbach-schlitten",
+     "title": "Back in December",
+     "caption": "The sledge was only left here for a minute. It has since taken up sunbathing.",
+     "hint": "A sunshade on the grass by Luchswiesenstrasse, but nobody under it.",
+     "x": 3588.4,
+     "z": -3493.7,
+     "r": 10
+    },
+    {
+     "id": "hirzenbach-pingpong",
+     "title": "Advantage, pigeon",
+     "caption": "The concrete table never wears out, unlike the players. The umpire is counting crumbs, not points.",
+     "hint": "A slow tock… tock… behind the lawns of Luchswiesenstrasse.",
+     "x": 3587.1,
+     "z": -3285.7,
+     "r": 10
+    },
+    {
+     "id": "hirzenbach-igel",
+     "title": "Clean sheet",
+     "caption": "Final score: hedgehog one, whole of the third class nil. He curls up when the ball is close, and so do they.",
+     "hint": "A small goal, and a smaller goalkeeper, on Glattwiesenstrasse.",
+     "x": 3324.9,
+     "z": -3402.4,
+     "r": 10
+    }
+   ]
+  },
+  {
    "id": "q-hochschulen",
    "file": "quarters/q-hochschulen.js",
    "x": 900,
@@ -3984,8 +4447,8 @@
      "title": "Geology, second lesson",
      "caption": "The Fallätsche is a great bowl that erosion has cut into the Uetliberg range. The school next door is named after it.",
      "hint": "Across from the Falletsche school, someone is moving a mountain with a spoon.",
-     "x": -1612.59,
-     "z": 4361.39,
+     "x": -1610.87,
+     "z": 4360.36,
      "r": 10
     },
     {
@@ -4038,8 +4501,8 @@
      "title": "Optimist, model year December",
      "caption": "“Stotzig” is Swiss German for steep, and Stotzweg and Stotzstrasse live up to it. All that is missing is the snow.",
      "hint": "On Stotzweg somebody has been ready since autumn.",
-     "x": -1605,
-     "z": 4737.89,
+     "x": -1602.7,
+     "z": 4739.3,
      "r": 10
     },
     {
@@ -4047,8 +4510,8 @@
      "title": "Tuesday belongs to Frau Hösli",
      "caption": "You can change your canton, your car and your religion. The laundry rota of a Zurich block of flats is harder.",
      "hint": "On Wegackerstrasse, socks in strict order of size.",
-     "x": -1555.76,
-     "z": 4236.59,
+     "x": -1556.14,
+     "z": 4233.41,
      "r": 10
     }
    ]
@@ -4630,6 +5093,123 @@
    ]
   },
   {
+   "id": "q-saatlen",
+   "file": "quarters/q-saatlen.js",
+   "x": 2163,
+   "z": -4021,
+   "name": "Saatlen",
+   "finds": [
+    {
+     "id": "saatlen-velopruefung",
+     "title": "Left arm out, tongue out",
+     "caption": "Zurich’s fifth-graders ride their bicycle test at the Aubrugg traffic school. The official told the snail to indicate, too.",
+     "hint": "Traffic signs far too small for traffic, along Aubruggweg.",
+     "x": 2271,
+     "z": -4428,
+     "r": 10
+    },
+    {
+     "id": "saatlen-aubrugg",
+     "title": "Retired, 1810 model",
+     "caption": "The wooden Aubrugg of 1810 could not cope with modern traffic. In 1977 it was put up again across the Glatt, for walkers only. The beaver has inspected the oak.",
+     "hint": "A very small covered bridge near the Glatt, and a surveyor with a flat tail.",
+     "x": 2202.5,
+     "z": -4349,
+     "r": 10
+    },
+    {
+     "id": "saatlen-kirche",
+     "title": "One parish, two slices",
+     "caption": "In 1966 Saatlen became a Reformed parish of its own, split off from Schwamendingen. At the church coffee they still cut the Zopf exactly in half.",
+     "hint": "Coffee, a plaited loaf and a very precise knife by the Saatlen church.",
+     "x": 1974,
+     "z": -4149.99,
+     "r": 10
+    },
+    {
+     "id": "saatlen-kuerbis",
+     "title": "Too big to be a member",
+     "caption": "The co-operative rows on Burriweg date from 1948, when a garden meant dinner. This pumpkin has applied for a house of its own.",
+     "hint": "Something orange is outgrowing a front garden on Burriweg.",
+     "x": 1755.99,
+     "z": -4059.8,
+     "r": 10
+    },
+    {
+     "id": "saatlen-maulwurf",
+     "title": "Underground, keep left",
+     "caption": "Schörlistrasse station lies in the tram tunnel opened in 1986. Down there trams run on the left, because of the platforms in the middle. The mole was not told.",
+     "hint": "Fresh earth and a tiny blue tram on Schörlistrasse.",
+     "x": 1804.62,
+     "z": -3815.58,
+     "r": 10
+    },
+    {
+     "id": "saatlen-kreis12",
+     "title": "The divorce of 1971",
+     "caption": "Until 1971 Schwamendingen, Saatlen included, belonged to district 11. Then it moved out and became Kreis 12. It took the cactus.",
+     "hint": "A man, a ladder and a very large number on Saatlenstrasse.",
+     "x": 2011.65,
+     "z": -3988.47,
+     "r": 10
+    },
+    {
+     "id": "saatlen-tramhecke",
+     "title": "Next departure: spring",
+     "caption": "The old tram to Schwamendingen last ran in 1931. One hedge on Tramstrasse refuses to accept it.",
+     "hint": "On Tramstrasse, listen for shears. The rolling stock needs watering.",
+     "x": 1871.99,
+     "z": -4051.48,
+     "r": 10
+    },
+    {
+     "id": "saatlen-igel",
+     "title": "Patrol on four paws",
+     "caption": "By the Saatlen school, every second-grader has learned it: stop, look, listen, walk. The hedgehogs were top of the class.",
+     "hint": "Someone 40 centimetres tall is holding up the traffic on Heideggerweg.",
+     "x": 1932.1,
+     "z": -3910.59,
+     "r": 10
+    },
+    {
+     "id": "saatlen-jass",
+     "title": "The fox has the Nell",
+     "caption": "Thursday is Jass night behind the henhouse. The stakes are eggs, and nobody asks where the fifth player went.",
+     "hint": "Quiet clucking over cards on Heideggerweg. One of them is not a hen.",
+     "x": 1865.01,
+     "z": -3832.62,
+     "r": 10
+    },
+    {
+     "id": "saatlen-waschplan",
+     "title": "Tuesday is hers",
+     "caption": "The most binding document in any Zurich house is not the lease. It is the laundry timetable.",
+     "hint": "Sheets on a line at Herbstweg, and two people not quite talking.",
+     "x": 1932.22,
+     "z": -3781.23,
+     "r": 10
+    },
+    {
+     "id": "saatlen-fondue",
+     "title": "Dropped bread, first floor",
+     "caption": "Whoever loses the bread in the fondue does the washing-up. On Wallisellenstrasse the pigeon keeps the score.",
+     "hint": "Look up: a balcony on Wallisellenstrasse smells of Kirsch.",
+     "x": 1925.2,
+     "z": -4215.33,
+     "r": 10
+    },
+    {
+     "id": "saatlen-goalie",
+     "title": "Nothing gets past Nonna",
+     "caption": "Final score in the inner courtyard league, Luegislandstrasse: grandchildren 0, Nonna 14.",
+     "hint": "A chalk goal and a flying cardigan on Luegislandstrasse.",
+     "x": 2315.67,
+     "z": -3898.22,
+     "r": 10
+    }
+   ]
+  },
+  {
    "id": "q-schwamendingen",
    "file": "quarters/q-schwamendingen.js",
    "x": 2548,
@@ -4776,8 +5356,8 @@
      "title": "Next stop: Glattbrugg, 1908",
      "caption": "The tram from Zurich via Oerlikon reached Seebach in 1897. From 1908 to 1930 it even went on to Glattbrugg.",
      "hint": "By the terminus, a tram made of cardboard is ready to depart.",
-     "x": 837.03,
-     "z": -5379.71,
+     "x": 839.59,
+     "z": -5383.53,
      "r": 10
     },
     {
@@ -4794,8 +5374,8 @@
      "title": "The gnome from the late show",
      "caption": "H.-R.-Giger-Weg was named in 2016 after the artist who dreamed up Alien and lived and worked in Seebach until 2014. The gnomes have adapted.",
      "hint": "Something ribbed and shiny is watering geraniums beside H.-R.-Giger-Weg.",
-     "x": 1100.56,
-     "z": -5512.83,
+     "x": 1099.19,
+     "z": -5510.74,
      "r": 10
     },
     {

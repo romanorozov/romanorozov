@@ -3,8 +3,8 @@
 import{PI,ell,make,limb,person,cat,pigeon,glass,table,crate,plaque}from'./q-altstetten-figures.js';
 /** a place d metres in front of a wall point with outward heading n */
 const at=(x,z,n,d)=>({x:+(x+Math.sin(n)*d).toFixed(2),z:+(z+Math.cos(n)*d).toFixed(2),ry:n});
-const wheel=(b,x,y,z,r,col='#a8322a')=>b.at(x,y,z,0,()=>{b.torus(0,0,0,r,.03,'#2a2c2e','metal',20);b.torus(0,0,0,r-.045,.018,col,'paint',18);for(let i=0;i<4;i++)b.at(0,0,0,0,()=>b.box(0,-r+.04,0,.025,2*r-.08,.02,col,'paint'),1,0,i*PI/4);b.sphere(0,0,.01,.05,col,'paint',8)});
-const lie=(b,x,y,z,r,l,col,mat='paint',s=16)=>b.at(x,y,z,0,()=>b.cyl(0,-l/2,0,r,r,l,col,mat,s),1,0,PI/2);
+const wheel=(b,x,y,z,r,col='#a8322a')=>b.at(x,y,z,0,()=>{const n=14,rim=(q0,q1,zz,c,m)=>{for(let i=0;i<n;i++){const p=(q,k)=>[Math.cos(k/n*2*PI)*q,Math.sin(k/n*2*PI)*q],[a,c0,d,e]=[p(q0,i),p(q1,i),p(q1,i+1),p(q0,i+1)];b.face([[...a,zz],[...c0,zz],[...d,zz],[...e,zz]],c,m).face([[...e,-zz],[...d,-zz],[...c0,-zz],[...a,-zz]],c,m).face([[...c0,zz],[...c0,-zz],[...d,-zz],[...d,zz]],c,m)}};rim(r-.05,r,.03,'#2a2c2e','metal');rim(r-.085,r-.05,.02,col,'paint');for(let i=0;i<3;i++)b.at(0,0,0,0,()=>b.box(0,-r+.06,0,.025,2*r-.12,.02,col,'paint'),1,0,i*PI/3);b.sphere(0,0,.02,.04,col,'paint',5)});
+const lie=(b,x,y,z,r,l,col,mat='paint',s=12)=>b.at(x,y,z,0,()=>b.cyl(0,-l/2,0,r,r,l,col,mat,s),1,0,PI/2);
 const board=(b,s,x,y,z,w,h,o={})=>{b.box(x,y-h/2,z-.03,w,h,.03,o.bg||'#efe6cd','wood');b.text(s,x,y,z+.012,{size:.1,color:'#2a1c10',bg:'#efe6cd',weight:700,...o})};
 const post=(b,x,z,h,col='#6d4a2d')=>b.box(x,-.5,z,.07,h+.5,.07,col,'wood');
 function fox(b,x,y,z,ry){const R='#c8622a',W='#f3ead9',K='#33231c';b.at(x,y,z,ry,()=>{
@@ -14,9 +14,9 @@ function fox(b,x,y,z,ry){const R='#c8622a',W='#f3ead9',K='#33231c';b.at(x,y,z,ry
   for(const s of[-1,1]){ell(b,s*.065,.63,.365,.035,.034,.04,W,'matte',7);b.at(s*.058,.72,.31,0,()=>{b.cone(0,0,0,.036,.11,R,'matte',6);b.cone(0,.07,0,.014,.045,K,'matte',6)},1,0,-s*.18);b.sphere(s*.042,.685,.405,.013,'#17120f','paint',7)}
   b.tube([[0,.45,-.34],[.05,.36,-.5],[.1,.24,-.66]],.075,R,'matte',8,true);ell(b,.1,.24,-.66,.08,.085,.1,R,'matte',8);ell(b,.115,.19,-.75,.055,.06,.075,W,'matte',8)})}
 function gnome(b,x,y,z,ry,col,hat='#c22f28',o={}){b.at(x,y,z,ry,()=>{for(const s of[-1,1])ell(b,s*.06,.035,.05,.05,.04,.085,'#3a2a20','matte',7);
-  b.lathe(0,.03,0,[[0,0],[.12,.01],[.135,.1],[.11,.22],[.06,.29]],col,'matte',11);b.cyl(0,.11,0,.139,.137,.03,'#2c2320','matte',11);b.box(0,.108,.135,.045,.036,.012,'#d9b04a','gold');
-  ell(b,0,.35,.01,.075,.08,.075,'#e2ab8a','matte',9);b.sphere(0,.345,.09,.024,'#d98d72','matte',7);for(const s of[-1,1]){b.sphere(s*.03,.37,.077,.009,'#1c1512','paint',5);const q=o.up&&s>0?[.17,.5,.05]:[s*.1,.16,.12];limb(b,[[s*.09,.27,0],[s*.15,.24,.04],q],.03,col);b.sphere(...q,.03,'#e2ab8a','matte',6)}
-  b.lathe(0,.17,.055,[[0,0],[.045,.05],[.07,.12],[.045,.16]],'#f3efe4','matte',9);b.cyl(0,.4,0,.088,.084,.03,hat,'matte',11).cone(0,.43,-.005,.082,.24,hat,'matte',11)})}
+  b.lathe(0,.03,0,[[0,0],[.12,.01],[.135,.1],[.11,.22],[.06,.29]],col,'matte',7);b.cyl(0,.11,0,.139,.137,.03,'#2c2320','matte',7);b.box(0,.108,.135,.045,.036,.012,'#d9b04a','gold');
+  ell(b,0,.35,.01,.075,.08,.075,'#e2ab8a','matte',6);b.sphere(0,.345,.09,.024,'#d98d72','matte',5);for(const s of[-1,1]){b.sphere(s*.03,.37,.077,.009,'#1c1512','paint',5);const q=o.up&&s>0?[.17,.5,.05]:[s*.1,.16,.12];b.tube([[s*.08,.27,0],q],.032,col,'matte',4);b.sphere(...q,.03,'#e2ab8a','matte',4)}
+  b.lathe(0,.17,.055,[[0,0],[.045,.05],[.07,.12],[.045,.16]],'#f3efe4','matte',6);b.cyl(0,.4,0,.088,.084,.03,hat,'matte',7).cone(0,.43,-.005,.082,.24,hat,'matte',7)})}
 
 const finds=[
 {id:'altstetten-goldschale',title:'Mind the bowl',caption:'In October 1906 a track worker’s pickaxe hit something hard in Altstetten: a Bronze Age bowl of 907 grams of gold. It is in the Landesmuseum now.',hint:'Near the station somebody is digging, and something in the hole is much too shiny.',...at(-3834.4,-1885.5,1.16,2.6),r:9,build(kit){const b=make(kit),r=kit.rng('gold');
@@ -24,7 +24,7 @@ const finds=[
   for(let i=0;i<26;i++){const a=i/26*PI*2,q=.95+r()*.16;ell(b,Math.cos(a)*q*1.15,.02+r()*.04,.55+Math.sin(a)*q*.72,.2+r()*.09,.11+r()*.09,.17+r()*.06,['#6d4f35','#7b5b3d','#5d432d'][i%3],'matte',6)}
   b.cyl(0,.015,.55,1.0,1.0,.03,'#3f2d1f','matte',20);ell(b,-1.6,.05,-.3,.75,.62,.55,'#6d4f35','matte',9);
   // the bowl, tipped towards the street: bosses in rows, plain moons and animals left out
-  b.at(.05,.2,.6,0,()=>{b.lathe(0,0,0,[[0,0],[.12,.012],[.22,.07],[.285,.17],[.3,.27],[.31,.28],[.29,.27],[.27,.17],[.2,.085],[0,.03]],'#f0bb3a','gold',28);for(const[y,q,n]of[[.09,.243,18],[.15,.278,20],[.21,.296,22]])for(let i=0;i<n;i++){const a=(i+(y*50%2)/2)/n*PI*2;b.sphere(Math.cos(a)*q,y,Math.sin(a)*q,.0135,'#ffd765','gold',4)}},1,-.5);
+  b.at(.05,.2,.6,0,()=>{b.lathe(0,0,0,[[0,0],[.12,.012],[.22,.07],[.285,.17],[.3,.27],[.31,.28],[.29,.27],[.27,.17],[.2,.085],[0,.03]],'#f0bb3a','gold',28);for(const[y,q,n]of[[.09,.243,18],[.15,.278,20],[.21,.296,20]])for(let i=0;i<n;i++){const a=(i+(y*50%2)/2)/n*PI*2;b.sphere(Math.cos(a)*q,y,Math.sin(a)*q,.0135,'#ffd765','gold',4)}},1,-.5);
   person(b,-.72,0,-.35,.75,{coat:'#e8e1cf',legs:'#4a4336',hat:'felt',hatCol:'#3d3529',beard:'#54381f',nod:.35,hands:[[-.3,1.62,.05],[.12,1.02,.32]]});b.box(-.72,1.05,-.13,.09,.34,.02,'#5b4028');
   b.at(1.0,.0,-.2,-.5,()=>{b.at(0,0,0,0,()=>{b.cyl(0,0,0,.022,.026,1.05,'#a9814f','wood',8);b.tube([[-.36,.92,0],[-.17,1.02,0],[0,1.05,0],[.17,1.02,0],[.36,.92,0]],.03,'#6c7276','metal',7,true)},1,-.18)});
   for(const z of[-.75,-.95])b.box(0,.12,z,4,.08,.05,'#8b8f91','metal');for(let i=0;i<7;i++)b.box(-1.8+i*.6,0,-.85,.2,.12,.62,'#5a402b','wood');
@@ -37,7 +37,7 @@ const finds=[
    for(const s of[-1,1]){wheel(b,.28,.41,s*.44,.41);wheel(b,-.35,.25,s*.44,.25);wheel(b,-.88,.25,s*.44,.25);b.at(0,0,s*.52,0,()=>b.box(-.33,.38,0,1.2,.05,.03,'#b9bec0','metal'));lie(b,-.82,.46,s*.45,.09,.3,K)}
    for(const s of[-1,1])lie(b,-1.08,.5,s*.22,.07,.14,'#6d4a2d','wood',10);[[-.68,2.15,.1],[-.5,2.36,.15],[-.2,2.56,.19],[.18,2.72,.22]].forEach(p=>ell(b,p[0],p[1],0,p[2]*1.25,p[2],p[2],'#eceae4','matte',9))});
   b.at(1.45,.17,0,0,()=>{b.box(0,.38,0,1.15,.1,.78,'#8c2f26','paint');for(const s of[-1,1]){b.box(0,.48,s*.37,1.15,.22,.04,'#a63a2e','paint').box(s*.56,.48,0,.04,.22,.74,'#a63a2e','paint');for(const x of[-.34,.34])wheel(b,x,.22,s*.44,.22,'#e6dcc4')}
-   for(let i=0;i<18;i++)b.at(-.42+(i%6)*.168,.56+Math.floor(i/12)*.09,-.2+(Math.floor(i/6)%2)*.36+(i>11?.03:0),i*.7,()=>{b.box(0,0,0,.15,.085,.15,i%3?'#d9984a':'#c98238');b.box(0,.085,0,.09,.012,.09,'#f0c47c')})});
+   for(let i=0;i<12;i++)b.at(-.42+(i%6)*.168,.66+Math.floor(i/12)*.09,-.2+(Math.floor(i/6)%2)*.36+(i>11?.03:0),i*.7,()=>{b.box(0,0,0,.15,.085,.15,i%3?'#d9984a':'#c98238');b.box(0,.085,0,.09,.012,.09,'#f0c47c')})});
   board(b,'Spanisch Brötli',1.45,.79,.42,1.0,.18,{size:.115,color:'#8c1a12'});
   person(b,.35,0,1.15,.1,{coat:'#26384f',legs:'#26384f',hat:'felt',hatCol:'#26384f',beard:'#6a4a30',hands:[[-.3,1.6,.12],[.3,1.02,.16]]});b.cyl(-.3,1.62,1.27,.016,.016,.3,'#a9814f','wood',7).at(-.3,2.0,1.29,0,()=>b.at(0,0,0,0,()=>b.cyl(0,0,0,.14,.14,.02,'#c8322a','paint',16),1,PI/2));
   pigeon(b,1.0,0,1.05,2.4);pigeon(b,1.5,0,1.25,-2.2,'#9a8d84');return b}},
@@ -66,9 +66,9 @@ const finds=[
   for(const s of[-1,1])b.cyl(s*1.45,-.3,-.5,.03,.03,2.85,'#4b5a50','metal',8).cyl(s*1.45,-.3,.62,.03,.03,2.45,'#4b5a50','metal',8);
   for(let i=0;i<12;i++){const x=-1.62+i*.27,c=i%2?'#f3efe2':'#2f7a4a';b.face([[x,2.12,1.0],[x+.27,2.12,1.0],[x+.27,2.6,-.65],[x,2.6,-.65]],c).face([[x+.27,2.1,1.0],[x,2.1,1.0],[x,2.58,-.65],[x+.27,2.58,-.65]],c).box(x+.135,1.94,1.01,.27,.19,.015,c)}
   b.box(0,.7,.15,2.9,.05,.95,'#8d683f','wood').box(0,.05,.6,2.86,.65,.02,'#2f7a4a').box(0,.7,-.6,2.9,.04,.02,'#5d3d25');for(const s of[-1,1])b.box(s*1.35,-.2,.15,.08,.9,.85,'#6f5030','wood');
-  [['#c9392c',.05],['#e58a2a',.045],['#7fa83a',.055],['#e9d24c',.05]].forEach(([c,q],k)=>{const x=-1.12+k*.52;b.at(x,.78,.3,0,()=>{crate(b,0,0,0,.47,.17,.5);for(let i=0;i<20;i++)ell(b,-.17+(i%5)*.086,.12+(i>9?.02:0)+r()*.02,-.17+Math.floor(i/5)*.115,q,q*.95,q,c,'matte',7)},1,.25)});
+  [['#c9392c',.05],['#e58a2a',.045],['#7fa83a',.055],['#e9d24c',.05]].forEach(([c,q],k)=>{const x=-1.12+k*.52;b.at(x,.78,.3,0,()=>{crate(b,0,0,0,.47,.17,.5);for(let i=0;i<16;i++)ell(b,-.165+(i%4)*.11,.12+r()*.025,-.17+Math.floor(i/4)*.115,q*1.2,q,q*1.1,c,'matte',5)},1,.25)});
   // the cheese end, with half an Emmentaler
-  b.box(1.08,.75,.3,.6,.03,.5,'#c49d63','wood');b.cyl(1.0,.78,.2,.18,.18,.14,'#e0b34e','matte',18).cyl(1.24,.78,.36,.1,.1,.09,'#efe2b8','matte',14);for(let i=0;i<6;i++)b.sphere(1.0+Math.sin(i*1.1-1.4)*.176,.82+(i%3)*.035,.2+Math.cos(i*1.1-1.4)*.176,.017,'#9c6c22','matte',5);
+  b.box(1.08,.75,.3,.6,.03,.5,'#c49d63','wood');b.cyl(1.0,.78,.2,.18,.18,.14,'#e0b34e','matte',18).cyl(1.24,.78,.36,.1,.1,.09,'#efe2b8','matte',14);for(let i=0;i<5;i++)b.sphere(1.0+Math.sin(i*1.1-1.4)*.176,.82+(i%3)*.035,.2+Math.cos(i*1.1-1.4)*.176,.017,'#9c6c22','matte',5);
   person(b,-.3,0,-.42,.1,{coat:'#8c2f3a',apron:'#e8e4d4',hair:'#b9b2a6',scarf:'#d9b04a',hands:[[-.38,.98,.36],[.32,1.35,.25]]});b.at(.02,1.4,-.18,0,()=>{for(let i=0;i<3;i++)b.at(0,0,0,0,()=>b.lathe(0,-.2,0,[[.002,0],[.022,.12],[.026,.18]],'#e58a2a','matte',7),1,.1,(i-1)*.3);ell(b,0,.05,0,.07,.09,.05,'#4f8a35','leaf',7)});
   // the dog and the cheese
   b.at(1.22,0,1.22,PI*.88,()=>{const D='#e8ddc8',N='#8a5a34';ell(b,0,.2,-.06,.12,.17,.17,D,'matte',10);ell(b,0,.33,.05,.1,.17,.1,D,'matte',9);for(const s of[-1,1]){b.cyl(s*.055,0,.1,.024,.028,.26,D,'matte',7);ell(b,s*.055,.02,.13,.032,.022,.05,D,'matte',6)}ell(b,0,.56,.09,.085,.08,.09,D,'matte',10);ell(b,0,.535,.18,.045,.04,.065,D,'matte',8);b.sphere(0,.555,.243,.018,'#1c1512','paint',7);for(const s of[-1,1]){ell(b,s*.085,.54,.06,.025,.075,.04,N,'matte',7);b.sphere(s*.036,.59,.163,.012,'#1c1512','paint',5)}b.cyl(0,.43,.06,.082,.088,.03,'#c8322a','paint',10);b.tube([[0,.12,-.2],[.05,.16,-.34],[.09,.3,-.4]],.025,N,'matte',6,true)});

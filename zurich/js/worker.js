@@ -1,3 +1,4 @@
+import {POSTS,UNDER} from './canopies.js';
 import {smooth} from './smooth.js';
 import {paint,onSquare} from './paint.js';
 import {LEVELS} from './levels.js';
@@ -34,8 +35,21 @@ function terrain(h,ox,oz){const n=101,s=n+2,P=new Float32Array(s*s*3),Nn=new Int
 // wall colours by building kind (0 homes,1 old town,2 office,3 industry,4 house,5 church,6 shed,7 public,8 open roof,9 tower/tank,10 glasshouse)
 const PAL={0:[0xe9e1cf,0xdfd3b8,0xe8dcc4,0xd9d6cc,0xe6d9c9,0xcfc9bb,0xe3c9a8,0xd8cdbf,0xc9ccc4,0xeee9dd,0xd6b99a,0xc4b8a6],1:[0xeadfc8,0xe2c99a,0xdcb98a,0xe9d9c0,0xcfd3c4,0xd9b7a0,0xf0e9da,0xc9c2b0,0xb9c3b8,0xe4d2a4,0xc98f73,0xdfe0d8],2:[0x9aa3a8,0xb9bcb8,0x8a9298,0xc7c5bd,0x7e8a90,0xd2cfc6,0xa59f94],3:[0xb5aea2,0xa35f48,0x9a958c,0xc2bfb6,0x8f6a56,0xaab0b2],4:[0xefeae0,0xe8dcc4,0xe3cfa6,0xf2efe8,0xd8c4a8,0x9b7a58,0xdedbd2],5:[0xd8d2c2,0xcbbfa6,0xe6e0d2,0xb9ad98],6:[0xb8b2a6,0x8d7a64,0xcac6bc,0x7d6a55],7:[0xdcd8cd,0xcbc3b0,0xe4d8bb,0xb5b3ab,0xc9a98a],8:[0xaaa9a4],9:[0xb0aca4],10:[0xd5e2e0]};
 const RP=[0x9c5a42,0x8d4d3a,0xa8644a,0x7c4a3c,0x94604c,0x6e5147],RF=[0x8b8a85,0x9d9b93,0x787a78,0xa7a398,0x7d8a6a,0x6f7f5e];
-// houses whose flat roof reaches far beyond the walls: it needs an underside
-const CANOPY=new Set(['5885EB45']); // Toblerplatz
+/** Undersides and posts of an open roof: tri = its triangles, ends with [a,c,d,nx,ny,nz,null,kind] pushed on; kind 1 underside, 2 post */
+function canopy(h,tri,id,g,ev){const wall=tri.filter(t=>t[6]),roof=tri.filter(t=>!t[6]&&t[4]>.5),bare=[];
+ for(const[a,c,d]of roof){let n=0;for(const[p,q]of[[1/3,1/3],[.15,.15],[.7,.15],[.15,.7]]){const x=a[0]+(c[0]-a[0])*p+(d[0]-a[0])*q,z=a[2]+(c[2]-a[2])*p+(d[2]-a[2])*q+.0137,y=Math.min(a[1],c[1],d[1],ev>g+2?ev-.3:1e9)-.5;let k=0;
+   for(const w of wall){let x0,z0,m=0;for(let i=0;i<3;i++){const s=w[i],e=w[(i+1)%3];if((s[1]>y)!==(e[1]>y)){const t=(y-s[1])/(e[1]-s[1]),X=s[0]+(e[0]-s[0])*t,Z=s[2]+(e[2]-s[2])*t;if(!m++){x0=X;z0=Z}else if((z0>z)!==(Z>z)&&x0+(X-x0)*(z-z0)/(Z-z0)>x)k++}}}if(!(k&1))n++}if(n>1)bare.push([a,c,d])}
+ const dn=p=>[p[0],p[1]-.22,p[2]];for(const[a,c,d]of bare)tri.push([dn(a),dn(d),dn(c),0,-1,0,null,1]);
+ if(!POSTS.has(id)||!bare.length)return;let L=0,ux=1,uz=0;for(const t of bare)for(let i=0;i<3;i++){const p=t[i],q=t[(i+1)%3],l=Math.hypot(q[0]-p[0],q[2]-p[2]);if(l>L){L=l;ux=(q[0]-p[0])/l;uz=(q[2]-p[2])/l}}
+ let u0=1e9,u1=-1e9,v0=1e9,v1=-1e9;for(const t of bare)for(const p of t){const u=p[0]*ux+p[2]*uz,w=p[2]*ux-p[0]*uz;u0=Math.min(u0,u);u1=Math.max(u1,u);v0=Math.min(v0,w);v1=Math.max(v1,w)}
+ const line=(a,b)=>{const l=b-a-.9;if(l<1.6)return[(a+b)/2];const n=Math.max(1,Math.round(l/5.5));return Array.from({length:n+1},(_,i)=>a+.45+l*i/n)};let n=0;
+ const over=(x,z)=>{for(const[a,c,d]of bare){const D=(c[0]-a[0])*(d[2]-a[2])-(d[0]-a[0])*(c[2]-a[2]);if(Math.abs(D)<1e-6)continue;const s=((x-a[0])*(d[2]-a[2])-(d[0]-a[0])*(z-a[2]))/D,t=((c[0]-a[0])*(z-a[2])-(x-a[0])*(c[2]-a[2]))/D;if(s>=0&&t>=0&&s+t<=1)return a[1]+(c[1]-a[1])*s+(d[1]-a[1])*t}return null};
+ // no post on a road, a cycle way or a track
+ const x0=Math.min(...bare.flat().map(p=>p[0]))-4,x1=Math.max(...bare.flat().map(p=>p[0]))+4,z0=Math.min(...bare.flat().map(p=>p[2]))-4,z1=Math.max(...bare.flat().map(p=>p[2]))+4,way=[];
+ for(const r of h.r){const p=r[4];if(r[0]<1||r[0]>17||r[3]&1)continue;const w=(r[0]===15?2.6:r[0]===16||r[0]===17?3.2:r[0]>8?Math.min(r[1],1.6):r[1])/2+.35;for(let i=0;i+3<p.length;i+=2)if(Math.max(p[i],p[i+2])>x0&&Math.min(p[i],p[i+2])<x1&&Math.max(p[i+1],p[i+3])>z0&&Math.min(p[i+1],p[i+3])<z1)way.push([p[i],p[i+1],p[i+2]-p[i],p[i+3]-p[i+1],w])}
+ for(const u of line(u0,u1))for(const w of line(v0,v1)){const x=u*ux-w*uz,z=u*uz+w*ux,y=over(x,z);if(y===null||n>150||x<0||z<0||x>=K||z>=K)continue;if(way.some(s=>{const t=Math.max(0,Math.min(1,((x-s[0])*s[2]+(z-s[1])*s[3])/(s[2]*s[2]+s[3]*s[3]||1)));return Math.hypot(s[0]+s[2]*t-x,s[1]+s[3]*t-z)<s[4]}))continue;
+  const lo=hs(h.H,x,z)-.2,hi=y-.2;if(hi-lo<2||hi-lo>9.5)continue;n++;const e=hi-lo>5?.14:.08,c=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([a,b])=>[x+(a*ux-b*uz)*e,z+(a*uz+b*ux)*e]);
+  for(let i=0;i<4;i++){const a=c[i],b=c[(i+1)%4],nx=(a[0]+b[0])/2-x,nz=(a[1]+b[1])/2-z,l=Math.hypot(nx,nz),A=[a[0],lo,a[1]],B=[b[0],lo,b[1]],C=[b[0],hi,b[1]],D=[a[0],hi,a[1]];tri.push([A,C,B,nx/l,0,nz/l,null,2],[A,D,C,nx/l,0,nz/l,null,2])}}}
 function buildings(h,ox,oz,hide){const P=[],Nn=[],U=[],W=[],C=[],S=[],info=[];const v=h.bv,ix=h.bi;
  for(const b of h.b){const[vs,ts,nw,nr,cx,cz,y0,y1,ev,g,cl,lv,fc,rc,id]=b;if(cx<ox||cx>=ox+T||cz<oz||cz>=oz+T)continue;
   const wx=cx+h.cx*K,wz=cz+h.cz*K;const hid=hide.some(q=>q.id?id.startsWith(q.id):q.x!=null&&Math.hypot(q.x-wx,q.z-wz)<q.r);
@@ -43,13 +57,14 @@ function buildings(h,ox,oz,hide){const P=[],Nn=[],U=[],W=[],C=[],S=[],info=[];co
   const faces=new Map(),tri=[];const e0=ts*3;
   for(let t=0;t<nw+nr;t++){const a=pt(e0+t*3),c=pt(e0+t*3+1),d=pt(e0+t*3+2);let nx=(c[1]-a[1])*(d[2]-a[2])-(c[2]-a[2])*(d[1]-a[1]),ny=(c[2]-a[2])*(d[0]-a[0])-(c[0]-a[0])*(d[2]-a[2]),nz=(c[0]-a[0])*(d[1]-a[1])-(c[1]-a[1])*(d[0]-a[0]);const l=Math.hypot(nx,ny,nz);if(l<1e-4)continue;nx/=l;ny/=l;nz/=l;
    let f=null;if(t<nw||Math.abs(ny)<.08){const q=Math.hypot(nx,nz)||1,ax=nx/q,az=nz/q,k0=ax*a[0]+az*a[2];for(const g of faces.values())if(g.ax*ax+g.az*az>.996&&Math.abs(g.ax*a[0]+g.az*a[2]-g.k)<.35){f=g;break}if(!f)faces.set(faces.size,f={ax,az,k:k0,u0:1e9,u1:-1e9,lo:1e9});for(const p of[a,c,d]){const u=p[0]*f.az-p[2]*f.ax;f.u0=Math.min(f.u0,u);f.u1=Math.max(f.u1,u);f.lo=Math.min(f.lo,p[1]);(f.pts??=[]).push(u,p[1])}}
-   tri.push([a,c,d,nx,ny,nz,f]);if(ny>.985&&CANOPY.has(id)){const n=p=>[p[0],p[1]-.25,p[2]];tri.push([n(a),n(d),n(c),0,-1,0,null])}}
+   tri.push([a,c,d,nx,ny,nz,f])}
+  if(!hid&&(POSTS.has(id)||UNDER.has(id)))canopy(h,tri,id,g,ev);
   // height of each wall: the lower of its two upper corners (eaves for a gable)
   for(const f of faces.values()){const top=U=>{let m=-1e9;for(let i=0;i<f.pts.length;i+=2)if(Math.abs(f.pts[i]-U)<.4)m=Math.max(m,f.pts[i+1]);return m};f.top=Math.min(top(f.u0),top(f.u1));
    // a side whose street lies a storey or more below the house's own ground gets that storey: doors stand on the street
-   f.g=g;if(f.u1-f.u0>3&&cl!==5){let q=0,n=0;for(const t of[.2,.5,.8]){const u=f.u0+(f.u1-f.u0)*t,x=(f.k+3.4)*f.ax+u*f.az,z=(f.k+3.4)*f.az-u*f.ax;if(x>1&&z>1&&x<K-1&&z<K-1){q+=hs(h.H,x,z);n++}}if(n){const d=g-q/n;if(d>2.1&&d<14)f.g=g-d}}}
-  for(const[a,c,d,nx,ny,nz,f]of tri){if(f&&!f.p){f.p=a}
-   if(hid)continue;const roof=!f,col=roof?(rc||(Math.abs(ny)<.985&&cl!==2&&cl!==3||cl===5?RP[s2*RP.length|0]:RF[s2*RF.length|0])):wc;
+   f.g=g;if(f.u1-f.u0>3&&cl!==5){let q=0,n=0;for(const t of[.2,.5,.8]){const u=f.u0+(f.u1-f.u0)*t,x=(f.k+3.4)*f.ax+u*f.az,z=(f.k+3.4)*f.az-u*f.ax;if(x>1&&z>1&&x<K-1&&z<K-1){q+=hs(h.H,x,z);n++}}if(n){const d=g-q/n;if(d>1.5&&d<14)f.g=g-d}}}
+  for(const[a,c,d,nx,ny,nz,f,kd]of tri){if(f&&!f.p){f.p=a}
+   if(hid)continue;const roof=!f,col=kd?(kd===1?0xb9b6ae:0x8f9497):roof?(rc||(Math.abs(ny)<.985&&cl!==2&&cl!==3||cl===5?RP[s2*RP.length|0]:RF[s2*RF.length|0])):wc;
    for(const p of[a,c,d]){P.push(p[0],p[1],p[2]);Nn.push(nx*127,ny*127,nz*127,0);
     if(roof){const q=Math.hypot(nx,nz);if(q<.05)U.push(p[0],p[2]);else U.push((p[0]*nz-p[2]*nx)/q,p[1]/q);W.push(-1,Math.abs(ny),s2,cl)}
     else{U.push(p[0]*f.az-p[2]*f.ax-f.u0,p[1]-f.g);W.push(f.u1-f.u0,Math.max(2.2,f.top-f.g),s,cl)}

@@ -3,14 +3,14 @@
 // Facts from Quartierspiegel Albisrieden (Statistik Stadt Zürich), the Historical Lexicon of Switzerland and the ISOS inventory.
 import{PI,ell,make,limb,person,cat,pigeon,table,crate,bay,plaque,cow,hen,fox,bucket,sack,glass}from'./q-albisrieden-figures.js';
 const finds=[
-{id:'albisrieden-eingemeindung',title:'Yesterday a cow, today a city cow',caption:'Albisrieden joined the city on 1 January 1934. In 1931, 92 per cent had voted yes. The hens had already packed.',hint:'In the old village street, someone with a bell is waiting for the tram.',x:-4126.3,z:-84.5,ry:-2.35,build(kit){const b=make(kit);
+{id:'albisrieden-eingemeindung',title:'Yesterday a cow, today a city cow',caption:'Albisrieden joined the city on 1 January 1934. In 1931, 92 per cent had voted yes. The hens had already packed.',hint:'In the old village street, someone with a bell is waiting for the tram.',x:-4127.1,z:-83.6,ry:-2.35,build(kit){const b=make(kit);
   cow(b,-.35,0,.95,PI/2-.25);
-  b.at(.92,1.62,1.02,.5,()=>b.cyl(0,.05,0,.14,.14,.014,'#23407a','matte',16).cyl(0,.06,0,.1,.105,.07,'#23407a','matte',16).box(0,.05,.13,.14,.012,.08,'#1b1b1f','paint'),1,0,-.12);
+  b.at(.56,1.5,1.16,PI/2-.25,()=>b.cyl(0,.05,0,.14,.14,.014,'#23407a','matte',16).cyl(0,.06,0,.1,.105,.07,'#23407a','matte',16).box(0,.05,.13,.14,.012,.08,'#1b1b1f','paint'),1,0,-.12);
   for(const[x,w,h,c]of[[1.35,.55,.36,'#7a4a2a'],[1.38,.44,.26,'#a33a2c']]){const y=c==='#7a4a2a'?0:.37;b.box(x,y-(y?0:.25),.5,w,h+(y?0:.25),.22,c);b.box(x,y+h/2,.62,.1,.04,.02,'#d5b04a','metal');for(const s of[-1,1])b.box(x+s*w*.33,y,.5,.035,h+.01,.235,'#4a2d1a');b.tube([[x-.07,y+h,.5],[x-.05,y+h+.06,.5],[x+.05,y+h+.06,.5],[x+.07,y+h,.5]],.012,'#4a2d1a','matte',5)}
   hen(b,1.36,.64,.5,.2);hen(b,1.9,0,.9,-.6,'#efe6d4');hen(b,.95,0,1.75,-2.6,'#6b3b22');
-  b.cyl(-1.75,-.3,.5,.035,.035,2.75,'#59636a','metal',8);b.box(-1.75,1.75,.5,.95,.6,.04,'#23407a','paint');b.text('STADT ZÜRICH\nab 1.1.1934',-1.75,2.05,.53,{size:.13,color:'#ffffff',weight:700});
-  b.at(-1.75,1.42,.52,0,()=>b.box(0,0,0,.95,.22,.03,'#c8b183','wood').text('ALBISRIEDEN',0,.11,.03,{size:.11,color:'#5b3b22'}),1,0,-.16);
-  person(b,-1.6,0,1.15,.45,{coat:'#3f5f8f',hat:'felt',beard:'#a7a39a',hair:'#a7a39a',legs:'#4a4238',hands:[[-.3,.9,.12],[.32,1.18,.3]]});return b}},
+  b.cyl(-1.75,-.3,.5,.035,.035,3.1,'#59636a','metal',8);b.box(-1.75,2.25,.5,1.35,.56,.04,'#23407a','paint');b.text('STADT ZÜRICH\nab 1.1.1934',-1.75,2.53,.53,{size:.13,color:'#ffffff',weight:700});
+  b.at(-1.75,1.92,.52,0,()=>b.box(0,0,0,.95,.22,.03,'#c8b183','wood').text('ALBISRIEDEN',0,.11,.03,{size:.11,color:'#5b3b22'}),1,0,-.16);
+  person(b,-1.35,0,1.2,.45,{coat:'#3f5f8f',hat:'felt',beard:'#a7a39a',hair:'#a7a39a',legs:'#4a4238',hands:[[-.3,.9,.12],[.32,1.18,.3]]});return b}},
 
 {id:'albisrieden-dorfbach',title:'Back after seventy years',caption:'The village stream vanished into the sewers for seventy years. In 1991 it was let out again, and has not stopped talking since.',hint:'Bachwiesenstrasse: a small harbour, a very small fleet.',x:-4005.3,z:-319,ry:1.7,build(kit){const b=make(kit),r=kit.rng('bach');
   // raised trough of a stream bed, coming out of its old pipe
@@ -18,7 +18,7 @@ const finds=[
   for(let i=0;i<34;i++){const s=i%2?1:-1;ell(b,-1.9+i*.115,.14,.95+s*(.36+r()*.1),.08+r()*.07,.06+r()*.07,.07+r()*.05,['#9a958a','#807b70','#b3ada0'][i%3],'stone',7)}
   for(let i=0;i<16;i++){const x=-1.7+r()*3.5,z=.42+r()*.12;for(let k=0;k<4;k++)b.at(x+k*.03,.1,z,0,()=>b.cone(0,0,0,.014,.3+r()*.25,'#5c8a3c','leaf',4),1,0,(k-1.5)*.16);if(i%4===0)b.sphere(x+.04,.47,z,.035,'#e9c63a','leaf',7)}
   b.at(-1.95,.42,.95,PI/2,()=>{b.torus(0,0,0,.36,.06,'#8d8c86','stone',20);b.cyl(0,-.02,0,.01,.01,.01,'#333');b.at(0,0,-.03,0,()=>b.cyl(0,-.02,0,.34,.34,.02,'#14181a','matte',20),1,PI/2)});
-  b.at(-1.78,.5,.5,.5,()=>b.box(0,0,0,.62,.26,.03,'#d9c79c','wood').text('BIN WIEDER DA\nder Bach, 1991',0,.13,.03,{size:.075,color:'#28566b'}),1,0,.06);
+  b.cyl(-1.15,.1,.44,.02,.02,.75,'#8a6b45','wood',6);b.at(-1.15,.8,.47,.1,()=>b.box(0,0,0,.85,.3,.03,'#d9c79c','wood').text('BIN WIEDER DA\nder Bach, 1991',0,.15,.03,{size:.075,color:'#28566b'}),1,0,.06);
   [[-.75,.86,'#f7f4ea'],[-.1,1.03,'#f3d2c6'],[.62,.9,'#dbe8ef']].forEach(([x,z,c],i)=>b.at(x,.18,z,.25-i*.3,()=>{b.face([[-.18,.1,0],[-.09,0,.05],[.09,0,.05],[.18,.1,0]],c).face([[.18,.1,0],[.09,0,-.05],[-.09,0,-.05],[-.18,.1,0]],c).face([[-.09,.03,.045],[.09,.03,.045],[0,.2,0]],c).face([[.09,.03,-.045],[-.09,.03,-.045],[0,.2,0]],c)}));
   // a girl sending off the next one, a duck as harbour master
   b.at(1.25,.0,1.75,PI+.5,()=>person(b,0,0,0,0,{coat:'#e2b12e',legs:'#35578a',hair:'#6b3f22',shoe:'#c2322b',nod:.25,hands:[[-.12,.95,.42],[.12,.95,.42]]}),.68);
@@ -40,7 +40,7 @@ const finds=[
 
 {id:'albisrieden-quellwasser',title:'Notes of moss, a long finish',caption:'Albisrieden has 38 fountains, and 13 of them run with spring water. Someone is tasting all of them in order.',hint:'A connoisseur is at work on Altstetterstrasse. The menu has one drink.',x:-4033.2,z:-271.6,ry:-1.17,build(kit){const b=make(kit);
   b.box(-.75,-.5,.75,1.9,1.1,.85,'#a8a498','stone');b.box(-.75,.6,.75,1.98,.09,.93,'#bbb7aa','stone');b.box(-.75,.692,.75,1.68,.012,.62,'#6aa5b6','glass');b.box(-.75,-.4,.18,.36,2.1,.3,'#a8a498','stone').box(-.75,1.7,.18,.46,.1,.4,'#bbb7aa','stone');b.sphere(-.75,1.95,.18,.17,'#bbb7aa','stone',14);
-  b.tube([[-.75,1.3,.3],[-.75,1.33,.55],[-.75,1.24,.66]],.03,'#a5762f','copper',9,true);b.tube([[-.75,1.24,.66],[-.75,1.05,.72],[-.75,.7,.74]],.016,'#cfe8ee','glass',7,true);b.text('38\nBRUNNEN',-.75,.2,1.19,{size:.17,color:'#5d5a50',weight:700});
+  b.tube([[-.75,1.3,.3],[-.75,1.33,.55],[-.75,1.24,.66]],.03,'#a5762f','copper',9,true);b.tube([[-.75,1.24,.66],[-.75,1.05,.72],[-.75,.7,.74]],.016,'#cfe8ee','glass',7,true);b.text('38 BRUNNEN',-.75,.36,1.19,{size:.17,color:'#5d5a50',weight:700});
   for(const[x,z,g]of[[-1.55,1.06,1],[-1.4,.36,.8],[.05,1.1,.9]])ell(b,x,.69,z,.12*g,.035,.07*g,'#66803f','leaf',8);
   table(b,1.05,.62,1.15,.6,.76);b.box(1.05,.765,.62,1.18,.01,.63,'#f5f2ea');b.box(1.05,.5,.94,1.18,.27,.012,'#f5f2ea');b.text('QUELLWASSER\nJahrgang: hüt',1.05,.63,.955,{size:.085,color:'#23607a',weight:600});
   for(let i=0;i<5;i++)glass(b,.62+i*.17,.775,.8,'#bfe0ea');for(let i=0;i<3;i++){const x=.75+i*.26;b.lathe(x,.775,.5,[[.045,0],[.045,.18],[.018,.24],[.018,.31]],'#7fb39c','paint',12);b.text(['No 7','No 12','No 31'][i],x,.87,.55,{size:.04,color:'#333',bg:'#f8f4e6'})}
@@ -71,8 +71,8 @@ const finds=[
   person(b,-1.75,0,.55,.95,{coat:'#1e1e22',legs:'#1e1e22',hair:'#b4afa4',scarf:'#f6f3ea',nod:.15,hands:[[-.09,1.02,.22],[.09,1.02,.22]]});
   pigeon(b,-.62,1.18,.92,.8,'#d9d6cc');return b}},
 
-{id:'albisrieden-fondue',title:'Nur no es Rüehrli',caption:'Whoever loses their bread in the pot pays for the next round. The cat has lost nothing yet.',hint:'Follow the smell of cheese up Triemlistrasse.',x:-3983.2,z:28.6,ry:-.74,build(kit){const b=make(kit),y=.75;
-  b.box(0,y-.14,.85,3.1,.14,1.6,'#c9c5ba','stone');for(const s of[-1,1])b.box(s*1.3,-.6,1.45,.16,y+.47,.16,'#8c6a45','wood');b.box(0,-.6,.12,3.1,y+.5,.2,'#c9c5ba','stone');
+{id:'albisrieden-fondue',title:'Nur no es Rüehrli',caption:'Whoever loses their bread in the pot pays for the next round. The cat has lost nothing yet.',hint:'Follow the smell of cheese up Triemlistrasse.',x:-3981.4,z:30.3,ry:-.74,build(kit){const b=make(kit),y=.75;
+  b.box(0,y-.14,.85,3.1,.14,1.6,'#c9c5ba','stone');for(const s of[-1,1])b.box(s*1.3,-.6,1.45,.16,y+.47,.16,'#8c6a45','wood');b.box(0,-.6,.8,3.0,y+.47,1.44,'#b7b2a5','stone');
   b.at(0,y,0,0,()=>{b.railing([[-1.5,0,.1],[-1.5,0,1.6],[1.5,0,1.6],[1.5,0,.1]],.85,'#4c5a50');
    for(let i=0;i<4;i++){const x=-1.1+i*.74;b.box(x,.5,1.72,.62,.17,.18,'#8a5a38','wood');for(let k=0;k<6;k++)ell(b,x-.25+k*.1,.72+(k%2)*.04,1.74,.065,.06,.065,k%3?'#c92f36':'#4f7d3a','leaf',7)}
    b.cyl(0,.02,.8,.05,.05,.7,'#4a3423','wood',8).cyl(0,.02,.8,.25,.25,.03,'#4a3423','wood',16).cyl(0,.72,.8,.46,.46,.04,'#8c6238','wood',24);
@@ -106,9 +106,9 @@ const finds=[
   for(let i=0;i<40;i++){const t=r(),a=-.6+r()*2.4,x=-1.4+t*2.3;b.sphere(x,.515+t*.09+Math.sin(a)*.262,.9+Math.sin(t*PI)*.07+Math.cos(a)*.262,.018,'#a9c27a','paint',5)}
   for(const[x,z,s]of[[-1.5,.45,1],[-.8,.4,1.2],[1.5,.6,1.3],[1.3,1.35,.9],[-1.5,1.4,.8],[.3,.4,1]]){b.tube([[x,.25,z],[x+.03,.6*s,z-.03]],.018,'#7c9a4c','matte',5);for(let k=0;k<5;k++)b.at(x+.03,.6*s,z,k*1.257,()=>ell(b,0,.02,.13*s,.1*s,.02,.15*s,k%2?'#4f8038':'#5d9142','leaf',8))}
   for(const[x,z]of[[1.1,1.4],[-1.1,.4]])b.at(x,.45,z,0,()=>{for(let k=0;k<5;k++)b.at(0,0,0,k*1.257,()=>b.at(0,0,0,0,()=>b.cone(0,.02,0,.045,.2,'#f0b32e','leaf',5),1,.75))});
-  person(b,-.35,.0,1.95,PI-.15,{coat:'#5b7f9f',hat:'felt',hatCol:'#d9bf7a',legs:'#4a5a3a',hair:'#8d8a84',shoe:'#2f6b45',hands:[[-.55,1.3,.12],[.55,1.3,.12]]});
-  b.at(1.1,0,1.92,PI+.55,()=>person(b,0,0,0,0,{coat:'#c9573f',legs:'#35578a',hair:'#d9b36a',tilt:.2,hands:[[-.1,1.36,.16],[.24,.9,.08]]}),.94);
-  b.box(-1.72,.2,1.5,.05,.75,.05,'#8a6b45','wood');b.at(-1.72,.85,1.54,.1,()=>b.text('GRATIS\nBITTE!!',0,.05,0,{size:.13,color:'#7a2f2a',bg:'#f1e6cc',weight:700}));bucket(b,1.75,0,1.95);return b}},
+  person(b,-.35,.2,.42,.1,{coat:'#5b7f9f',hat:'felt',hatCol:'#d9bf7a',legs:'#4a5a3a',hair:'#8d8a84',shoe:'#2f6b45',hands:[[-.55,1.3,.12],[.55,1.3,.12]]});
+  b.at(2.2,0,1.35,-1.25,()=>person(b,0,0,0,0,{coat:'#c9573f',legs:'#35578a',hair:'#d9b36a',tilt:.2,hands:[[-.1,1.36,.16],[.24,.9,.08]]}),.94);
+  b.box(-1.72,.2,1.5,.05,.75,.05,'#8a6b45','wood');b.at(-1.72,.85,1.54,.1,()=>b.text('GRATIS\nBITTE!!',0,.05,0,{size:.13,color:'#7a2f2a',bg:'#f1e6cc',weight:700}));bucket(b,-1.3,0,1.95);return b}},
 
 {id:'albisrieden-chatzeleitere',title:'Second floor, please use the stairs',caption:'The Chatzeleitere is Swiss architecture at its most serious: planned, screwed on, and mostly used for sitting in the way.',hint:'On Bockhornstrasse the smallest staircase has a traffic jam.',x:-4067.7,z:-289.3,ry:-2.74,build(kit){const b=make(kit),W='#b38a56';
   const ramp=(x0,y0,x1,y1,z)=>{const L=Math.hypot(x1-x0,y1-y0),a=Math.atan2(y1-y0,x1-x0),n=Math.round(L/.17);b.at((x0+x1)/2,(y0+y1)/2,z,0,()=>{b.box(0,-.03,0,L,.035,.24,W,'wood');for(let i=0;i<n;i++)b.box(-L/2+(i+.5)*L/n,.005,0,.025,.025,.24,'#7d5a34','wood')},1,0,a)};
@@ -121,7 +121,7 @@ const finds=[
   b.at(.72,0,1.3,PI+.25,()=>person(b,0,0,0,0,{coat:'#6b4a7a',legs:'#33383f',hair:'#c9c3b6',nod:-.2,hands:[[-.1,1.35,.35],[.12,1.55,.4]]}));
   b.at(.3,2.0,.75,0,()=>{b.lathe(0,-.12,0,[[.1,0],[.16,.16],[.165,.17],[.14,.15],[.08,.02]],'#c29a5c','wood',14);b.at(0,-.07,0,.2,()=>cat(b,0,0,0,0,'#e0a35c'),.62)});return b}},
 
-{id:'albisrieden-schlitten',title:'Waiting for the season',caption:'He took his sledge out of the cellar at the first cool breeze. That was in August.',hint:'On Hagenbuchrain, a man in a woolly hat believes in winter.',x:-4056.8,z:57.3,ry:.79,build(kit,ctx){const b=make(kit),W='#c08d4e',snow=ctx?.time?.season==='winter';
+{id:'albisrieden-schlitten',title:'Waiting for the season',caption:'He took his sledge out of the cellar at the first cool breeze. That was in August.',hint:'On Hagenbuchrain, a man in a woolly hat believes in winter.',x:-4057.6,z:58.2,ry:.79,build(kit,ctx){const b=make(kit),W='#c08d4e',snow=ctx?.time?.season==='winter';
   b.box(.1,-.5,.95,2.6,.53,1.3,snow?'#f3f6f8':'#7f9a58');
   b.at(-.2,.03,.95,PI/2-.25,()=>{for(const s of[-1,1]){b.tube([[s*.2,.03,-.62],[s*.2,.03,.45],[s*.2,.1,.62],[s*.19,.28,.68],[s*.18,.36,.58]],.022,W,'wood',7,true);b.box(s*.2,0,-.05,.03,.012,1.1,'#a9adb0','metal');for(const z of[-.42,0,.36])b.tube([[s*.2,.03,z],[s*.15,.33,z]],.017,W,'wood',6)}for(let i=0;i<5;i++)b.box(-.15+i*.075,.33,-.03,.05,.022,1.12,i%2?W:'#d2a468','wood');b.tube([[-.18,.36,.58],[.18,.36,.58]],.018,W,'wood',6);
    b.at(0,-.13,-.12,0,()=>person(b,0,0,0,0,{sit:1,coat:'#b8322c',legs:'#2c3a55',hat:'wool',hatCol:'#23407a',scarf:'#e3b545',beard:'#e8e4da',hair:'#e8e4da',nod:-.12,hands:[[-.16,.82,.42],[.16,.82,.42]]}));b.tube([[-.16,.71,.3],[-.17,.5,.55],[-.18,.37,.62]],.009,'#d9c79c','matte',5,true);b.tube([[.16,.71,.3],[.17,.5,.55],[.18,.37,.62]],.009,'#d9c79c','matte',5,true)});

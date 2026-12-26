@@ -1,1 +1,0 @@
-systems/water.js (or js/levels.js): on the towpath at Oberer Letten, in front of the sun deck (local x 60-75, z 0-3; about world -207,-1400), triangles of canal water lie on the path between the quay railing and the deck steps. Seen in summer from `--cam -213,3.6,-1392 --look -207,2.4,-1402`. The land cells next to the quay line there should stay dry / be raised to the coping.

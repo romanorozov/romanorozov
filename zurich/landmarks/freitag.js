@@ -6,7 +6,7 @@ const GA=-.357,GX=-21,GZ=8;                                   // the garden's ow
 const G=(x,z)=>[GX+x*cos(GA)+z*sin(GA),GZ-x*sin(GA)+z*cos(GA)];
 const RUST=['#7d3d2b','#8e4b31','#6d392d','#9c5736','#855039','#633a30'];
 const TARP=['#e0402c','#f2c21f','#2468ae','#f3f1ea','#23272b','#2f8f57','#ef7a24','#7fb6d8','#c7ccd0','#8e2f55'];
-const BULB=['#ffb03a','#ff5a3c','#ffe08a','#5fc46a','#4a9be8','#ff7ab0'];
+const BULB=['#c86a10','#c02a14','#c8a040','#1f9a2c','#1c5fd0','#c82a70'];
 // ---- walls you cannot ride through ----
 const WALLS=[];let hooked=false;
 const blockG=(x,z,w,d)=>{const c=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([a,b])=>{const p=G(x+a*w/2,z+b*d/2);return[p[0]+X0,p[1]+Z0]});for(let i=0;i<4;i++)WALLS.push([...c[i],...c[(i+1)%4]])};

@@ -27,7 +27,7 @@ const finds=[
   sack(0,G,.45,1,.1);sack(.62,G,.5,1,-.2);b.at(.3,.62,.5,0,()=>ell(b,0,.1,0,.42,.13,.25,'#d9cba6'));cat(b,.3,.83,.5,.35,'#3c3a3a',{lie:true,white:'#f7f4ea'});
   ell(b,.95,.06,.95,.34,.05,.24,'#f7f3e6');for(let i=0;i<4;i++)ell(b,.55-i*.16,G+.008,1.05+(i%2)*.07,.03,.008,.035,'#f7f3e6','matte',6);
   mouse(b,-.35,G,1.1,-PI/2);b.at(-.35,.12,1.1,0,()=>ell(b,.0,.05,0,.05,.05,.04,'#d9cba6'));mouse(b,-.65,G,1.12,-PI/2,'#a3968a');mouse(b,-.12,G,1.14,-PI/2,'#756c68');
-  board(b,.62,1.5,1.15,.36,'#6a4a2a');b.text('ALTE MÜHLE',.62,1.68,.085,{size:.115,color:'#f3ead0',weight:700});return b}},
+  board(b,.62,1.5,1.15,.36,'#3a2416');b.text('NACHTSCHICHT',.62,1.68,.085,{size:.1,color:'#fff6dc',weight:700});return b}},
 {id:'hirslanden-abstimmung',title:'Seventy-six ayes, twenty-four grumbles',caption:'76 percent voted to join Zurich, and in 1893 the village became city. He is counting again, just in case.',hint:'A hundred ballots on a wall on Freiestrasse, and one man who doubts them.',x:2197.2,z:1360,ry:2.34,build(kit){const b=make(kit);base(b,3,1.35);
   b.box(-.35,.95,.03,1.5,1.5,.05,'#6a4a2a','wood').box(-.35,.99,.06,1.42,1.42,.02,'#efe6cf');for(let i=0;i<100;i++){const x=-.35-.6+(i%10)*.133,y=2.24-Math.floor(i/10)*.127;b.at(x,y,.085,0,()=>b.box(0,-.045,0,.105,.09,.008,i<76?'#3f8a57':'#b8433a','paint'),1,0,((i*7)%5-2)*.03)}
   b.text('JA 76',-.75,1.02,.085,{size:.06,color:'#2b6a40',weight:700}).text('NEIN 24',.02,1.02,.085,{size:.06,color:'#a5342c',weight:700});

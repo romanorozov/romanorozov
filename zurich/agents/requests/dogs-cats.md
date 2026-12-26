@@ -1,0 +1,2 @@
+- js/facade.glsl: `h31()` of large arguments (q0 up to 4095) loses single-precision bits, so `a,b,e` can differ between graphics cards.
+- systems/dogs-cats.js repeats that hash on the CPU to find window ledges. Proposal: compute a, b, e per wall in js/worker.js and pass them as attributes; the CPU could then read them too.
