@@ -4,7 +4,7 @@
 import {ladder,parasol,lounger,bulbs,patchSnow,lifebuoy,seasonal} from './frauenbad.js';
 const PI=Math.PI,O=[-254.2,-1441.3],ROT=-.766,Cs=Math.cos(ROT),Sn=Math.sin(ROT),world=(x,z)=>[O[0]+x*Cs+z*Sn,O[1]-x*Sn+z*Cs];
 const PL=['#b08a5e','#a68158','#ba966b','#9c7a55'],CO='#bcb8ad',CO2='#a9a59a',YE='#f2c230',ST='#59636a',SNOW='#e9eff4';
-const DX0=20,DX1=128,TOP=2.6,WD=[30,71,108],BAR=66,HUT=47;
+const DX0=20,DX1=128,RL=2,TOP=2.6,WD=[30,71,108],BAR=66,HUT=47;
 const boards=(b,x0,x1,z0,z1,y,R,seg=5.4,st=.36)=>{const n=Math.max(1,Math.round((x1-x0)/seg)),s=(x1-x0)/n,m=Math.round((z1-z0)/st),d=(z1-z0)/m;for(let j=0;j<m;j++)for(let i=0;i<n;i++)b.box(x0+s*(i+.5),y-.06,z0+d*(j+.5),s-.02,.06,d-.03,PL[R()*4|0],'wood')};
 const post=(b,x,y,z,h,c=ST,r=.04)=>b.cyl(x,y,z,r,r,h,c,'metal',8);
 
@@ -12,6 +12,8 @@ function decks(b,R){
  // broad deck on the lawn, three seat steps down to the canal path
  b.box((DX0+DX1)/2,1.1,-7.5,DX1-DX0-.1,1.42,6.9,'#5d4a35','wood');boards(b,DX0,DX1,-11,-4,TOP,R);
  [[-4,2.36],[-3.15,2.1],[-2.3,1.82]].forEach(([z,y])=>{b.box((DX0+DX1)/2,.5,z+.42,DX1-DX0-.06,y-.57,.8,'#6b543a','wood');boards(b,DX0,DX1,z,z+.86,y,R,5.4,.42)});
+ // timber ramps at both ends of the deck
+ for(const[e,q]of[[DX0,-1],[DX1,1]])b.at(e+q*RL/2,TOP-RL*.15-.1,-8.6,0,()=>b.box(0,0,0,Math.hypot(RL,RL*.3)+.02,.09,4.7,PL[1],'wood'),1,0,-q*Math.atan(.3));
  // bathing jetties outside the quay wall
  for(const x of WD){for(const s of[-6.5,-2.2,2.2,6.5])for(const z of[5,8])b.cyl(x+s,-2.2,z,.12,.12,2.2,'#4f4231','wood',8);b.box(x,-.2,6.4,14,.16,3.9,'#5d4a35','wood');boards(b,x-7,x+7,4.4,8.4,.04,R,4.7);
   ladder(b,x-3.5,.04,8.4,0);ladder(b,x+3.5,.04,8.4,0);for(const s of[-6.8,6.8])b.tube([[x+s,0,4.6],[x+s,1,4.6],[x+s,1,8.2],[x+s,0,8.2]],.03,'#cfd5d6','metal')}
@@ -86,7 +88,15 @@ function winter(kit){const b=new kit.Builder(),R=kit.rng('winter');let k=0;
  b.box(BAR,TOP+1.13,-8.68,8.7,1.5,.06,'#4a7c7f','wood');for(let i=0;i<12;i++)b.box(BAR-4.1+i*.745,TOP+1.15,-8.63,.03,1.46,.03,'#35595c','wood');b.text('Winterpause – bis im Mai!',BAR,TOP+1.9,-8.6,{size:.2,color:'#26332f',bg:'#f4f1e6'});
  for(let i=0;i<6;i++)parasol(b,BAR+6+i*.42,TOP,-10+(i%2)*.4,'#fff','#fff',false);return b}
 
-export default{id:'letten',name:'Flussbad Oberer Letten',x:O[0],z:O[1],y:0,rot:ROT,radius:900,
+/** ground to ride on, in the local frame: sun deck with its seat steps as a slope, sand courts, jetties, bathing platform */
+function floor(wx,wz){const dx=wx-O[0],dz=wz-O[1],x=dx*Cs-dz*Sn,z=dx*Sn+dz*Cs;
+ if(z>4.3){if(z<8.5){for(let i=0;i<3;i++)if(Math.abs(x-WD[i])<7.05)return .04;return}return z>22.75&&z<28.4&&x>12&&x<62?.05:undefined}
+ if(z>-1.1||z<-17)return;
+ if(x>=DX0&&x<=DX1){if(z>-1.9)return 1.9-(z+1.9)*.9;if(z>-4)return TOP-(z+4)/3;if(z>=-11)return TOP;return z>-12?TOP+(z+11)*.45:undefined}
+ if(z<-6.2&&z>-11){const e=x<DX0?DX0-x:x-DX1;if(e<RL)return TOP-e*.3}
+ for(let i=0;i<2;i++){const e=Math.max(Math.abs(x-(i?3:-20))-10.3,Math.abs(z+10)-5.8);if(e<.8)return e<0?2.72:2.72-e*.7}}
+
+export default{id:'letten',name:'Flussbad Oberer Letten',x:O[0],z:O[1],y:0,rot:ROT,radius:900,floorR:115,floor,
  clear:[...Array.from({length:14},(_,i)=>[22+i*8,-7,6]),[-26,-10,8],[-13,-10,8],[0,-10,8],[9,-10,8]].map(([x,z,r])=>{const p=world(x,z);return{x:+p[0].toFixed(1),z:+p[1].toFixed(1),r}}),
  build(ctx,kit){const fall=z=>3.1+(175-z)*.0343,Y=z=>{const p=world(-44.08+z*.0313,z),v=ctx.world.ground(...p);return Math.abs(v-fall(z))<2.5?v:fall(z)};
   // straight line through the road level at both ends of the arches

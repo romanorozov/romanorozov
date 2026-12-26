@@ -22,10 +22,19 @@ const SIGN=[
  ['Pädagogische Hochschule Zürich',-215,-562,6.05,.42,'#3a3833'],['Zentralstellwerk',-487,-729,6.2,.6,'#38352f']];
 const S0=[-482.6,-713],N0=[-418.6,-860.2],DECK=9.7;   // lift towers of the Negrellisteg
 const MAST=[[-474,-646],[-487,-655],[-474,-663],[-489,-672],[-475,-681]];
-export default{id:'europaallee',name:'Europaallee und Sihlpost',x:OX,z:OZ,y:0,radius:900,
+// rideable ground of the Negrellisteg: the winding stairs as smooth ramps, the landings and the deck; the stair data is filled in by build()
+export const STAIRS=[];
+const TAU=PI*2,BX=N0[0]-S0[0],BZ=N0[1]-S0[1],BL=Math.hypot(BX,BZ);
+const floor=(x,z,y)=>{if(!STAIRS.length||x<-487||x>-414||z<-865||z>-708)return;const top=y+1.3;let h;
+ const t=((x-S0[0])*BX+(z-S0[1])*BZ)/BL,q=Math.abs((x-S0[0])*BZ-(z-S0[1])*BX)/BL;if(q<1.75&&t>1.5&&t<BL-1.5&&DECK<top)return DECK;
+ for(const c of STAIRS){const dx=x-c.x,dz=z-c.z,r=dx*dx+dz*dz;if(r<2.25||r>13.4)continue;const a=Math.atan2(dx,dz);
+  if(DECK<top&&Math.cos(a-c.dir)>.54)return DECK;
+  for(let u=((a-c.a0)%TAU+TAU)%TAU;u<=c.turn;u+=TAU){const k=c.g+u*c.rise;if(k<top&&!(h>k))h=k}}
+ return h};
+export default{id:'europaallee',floor,floorR:345,name:'Europaallee und Sihlpost',x:OX,z:OZ,y:0,radius:900,
  hide:Object.keys(DATA).map(id=>({id})),
  clear:[{x:S0[0],z:S0[1],r:5.5},{x:N0[0],z:N0[1],r:5.5},...MAST.map(p=>({x:p[0],z:p[1],r:1.6}))],
- build(ctx,kit){const{THREE,Builder,U,patch}=kit,b=new Builder(),A=new Map(),W=[],gnd=(x,z)=>ctx.world.terrain(x,z);
+ build(ctx,kit){STAIRS.length=0;const{THREE,Builder,U,patch}=kit,b=new Builder(),A=new Map(),W=[],gnd=(x,z)=>ctx.world.terrain(x,z);
  const put=(mat,col,...p)=>{const k=mat+'|'+col;let a=A.get(k);if(!a)A.set(k,a=[]);const T=p.length===4?[p[0],p[1],p[2],p[0],p[2],p[3]]:p;for(const v of T)a.push(v[0],v[1],v[2])};
  const frame=w=>{const[x1,z1,x2,z2]=w,L=Math.hypot(x2-x1,z2-z1),tx=(x2-x1)/L,tz=(z2-z1)/L;return{L,tx,tz,P:(s,y,d)=>[x1+tx*s-tz*d,y,z1+tz*s+tx*d]}};
  // block in wall axes, only the sides that can be seen: f front, s sides, t top, u underside, k back
@@ -80,7 +89,7 @@ export default{id:'europaallee',name:'Europaallee und Sihlpost',x:OX,z:OZ,y:0,ra
   for(const s of[-1.8,1.8]){const n=Math.round(l/2.4);for(let i=0;i<=n;i++)b.box(s,0,z0-i*l/n,.04,1.25,.09,WH,'metal');b.box(s*.985,1.22,z0-l/2,.09,.06,l,WH,'metal').box(s*.965,1.17,z0-l/2,.04,.04,l,'#fff0cf','glow');for(let k=1;k<7;k++)b.box(s,k*.17,z0-l/2,.012,.012,l,GY,'metal')}});
  const rails=(ctx.world.city?.rails||[]).filter(r=>!(r[1]&2)),clearTo=(x,z)=>{let m=99;for(const r of rails){const p=r[2];for(let i=2;i<p.length;i+=2){const ax=p[i-2],az=p[i-1],ux=p[i]-ax,uz=p[i+1]-az,t=Math.max(0,Math.min(1,((x-ax)*ux+(z-az)*uz)/(ux*ux+uz*uz||1)));m=Math.min(m,Math.hypot(ax+ux*t-x,az+uz*t-z))}}return m};
  for(const t0 of[.33,.67]){let bt=t0,bm=-1;for(let t=t0-.1;t<=t0+.1;t+=.004){const m=Math.min(4,clearTo(S0[0]+(N0[0]-S0[0])*t,S0[1]+(N0[1]-S0[1])*t))-Math.abs(t-t0)*3;if(m>bm){bm=m;bt=t}}const x=S[0]-dx*bt,z=S[1]-dz*bt,y=gnd(x+OX,z+OZ),ux=dx/len,uz=dz/len;for(const s of[-1,1])b.tube([[x+ux*s*.45,y-1,z+uz*s*.45],[x+ux*s*1.7,DECK-1.3,z+uz*s*1.7]],.21,WH,'stone',12);b.at(x,y-.8,z,ry,()=>b.box(0,0,0,1.5,1.3,2.6,'#a5a197','stone'))}
- for(const[c,dir]of[[S,ry+PI],[N,ry]]){const g0=gnd(c[0]+OX,c[1]+OZ),H=DECK-g0,n=Math.round(H/.168),st=.118,a1=dir-1.0,a0=a1-n*st,ro=3.7,out=[],in_=[];
+ for(const[c,dir]of[[S,ry+PI],[N,ry]]){const g0=gnd(c[0]+OX,c[1]+OZ),H=DECK-g0,n=Math.round(H/.168),st=.118,a1=dir-1.0,a0=a1-n*st,ro=3.7,out=[],in_=[];STAIRS.push({x:c[0]+OX,z:c[1]+OZ,dir,a0,turn:n*st,g:g0,rise:H/(n*st)});
   b.at(c[0],0,c[1],()=>{b.cyl(0,g0-1,0,1.42,1.42,H+4.3,'#8fa3a8','glass',28).cyl(0,DECK+3.25,0,1.75,1.75,.22,WH,'stone',28).cyl(0,g0-.6,0,3.95,3.95,.66,'#9a978f','stone',32);
    for(let y=g0+2.6;y<DECK+3;y+=2.4)b.cyl(0,y,0,1.5,1.5,.12,WH,'metal',28);b.ring(6,1.47,()=>b.box(0,g0,0,.09,H+3.3,.09,WH,'metal'));b.cyl(0,DECK+3.12,0,1.6,1.6,.1,'#ffe6bd','glow',28);
    for(let i=0;i<n;i++){const a=a0+(i+.5)*st,y=g0+(i+1)*H/n-.07;b.at(0,y,0,a,()=>b.box(0,0,2.6,.46,.07,2.1,GY,'stone').box(0,.07,ro-.06,.025,1.1,.025,WH,'metal'))}

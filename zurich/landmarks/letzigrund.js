@@ -4,9 +4,26 @@ import {CUTS} from './letzigrund-data.js';
 const N=CUTS.length,RUST='#7d4129',RUST2='#6b3722',AX=37*Math.PI/180;
 const EDGE=5.6;                                     // the concourse ends this far inside the columns
 const SEAT=[[.2,.2,.2],[.13,.135,.14],[.28,.27,.25]];
-export default {id:'letzigrund',name:'Stadion Letzigrund',x:-2567,z:-1031,radius:1100,hide:[{id:'C1FCBE2D'}],
+// --- ground to ride on: heights above the pitch on a 1 m grid, filled once from the same cuts as the model ---
+const Y0=.6,GR=150,GW=GR*2+1,LIFT=.14;let grid=null,base=0;
+const foot=q=>-Math.max(q.F,EDGE+12);
+// where the ground outside lies much lower the terrace reaches out over the bank; elsewhere a short apron slopes down to it
+const rim=q=>{const t=Math.min(1,Math.max(0,q.H-q.out-.9));return q.o-.5+5*t*t*(3-2*t)};
+const apron=(q,w)=>q.H-q.out<1.35&&w.H-w.out<1.35;
+function fill(c){const g=new Float32Array(GW*GW).fill(NaN);
+ const tri=(a,b,d)=>{const D=(b[0]-a[0])*(d[2]-a[2])-(d[0]-a[0])*(b[2]-a[2]);if(Math.abs(D)<1e-6)return;
+  for(let j=Math.ceil(Math.min(a[2],b[2],d[2]));j<=Math.max(a[2],b[2],d[2]);j++)for(let i=Math.ceil(Math.min(a[0],b[0],d[0]));i<=Math.max(a[0],b[0],d[0]);i++){if(Math.abs(i)>GR||Math.abs(j)>GR)continue;
+   const u=((i-a[0])*(d[2]-a[2])-(d[0]-a[0])*(j-a[2]))/D,v=((b[0]-a[0])*(j-a[2])-(i-a[0])*(b[2]-a[2]))/D;if(u<-1e-4||v<-1e-4||u+v>1.0001)continue;g[(j+GR)*GW+i+GR]=a[1]+(b[1]-a[1])*u+(d[1]-a[1])*v}};
+ const at=(q,d,y)=>[q.x+q.nx*d,y,q.z+q.nz*d];
+ for(let k=0;k<N;k++){const q=c[k],w=c[(k+1)%N],prof=e=>[[foot(e)-1.6,LIFT],[foot(e),Y0+.15],[-EDGE,e.H],[rim(e),e.H],[rim(e)+4,e.out-.05]],A=prof(q),B=prof(w),m=apron(q,w)?4:3;
+  tri([-.6,LIFT,-4],at(q,...A[0]),at(w,...B[0]));
+  for(let i=0;i<m;i++){const a=at(q,...A[i]),b=at(w,...B[i]),d=at(w,...B[i+1]),e=at(q,...A[i+1]);tri(a,b,d);tri(a,d,e)}}
+ return g}
+export default {id:'letzigrund',name:'Stadion Letzigrund',x:-2567,z:-1031,radius:1100,hide:[{id:'C1FCBE2D'}],floorR:GR-1,
+floor(x,z){if(!grid)return;const u=x+2567+GR,v=z+1031+GR,i=Math.floor(u),j=Math.floor(v),k=j*GW+i,a=u-i,b=v-j,h=(grid[k]*(1-a)+grid[k+1]*a)*(1-b)+(grid[k+GW]*(1-a)+grid[k+GW+1]*a)*b;return h===h?h+base:undefined},
 build(ctx,kit){
- const T=kit.THREE,b=new kit.Builder(),G=new T.Group(),c=CUTS.map(([x,z,y,nx,nz,o,oy,i,iy,H,F,out])=>({x,z,y,nx,nz,o,oy,i,iy,H:H+.14,F,out}));
+ const T=kit.THREE,b=new kit.Builder(),G=new T.Group(),c=CUTS.map(([x,z,y,nx,nz,o,oy,i,iy,H,F,out])=>({x,z,y,nx,nz,o,oy,i,iy,H:H+LIFT,F,out}));
+ base=ctx.world.terrain(-2567,-1031);grid=fill(c);
  // point at cut k, d metres outwards from the columns
  const P=(k,d,y)=>{const q=c[(k+N)%N];return[q.x+q.nx*d,y,q.z+q.nz*d]};
  // band between two profiles around the ring; f0,f1: k => [d,y]; seen from the side the order f0→f1 turns left to
@@ -29,11 +46,11 @@ build(ctx,kit){
  for(const k of[18,22,50,54,58,62,66,70,74,78])for(let r=0;r<3;r++){const q=k%N,at=(kk,d)=>{const w=c[kk%N];return P(kk,-d,w.y+(w.iy-w.y)*d/w.i+.3)};const d=3+r*4.6;b.face([at(q,d+3.6),at(q+3,d+3.6),at(q+3,d),at(q,d)],'#1c2740','metal')}
 
  // --- concourse, retaining wall to the lower training grounds, stands ---
- // where the ground outside lies much lower the terrace reaches out over the bank
- const rim=q=>{const t=Math.min(1,Math.max(0,q.H-q.out-.9));return q.o-.5+5*t*t*(3-2*t)};
  band(q=>[rim(q),q.H],q=>[-EDGE,q.H],'#a5a199','stone');
  band(q=>[rim(q),Math.min(q.out,q.H)-2],q=>[rim(q),q.H],'#a8a59c','stone');
- const rows=19,F=q=>-Math.max(q.F,EDGE+12),Y0=1.15;
+ const rows=19,F=foot;
+ band(q=>[F(q),Y0],q=>[F(q)-1.6,LIFT],'#3f4a55','matte');
+ for(let k=0;k<N;k++)if(apron(c[k],c[(k+1)%N]))band(q=>[rim(q)+4.3,q.out-.15],q=>[rim(q),q.H],'#a5a199','stone',k,k+1);
  {const p=[],s=[],pt=(kk,r,up)=>{const q=c[kk%N],f=F(q),d=f+(-EDGE-f)*r/rows,y=Y0+(q.H-Y0)*(r+up)/rows;return P(kk,d,Math.min(y,q.H))};
   for(let k=0;k<N;k++)for(let r=0;r<rows;r++){const u=k/4,v=(k+1)/4,q=(A,B,C,D,s0,s1)=>{p.push(A,B,C,A,C,D);s.push([u,s0],[v,s0],[v,s1],[u,s0],[v,s1],[u,s1])};
    q(pt(k,r,0),pt(k+1,r,0),pt(k+1,r,1),pt(k,r,1),r,r+.3);q(pt(k,r,1),pt(k+1,r,1),pt(k+1,r+1,1),pt(k,r+1,1),r+.3,r+1)}

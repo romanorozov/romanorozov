@@ -533,6 +533,37 @@
    "name": "Zürich Hauptbahnhof"
   },
   {
+   "id": "kreis4",
+   "file": "landmarks/kreis4.js",
+   "x": -769,
+   "z": -255,
+   "radius": 1300,
+   "hide": [
+    {
+     "id": "AF523E34"
+    },
+    {
+     "id": "68E973CB"
+    },
+    {
+     "id": "B0FF1289"
+    }
+   ],
+   "clear": [
+    {
+     "x": -816,
+     "z": -293,
+     "r": 4
+    },
+    {
+     "x": -806.5,
+     "z": -321,
+     "r": 12
+    }
+   ],
+   "name": "Volkshaus, Helvetiaplatz und St. Jakob"
+  },
+  {
    "id": "kunsthaus",
    "file": "landmarks/kunsthaus.js",
    "x": 827,
