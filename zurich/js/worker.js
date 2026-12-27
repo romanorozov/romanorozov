@@ -7,10 +7,11 @@ import {grade} from './grade.js';
 // Decodes 1 km blocks and makes 250 m tiles: terrain, buildings, kerbs, bridge decks, collision lines and the painted ground.
 const B=new Map(); const T=250,K=1000,N=401,GS=2.5; let base='';
 const rnd=s=>{let h=0;for(let i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),0x01000193)>>>0;h^=h>>>15;h=Math.imul(h,0x85ebca6b)>>>0;return((h^h>>>13)>>>0)/4294967296};
+// (the temporary bridges beside the Rathausbrücke, "Hilfsbrücke", are left out: the game shows the finished bridge)
 async function load(cx,cz){const k=cx+'_'+cz;if(B.has(k))return B.get(k);const p=(async()=>{
  const r=await fetch(`${base}data/b_${k}.bin`);if(!r.ok)return null;
  const b=await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
- const n=new DataView(b).getUint32(0,true),h=JSON.parse(new TextDecoder().decode(new Uint8Array(b,4,n))),A={};for(const r of h.r)if(r[0]===15&&!(r[3]&1))r[4]=smooth(r[4]);
+ const n=new DataView(b).getUint32(0,true),h=JSON.parse(new TextDecoder().decode(new Uint8Array(b,4,n))),A={};for(const r of h.r)if(r[0]===15&&!(r[3]&1))r[4]=smooth(r[4]);h.r=h.r.filter(r=>!/^Hilfsbr/.test(r[2]||''));
  for(const[nm,t,o,l]of h.arr)A[nm]=new self[t+'Array'](b,4+n+o,l);
  const H=new Float32Array(N*N);for(let j=0;j<N;j++){let v=0;for(let i=0;i<N;i++){const q=j*N+i;v=i?v+A.terrain[q]:j?H[q-N]+A.terrain[q]:A.terrain[q];H[q]=v}}
  for(let i=0;i<H.length;i++)H[i]=H[i]*.02+h.tmin;
@@ -57,13 +58,6 @@ function canopy(h,tri,id,g,ev){const wall=tri.filter(t=>t[6]),lim=wall.map(w=>[M
  for(const u of line(u0,u1))for(const w of line(v0,v1)){const x=u*ux-w*uz,z=u*uz+w*ux,y=over(x,z);if(y===null||n>150||x<0||z<0||x>=K||z>=K)continue;if(way.some(s=>{const t=Math.max(0,Math.min(1,((x-s[0])*s[2]+(z-s[1])*s[3])/(s[2]*s[2]+s[3]*s[3]||1)));return Math.hypot(s[0]+s[2]*t-x,s[1]+s[3]*t-z)<s[4]}))continue;
   const lo=hs(h.H,x,z)-.2,hi=y-.2;if(hi-lo<2||hi-lo>9.5)continue;n++;const e=hi-lo>5?.14:.08,c=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([a,b])=>[x+(a*ux-b*uz)*e,z+(a*uz+b*ux)*e]);
   for(let i=0;i<4;i++){const a=c[i],b=c[(i+1)%4],nx=(a[0]+b[0])/2-x,nz=(a[1]+b[1])/2-z,l=Math.hypot(nx,nz),A=[a[0],lo,a[1]],B=[b[0],lo,b[1]],C=[b[0],hi,b[1]],D=[a[0],hi,a[1]];tri.push([A,C,B,nx/l,0,nz/l,null,2],[A,D,C,nx/l,0,nz/l,null,2])}}}
-// Flat roofs that reach out past the walls are one thin sheet in the survey: their free edges get a fascia, so they look built
-function rim(tri){const R=tri.filter(t=>!t[6]&&!t[7]&&t[4]>.985);if(!R.length||R.length>300)return;const E=new Map(),k=p=>Math.round(p[0]*10)+','+Math.round(p[1]*10)+','+Math.round(p[2]*10);
- for(const t of tri){if(t[6]||t[7])continue;for(let i=0;i<3;i++){const a=t[i],c=t[(i+1)%3],A=k(a),C=k(c),q=A<C?A+C:C+A,e=E.get(q);if(e)e.n++;else E.set(q,{n:1,a,c,d:t[(i+2)%3],f:t[4]>.985})}}
- const F=[...new Set(tri.map(t=>t[6]).filter(Boolean))];
- for(const{n,a,c,d,f}of E.values()){if(n>1||!f)continue;let nx=c[2]-a[2],nz=a[0]-c[0];const l=Math.hypot(nx,nz);if(l<.6)continue;nx/=l;nz/=l;if(nx*(d[0]-a[0])+nz*(d[2]-a[2])>0){nx=-nx;nz=-nz}
-  const x=(a[0]+c[0])/2,z=(a[2]+c[2])/2;let m=9;for(const g of F){const u=x*g.az-z*g.ax;if(u>g.u0-.3&&u<g.u1+.3)m=Math.min(m,Math.abs(x*g.ax+z*g.az-g.k))}if(m<.35)continue;
-  const A=[a[0],a[1]-.24,a[2]],C=[c[0],c[1]-.24,c[2]];const w=(a[2]-c[2])*nx+(c[0]-a[0])*nz<0;tri.push(...(w?[[a,C,c,nx,0,nz,null,1],[a,A,C,nx,0,nz,null,1]]:[[a,c,C,nx,0,nz,null,1],[a,C,A,nx,0,nz,null,1]]))}}
 function buildings(h,ox,oz,hide){const Q=[],P=[],Nn=[],U=[],W=[],C=[],S=[],info=[];const v=h.bv,ix=h.bi;
  for(const b of h.b){const[vs,ts,nw,nr,cx,cz,y0,y1,ev,g,cl0,lv,fc,rc,id]=b,cl=KIND[id]??cl0;if(cx<ox||cx>=ox+T||cz<oz||cz>=oz+T)continue;
   const wx=cx+h.cx*K,wz=cz+h.cz*K;const hid=hide.some(q=>q.id?id.startsWith(q.id):q.x!=null&&Math.hypot(q.x-wx,q.z-wz)<q.r);
@@ -75,7 +69,6 @@ function buildings(h,ox,oz,hide){const Q=[],P=[],Nn=[],U=[],W=[],C=[],S=[],info=
    let f=null;if(t<nw||Math.abs(ny)<.08){const q=Math.hypot(nx,nz)||1,ax=nx/q,az=nz/q,k0=ax*a[0]+az*a[2];let fd=.35;for(const g of faces.values())if(g.ax*ax+g.az*az>.996){const e=Math.max(Math.abs(g.ax*a[0]+g.az*a[2]-g.k),Math.abs(g.ax*c[0]+g.az*c[2]-g.k),Math.abs(g.ax*d[0]+g.az*d[2]-g.k));if(e<fd){fd=e;f=g}}if(!f)faces.set(faces.size,f={ax,az,k:k0,u0:1e9,u1:-1e9,lo:1e9});for(const p of[a,c,d]){const u=p[0]*f.az-p[2]*f.ax;f.u0=Math.min(f.u0,u);f.u1=Math.max(f.u1,u);f.lo=Math.min(f.lo,p[1]);(f.pts??=[]).push(u,p[1])}}
    tri.push([a,c,d,nx,ny,nz,f])}
   if(!hid&&(POSTS.has(id)||UNDER.has(id)))canopy(h,tri,id,g,ev);
-  if(!hid)rim(tri);
   // height of each wall: the lower of its two upper corners (eaves for a gable)
   for(const f of faces.values()){const top=U=>{let m=-1e9;for(let i=0;i<f.pts.length;i+=2)if(Math.abs(f.pts[i]-U)<.4)m=Math.max(m,f.pts[i+1]);return m};f.top=Math.min(top(f.u0),top(f.u1));
    // a side whose street lies a storey or more below the house's own ground gets that storey: doors stand on the street
