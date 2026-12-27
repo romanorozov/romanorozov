@@ -41,7 +41,8 @@ function step(dt){ctx.time.elapsed+=dt;kit.U.time.value=ctx.time.elapsed;if(ctx.
  const f=ctx.focus;if(!ctx.freeFocus){const p=cfg.cam?camera.position:player.pos;f.x=p.x;f.z=p.z}
  acc-=dt;if(acc<=0){acc=.2;world.update(f.x,f.z);reg.update();ctx.scatter.update();ctx.quarters.update()}world.tell();reg.tick(dt);ctx.batches.update(dt);
  ctx.render?ctx.render(dt):renderer.render(scene,camera);frames++;
- if(!ctx.started&&world.ready&&frames>3&&!reg.busy){ctx.started=true;ctx.emit('start');document.getElementById('cover')?.classList.add('gone');setTimeout(()=>document.getElementById('cover')?.remove(),900)}}
+ if(!ctx.started&&world.ready)ctx.readyAt||=performance.now(); // slow machines: don't wait for every landmark
+ if(!ctx.started&&world.ready&&frames>3&&(!reg.busy||performance.now()-ctx.readyAt>8000)){ctx.started=true;ctx.emit('start');document.getElementById('cover')?.classList.add('gone');setTimeout(()=>document.getElementById('cover')?.remove(),900)}}
 ctx.step=step;ctx.stats=()=>({calls:renderer.info.render.calls,tris:renderer.info.render.triangles,geos:renderer.info.memory.geometries,tex:renderer.info.memory.textures,tiles:world.tiles.size});
 if(cfg.manual){window.__booted=true}else requestAnimationFrame(frame);
 st('Laying the tram tracks');
