@@ -130,7 +130,7 @@ const shops=[
  ...row(2558.7,-3448.7,.96,-.28,-2.86,[[-2.7,'Blumen Margritli','florist','#4e7a3e','#fff',{awning:'#8fb86a',width:4.4}],[2.8,'Café Tante Rösli','cafe','#7b2d48','#f8e3d0',{awning:'#a8506e',width:4.6}]]),
  ...row(2547.8,-3442.7,.79,-.61,-2.48,[[-3.6,'Anadolu Kebap','takeaway','#b3261e','#ffe08a',{awning:'#c94a3a',width:4.6}],[3.6,'Selam Injera','restaurant','#2f6b3a','#ffd84a',{width:4.4}]]),
  ...row(2536.3,-3433.8,.79,-.61,-2.48,[[-3.6,'Velo Sprintli','bicycles','#e0ae35','#22262a',{blade:'VELO',width:4.4}],[3.6,'Änderungsatelier Nadelöhr','tailor','#5a3f6b','#fff',{width:5.4}]]),
- ...row(2549.6,-3509.1,.77,.64,2.45,[[-8.5,'Pizzeria Da Zia Pina','restaurant','#2f7a4a','#fff',{awning:'#c2322b',width:5.6}],[0,'Buchhandlung Leseecke','books','#7a3b34','#f6e3b0',{width:5.6}],[8.4,'Zahnpraxis Schwamedinge','dentist','#dfe9ee','#1d5a73',{width:5.6}]]),
+ ...row(2549.6,-3509.1,.77,.64,2.45,[[-8.5,'Pizzeria Due Fette','restaurant','#2f7a4a','#fff',{awning:'#c2322b',width:5.6}],[0,'Buchhandlung Leseecke','books','#7a3b34','#f6e3b0',{width:5.6}],[8.4,'Zahnpraxis Schwamedinge','dentist','#dfe9ee','#1d5a73',{width:5.6}]]),
  ...row(2608.5,-3535.5,.02,1,-1.55,[[0,'Gelateria Bacio Freddo','icecream','#e8a0b8','#5a2338',{awning:'#f4d3dd',width:5.4}]]),
  ...row(2623.3,-3469.3,1,-.07,-3.07,[[-3.8,'Metzgerei Säuliamt','butcher','#8e1f27','#fff',{awning:'#c94a4a',width:4.8}],[3.8,'Chäs-Egge','cheese','#e3b545','#4a2f1c',{width:3.8}]]),
  ...row(2641.7,-3463.8,.87,.48,2.64,[[0,'Nähstube Fadegrad','sewing','#3d5a86','#fff',{width:4.8}]]),
@@ -145,5 +145,5 @@ const shops=[
 
 export default{id:'q-schwamendingen',name:'Schwamendingen-Mitte',x:2548,z:-3527,finds,shops,lines:[
  'Grüezi! Willkomme z Schwamedinge.','Mir sind nöd am Rand, mir sind zmitzt im Grüene.','S Nüni chunnt grad, tüend Sie nöd jufle.','Ich bin im Zwölfi ufgwachse, das merkt mer, gäll?',
- 'Früener isch da d Autobahn gsi. Jetzt gits obedruf Glace.','Treffed mer eus am Platz, bim Hirsche?','Wer hät scho wider de Waschchuchischlüssel?','Hier hatte früher jedes Haus seinen Pflanzblätz.',
+ 'Früener isch da d Autobahn gsi. Jetzt git’s obedruf Glace.','Treffed mer eus am Platz, bim Hirsche?','Wer hät scho wider de Wöschchuchischlüssel?','Hier hatte früher jedes Haus seinen Pflanzblätz.',
  'Entschuldigung, fährt hier die Sieben Richtung Stettbach?','Von hier sind Sie schneller im Wald als in der Stadt.','You can walk on top of the motorway now. Really, there are trees.','Nobody visits Schwamendingen by accident. Well, except you. Welcome!']};

@@ -54,7 +54,7 @@ build(ctx,kit){const b=new kit.Builder(),C=Math.cos(.074),S=Math.sin(.074),gy=(u
   b.sphere(0,52.95,0,.5,GO,'gold',16).cyl(0,53.3,0,.07,.04,3.3,GO,'gold',6).box(0,55.3,0,1.2,.1,.08,GO,'gold')});
  // ---- entrance porch
  b.at(17.7,0,0,PI/2,()=>{const D=6.35,o=[arch(0,0,2.9,6.1)];b.box(0,-5,D/2,8.2,5,D+.2,GN,'stone').slab([[-3.9,-.01],[3.9,-.01],[3.9,8.6],[-3.9,8.6]],D,.8,ST,'stone',[arch(0,.02,2.9,6.1)]).slab(arch(0,.02,2.9,6.1,.3),D+.08,.1,TR,'stone',[arch(0,.02,2.9,6.1)]);
-  for(const s of[-1,1]){for(const x of[2.15,3.35])b.box(s*x,0,D+.4,.95,1.1,.85,GN,'stone').column(s*x,1.1,D+.4,.3,6.45,'#b9a199');b.at(s*3.9,0,D/2,s*PI/2,()=>b.slab([[-3,0],[3,0],[3,8.6],[-3,8.6]],0,.6,ST,'stone',[arch(0,.7,2.2,5.2)]).slab(arch(0,.7,2.2,5.2,.22),.07,.1,TR,'stone',[arch(0,.7,2.2,5.2)]).balustrade(0,.02,-.3,2.2,.95,TR))}
+  for(const s of[-1,1]){for(const x of[2.15,3.35])b.box(s*x,0,D+.4,.95,1.1,.85,GN,'stone').column(s*x,1.1,D+.4,.3,6.45,'#b3aca3');b.at(s*3.9,0,D/2,s*PI/2,()=>b.slab([[-3,0],[3,0],[3,8.6],[-3,8.6]],0,.6,ST,'stone',[arch(0,.7,2.2,5.2)]).slab(arch(0,.7,2.2,5.2,.22),.07,.1,TR,'stone',[arch(0,.7,2.2,5.2)]).balustrade(0,.02,-.3,2.2,.95,TR))}
   b.box(0,7.6,D/2+.25,8.3,.5,D+1,TR,'stone').box(0,8.1,D/2+.3,8.7,.25,D+1.3,TR,'stone').box(0,8.35,D/2+.35,9.1,.22,D+1.6,TR,'stone');
   b.at(0,0,D/2+.3,PI/2,()=>b.gable(0,8.6,0,D+1,2.15,8.6,CU,'copper',.25,TR));b.slab([[-3.3,8.85],[3.3,8.85],[0,10.3]],D+.86,.1,SH,'stone').sphere(0,11.1,D+.6,.3,TR,'stone',10).torus(0,9.35,D+.88,.32,.07,TR,'stone',16);
   // doors
@@ -66,7 +66,7 @@ build(ctx,kit){const b=new kit.Builder(),C=Math.cos(.074),S=Math.sin(.074),gy=(u
   b.box(U+.1,-3,s*4.4,.95,4.5,.95,ST,'stone').box(U+.1,1.5,s*4.4,1.2,.2,1.2,TR,'stone').box(U2+.1,y1-6,s*5.6,1,7.5,1,ST,'stone').box(U2+.1,y1+1.5,s*5.6,1.25,.2,1.25,TR,'stone');
   for(const[u,y,v]of[[U+.1,1.7,4.4],[U2+.1,y1+1.7,5.6]])b.cyl(u,y,s*v,.06,.05,2.3,'#2f3a36','metal',8).sphere(u,y+2.5,s*v,.27,'#fff0c8','glow',12).cone(u,y+2.72,s*v,.2,.25,'#2f3a36','metal',8);
   // arms along the slope
-  b.at(U2+2,y1,s*5.3,s>0?0:PI,()=>{for(let i=0;i<24;i++)b.box(0,-(i+1)*.17-4,i*.36+.18,3.4,4,.37,i%2?'#bcb7aa':'#c6c1b4','stone');for(let i=0;i<4;i++)b.box(s*1.95,-(i+.5)*1.02-4,i*2.16+1.08,.5,4.8,2.17,ST,'stone').box(s*1.95,-(i+.5)*1.02+.8,i*2.16+1.08,.7,.14,2.2,TR,'stone')});
+  b.at(U2+2,y1,s*5.3,s>0?0:PI,()=>{for(let i=0;i<24;i++)b.box(0,-(i+1)*.17-4,i*.36+.18,3.4,4,.37,i%2?'#bcb7aa':'#c6c1b4','stone');for(let i=0;i<4;i++)if(gy(U2+3.95,s*(5.3+i*2.16+1.08))<y1-(i+.5)*1.02+.5)b.box(s*1.95,-(i+.5)*1.02-4,i*2.16+1.08,.5,4.8,2.17,ST,'stone').box(s*1.95,-(i+.5)*1.02+.8,i*2.16+1.08,.7,.14,2.2,TR,'stone')});
   // parapet of the terrace
   b.at(U+.2,0,s*10.4,PI/2,()=>{const g=Math.min(gy(U,s*6),gy(U,s*15),0);b.box(0,g-3,0,11,3.1-g,.6,GN,'stone').balustrade(0,.1,0,11,.95,TR,.42)})}
  b.box(U2+2,y1-7,0,4.05,7,11.2,'#c1bcaf','stone');b.at(U2+4,y1,0,PI/2,()=>b.balustrade(0,0,0,11.2,.95,TR,.4));

@@ -24,8 +24,8 @@ build(ctx,kit){const b=new kit.Builder(),CON='#b3aea2',RAW='#a39e92',ox=X-this.x
  parapet(L,-1,wallL);parapet(L,1,wallR);parapet(H,-1,()=>true);parapet(H,1,upR);
  // the first metres are a solid wedge; beyond, both ways stand on slabs of concrete outside the lane
  for(const s of[-1,1])sweep(b,L,(p,i)=>i<=i1&&p[2]<.1?rect(s*(p[3]/2-.3),s*(p[3]/2-.02),GROUND-1.6-p[2],-.45):null,CON,'stone');
- const pier=(p,s,y0,y1,w=1.5)=>b.at(p[0]-p[5]*s*(p[3]/2+.24),y0,p[1]+p[4]*s*(p[3]/2+.24),Math.atan2(p[4],p[5]),()=>b.box(0,0,0,.44,y1-y0,w,RAW,'stone'));
- for(let i=idx(H,38,-218.6);i<H.length-4;i+=5)for(const s of[-1,1])pier(H[i],s,GROUND-1.5,H[i][2]-.05);
+ const pier=(p,s,y0,y1,w=.85)=>b.at(p[0]-p[5]*s*(p[3]/2+.24),y0,p[1]+p[4]*s*(p[3]/2+.24),Math.atan2(p[4],p[5]),()=>b.box(0,0,0,.44,y1-y0,w,RAW,'stone'));
+ for(let i=idx(H,38,-218.6);i<H.length-4;i+=6)for(const s of[-1,1])pier(H[i],s,GROUND-1.5,H[i][2]-.05);
  for(const i of[i4,i4+3,i3-1])for(const s of[-1,1])if(!(s>0&&i<=2))pier(H[i],s,GROUND-1.5,H[i][2]-.05);
  for(let i=i2+3;i<L.length-1;i+=4)pier(L[i],1,GROUND-1.5,L[i][2]-.05);
  // clearance bar and signs at the foot

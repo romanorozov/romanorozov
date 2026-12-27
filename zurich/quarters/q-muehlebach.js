@@ -68,7 +68,7 @@ const finds=[
   b.box(-.35,1.35,.05,1.35,.62,.04,'#6d4a2f','wood').box(-.35,1.39,.065,1.27,.54,.04,'#2c4a3c').text('Zweierreihe!',-.35,1.68,.095,{size:.125,color:'#f4f1e6'}).text('Luege · Lose · Laufe',-.35,1.48,.095,{size:.075,color:'#ffe08a'});
   b.at(-1.35,0,.42,.3,()=>{b.box(0,0,0,.34,.36,.2,'#d8432e').box(0,.18,.105,.35,.2,.02,'#a82e20').box(0,.16,.12,.05,.06,.02,'#e0bd6a','gold').sphere(.23,.06,.05,.06,'#79a63c','paint',8)});return b}},
 
-{id:'muehlebach-alphorn',title:'Neighbourly at sixteen feet',caption:'House rules say no loud music after ten at night. They say nothing about a window that is too small for an alphorn.',hint:'Follow the long wooden tube in Florastrasse.',x:1198,z:1221,ry:.36,build(kit){const b=make(kit),y=1.55;
+{id:'muehlebach-alphorn',title:'Three and a half metres of neighbour',caption:'House rules say no loud music after ten at night. They say nothing about a window that is too small for an alphorn.',hint:'Follow the long wooden tube in Florastrasse.',x:1198,z:1221,ry:.36,build(kit){const b=make(kit),y=1.55;
   bay(b,1.5,1.55,.5,y,'#e9e2cf','#d9b98a',()=>{person(b,-.05,-.75,.3,.25,{coat:'#1f2b4d',hair:'#8a6a4a',hands:[[-.14,1.42,.3],[.2,1.34,.42]],nod:.1});b.box(-.05,.32,.47,.09,.25,.02,'#c9302c')});
   for(const s of[-1,1])b.box(s*1.03,y,.06,.5,1.5,.05,'#4b6b52','wood').box(s*1.03,y+.2,.09,.38,.04,.02,'#3c5843').box(s*1.03,y+.75,.09,.38,.04,.02,'#3c5843').box(s*1.03,y+1.25,.09,.38,.04,.02,'#3c5843');
   const P=[[.08,y+.86,.52],[.5,1.6,.75],[1.05,.75,1],[1.5,.22,1.12],[1.82,.14,1.17],[2.02,.3,1.2]],R=[.022,.035,.052,.075,.1,.15];
@@ -119,9 +119,9 @@ const S=[
 [1376,952.7,-.37,'Bäckerei Gipfelchrüz','bakery','#8a4b2a','#fff3da',1],
 [1389.2,957.5,-.36,'Apotheke zum Kreuzweg','pharmacy','#1f6b4a','#ffffff'],
 [1411.6,965.3,-.36,'Velo Föhrlibuck','bike','#d9632a','#ffffff'],
-[1412.8,987.8,2.65,'Buchhandlung Eselsohr','books','#23407a','#f6ecd2',1],
+[1412.8,987.8,2.65,'Buchhandlung Zwischenzeile','books','#23407a','#f6ecd2',1],
 [1426.2,995.6,2.55,'Optik Klarblick','optician','#20343c','#e9f3f4'],
-[1439.4,1005,2.47,'Trattoria Zia Pina','restaurant','#7d2a2a','#f7e8c8',1],
+[1439.4,1005,2.47,'Trattoria Nonno Gino','restaurant','#7d2a2a','#f7e8c8',1],
 [1456.6,998.6,-.79,'Schlüsselservice Türli','locksmith','#c9a02c','#20201c'],
 [1465.6,1003.9,-.8,'Blumen Vergissmeinnicht','flowers','#5a7f52','#fff8ea',1],
 [1477.4,1041.9,2.36,'Copy & Kaffi','cafe','#46332a','#f3dfb4'],
@@ -139,7 +139,7 @@ const S=[
 [1398.5,1211.6,-.86,'Praxis für ruhiges Atmen','health','#7e9b8e','#ffffff'],
 [1313.7,1107.7,-1.56,'Café Plauderi','cafe','#c25a3c','#fff2dc',1],
 [1304.1,1125.7,1.58,'Vinothek Traubenzucker','wine','#5a1f33','#f3dcb0',1],
-[1301.8,1171.2,1.51,'Schneiderei Fadegrad','tailor','#2d3e5e','#f4e9cf'],
+[1301.8,1171.2,1.51,'Schneiderei Zwirnli','tailor','#2d3e5e','#f4e9cf'],
 [1296.3,1201.6,1.26,'Käse Löchli','cheese','#e0b23a','#3a2a14',1],
 [1288.3,1228,1.26,'Papeterie Tintenklecks','stationery','#2c4f8a','#ffffff'],
 [1271.7,1272.3,.61,'Pasticceria Nuvola','pastry','#e6b8b4','#5a2430',1],
@@ -157,9 +157,9 @@ const shops=S.map(([x,z,r,name,kind,color,text,awning],i)=>({x:+(x+Math.sin(r)).
 export default{id:'q-muehlebach',name:'Mühlebach',x:1408,z:1271,finds,shops,lines:[
 'Am Chrüzplatz umstiige, gäll, nöd schlafe.',
 'Mir wohned im Mühlebach. S Seefäld isch vorne, det wos tüür isch. Bi eus isch es au tüür.',
-'Häsch de Waschchuchischlüssel gseh? D Frau vom Zweite suecht en scho wider.',
-'Exgüsi, das isch kein Velostände, das isch Kunscht.',
-'Ich gang schnäll go poschte und chume mit eme Chäs und drü Neuigkeite zrugg.',
+'Häsch de Wöschchuchischlüssel gseh? D Frau vom Zweite suecht en scho wider.',
+'Exgüsi, das isch kein Veloständer, das isch Kunscht.',
+'Ich gang schnäll go poschte und chume mit eme Chäs und drei Neuigkeite zrugg.',
 'Riesbach war einmal eine eigene Gemeinde. Meine Nachbarin erwähnt es an jeder Hausversammlung.',
 'Die Wohnung hat Seesicht. Man muss sich nur weit genug aus dem Badezimmerfenster lehnen.',
 'Um sechs läutet die Kirche Neumünster, dann weiss auch der Hund, dass Znacht ist.',

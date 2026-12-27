@@ -45,7 +45,7 @@ const finds=[
   b.at(1.35,0,.75,0,()=>{b.cyl(0,-.1,0,.17,.22,.42,'#b06a42','brick',14).cyl(0,.29,0,.2,.2,.02,'#4a3626','matte',14);const c=['#e2544a','#f4f1e6','#4a63c0','#e7b43c'];for(let i=0;i<12;i++){const a=i*2.4,r=.04+.011*i;flower(b,Math.cos(a)*r,.29,Math.sin(a)*r,.18+.05*(i%4),c[i%4])}});
   for(let i=0;i<5;i++)ell(b,-.1-i*.13,.012,.72-.05*(i%2),.016,.014,.02,'#3a2c20','matte',6);return b}},
 
-{id:'sihlfeld-lazarett',title:'Field hospital, teddy ward',caption:'Henry Dunant, founder of the Red Cross and first winner of the Nobel Peace Prize, rests across the road. The idea still catches on young.',hint:'On Aemtlerstrasse, somebody small is wearing bandages.',x:-1902.2,z:-165.5,ry:-.84,build(kit){const b=make(kit);
+{id:'sihlfeld-lazarett',title:'Field hospital, teddy ward',caption:'Henry Dunant, founder of the Red Cross and co-winner of the first Nobel Peace Prize, rests across the road. The idea still catches on young.',hint:'On Aemtlerstrasse, somebody small is wearing bandages.',x:-1902.2,z:-165.5,ry:-.84,build(kit){const b=make(kit);
   b.box(0,.02,1.25,2.3,.02,1.3,'#5e84a8').box(0,.041,1.25,2.1,.008,1.1,'#dfe6ea');
   kid(b,-.95,1.15,1.2,{sit:true,coat:'#f4f3ee',legs:'#4a6a90',hair:'#2f221a',hands:[[-.2,.78,.45],[.15,.74,.5]]},.62);kid(b,1.05,1.05,-1.15,{coat:'#5a9a6b',legs:'#7a4a6a',hair:'#c98f4a',hands:[[-.16,.98,.4],[.2,.9,.34]]},.6);b.box(-.95,.02,1.1,.34,.28,.34,'#b98a55','wood');
   b.at(0,.05,1.2,0,()=>{b.box(0,0,0,.8,.14,.46,'#c9b088','wood').box(0,.14,0,.76,.06,.42,'#ffffff').box(-.28,.19,0,.2,.06,.34,'#eaf0f4');const f='#a8713f';ell(b,.02,.29,0,.16,.11,.13,f);ell(b,-.23,.33,0,.11,.11,.11,f);ell(b,-.23,.31,.095,.045,.04,.04,'#e0c196','matte',8);b.sphere(-.23,.325,.135,.014,'#17100c','paint',6);for(const s of[-1,1]){ell(b,-.23+s*.085,.42,-.01,.038,.038,.022,f,'matte',8);b.sphere(-.23+s*.04,.36,.095,.012,'#17100c','paint',6)}ell(b,.2,.27,.11,.1,.05,.05,f);ell(b,.22,.3,-.08,.12,.06,.06,'#fbfaf5');ell(b,.05,.3,.13,.05,.05,.07,f,'matte',8);b.at(-.23,.4,0,0,()=>b.torus(0,0,0,.1,.022,'#fbfaf5','matte',16),1,PI/2-.25,.2)});
@@ -123,7 +123,7 @@ S(-1576.2,-170.8,1.79,'Gelateria Due Palline','ice cream','#e98aa2','#ffffff',{a
 S(-1542.3,-131.9,-2.44,'Bistro Tempo 30','bistro','#c8382f','#ffffff',{awning:'#c8382f',blade:'30'}),
 S(-1546.1,-109.8,-1.36,'Papeterie Tintenklecks','stationery','#28487a','#ffffff'),
 S(-1517.5,38.8,-1.36,'Schlosserei Dietrich & Bart','locksmith','#4a5258','#ffcf5a'),
-S(-1539,-167.3,.70,'Buchhandlung Eselsohr','books','#26453c','#f3e7c6',{blade:'Buch'}),
+S(-1539,-167.3,.70,'Buchhandlung Nachwort','books','#26453c','#f3e7c6',{blade:'Buch'}),
 S(-1522,-122,2.28,'Weinhandlung Zapfezieher','wine','#5a1f2e','#f0dcb0'),
 S(-1510.6,-125.3,-.84,'Atelier Nadelöhr','tailor','#d9c9b0','#4a2c3a'),
 S(-1452.9,-41,2.28,'Töpferei Schärbe','pottery','#a65a3a','#fff2df'),
@@ -147,7 +147,7 @@ S(-1874.9,-458.6,.84,'Döner Morgenstern','kebab','#c23a22','#fff3b0'),
 S(-1927.8,-438.4,-2.33,'Pfandleihe Gestern & Morgen','pawnbroker','#3a4a3f','#e8c35a'),
 S(-1996,-491.9,2.62,'Bakkal Anadolu','Turkish grocer','#127a6a','#ffffff',{awning:'#e0523a'}),
 S(-2017.1,-377.9,2.47,'Waschsalon Schleudergang','launderette','#2f8fc0','#ffffff'),
-S(-1901.2,-260.4,-2.30,'Uhrenmacher Tick & Zögg','watchmaker','#3a2c22','#e8c98a'),
+S(-1901.2,-260.4,-2.30,'Uhrmacher Tick & Zögg','watchmaker','#3a2c22','#e8c98a'),
 ];
 
 export default{id:'q-sihlfeld',name:'Sihlfeld',x:-1934,z:-17,finds,shops,lines:[

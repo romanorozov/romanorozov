@@ -38,7 +38,7 @@ const finds=[
   person(b,-.75,-.02,0,.75,{sit:true,coat:'#5b6b3c',legs:'#6b5a3f',hat:'felt',hatCol:'#59603a',beard:'#a9a196',hair:'#a9a196',nod:.12,hands:[[-.05,.72,.36],[.13,.78,.42]]});
   b.tube([[-.5,.72,.25],[0,1.25,.5],[.38,1.62,.68],[.56,1.66,.76]],.012,'#7a4a22','wood',4).tube([[.56,1.66,.76],[.55,.03,.75]],.004,'#e9eef0','matte',4);b.sphere(.55,.09,.75,.035,'#c2322b','paint',8).sphere(.55,.125,.75,.025,'#f3f0e4','paint',8);
   b.lathe(-.15,0,-.25,[[.13,0],[.16,.3],[.15,.3],[.12,.03]],'#3f6fa4','paint',16);b.at(-.13,.3,-.25,0,()=>{ell(b,0,.02,0,.035,.12,.055,'#9fb4b8','paint');b.at(0,.13,0,0,()=>b.cone(0,0,0,.055,.1,'#7d959b','paint',5))},1,.15,.25);
-  b.box(-1.55,-.2,.1,.05,1.5,.05,'#7a5233','wood').box(-1.55,.92,.14,.62,.4,.03,'#efe6cd','wood');b.text('BITTE RUHE\ner schloft nöd,\ner fischet',-1.55,1.12,.16,{size:.09,color:'#2a1c10',bg:'#efe6cd',weight:700});cat(b,.0,0,1.15,.7,'#5b5650');return b}},
+  b.box(-1.55,-.2,.1,.05,1.5,.05,'#7a5233','wood').box(-1.55,.92,.14,.62,.4,.03,'#efe6cd','wood');b.text('BITTE RUHE\ner schlaft nöd,\ner fischet',-1.55,1.12,.16,{size:.09,color:'#2a1c10',bg:'#efe6cd',weight:700});cat(b,.0,0,1.15,.7,'#5b5650');return b}},
 
 {id:'wipkingen-faehre',title:'Next crossing: 1872',caption:'From 1844 a ferry carried Wipkingen over the Limmat. Then came the bridge, in 1872. Nobody has told the ferryman.',hint:'On the river path upstream of Wipkingerbrücke, a man waits with one oar and a bell.',x:-1031,z:-2039.6,ry:2.71,r:9,build(kit){const b=make(kit),W='#7a5233';
   b.at(-.35,.02,.35,1.25,()=>{const L=1.55,sec=[-1,-.72,-.3,.2,.65,1].map(t=>{const w=.52*Math.pow(1-Math.pow(Math.abs(t),2.6),.6)+.03,h=.48+.2*t*t,y=.1*t*t;return[[-w,h,t*L],[-w*.74,y+.06,t*L],[w*.74,y+.06,t*L],[w,h,t*L]]});
@@ -68,7 +68,7 @@ const finds=[
   b.box(-2,-.3,1.15,.42,.72,.4,'#a9814f','wood');person(b,-2,-.04,1.1,.9,{sit:true,coat:'#5b6b3c',legs:'#4a3f33',hat:'felt',hatCol:'#4a3f33',beard:'#c9c3b6',hair:'#c9c3b6',nod:.32,hands:[[-.08,.72,.2],[.08,.78,.2]]});
   for(let i=0;i<11;i++){const x=-1.75+i*.36,y=2.2-Math.sin((i+.5)/11*PI)*.16;b.face([[x,y,.12],[x+.15,y-.24,.12],[x+.3,y,.12]],i%2?'#2461a8':'#f3f0e4').face([[x+.3,y,.115],[x+.15,y-.24,.115],[x,y,.115]],i%2?'#2461a8':'#f3f0e4')}return b}},
 
-{id:'wipkingen-wasserwerk',title:'One percent inspiration',caption:'The Letten waterworks of 1879 began making electricity in 1892. The inventor on this corner is at one bulb and rising.',hint:'On Wasserwerkstrasse, follow the splashing to the smallest power station in town.',...at(-541.6,-1735.3,2.39,1.2),r:7,build(kit){const b=make(kit);
+{id:'wipkingen-wasserwerk',title:'One per cent inspiration',caption:'The Letten waterworks of 1879 began making electricity in 1892. The inventor on this corner is at one bulb and rising.',hint:'On Wasserwerkstrasse, follow the splashing to the smallest power station in town.',...at(-541.6,-1735.3,2.39,1.2),r:7,build(kit){const b=make(kit);
   b.box(-.5,-.4,.6,2.1,.62,.62,'#8a8e8c','stone').box(-.5,.2,.6,1.95,.03,.48,'#4f97a8','paint');
   b.at(-.5,.72,.6,0,()=>{for(const s of[-1,1])b.at(0,0,s*.15,0,()=>b.torus(0,0,0,.52,.03,'#7a5233','wood',18));for(let i=0;i<12;i++)b.at(0,0,0,0,()=>b.box(0,.4,0,.03,.2,.3,'#a67a4b','wood'),1,0,i*PI/6);for(let i=0;i<4;i++)b.at(0,0,0,0,()=>b.box(0,-.5,.15,.035,1,.03,'#6d4a2d','wood'),1,0,i*PI/4);b.at(0,0,-.3,0,()=>b.cyl(0,0,0,.035,.035,.66,'#6d7073','metal',10),1,PI/2)});
   for(const s of[-1,1])b.box(-.5,.18,.6+s*.27,.09,.58,.05,'#5d3d25','wood');
@@ -139,17 +139,17 @@ const finds=[
 const C='#f7f0dc',S=[
 [-651.3,-2237.3,-1.87,'Kafi Schlaufe','Café','#2461a8',C,'#e6ecf4'],[-654.7,-2226.3,-1.87,'Prellbock','Beiz','#7a2f2a',C],[-659.4,-2212.2,-1.88,'Velo Röschi','Velowerkstatt','#e8b93a','#22262e'],
 [-687.7,-2204.7,2.89,'Beck Gipfeltreffen','Bäckerei','#8a5426','#fbe9c2','#f1dfb4'],[-713.4,-2211.2,2.9,'Blueme Chrut & Rüebli','Blumen','#3f6b4c',C,'#dfe9d6'],[-728.3,-2215,2.9,'Läseratte','Buchhandlung','#2d3b52','#f1d9a0'],[-745.5,-2240,-.25,'Nonna Pinuccia','Pastificio','#2f6b45',C,'#c2322b'],[-786.3,-2229.6,2.9,'Zum goldige Chnopf','Schneiderei','#5b2f4a','#e9c15c'],[-770.4,-2246.3,-.24,'Chinderchischte','Kinderkleider','#d98a4a','#fff'],
-[-680.5,-2262.6,2.69,'Nordlicht','Bar','#16283a','#9fe0d0'],[-684.9,-2284.8,-.45,'Chäs Loch','Käserei','#e9c15c','#3a2414','#f6e7b0'],[-669.3,-2277.3,-.45,'Kiosk Letschti Minute','Kiosk','#c2322b','#fff'],[-700.3,-2272.3,2.69,'Addis Stübli','Äthiopische Küche','#2f7a4a','#f4d64a'],[-725.2,-2284.2,2.69,'Vinyl Kratzer','Schallplatten','#1d1d22','#e8622a'],[-735.5,-2309.2,-.45,'Optik Durchblick','Optiker','#f3f0e4','#23407a'],
+[-680.5,-2262.6,2.69,'Nordlicht','Bar','#16283a','#9fe0d0'],[-684.9,-2284.8,-.45,'Chäs Loch','Käserei','#e9c15c','#3a2414','#f6e7b0'],[-669.3,-2277.3,-.45,'Kiosk Letschti Minute','Kiosk','#c2322b','#fff'],[-700.3,-2272.3,2.69,'Addis Stübli','Äthiopische Küche','#2f7a4a','#f4d64a'],[-725.2,-2284.2,2.69,'Vinyl Kratzer','Schallplatten','#1d1d22','#e8622a'],[-735.5,-2309.2,-.45,'Optik Nahsicht','Optiker','#f3f0e4','#23407a'],
 [-760,-2301,2.69,'Tierpraxis Pfötli','Tierarzt','#6f9a8a','#fff'],[-814.5,-2327.3,2.69,'Coiffeur Scheitel','Coiffeur','#d9d2e4','#4a2f5c'],[-832.6,-2336.1,2.69,'Drogerie Salbei','Drogerie','#7f9a6a','#fff'],[-960.9,-2418.5,-.41,'Schuhmacher Absatz','Schuhmacher','#4a3020','#e9c15c'],[-988.8,-2430.4,-.4,'Istanbul Market','Lebensmittel','#a92b32','#fff','#f3f0e4'],[-1041.4,-2430.2,2.77,'Quartierlädeli Tante Emmi','Lebensmittel','#2f6b45','#fbe9c2','#e8e0c4'],[-1067.6,-2440.1,2.78,'Waschsalon Schleudertrauma','Waschsalon','#5fa3c4','#fff'],
 [-673.6,-2195,1.86,'Glacé Chugelrund','Gelateria','#f2c9cf','#7a2f46','#f8e6e8'],[-679.4,-2134.8,1.23,'Atelier Lehmpfote','Keramik','#b5663f',C],[-703.2,-2067.9,1.24,'Brocki Schatzchäller','Brockenhaus','#7a5233',C],[-746.5,-1969,1.14,'Yoga Limmatruhe','Yoga','#dfe6dc','#3f5a50'],
-[-573.5,-2241.5,-.19,'Brezelwerk','Bäckerei','#5d3d25','#f1d9a0'],[-537.8,-2234.9,-.19,'Tasca do Zé','Portugiesische Küche','#23507a','#f4d64a','#e6ecf4'],[-537.5,-2210.4,2.95,'Papeterie Eselsohr','Papeterie','#c2622b','#fff'],[-503.9,-2228.3,-.24,'Pho Mittag','Vietnamesisch','#8c2a22','#f1d9a0'],
+[-573.5,-2241.5,-.19,'Brezelwerk','Bäckerei','#5d3d25','#f1d9a0'],[-537.8,-2234.9,-.19,'Tasca do Zé','Portugiesische Küche','#23507a','#f4d64a','#e6ecf4'],[-537.5,-2210.4,2.95,'Papeterie Kleberolle','Papeterie','#c2622b','#fff'],[-503.9,-2228.3,-.24,'Pho Mittag','Vietnamesisch','#8c2a22','#f1d9a0'],
 [-880.8,-2005,-.5,'Metzgerei Wurstzipfel','Metzgerei','#a3241f','#fff'],[-942.2,-2023.4,2.63,'Ruderclub-Stübli','Beiz','#2b4358',C],[-971.6,-2046,2.42,'Gitarren Saitensprung','Musikhaus','#3a2a1d','#e9a23c'],
 [-1132.1,-2191.3,-.8,'Zum letschte Fährmaa','Restaurant','#2b4358','#f1d9a0','#d9cfb4'],[-1097.4,-2124.8,2.7,'Brugg-Imbiss','Imbiss','#e8622a','#fff'],[-1141.1,-2155,2.7,'Apotheke am Wasser','Apotheke','#2f7a4a','#fff'],[-1183.9,-2174,2.75,'Schlüssel Zwicky','Schlüsseldienst','#4b5358','#ffd23c'],[-1034.5,-2279,2.62,'Dorfbeiz Wibi','Beiz','#6b3a32','#f1d9a0']];
 const shops=S.map(([x,z,r,name,kind,color,text,awning],i)=>({x:+(x+Math.sin(r)).toFixed(1),z:+(z+Math.cos(r)).toFixed(1),name,kind,color,text,...(awning&&{awning}),...(i%3===0&&{blade:true})}));
 export default{id:'q-wipkingen',name:'Wipkingen',x:-984,z:-2309,finds,shops,lines:[
 'Mir träffed eus am Röschi, wie immer.',
 'Ich wohn nöd a de Rosegartestrass. Ich wohn dehinder, das isch öppis ganz anders.',
-'Wotsch no abe a Letten? Ich ha s Badtuech scho aa.',
+'Wotsch no abe an Lette? Ich ha s Badtuech scho aa.',
 'Uf Züri? Mir sind doch scho Züri. Sit 1893!',
 'Das isch kei Stutz, das isch Wipkinge.',
 'Entschuldigung, ist das hier noch Wipkingen oder schon Höngg?',

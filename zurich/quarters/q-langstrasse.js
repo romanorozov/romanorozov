@@ -99,7 +99,7 @@ const finds=[
    for(const[x,z]of[[-.33,.72],[-.1,.6],[.64,.64]])b.at(x,.08,z,0,()=>b.cyl(0,-.06,0,.065,.065,.11,m,'matte',10),1,0,PI/2-.1);
    b.tube([[.9,.42,0],[1.08,.3,.12],[1.12,.08,.3],[1.0,.05,.5]],.06,m,'matte',8,true);});
   ell(b,-1.05,.14,1.05,.36,.12,.27,'#f7f3e8','matte',14);b.text('PSST',-1.05,.12,1.33,{size:.09,color:'#3c5f8a'});
-  b.at(1.62,0,.75,-.35,()=>{b.box(0,-.1,0,.05,1.2,.05,'#7a5233','wood').box(0,.76,.03,.98,.48,.03,'#f6efdc','wood').text('ICH BI KEN\nCHEIB.\nICH SCHLAF NUR.',0,1.0,.05,{size:.076,color:'#7a2a22'})});
+  b.at(1.62,0,.75,-.35,()=>{b.box(0,-.1,0,.05,1.2,.05,'#7a5233','wood').box(0,.76,.03,.98,.48,.03,'#f6efdc','wood').text('ICH BI KEIN\nCHEIB.\nICH SCHLAF NUR.',0,1.0,.05,{size:.076,color:'#7a2a22'})});
   pigeon(b,.42,.79,.85,-.6);b.lathe(1.35,.02,1.45,[[0,0],[.13,0],[.16,.2],[.145,.2],[.12,.03]],'#8f979c','metal',14);ell(b,1.35,.17,1.45,.055,.05,.055,'#c9392c','paint',8);ell(b,1.42,.18,1.42,.05,.05,.05,'#7fae3f','paint',8);return b}},
 
 {id:'langstrasse-neinsager',title:'The one per cent',caption:'In 1891, 99 per cent of Aussersihl voted to become part of Zurich. We found the other one.',hint:'A ballot box is overflowing on Langstrasse. Someone is not amused.',x:-845.5,z:-501.2,ry:1.2,build(kit){const b=make(kit),r=kit.rng('1891');
@@ -144,7 +144,7 @@ const finds=[
   b.at(-.05,.02,1.6,.4,()=>b.box(0,0,0,.24,.008,.15,'#f6efdc').text('10. KEBAB GRATIS',0,.045,.08,{size:.028,color:'#a92b32',bg:'#f6efdc'}));
   b.at(1.45,-.04,.55,0,()=>{for(let i=0;i<3;i++)ell(b,i*.22-.2,.2+(i%2)*.05,(i%2)*.18,.2,.24,.18,['#e4e6e2','#d8dbd6','#e4e6e2'][i],'matte',9)});b.text('Züri-Sack',1.45,.2,.93,{size:.085,color:'#1f5fa8'});return b}},
 
-{id:'langstrasse-schach',title:'Pigeon to E4',caption:'She knocks over the pieces, walks across the board and coos as if she had won. He has asked for a rematch.',hint:'A very slow game at the edge of the Bäckeranlage park.',x:-976,z:-523.8,ry:2.61,build(kit){const b=make(kit,.73);
+{id:'langstrasse-schach',title:'Pigeon to e4',caption:'She knocks over the pieces, walks across the board and coos as if she had won. He has asked for a rematch.',hint:'A very slow game at the edge of the Bäckeranlage park.',x:-976,z:-523.8,ry:2.61,build(kit){const b=make(kit,.73);
   table(b,0,.75,.75,.7,.74,'#8a6a45');b.box(0,.745,.75,.6,.025,.6,'#5a3a22','wood');b.box(0,.768,.75,.52,.005,.52,'#eadcb8','wood');for(let i=0;i<64;i++){const x=i%8,y=i>>3,u=-.2275+x*.065,v=.5225+y*.065,k=.0325;if((x+y)%2)b.face([[u-k,.777,v+k],[u+k,.777,v+k],[u+k,.777,v-k],[u-k,.777,v-k]],'#3a2a1e','wood')}
   const pc=(i,j,c,h,fall)=>b.at(-.2275+i*.065,.777,.5225+j*.065,fall||0,()=>{const f=()=>{b.lathe(0,0,0,[[0,0],[.022,0],[.02,.012],[.01,.025],[.008,h*.7],[.015,h*.75],[0,h*.8]],c,'paint',8);b.sphere(0,h*.85,0,.013,c,'paint',7)};fall?b.at(0,.018,0,0,f,1,PI/2):f()});
   for(let i=0;i<8;i++){pc(i,i===4?3:1,'#23201e',.06);pc(i,0,'#23201e',i===3||i===4?.12:.09);if(i<5)pc(i,6,'#f3ead2',.06,i%2?.7+i:0);pc(i,7,'#f3ead2',i===3||i===4?.12:.09,i===6?2.2:0)}
@@ -189,16 +189,16 @@ const C='#f7f0dc',S=[
 [-842.7,-463.6,-.49,'Bar Sottovoce','Bar','#7a1f2b','#ffd98a'],[-871.5,-446.2,1.14,'Libreria Pagina Tre','Buchhandlung','#2d4a3e',C],[-862.4,-423.3,-2.01,'Kafi Chuchichaschte','Café','#d98a3a','#2a1a10','#f0e6d8'],[-886,-415.4,1.13,'Barbershop Istanbul Blau','Barbier','#1f6f9a','#ffffff'],
 [-869.8,-407.9,-2.01,'Gold & Gschwätz','Pfandleihe','#26282b','#e3b545'],[-879,-388,-2.01,'Brocki Zweitläbe','Brockenhaus','#7a5233',C],[-922.8,-336.6,1.13,'Addis Kaffeeduft','Restaurant','#3c6b35','#f4d64a','#c9493a'],[-943.4,-292.7,1.13,'Mercado La Yuca','Lebensmittel','#e2b12e','#7a2a22','#3f8a4a'],
 [-957.9,-261.8,1.13,'Schallplatte Chratz','Schallplatten','#1d1d22','#f08a3c'],[-975.4,-224.8,1.13,'Mamma Rosa','Pizzeria','#2f6b45',C,'#b8392c'],
-[-814.8,-511.4,2.5,'Trattoria Zia Pina','Trattoria','#8a3a25','#f1d9a0','#e9e3cf'],[-807.6,-521.2,-.65,'Glacé Schlecki','Gelateria','#f2d5d8','#7a2f46','#f2d5d8'],[-885,-564.2,2.5,'Schlüssel Chlüpfer','Schlüsseldienst','#23407a','#ffffff'],[-871.9,-553.2,1.05,'Blueme Chläb','Blumen','#6d8fb5',C,'#e6eef4'],
+[-814.8,-511.4,2.5,'Trattoria Mezzogiorno','Trattoria','#8a3a25','#f1d9a0','#e9e3cf'],[-807.6,-521.2,-.65,'Glacé Schlecki','Gelateria','#f2d5d8','#7a2f46','#f2d5d8'],[-885,-564.2,2.5,'Schlüssel Chlüpfer','Schlüsseldienst','#23407a','#ffffff'],[-871.9,-553.2,1.05,'Blueme Chläb','Blumen','#6d8fb5',C,'#e6eef4'],
 [-842.1,-603.8,2.49,'Lavanderia Schüümli','Waschsalon','#4aa0b8','#ffffff'],[-821.3,-602.8,-.65,'Zum Letschte Tram','Beiz','#3f5a34','#f4d64a'],[-869.2,-624.3,2.5,'Atelier Schrägstrich','Grafik','#f4f4f0','#1d1d22'],[-778.1,-556,2.51,'Thai-Imbiss Lotusblatt','Take-away','#7a3f8a','#ffe3a0','#f3e2a8'],[-764.3,-546.1,2.52,'Handy Dokter','Handyreparatur','#d8323c','#ffffff'],
 [-726.4,-687.2,2.52,'Hotel Halbpension','Hotel','#5b1f33','#f1d9a0'],[-684.9,-657.7,2.52,'Pfanneland','Haushalt','#e8e4d8','#2f5f39'],[-719.5,-697,-.62,'Gitarre Saiteblick','Musikhaus','#7a3f1f','#f1d9a0'],[-600.4,-597.3,2.52,'Reisebüro Weitweg','Reisebüro','#1f8a8a','#ffffff'],
-[-765.7,-425.9,-.21,'Näherei Fadegrad','Änderungsatelier','#c98aa8','#2a1a2a'],[-878,-484.1,-.53,'Gwürz Kontor Safran','Gewürze','#d98a1f','#3a1a10','#d98a1f']];
+[-765.7,-425.9,-.21,'Näherei Nachtnaht','Änderungsatelier','#c98aa8','#2a1a2a'],[-878,-484.1,-.53,'Gwürz Kontor Safran','Gewürze','#d98a1f','#3a1a10','#d98a1f']];
 const shops=S.map(([x,z,r,name,kind,color,text,awning],i)=>({x:+(x+Math.sin(r)).toFixed(1),z:+(z+Math.cos(r)).toFixed(1),name,kind,color,text,...(awning&&{awning}),...(i%3===0&&{blade:true})}));
 export default{id:'q-langstrasse',name:'Langstrasse',x:-807,z:-477,finds,shops,lines:[
 'Chunsch no eis go zieh? Isch ja erscht Mäntig.',
 'Im Chreis Cheib grüesst me sich. Au am Morge am vieri.',
 'Obacht, Velo! Ah, du bisch ja selber eis.',
-'D Unterfüehrig isch de einzig Ort, wo’s mer nie rägnet.',
+'D Unterfüehrig isch de einzig Ort, wo’s nie rägnet.',
 'Zwei Mal mit allem, eis Mal ohni Zwieble, bitte. S Date chunnt no.',
 'Min Coiffeur weiss meh als s Tagblatt.',
 'Ich wohne seit dreissig Jahren hier. Der Lärm ist auch älter geworden.',

@@ -4,13 +4,13 @@ const PI=Math.PI,X0=-60,Z0=1150,ST='#aaa598',GR='#2f4a3c',BR='#7d6540';
 const PEAK=[['Speer',114,1951],['Mürtschenstock',126,2441],['Glärnisch',139,2915],['Tödi',155,3613],['Gross Windgällen',167,3187],['Uri Rotstock',180,2928]];
 const TREES=[[-104,1211,'Mammutbaum','Sequoiadendron giganteum',4,2.5],[-90,1226,'Atlas-Zeder','Cedrus atlantica',3,1.75],[-112.5,1188,'Morgenländische Platane','Platanus orientalis',7,2.1],[-88,1152,'Rot-Buche','Fagus sylvatica',1,1.9],[-103,1140,'Sommer-Linde','Tilia platyphyllos',10,1.8]];
 const VP=[-37.6,1104];
-export default{id:'enge-arboretum',name:'Arboretum',x:X0,z:Z0,y:0,radius:700,hide:[],clear:[{x:VP[0],z:VP[1],r:4},...TREES.map(t=>({x:t[0],z:t[1],r:3}))],
+export default{id:'enge-arboretum',name:'Arboretum',x:X0,z:Z0,y:0,radius:700,hide:[],clear:[{x:VP[0],z:VP[1],r:5.5},...TREES.map(t=>({x:t[0],z:t[1],r:3}))],
 solid:[...TREES.map(t=>[t[0],t[1],t[0],t[1],.9]),[VP[0],VP[1],VP[0],VP[1],.7]],
 async build(ctx,kit){const b=new kit.Builder(),root=new kit.THREE.Group(),r=kit.rng('arboretum'),g=(x,z)=>ctx.world.terrain(x,z),P=(x,z,ry,f)=>b.at(x-X0,g(x,z),z-Z0,ry,f);
  // panorama table: you stand north-west of it and look over it to the Alps
  P(VP[0],VP[1],PI-147*PI/180,()=>{b.cyl(0,-.6,0,2.9,2.9,.66,'#9a958a','stone',28).cyl(0,.05,0,.55,.42,.9,ST,'stone',10).cyl(0,.9,0,.62,.8,.12,ST,'stone',24);
   // tilted half-round plate, its straight edge towards the reader
-  b.at(0,1.12,0,0,()=>{const H=[];for(let i=0;i<=24;i++){const a=i/24*PI;H.push([Math.cos(a)*1.15,Math.sin(a)*1.15-.45])}b.slab(H,0,.12,ST,'stone').slab(H.map(p=>[p[0]*.93,(p[1]+.45)*.93-.41]),.02,.02,BR,'metal');
+  b.at(0,1.2,0,PI,()=>{const H=[];for(let i=0;i<=24;i++){const a=i/24*PI;H.push([Math.cos(a)*1.15,Math.sin(a)*1.15-.45])}b.slab(H,0,.12,ST,'stone').slab(H.map(p=>[p[0]*.93,(p[1]+.45)*.93-.41]),.02,.02,BR,'metal');
    for(const[n,d,m]of PEAK){const t=(d-147)*PI/180*1.25;b.at(0,-.4,.025,0,()=>{b.box(0,.12,0,.012,.24,.01,'#e9d9a8','metal').at(0,.68,.012,PI/2*0,()=>b.text(`${n} ${m}`,0,0,0,{size:.05,color:'#fff1c4',weight:600,pad:.1}),1,0,PI/2)},1,0,-t)}
   },1,-1.12);
   // low half-round parapet on the view side

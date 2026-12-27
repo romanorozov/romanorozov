@@ -33,11 +33,13 @@ void facadeL(inout vec3 c,vec3 L){
  vec2 P=vU;gE=max(vec2(length(vec2(dFdx(P.x),dFdy(P.x))),length(vec2(dFdx(P.y),dFdy(P.y)))),.0015);
  if(vW.x<0.){roof(c);return;}
  int cl=int(vW.w+.5);float u=P.x,v=P.y,W=vW.x,H=vW.y,q0=floor(vW.z*4095.+.5);
+ // gs: the street at both ends of the wall, metres from the storey line (0 = level)
+ vec2 gs=max(abs(vS.x),abs(vS.y))>.5?vS:vec2(0.);bool slo=gs.x!=0.||gs.y!=0.;float gy=mix(gs.x,gs.y,clamp(u/W,0.,1.));
  float a=h31(vec3(q0,3.,7.)),b=h31(vec3(q0*.37,11.,5.)),e=h31(vec3(q0*.71,1.,19.));
  float near=1.-smoothstep(25.,80.,length(wp-cameraPosition));
  // plaster: broad patches, fine grain, rain streaks, damp foot
  float patchy=n3(wp*vec3(.6,.3,.6));c*=.9+.16*patchy;if(near>0.)c*=1.+near*(.09*(n3(wp*24.)-.5)+.1*(n3(vec3(wp.x*3.,wp.y*.35,wp.z*3.))-.5));
- c*=1.-.2*smoothstep(1.+patchy,0.,v);
+ c*=1.-.2*smoothstep(1.+patchy,0.,v-gy);
  if(cl==6||cl==8||cl==9){if(cl==6){
    if(c.r>c.b*1.5){c*=1.-.45*rep(u,.16,.014,gE.x);c*=.85+.3*h31(vec3(floor(u/.16),q0,1.))*near;}
    if(W>2.8&&H>2.2){float n=max(1.,floor((W-.4)/2.9)),B=W/n,x=(fract(u/B)-.5)*B;float g=rc(vec2(x,v),vec2(-1.2,0.),vec2(1.2,2.1));vec3 d=mix(vec3(.4,.4,.38),vec3(.16,.2,.18),step(.5,b));d*=1.-.35*rep(v,.35,.02,gE.y);c=mix(c*(1.-.35*rc(vec2(x,v),vec2(-1.27,0.),vec2(1.27,2.19))),d,g);}}
@@ -68,12 +70,13 @@ void facadeL(inout vec3 c,vec3 L){
  else{gh=3.9;ff=3.4;bay=1.3+a*.7;w=bay-.05;h=1.75;s=.9;rv=.12;frame=e<.5?vec3(.07):vec3(.35,.35,.34);}
  // ---- storeys and bays
  float nf=max(0.,floor((H-gh-.3)/ff+.35)),top=st==5||st==1||st==2||st==10?.6:.3;if(nf<.5)gh=min(gh,H-.05);float fh=nf>.5?(H-gh-top)/nf:ff;h*=min(1.12,fh/ff);
- bool shops=(st==0&&e<.62||st==5||(st==1||st==2)&&e<.42||(st==6||st==13)&&cl==2&&e<.45||st==3&&e<.07)&&W>4.6&&gh>2.9;
+ bool shops=(st==0&&e<.62||st==5||(st==1||st==2)&&e<.42||(st==6||st==13)&&cl==2&&e<.45||st==3&&e<.07)&&W>4.6&&gh>2.9&&max(abs(gs.x),abs(gs.y))<1.3;
  float iy=v<gh?0.:1.+floor((v-gh)/fh),fy=v<gh?v:v-gh-(iy-1.)*fh,ch=iy<.5?gh:fh;
  bool g0=iy<.5,shop=shops&&g0;if(g0&&!shop){if(st<=2)s+=.35;if(st==11)s=s;}
  if(shop)bay=max(2.9,min(4.4,bay*(bay<2.4?2.:1.45)));
- float mg=st==6||st==12||st==13?.12:.45,n=floor((W-2.*mg)/bay+.35);bool cells=n>.5&&W>1.7&&gh>2.05&&v>-.6;float B=cells?(W-2.*mg)/n:bay;if(st==6||st==13||st==12)w+=B-bay;w=min(w,B-.08);
+ float mg=st==6||st==12||st==13?.12:.45,n=floor((W-2.*mg)/bay+.35);bool cells=n>.5&&W>1.7&&gh>2.05&&v>min(-.6,gy-.6);float B=cells?(W-2.*mg)/n:bay;if(st==6||st==13||st==12)w+=B-bay;w=min(w,B-.08);
  float x=(u-mg)/B,ix=clamp(floor(x),0.,max(0.,n-1.)),fx=(x-ix-.5)*B;
+ float gb=slo?mix(gs.x,gs.y,(ix+.5)/max(n,1.)):0.,di=!slo?floor(e*n*.999):gs.x*gs.y<0.?clamp(floor(gs.x/(gs.x-gs.y)*n),0.,n-1.):abs(gs.x)<abs(gs.y)?0.:n-1.;
  vec3 id=vec3(ix+floor(W*7.)*.13,iy,q0*.173+floor(N.x*3.+.5));float r1=h31(id),r2=h31(id+7.),r3=h31(id*1.7+3.);
  // above the eaves: windows only where a gable leaves room, all of them on tall wide walls
  if(iy>nf+.5){float cx=abs((ix+.5)*B+mg-W*.5),yt=gh+(iy-1.)*fh+s+h;if(st==11||nf<.5||W<14.&&cx+w*.5+.3>W*.5-(yt-H)*1.05)cells=false;}
@@ -94,7 +97,7 @@ void facadeL(inout vec3 c,vec3 L){
  if(grand&&nf>.5){float d=v-gh;c=mix(c,trim*1.05,iv(d,-.18,.12,gE.y));c*=1.-.5*iv(d,-.26,-.18,gE.y)-.0;c*=1.+.12*iv(d,.07,.12,gE.y);
   float t=v-(H-.62);c=mix(c,trim,iv(t,0.,.62,gE.y));c*=1.-.45*iv(t,-.06,0.,gE.y);c*=1.-.4*rep(u,.42,.17,gE.x)*iv(t,.2,.42,gE.y);}
  if(st==0&&e>.5&&nf>.5)c=mix(c,trim,iv(v-gh,-.08,.08,gE.y));
- if(!shop&&st!=6&&st!=12&&st!=4){float pl=st<=2||st==10?.75:.4;vec3 pc=st<=2||st==5||st==10?sand*.72:wall*.55;c=mix(c,pc*(.85+.25*patchy),iv(v,-9.,pl,gE.y));c*=1.+.18*iv(v,pl-.03,pl,gE.y);}
+ if(!shop&&st!=6&&st!=12&&st!=4){float pl=st<=2||st==10?.75:.4;vec3 pc=st<=2||st==5||st==10?sand*.72:wall*.55;pl+=gb;c=mix(c,pc*(.85+.25*patchy),iv(v,-19.,pl,gE.y));c*=1.+.18*iv(v,pl-.03,pl,gE.y);}
  // rain pipe near one corner, gutter
  bool pitched=st!=4&&st!=6&&st!=13&&st!=7&&st!=12;
  if(W>7.&&pitched&&e+a*.4<.95){float d=(u-(b<.5?.24:W-.24))/.05;vec3 pc=(st==0||st==2?vec3(.2,.13,.09):vec3(.36,.36,.34))*(.55+.6*sqrt(max(0.,1.-d*d*.9)));c*=1.-.35*iv(d*.05+so.x*.02,-.08,.08,gE.x);c=mix(c,pc*(1.-.3*rep(v,2.,.06,gE.y)),iv(d*.05,-.05,.05,gE.x));}
@@ -110,9 +113,10 @@ void facadeL(inout vec3 c,vec3 L){
  #define HASB(i,j) (bd>.5&&(j)>(st<=2?1.5:.5)&&(j)<=nf&&h31(vec3((i),q0*.31,floor(W)))<(st<=2?.24:.42))
  bool bal=HASB(ix,iy);if(bal){s=.03;h=min(2.3*fh/ff,fh-.35);w=st<=2?w:max(w,1.7);}
  // ---- entrance door
- bool door=g0&&!shop&&W>5.&&st!=11&&st!=12&&ix==floor(e*n*.999)&&gh>2.4;if(door){w=st==5||st==10?1.7:min(1.15,B-.2);s=.12;h=min(2.35,gh-.4);sw=max(sw,.1);rv=.3;}
+ bool door=g0&&!shop&&W>5.&&st!=11&&st!=12&&ix==di&&gh>2.4&&gb<gh-2.2;if(door){w=st==5||st==10?1.7:min(1.15,B-.2);s=.12+gb;h=min(2.35,gh-.4-gb);sw=max(sw,.1);rv=.3;}
  if(shop){w=B-.42;s=.42;h=gh-1.35;sw=0.;rv=.12;}
- bool sdoor=shop&&(ix==floor(e*n*.999));
+ bool sdoor=shop&&ix==di;
+ if(slo&&g0&&!shop&&!door){float up=gb+.95-s;if(up>0.){if(h-up>.65){s+=up;h-=up;}else w=h=sw=0.;}} // rising street: windows get shorter, then stop
  vec2 p=vec2(fx,fy);float arch=0.;if(st==11||st==0&&shops&&g0&&b<.45||(st==10&&b<.4&&iy==nf))arch=w*.5;if(shop&&arch>0.)arch=min(w*.5,1.1);
  // surround
  if(sw>0.){vec2 z=p;float o=0.;if(arch>0.&&z.y>s+h-arch){float l=length(vec2(max(abs(z.x)-(w*.5-arch),0.),z.y-(s+h-arch)));o=iv(l,-9.,arch+sw,max(gE.x,gE.y));}else o=rc(z,vec2(-w*.5-sw,s-(door?.2:sw*.9)),vec2(w*.5+sw,s+h+sw));
@@ -124,7 +128,7 @@ void facadeL(inout vec3 c,vec3 L){
  // streaks below sills
  if(near>0.&&!shop&&!door)c*=1.-.16*near*smoothstep(-1.1,0.,fy-s)*step(fy,s)*step(abs(fx),w*.5+.1)*n3(vec3(u*9.,q0,v*.5));
  // folding shutters, hinged open against the wall
- bool shut=(st==0||st==9&&b<.7||st==8||st==3&&a<.55||(st==1&&a>.55))&&!shop&&!door&&!bal&&B>w*2.+.16+2.*sw&&!(g0&&st<=1);
+ bool shut=(st==0||st==9&&b<.7||st==8||st==3&&a<.55||(st==1&&a>.55))&&!shop&&!door&&!bal&&w>0.&&B>w*2.+.16+2.*sw&&!(g0&&st<=1);
  bool closed=shut&&r3>.93;
  vec3 sc=a<.3?vec3(.035,.1,.06):a<.45?vec3(.16,.07,.035):a<.65?vec3(.27,.29,.28):a<.8?vec3(.04,.095,.075):a<.9?vec3(.09,.13,.2):vec3(.28,.06,.04);
  if(shut&&!closed){float lw=w*.5,x0=w*.5+max(sw-.05,.03),ax=abs(fx)-x0;vec2 z=vec2(ax,fy-s);
@@ -132,7 +136,7 @@ void facadeL(inout vec3 c,vec3 L){
   float f=max(1.-rc(z,vec2(.05,.07),vec2(lw-.05,h-.07)),iv(abs(z.y-h*.5),-1.,.04,gE.y));float sl=fract(z.y/.052);
   vec3 k=sc*(.9+.15*r1)*mix(mix(.75,.55+.75*sl,1.-smoothstep(.012,.03,gE.y)),1.12,f);c=mix(c,k,rc(z,vec2(0.),vec2(lw,h)));}
  // house number and, on old houses, the year of building
- if(door&&near>0.){vec2 z=p-vec2(w*.5+sw+.24,1.95);float pl=rc(z,vec2(-.16,-.1),vec2(.16,.1));int nr=1+int(e*a*178.),nd=nr>99?3:nr>9?2:1;vec3 k=mix(vec3(.015,.04,.2),vec3(.8),max(number(z,nr,nd,.125),1.-rc(z,vec2(-.15,-.09),vec2(.15,.09))));c=mix(c,k,pl);
+ if(door&&near>0.){ // no number here: systems/signs.js hangs the real ones
   if(st==0&&b>.35){vec2 y=p-vec2(0.,s+h+sw+.16);c=mix(c,trim,rc(y,vec2(-.42,-.15),vec2(.42,.15)));c=mix(c,vec3(.07,.05,.04),.85*number(y,1380+int(a*410.),4,.17));}}
  // ---- the opening
  float inW=rc(p,vec2(-w*.5,s),vec2(w*.5,s+h));if(arch>0.&&p.y>s+h-arch)inW=iv(length(vec2(max(abs(p.x)-(w*.5-arch),0.),p.y-(s+h-arch))),-9.,arch,max(gE.x,gE.y));

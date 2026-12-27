@@ -64,7 +64,7 @@ const finds=[
   b.at(.55,0,.42,.2,()=>{b.box(0,-.05,0,.8,.4,.42,'#7a5233','wood');b.box(0,.35,0,.86,.03,.48,'#8d683f','wood');b.at(.02,.385,0,-.1,()=>{b.box(0,0,0,.62,.006,.4,'#efe6cc');b.box(0,.007,0,.03,.004,.38,'#b8322c');b.box(-.2,.007,0,.1,.004,.38,'#7fb0cc');for(let i=0;i<8;i++)b.box(-.1+(i%2)*.22,.007,-.15+Math.floor(i/2)*.1,.07,.004,.05,'#a58b62')});b.cyl(.32,.39,.12,.03,.03,.04,'#c59a45','gold',12)});
   dog(b,.35,0,1.75,-1.2,'#8a5f38',{sit:1,ear:'#4a3222'});b.text('SEEFELDSTRASSE\n1836–1839',.55,.13,.68,{size:.075,color:'#efe6cc',bg:'#4a3222',font:'Georgia,serif'});return b}},
 
-{id:'seefeld-riesbach',title:'Counter closed since 1893',caption:'Riesbach was a municipality of its own until 1893, when Zurich swallowed it and eleven neighbours. One clerk has not been informed.',hint:'A desk stands on the pavement of Feldeggstrasse, waiting for one last stamp.',x:1087.3,z:1420.3,ry:-2.82,build(kit){const b=make(kit);
+{id:'seefeld-riesbach',title:'Counter closed since 1893',caption:'Riesbach was a municipality of its own until 1893, when Zurich swallowed it and ten neighbours. One clerk has not been informed.',hint:'A desk stands on the pavement of Feldeggstrasse, waiting for one last stamp.',x:1087.3,z:1420.3,ry:-2.82,build(kit){const b=make(kit);
   b.box(0,-.1,.95,1.7,.86,.6,'#6b4a30','wood').box(0,.76,.95,1.86,.05,.74,'#7d5636','wood');for(const s of[-1,1])b.box(s*.45,.08,1.26,.62,.56,.02,'#7d5636','wood');
   person(b,0,.16,.45,0,{sit:1,coat:'#2a2d33',beard:'#c9c4b8',bald:1,hands:[[-.32,.68,.42],[.28,.86,.42]],nod:.15});b.box(0,0,.42,.5,.6,.36,'#4a3222','wood');b.box(0,.6,.23,.5,.75,.05,'#4a3222','wood');for(const s of[-1,1])b.at(s*.04,1.42,.56,0,()=>b.torus(0,0,0,.027,.004,'#c59a45','gold',12));
   b.at(.28,.88,.9,0,()=>b.cyl(0,-.06,0,.045,.045,.04,'#2b2b2b','matte',12).cyl(0,-.02,0,.014,.014,.09,'#8a5a32','wood',8).sphere(0,.09,0,.026,'#8a5a32','wood',8));
@@ -213,7 +213,7 @@ const shops=[
 ];
 export default{id:'q-seefeld',name:'Seefeld',x:1185,z:1552,finds,shops,lines:[
  "Exgüsi, isch dä Platz bim Hund no frei?",
- "Früener hets da no drü Beize gha und kei einzigs Yogastudio.",
+ "Früener hät’s da no drei Beize gha und kei einzigs Yogastudio.",
  "Gömmer übere Mittag go schwümme? S Wasser hät zweiezwänzg Grad.",
  "Ich wohn im Seefeld. Also, fasch. Tiefebrunne. Guet, Zollikon.",
  "Mit em Zweier bisch i zäh Minute am Paradeplatz. Mit em Velo i sibe.",

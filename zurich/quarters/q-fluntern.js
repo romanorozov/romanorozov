@@ -58,7 +58,7 @@ const finds=[
    b.box(0,.09,d/2+.013,.075,.4,.004,'#e6d6ae');b.text('iħ ∂ψ/∂t = Ĥψ',0,.15,d/2+.02,{size:.1,color:'#2b211a',weight:700});cat(b,-.02,.14,.04,.05,'#4d4a4f',{white:'#f4f0e8'});b.box(0,.14,.0,.5,.02,.4,'#8aa0b5')});
   b.at(.72,0,.62,-.3,()=>{for(const s of[-1,1])b.box(s*.24,0,0,.035,1.25,.04,'#80582f','wood');b.box(0,.62,.03,.62,.56,.03,'#80582f','wood').box(0,.655,.05,.55,.49,.01,'#27463a');b.text('lebendig  IIII',0,1.03,.06,{size:.062,color:'#f0eee4'});b.text('tot',-.1,.9,.06,{size:.07,color:'#f0eee4'});b.text('beleidigt  IIII IIII',0,.76,.06,{size:.05,color:'#f3d98a'})});
   b.lathe(-.85,0,.95,[[.1,0],[.12,.02],[.1,.07],[.085,.07],[.08,.03]],'#c14f3a','paint',14).cyl(-.85,.03,.95,.08,.08,.02,'#f4f1e8','paint',12)});return lift(b,this,ctx,2.3,1.4)}},
-{id:'fluntern-name',title:'Third time lucky',caption:'Fluntern was written «Fluentrin» around 1150, and an even older «Flobotisreine» may mean the same place. The sign painter charges by the letter.',hint:'Hochstrasse: a man on a ladder with an ancient spelling mistake.',x:1389.1,z:-614.4,ry:-.31,build(kit){const b=make(kit);stage(b,3.4,1.4,()=>{b.box(-.35,1.12,.05,1.9,1.35,.06,'#efe6cd','wood');for(const s of[-1,1]){b.box(-.35,1.79+s*.7,.075,2,.06,.09,'#5b4630','wood');b.box(-.35+s*.97,1.12,.075,.06,1.4,.09,'#5b4630','wood')}
+{id:'fluntern-name',title:'Third time lucky',caption:'Fluntern was written “Fluentrin” around 1150, and an even older “Flobotisreine” may mean the same place. The sign painter charges by the letter.',hint:'Hochstrasse: a man on a ladder with an ancient spelling mistake.',x:1389.1,z:-614.4,ry:-.31,build(kit){const b=make(kit);stage(b,3.4,1.4,()=>{b.box(-.35,1.12,.05,1.9,1.35,.06,'#efe6cd','wood');for(const s of[-1,1]){b.box(-.35,1.79+s*.7,.075,2,.06,.09,'#5b4630','wood');b.box(-.35+s*.97,1.12,.075,.06,1.4,.09,'#5b4630','wood')}
   b.text('Flobotisreine ?',-.35,2.2,.09,{size:.19,color:'#8d7f66'}).text('Fluentrin',-.35,1.84,.09,{size:.21,color:'#6d5d45'}).text('Fluntern',-.35,1.4,.09,{size:.31,color:'#9b2f26',weight:700});b.at(-.35,2.19,.1,0,()=>b.box(0,0,0,1.45,.022,.008,'#9b2f26'),1,0,.05);b.at(-.35,1.83,.1,0,()=>b.box(0,0,0,.98,.022,.008,'#9b2f26'),1,0,-.05);
   b.at(1.2,0,.5,0,()=>{for(const s of[-1,1]){b.at(s*.2,0,.3,0,()=>b.box(0,0,0,.045,1.35,.05,'#c39a5c','wood'),1,-.21);b.at(s*.2,0,-.3,0,()=>b.box(0,0,0,.045,1.35,.05,'#c39a5c','wood'),1,.21)}for(let i=1;i<5;i++)b.box(0,i*.24,.3-i*.052,.4,.03,.07,'#c39a5c','wood');b.box(0,1.28,0,.5,.03,.16,'#a97f45','wood')});
   person(b,1.02,.72,.62,-2.15,{coat:'#f1efe6',legs:'#e6e2d5',hat:'felt',hatCol:'#f1efe6',hair:'#6a4630',hands:[[-.2,.75,.12],[.3,1.12,.38]]});b.tube([[.65,1.86,.72],[.53,1.62,.3],[.49,1.5,.15]],.012,'#80582f','wood',5);
@@ -131,8 +131,8 @@ S(1203.4,-443.4,'Mensa-Flucht','lunch bar','#2f3f4a','#f3d98a')
 ];
 const lines=[
 'Obe uf em Züriberg isch d Luft besser. D Miete leider au.',
-'Losed Si? Das isch kei Töff, das isch de Leu.',
-'S Sächsi isch voll, aber abe gaht s ja vo sälber.',
+'Ghöred Sie? Das isch kei Töff, das isch de Leu.',
+'S Sächsi isch voll, aber abe gaht’s ja vo sälber.',
 'Mir sind nöd arrogant, mir wohned eifach höcher.',
 'Entschuldigung, geht es hier irgendwo auch flach weiter?',
 'Zum Zoo? Immer bergauf, bis jemand trompetet.',
@@ -140,6 +140,6 @@ const lines=[
 'Mein Professor wohnt hier. Ich fahre lieber leise.',
 'Bis 1893 simmer es eigets Dorf gsi. Ich säg ja nur.',
 'Is this the way to Joyce? Straight up, then follow the lions.',
-'I came for one semester. That was eleven years ago.',
+'I came for one term. I have changed my subject three times since, but never the view.',
 'With an e-bike it is a hill. Without, it is a philosophy.'];
 export default{id:'q-fluntern',name:'Fluntern',x:1756,z:-791,finds,shops,lines};

@@ -21,7 +21,7 @@ const finds=[
    b.at(.62,.24,.3,.4,()=>{b.at(0,0,0,0,()=>{b.lathe(0,-.12,0,[[.0,0],[.05,.01],[.05,.15],[.02,.2],[.02,.26]],'#7fb59a','glass',10).cyl(0,.0,0,.03,.03,.1,'#f3ecd6','matte',8)},1,0,PI/2)});
    // a rubber duck: the coastguard
    b.at(.62,.24,.75,.7,()=>{ell(b,0,0,0,.09,.07,.12,'#f4c51f','paint');ell(b,0,.11,.07,.06,.06,.06,'#f4c51f','paint');ell(b,0,.1,.13,.03,.012,.03,'#e2701f','paint',6);for(const s of[-1,1])b.sphere(s*.03,.13,.115,.01,'#111','paint',5)})});
-  b.at(-1.35,0,.75,.25,()=>{b.box(0,-.3,0,.07,1.75,.07,'#8a6a45','wood');b.at(.06,1.18,.05,0,()=>board(b,['SIHL 300 m','(use a boat)'],0,0,0,.78,.34),1,0,.07)});return b}},
+  b.at(-1.35,0,.75,.25,()=>{b.box(0,-.3,0,.07,1.75,.07,'#8a6a45','wood');b.at(.06,1.18,.05,0,()=>board(b,['SIHL 300 m','(nur mit Boot)'],0,0,0,.78,.34),1,0,.07)});return b}},
 
 {id:'werd-turm',title:'Now serving: number 12',caption:'The two Werd towers have housed the city’s finance and social departments since 2004. Please take a number.',hint:'By the towers on Morgartenstrasse, someone has become part of the queue.',...on(-766.4,188.6,-.68),build(kit){const b=make(kit);
   b.box(0,.42,.42,1.9,.06,.42,'#9a6b3f','wood');for(const s of[-1,1])b.box(s*.8,-.4,.42,.06,.82,.38,'#3c4247','metal');
@@ -137,16 +137,16 @@ const finds=[
 const C='#f7f0dc',S=[
 [-629.5,-2.4,-1.34,'Confiserie Eidgenüssli','Confiserie','#7a2f46','#f4dfc0','#f2d5d8'],[-650.3,2.7,1.81,'Optik Adlerauge','Optiker','#1f4f6b',C],[-642.9,37.2,1.81,'Beck Gipfelstürmer','Bäckerei','#e3b86a','#4a2d18','#f0d8a0'],[-622.1,32,-1.36,'Apotheke zum Salbei','Apotheke','#2f6b45','#ffffff'],[-624.1,22.1,-1.36,'Schuhhaus Doppelknopf','Schuhe','#2a2a2e','#e3b545'],
 [-661.1,-12.5,-2.85,'Tigrillo','Taquería','#d4622a','#fff3cf','#e9a63a'],[-677.5,-26.8,.23,'Kino Augenschmaus','Kino','#1d1d22','#ffd23c'],[-692.6,-2.4,-2.85,'Zum lauten Lesen','Buchhandlung','#2d4a3e',C],
-[-752.5,-27.9,-.46,'Anatolien Gemüse-Paradies','Lebensmittel','#3f7a44','#ffffff','#cfe3c2'],[-806.5,-35.6,2.68,'Pho Sihl','Vietnamesische Küche','#a92b32','#ffe7a8','#a92b32'],[-819.1,-59.6,-.46,'Handy Doktor Klick','Handy-Reparatur','#1f6f8a','#ffffff'],[-826.3,-45,2.69,'Coiffeur Scheitelpunkt','Coiffeur','#d9d2e4','#4a2f5c'],[-896.2,-79.3,2.7,'Bar Feierobig','Bar','#26282b','#f08a3c'],[-925.5,-93.3,2.69,'Plattfuess','Schallplatten','#ffd23c','#1d1d22'],
-[-738.1,23.1,-2.56,'Trattoria Zia Pina','Ristorante','#2f6b45',C,'#b8392c'],[-761.7,23.7,.39,'Kafi Zwüschehalt','Café','#7c2f28',C,'#f0e6d8'],[-777.8,48.9,-2.56,'Reisebüro Fernweh','Reisebüro','#2f6f9c','#ffffff'],[-799.5,64.8,-2.29,'Schlüssel Haudegen','Schlüsseldienst','#4c5459','#ffd23c'],[-821.9,65.9,1.06,'Blueme Gänsebluemli','Blumen','#e6eef4','#3f7a44','#f3f0e2'],
+[-752.5,-27.9,-.46,'Anatolien Gemüse-Paradies','Lebensmittel','#3f7a44','#ffffff','#cfe3c2'],[-806.5,-35.6,2.68,'Pho Sihl','Vietnamesische Küche','#a92b32','#ffe7a8','#a92b32'],[-819.1,-59.6,-.46,'Handy Doktor Klick','Handy-Reparatur','#1f6f8a','#ffffff'],[-826.3,-45,2.69,'Coiffeur Scheitelpunkt','Coiffeur','#d9d2e4','#4a2f5c'],[-896.2,-79.3,2.7,'Bar Fiirabig','Bar','#26282b','#f08a3c'],[-925.5,-93.3,2.69,'Plattfuess','Schallplatten','#ffd23c','#1d1d22'],
+[-738.1,23.1,-2.56,'Trattoria Isola Secca','Ristorante','#2f6b45',C,'#b8392c'],[-761.7,23.7,.39,'Kafi Zwüschehalt','Café','#7c2f28',C,'#f0e6d8'],[-777.8,48.9,-2.56,'Reisebüro Fernweh','Reisebüro','#2f6f9c','#ffffff'],[-799.5,64.8,-2.29,'Schlüssel Haudegen','Schlüsseldienst','#4c5459','#ffd23c'],[-821.9,65.9,1.06,'Blueme Gänsebluemli','Blumen','#e6eef4','#3f7a44','#f3f0e2'],
 [-865.5,132.3,.54,'Bäckerei Mehlwurm','Bäckerei','#efe2c4','#6b3f1f','#d9b27a'],[-903,154.4,.49,'Velo Kettenreaktion','Velowerkstatt','#1f6f6a',C],[-922.6,164.4,.49,'Damaskus Express','Imbiss','#8c2f4a','#ffe7a8','#e9e3cf'],[-913,183,-2.65,'Nähatelier Fadenschein','Änderungsschneiderei','#cbb7d6','#3b2750'],[-932.5,192.8,-2.65,'Brocki Wiedersehen','Brockenhaus','#7a5233',C],
-[-810.9,28.9,-2.88,'Tibet Stübli Momo','Restaurant','#b5532c','#ffe7a8','#e3b545'],[-845.7,27,.26,'Papeterie Eselsohr','Papeterie','#e9e0c8','#23407a'],[-903.3,42.5,.29,'Weinladen Rebellion','Weinhandlung','#5b1f33','#f1d9a0'],[-946.6,68.1,-2.83,'Spielwaren Würfelglück','Spielwaren','#d4472f','#fff3cf'],[-997.2,83.9,-2.82,'Padaria Saudade','Pastelaria','#2456a6','#ffffff','#e9eef2'],
+[-810.9,28.9,-2.88,'Tibet Stübli Momo','Restaurant','#b5532c','#ffe7a8','#e3b545'],[-845.7,27,.26,'Papeterie Stempelkissen','Papeterie','#e9e0c8','#23407a'],[-903.3,42.5,.29,'Weinladen Rebellion','Weinhandlung','#5b1f33','#f1d9a0'],[-946.6,68.1,-2.83,'Spielwaren Würfelglück','Spielwaren','#d4472f','#fff3cf'],[-997.2,83.9,-2.82,'Padaria Saudade','Pastelaria','#2456a6','#ffffff','#e9eef2'],
 [-878.8,202.2,-2.19,'Käse Lochmeister','Käserei','#e3b545','#3a2414','#f3e2a8'],[-914.4,225.6,.96,'Buchbinderei Falz & Leim','Buchbinderei','#3f4f5a','#f1e3bd'],[-707.6,200.1,-.1,'Uhren Fünfvoracht','Uhrmacher','#1f3a5c','#e3b545'],[-656.9,194.5,-2.3,'Beiz zum Sihlhecht','Beiz','#3f5a34','#f4d64a'],[-747.7,289.5,.91,'Keramik Scherbengericht','Töpferei','#b5663f',C]];
 const shops=S.map(([x,z,r,name,kind,color,text,awning],i)=>({x:+(x+Math.sin(r)).toFixed(1),z:+(z+Math.cos(r)).toFixed(1),name,kind,color,text,...(awning&&{awning}),...(i%3===0&&{blade:true})}));
 export default{id:'q-werd',name:'Werd',x:-912,z:158,finds,shops,lines:[
-'Werd isch e Insle. Fröged Sie de Maa mit em Palme.',
+'Werd isch e Insle. Fröged Sie de Maa mit de Palme.',
 'Ich ha am Donnschtig Wöschtag. Nöd am Mittwuch. Am Donnschtig!',
-'Triffsch mi am Stauffacher? Ja, uf dere Siite. Nei, uf dr andere.',
+'Triffsch mi am Stauffacher? Ja, uf dere Siite. Nei, uf de andere.',
 'Bim Stauffacher umstiige isch au en Sport.',
 'Mir händ e Wonig gfunde! Im Traum halt.',
 'Stöck, Wiis, Stich. Und de Hund zellt nöd.',

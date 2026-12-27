@@ -142,6 +142,6 @@ export default{id:'q-oberstrass',name:'Oberstrass',x:915,z:-1557,finds,shops,lin
 'Ich schreibe an meiner Doktorarbeit. Nein, fragen Sie bitte nicht, seit wann.',
 'Unterstrass liegt unten, Oberstrass liegt oben. Mehr Geografie braucht es nicht.',
 'Dieses Haus hat keinen Lift, aber sehr gesunde Mieter.',
-'I came for one semester. That was eleven years ago.',
+'I came for one semester. The hill has done more for my legs than for my degree.',
 'Is it uphill all the way? Only in this direction.',
 'My landlord says it has a lake view. You need the ladder.']};

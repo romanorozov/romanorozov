@@ -106,11 +106,11 @@ const shops=S.map(([x,z,name,kind,color,text,awning],i)=>({x,z,name,kind,color,t
 
 export default{id:'q-affoltern',name:'Affoltern',x:-2001,z:-4964,finds,shops,lines:[
 'Nei, nöd Affoltern am Albis. Das ander. Das richtige.',
-'Am Zehntehusplatz umstiige, und denn aalüüte, wänn verlore gaasch.',
+'Am Zehntehusplatz umstiige, und dänn aalüüte, wänn verlore gahsch.',
 'Ich bi no uf de Wise gschlittlet, wo jetz dini Tüüfgarage isch.',
 'Gömmer an Katzesee? Aber nume, wänn du s Badtuech treisch.',
 'S Tram chunnt. S isch nume no nöd da.',
-'Wer het am Mittwuch i minere Wöschchuchi gwäsche?',
+'Wer hät am Mittwuch i minere Wöschchuchi gwäsche?',
 'Hier war früher alles Feld. Und der Bauer war schneller als der Bus.',
 'Seit 1934 gehören wir zu Zürich. Man gewöhnt sich daran.',
 'Der Fuchs war wieder da. Er grüsst wenigstens.',

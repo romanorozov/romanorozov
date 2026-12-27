@@ -6,7 +6,7 @@
 import {J,Z} from './traffic-lights-data.js';
 const {hypot,sin,cos,abs,PI}=Math,NEAR=330,hash=n=>{const s=sin(n*91.7+3.1)*43758.5453;return s-Math.floor(s)};
 const YEL=3,CLEAR=2,RY=1.1,WALKOFF=7,BIKE=1.6; // seconds; walkers lose their green early, bicycles start first
-const SAY=['Hoppla, das isch rot gsi! Rot gilt au fürs Velo: das choscht 60 Franke.','Rot! D Tante am Trottoir hät de Chopf gschüttlet.','Das isch rot gsi. Z Züri wartet mer – und lueget derwile is Schaufenschter.','He, rot! S nächscht Mal es Päuseli mache, gäll.'];
+const SAY=['Hoppla, das isch rot gsi! Rot gilt au fürs Velo: das choschtet 60 Franke.','Rot! D Tante am Trottoir hät de Chopf gschüttlet.','Das isch rot gsi. Z Züri wartet mer und lueget derwiil is Schaufänschter.','He, rot! S nächscht Mal es Päuseli mache, gäll.'];
 const COL={red:[1,0,0],ry:[1,1,0],yellow:[0,1,0],green:[0,0,1]};
 export default {id:'traffic-lights',order:29,
 init(ctx){this.ctx=ctx;this.J=J;this.by=new Map();this.live=[];this.fl={};this.t=0;this.fx=1e9;this.fz=1e9;this.dirty=true;this.sayAt=-1e9;this.said=0;this.clock=0;

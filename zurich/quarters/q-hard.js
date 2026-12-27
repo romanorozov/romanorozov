@@ -107,7 +107,7 @@ const finds=[
    cat(b,-.75,.05,.8,.5,'#e9e2d2');b.at(-.75,.43,.83,.5,()=>b.torus(0,-.1,0,.06,.01,'#c2322b','matte',10));b.at(1.05,0,.6,-.4,()=>{b.cyl(0,.05,0,.02,.02,1.15,'#26282b','metal',7);for(let i=0;i<5;i++)b.box(-.1+i*.05,.9-(i%2)*.02,.02,.035,.2,.02,['#7a4a2a','#d9a441','#2a211c','#a5482f','#e9dfc4'][i])})});
   ['z','Z','Z'].forEach((s,i)=>b.text(s,.75+i*.16,2.1+i*.13,1.22,{size:.14+i*.05,color:'#23407a'}));
   b.at(1.62,1.2,.32,0,()=>{b.cyl(0,-.08,0,.09,.09,.08,'#c9ced1','metal',14).cyl(0,0,0,.075,.075,.7,'#f4f1ea','paint',16).cyl(0,.7,0,.09,.09,.08,'#c9ced1','metal',14);for(let k=0;k<2;k++){const p=[];for(let i=0;i<=14;i++){const a=i/14*PI*3+k*PI;p.push([Math.sin(a)*.077,.03+i/14*.64,Math.cos(a)*.077])}b.tube(p,.02,k?'#2456a6':'#c2322b','paint',5,true)}b.box(0,.3,-.18,.05,.05,.24,'#3a4348','metal')});
-  board(b,'COIFFEUR NICKERCHEN',0,2.78,1.24,.17,'#f1d9a0','#2f5560');b.text('Bin gliich zrugg',-.75,.72,1.18,{size:.07,color:'#23262b',bg:'#fffdf4'});return b}},
+  board(b,'COIFFEUR NICKERCHEN',0,2.78,1.24,.17,'#f1d9a0','#2f5560');b.text('Bin gli zrugg',-.75,.72,1.18,{size:.07,color:'#23262b',bg:'#fffdf4'});return b}},
 
 {id:'hard-schach',title:'Pigeon takes queen',caption:'Two old friends have played in the Bullingerhof every day for years. Today a third player joined, and he does not know the rules.',hint:'A chess table by the green courtyard of the Bullingerhof.',x:-1927.9,z:-708.8,ry:1,build(kit){const b=make(kit);
   table(b,0,1.5,.85,.75,.74,'#8d683f');b.at(0,.75,1.5,0,()=>{for(let i=0;i<8;i++)for(let j=0;j<8;j++)b.box(-.28+i*.08,0,-.28+j*.08,.079,.012,.079,(i+j)%2?'#3a2418':'#f1e3bd','wood');const pc=(i,j,h,c)=>b.lathe(-.28+i*.08,.012,-.28+j*.08,[[.026,0],[.024,.015],[.012,.03],[.01,h-.03],[.02,h-.018],[0,h]],c,'paint',8);
@@ -133,18 +133,18 @@ const finds=[
 ];
 // shop signs: [wall x, wall z, wall heading, name, trade, board, letters, awning]; hung one metre in front so the right wall is found
 const C='#f7f0dc',S=[
-[-1786.6,-1004.5,1,'Hardbrugg-Kiosk','Kiosk','#e3b545','#23262b'],[-1798.5,-986,1,'Pizzeria Quattro Türme','Pizzeria','#2f6b45',C,'#b8392c'],[-1810.5,-967.5,1,'Lavanderia Schuum','Waschsalon','#8fc0c4','#1f3a5c'],[-1822.3,-949,1,'Nähatelier Fadegrad','Schneiderei','#6b3f4a',C],[-1808.9,-914.2,-2.14,'Injera Haus Habesha','Restaurant','#3f6b45','#ffd23c'],[-1850.7,-904.9,1,'Velo Rennbahn','Velowerkstatt','#7c2f28',C],[-1862.7,-886.2,1.01,'Beck Hardbrot','Bäckerei','#e8c98a','#4a2d18','#e8c98a'],
+[-1786.6,-1004.5,1,'Hardbrugg-Kiosk','Kiosk','#e3b545','#23262b'],[-1798.5,-986,1,'Pizzeria Quattro Türme','Pizzeria','#2f6b45',C,'#b8392c'],[-1810.5,-967.5,1,'Lavanderia Schuum','Waschsalon','#8fc0c4','#1f3a5c'],[-1822.3,-949,1,'Nähatelier Doppelstich','Schneiderei','#6b3f4a',C],[-1808.9,-914.2,-2.14,'Injera Haus Habesha','Restaurant','#3f6b45','#ffd23c'],[-1850.7,-904.9,1,'Velo Rennbahn','Velowerkstatt','#7c2f28',C],[-1862.7,-886.2,1.01,'Beck Hardbrot','Bäckerei','#e8c98a','#4a2d18','#e8c98a'],
 [-1819,-1035.5,2.57,'Bar Nullsibni','Bar','#1d1d22','#ff8a5c'],[-1740.9,-985.5,2.57,'Döner Ecke Hardplatz','Kebab','#a92b32',C],[-1713.8,-968.1,2.57,'Café Endhaltestell','Café','#23407a',C,'#dfe9f2'],
 [-1659.1,-970.4,2.52,'Autoteile Schrübli','Autoteile','#3a4348','#ffd23c'],[-1615.5,-938.9,2.51,'Mercearia Saudade','Lebensmittel','#2f6b45',C,'#f3efe2'],[-1597.7,-925.9,2.52,'Balkan Grill Ćevap','Grill','#7a2f28','#ffd98a'],[-1579.7,-913.4,2.51,'Funk & Röhre','Radio und TV','#d4622a',C],
 [-1678.7,-929.3,-1.37,'Türkis Market','Quartierladen','#1f8a8a',C,'#1f8a8a'],[-1706.6,-946.1,1.77,'Schlüssel Bärti','Schlüsseldienst','#e3b545','#23262b'],[-1661.4,-844,-1.36,'Zum Güggel','Beiz','#5a3320','#f1d9a0'],[-1657.8,-826.1,-1.38,'Gelateria Pistacchiosa','Gelateria','#a9c98a','#3a2418','#f3efe2'],[-1652.6,-800.8,-1.37,'Buch & Brunnen','Buchhandlung','#23407a',C],[-1649.4,-648.9,1.69,'Kafi Bulli','Café','#7a3f1f',C,'#f0dfc4'],
 [-1612.5,-730,1.18,'Blueme Zyprässli','Blumen','#4f7a55',C,'#e6f0e0'],[-1602,-747.7,.84,'Yoga im Chäller','Yoga','#d9d2e4','#4a2f5c'],[-1572.6,-780.5,.84,'Töpferei Drehwurm','Keramik','#b5663f',C],
 [-1694.3,-615.4,2.74,'Brocki Trouvaille','Brockenhaus','#7a5233',C],[-1666.2,-625.4,-.4,'Wii & Wasser','Weinhandlung','#5b1f33','#f1d9a0'],
-[-2088.3,-573.2,.19,'Apotheke zur Schleife','Apotheke','#f3f3ee','#2f7a4a'],[-2062.6,-510.6,-3,'Tramstübli Albis','Restaurant','#23407a',C],[-2057,-583.2,1,'Sushi Nora','Take-away','#1d1d22','#ff8a7a'],[-2030.7,-624.4,1,'Musig Tuusigton','Instrumente','#3b2750','#e3b545'],[-2017.3,-589.7,-2.14,'Optik Durchblick','Optiker','#dfe9f2','#1f3a5c'],
+[-2088.3,-573.2,.19,'Apotheke zur Schleife','Apotheke','#f3f3ee','#2f7a4a'],[-2062.6,-510.6,-3,'Tramstübli Albis','Restaurant','#23407a',C],[-2057,-583.2,1,'Sushi Nora','Take-away','#1d1d22','#ff8a7a'],[-2030.7,-624.4,1,'Musig Tuusigton','Instrumente','#3b2750','#e3b545'],[-2017.3,-589.7,-2.14,'Optik Adlerblick','Optiker','#dfe9f2','#1f3a5c'],
 [-2154,-534.1,.31,'Tamil Spice Corner','Lebensmittel','#d4622a','#fff3cf','#d4622a'],[-2212.4,-492.9,-2.84,'Metzgerei Wädli','Metzgerei','#a92b32',C,'#f3efe2'],[-2268.1,-1202.9,-.55,'Znüni-Egge Herdern','Imbiss','#e8b52e','#3a2414'],[-2239.6,-1258.7,-2.27,'Stiefel & Schürze','Berufskleider','#3d5a73',C]];
 const shops=S.map(([x,z,r,name,kind,color,text,awning],i)=>({x:+(x+Math.sin(r)).toFixed(1),z:+(z+Math.cos(r)).toFixed(1),name,kind,color,text,...(awning&&{awning}),...(i%3===0&&{blade:true})}));
 export default{id:'q-hard',name:'Hard',x:-2174,z:-1047,finds:finds.map(f=>({r:7,...f})),shops,lines:[
 'D Hardau gsehsch vo überall. Usser vo mim Balkon, det gsehsch nume d Hardau.',
-'Ich wohne im einedriissigschte Stock. De Lift isch mis Wohnzimmer.',
+'Ich wohn im einedriissgischte Stock. De Lift isch mini Stube.',
 'Hard isch s Quartier. Mir sind eigentlich ganz weich.',
 'Am Bullingerplatz bim Brunne, wo suscht?',
 'Exgüsi, isch das de Achti oder hani scho wider s falsche Tram?',

@@ -30,7 +30,7 @@ const finds=[
   b.text('Cassiopeia (oder Wollishofen)',1.05,.67,-.165,{size:.07,color:'#e8edf6'});cat(b,.55,0,.35,-.5,'#5a5d63');return b}},
 {id:'wollishofen-1893',title:'Still thinking it over',caption:'Wollishofen became part of the city in 1893, against its own will. This farmer has asked for a little more time.',hint:'A placard and a cow on Kilchbergstrasse, just west of the old church.',x:-358.4,z:3356.6,ry:.42,build(kit){const b=make(kit);cow(b,-.75,0,.35,.75);
   b.cyl(.9,-.3,.2,.2,.2,.68,'#b9c0c2','metal',14).cyl(.9,.38,.2,.2,.13,.1,'#b9c0c2','metal',14).cyl(.9,.46,.2,.15,.15,.045,'#a9b0b3','metal',14);person(b,.9,0,.2,-.1,{sit:1,coat:'#3a5f8c',legs:'#5b4a38',hat:'felt',hatCol:'#c9ab62',beard:'#cfcac0',hair:'#cfcac0',hands:[[-.2,.72,.25],[.33,.92,.25]]});
-  b.cyl(1.23,-.3,.43,.022,.022,2.35,'#8a6238','wood',6).box(1.23,1.75,.47,1.55,.62,.04,'#f3ecd8','wood').text('Wollishofe',1.23,2.2,.5,{size:.18,color:'#23407a',weight:700}).text('blibt es Dorf!',1.23,1.95,.5,{size:.15,color:'#b8322c',weight:700});
+  b.cyl(1.23,-.3,.43,.022,.022,2.35,'#8a6238','wood',6).box(1.23,1.75,.47,1.55,.62,.04,'#f3ecd8','wood').text('Wollishofe',1.23,2.2,.5,{size:.18,color:'#23407a',weight:700}).text('bliibt es Dorf!',1.23,1.95,.5,{size:.15,color:'#b8322c',weight:700});
   b.cyl(1.75,-.3,.1,.17,.17,.62,'#a9b0b3','metal',12).cyl(1.75,.32,.1,.17,.11,.1,'#a9b0b3','metal',12).cyl(1.75,.42,.1,.13,.13,.04,'#a9b0b3','metal',12);return b}},
 {id:'wollishofen-kilchberg',title:'The feet were converted first',caption:'Until Wollishofen’s own church was consecrated in 1702, its farmers walked to Kilchberg for the sermon.',hint:'A row of tired boots beside the old church.',x:-286,z:3329,ry:PI/2,build(kit){const b=make(kit),boot=(x,z,ry,c)=>b.at(x,0,z,ry,()=>{for(const s of[-1,1]){b.cyl(s*.08,.02,0,.055,.065,.3,c,'matte',8);ell(b,s*.08,.06,.07,.055,.06,.13,c);b.box(s*.08,-.1,.05,.11,.12,.26,'#6b4d33')}});
   b.box(0,.42,.1,2.5,.06,.36,'#7a5233','wood');for(const s of[-1,1])b.box(s*1.05,-.4,.1,.08,.84,.32,'#6a4629','wood');
@@ -68,13 +68,13 @@ const C='#f7f0dc',S=[
 [-499.7,3337.4,2.2,'Chäsi Lochfrei','Käserei','#f0c843','#3a2414','#f7e6a8'],[-491.3,3350.4,2.22,'Salon Seebrise','Coiffeur','#7fb2bd','#16323a'],[-478.6,3365.8,2.21,'Optik Wiitblick','Optiker','#23407a','#ffffff'],
 [-508.6,3237.8,.17,'Trattoria Da Nonna Pia','Ristorante','#2f6b45',C,'#b8392c'],[-495.7,3235.4,.18,'Papeterie Eselsbrugg','Papeterie','#e9e0c8','#23407a'],[-482,3232.9,.17,'Velo Rückewind','Velowerkstatt','#1f6f8a',C],[-471.1,3230.9,.19,'Schlüssel Zweitmal','Schlüsseldienst','#33373b','#e3b545'],[-456.8,3228.2,.19,'Metzgerei Wurstzipfel','Metzgerei','#a92b32',C,'#f3efe2'],[-429.6,3223.6,.1,'Brocki Estrichfund','Brockenhaus','#7a5233',C],[-401.4,3218.4,.26,'Spielwaren Purzelbaum','Spielwaren','#e8762c','#fff3cf'],[-375.4,3213.2,.19,'Änderungsatelier Nadelöhr','Schneiderei','#5b3f6b',C],
 [-467.4,3251.2,-2.96,'Buchhandlung Leselicht','Buchhandlung','#2d4a3e',C],[-449.1,3247.8,-2.96,'Café Siebni','Café','#7c2f28',C,'#f0e6d8'],[-416.5,3241.5,-3.05,'Weinkeller Trübeli','Weinhandlung','#5b1f33','#f1d9a0'],[-383.6,3235.6,-3.03,'Lotus Take-away','Thai-Imbiss','#e0a030','#5b1f33'],[-359.1,3231.9,-2.96,'Schuhmacherei Absatz','Schuhmacher','#4a3020','#f1d9a0'],
-[-314.6,3205.6,-2.23,'Töpferei Bronzezyt','Keramik','#b5663f',C],[-294.9,3185.9,-2.25,'Tauchshop Blubber','Tauchsport','#14506b','#bfe6ee'],[-544,3135.2,-1.27,'Yoga im Dritten','Yogastudio','#c9d6b8','#33463a'],[-556.2,3160.6,1.87,'Pizzeria Mezzaluna','Pizzeria','#f4efe2','#b8322c','#2f7a4a'],[-595.4,3040.9,1.98,'Musikhuus Quintesprung','Musikalien','#26282b','#e3b545'],[-562,3078.9,-1.27,'Fahrschule Halbkupplig','Fahrschule','#f0c843','#22252a'],
+[-314.6,3205.6,-2.23,'Töpferei Bronzeziit','Keramik','#b5663f',C],[-294.9,3185.9,-2.25,'Tauchshop Blubber','Tauchsport','#14506b','#bfe6ee'],[-544,3135.2,-1.27,'Yoga im Dritten','Yogastudio','#c9d6b8','#33463a'],[-556.2,3160.6,1.87,'Pizzeria Mezzaluna','Pizzeria','#f4efe2','#b8322c','#2f7a4a'],[-595.4,3040.9,1.98,'Musikhuus Quintesprung','Musikalien','#26282b','#e3b545'],[-562,3078.9,-1.27,'Fahrschule Halbkupplig','Fahrschule','#f0c843','#22252a'],
 [-526.2,3799.3,1.65,'Café Endstation','Café','#23407a','#ffffff','#dfe8f2'],[-532.2,3737.8,1.65,'Drogerie Hustewurz','Drogerie','#4b7a4a',C],[-524.1,3830.2,1.59,'Tierhandlung Schnurrli','Tierhandlung','#e6d2a8','#5a3a22'],[-524.2,3861.1,1.56,'Wösch-Egge','Waschsalon','#6fa8c8','#ffffff'],
 [-227.4,3220.7,1.97,'Segelmacherei Flaute','Segelmacher','#f3f1ea','#1f3a5c'],[-284.1,3074.3,1.83,'Atelier Rostrot','Kunstatelier','#a63a28',C],[-306.9,2992.5,1.85,'Bootsbau Klabauter','Bootsbau','#1f3a5c','#f0c843']];
 const shops=S.map(([x,z,r,name,kind,color,text,awning],i)=>({x:+(x+Math.sin(r)).toFixed(1),z:+(z+Math.cos(r)).toFixed(1),name,kind,color,text,...(awning&&{awning}),...(i%3===0&&{blade:true})}));
 export default{id:'q-wollishofen',name:'Wollishofen',x:-452,z:3299,finds,shops,lines:[
 'Mir sind nöd Züri. Mir sind Wollishofe, eifach mit em Sibner.',
-'Achtzäh drüününzg händ s öis iigmeindet. Mir händ s no nöd ganz verdaut.',
+'1893 händ’s eus iigmeindet. Mir händ’s no nöd ganz verdaut.',
 'Am Morgetal umstiige heisst: s Tram gseh abfahre.',
 'Chunsch au no go bade? S Wasser isch herrlich. Also, chalt.',
 'Uf em Cassiopeiasteg bitte nöd rase, da wird gschlenderet!',
@@ -82,6 +82,6 @@ export default{id:'q-wollishofen',name:'Wollishofen',x:-452,z:3299,finds,shops,l
 'Früher hat man dort Seide gewebt, heute werden Pläne geschmiedet.',
 'Von der Egg aus sieht man den See, die Berge und wer zu spät zur Kirche kommt.',
 'Wir wohnen im Neubühl. Nein, das Dach muss so flach sein.',
-'Der Fuchs war schon da, bevor die Müllabfuhr kam.',
+'Der Fuchs war schon da, bevor die Kehrichtabfuhr kam.',
 'I got off at the last stop by mistake. That was six years ago.',
 'They built an island for an exhibition, and then kept it for picnics.']};

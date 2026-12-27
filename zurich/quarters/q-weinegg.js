@@ -158,7 +158,7 @@ const finds=[
   for(let i=0;i<8;i++)b.box(-1.35+i*.27,.004,.95,.14,.008,.5,'#f2c832');
   // snail waiting with its own number plate
   b.at(-1.55,0,1.4,2.2,()=>{b.tube([[0,.02,-.2],[0,.025,.05],[0,.05,.14],[0,.13,.19]],.03,'#c9b08a','matte',7,true);ell(b,0,.11,-.03,.055,.1,.1,'#b5764a','matte',12);for(const s of[-1,1]){b.at(s*.052,.11,-.03,0,()=>b.at(0,0,0,PI/2,()=>b.torus(0,0,0,.055,.012,'#7d4a2a','matte',14)));b.tube([[s*.012,.14,.19],[s*.03,.22,.23]],.005,'#c9b08a','matte',4);b.sphere(s*.03,.225,.232,.01,'#222','paint',5)}b.box(0,.03,-.235,.11,.035,.006,'#fff')},1.3);
-  panel(b,-.55,.5,-.1,1.25,.42,'#17479e','#8b9094');b.text('Igel-Kindsgi',-.55,.77,-.07,{size:.13,color:'#ffffff',weight:700});b.text('im Gänsemarsch, bitte',-.55,.6,-.07,{size:.07,color:'#f2d67a'});return b}},
+  panel(b,-.55,.5,-.1,1.25,.42,'#17479e','#8b9094');b.text('Igel-Chindsgi',-.55,.77,-.07,{size:.13,color:'#ffffff',weight:700});b.text('im Gänsemarsch, bitte',-.55,.6,-.07,{size:.07,color:'#f2d67a'});return b}},
 
 {id:'weinegg-katzenleiter',title:'Equal access',caption:'Zurich builds ladders so its cats can come and go as they please. In Weineggstrasse the mouse handed in an application as well.',hint:'Two ladders on one wall in Weineggstrasse, one much smaller.',x:2212.2,z:1657.3,ry:2.63,build(kit){const b=mk(kit),w='#a9814f';
   // window with a flap
@@ -219,7 +219,7 @@ export default{id:'q-weinegg',name:'Weinegg',x:2402,z:2091,finds,shops,lines:[
 'Gahsch no uf de Hof? D Ponys warted nöd.',
 'Mir säged immer no Riesbach. Mir sind halt vo da.',
 'De Elfer chunnt grad. Oder isch das d Frieda?',
-'Bim Balgrist bitte langsam, da lauft jede zweit a Chrücke.',
+'Bim Balgrist bitte langsam, da lauft jede Zweit a Chrucke.',
 'Obe bi de Räbe isch d Ussicht gratis. De Wii nöd.',
 'S Büsi a de Weineggstrass hät en eigeni Leitere. Ich han kei Lift.',
 'Im Botanischen Garten ist heute Tropenwetter. Draussen leider auch.',

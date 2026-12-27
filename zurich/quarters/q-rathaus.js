@@ -134,7 +134,7 @@ const finds=[
     for(const s of[-1,1]){limb(b,[[-.28,.92,s*.19],[-.02,.74,s*.25],[.12,.82,s*.05]],.05,'#f4f1ea');b.sphere(.12,.82,s*.05,.05,s0,'matte',8)}b.at(.1,.88,.0,.3,()=>b.box(0,0,0,.24,.01,.32,'#e9e3d2').box(-.05,.012,0,.02,.002,.24,'#444'),1,0,-.15)});
    cat(b,.85,.0,.8,-.6,'#8b8680',{lie:1})});
   b.at(1.5,1.25,.32,0,()=>{b.cyl(0,-.08,0,.09,.09,.08,'#c9ced1','metal',14).cyl(0,0,0,.075,.075,.72,'#f4f1ea','paint',16).cyl(0,.72,0,.09,.09,.08,'#c9ced1','metal',14).sphere(0,.84,0,.07,'#ffe9bd','glow',10);for(let k=0;k<2;k++){const p=[];for(let i=0;i<=14;i++){const a=i/14*PI*3+k*PI;p.push([Math.sin(a)*.077,.03+i/14*.66,Math.cos(a)*.077])}b.tube(p,.02,k?'#2456a6':'#c2322b','paint',5,true)}b.box(0,.3,-.18,.05,.05,.24,'#3a4348','metal')});
-  b.text('SALON FIGARO-LI',0,2.93,1.29,{size:.15,color:'#f1d9a0',bg:'#27434a',font:'Georgia,serif'});b.text('BIN GRAD CHO',.85,1.05,1.22,{size:.06,color:'#27434a',bg:'#f6efdc'});return b}},
+  b.text('SALON FIGARO-LI',0,2.93,1.29,{size:.15,color:'#f1d9a0',bg:'#27434a',font:'Georgia,serif'});b.text('CHUME GRAD',.85,1.05,1.22,{size:.06,color:'#27434a',bg:'#f6efdc'});return b}},
 
 {id:'rathaus-koffer',title:'Cobblestones 1, suitcase 0',caption:'“Five minutes from the station,” said the hotel. It did not mention the paving.',hint:'A small wheel lies alone in Münstergasse. Its owner is not far off.',x:487.4,z:174.1,ry:-1.02,build(kit){const b=make(kit);
   b.at(-.35,0,.62,.12,()=>{b.at(0,.06,0,0,()=>{b.box(0,0,0,.72,.42,.3,'#e8b52e','paint');for(let i=0;i<6;i++)b.box(-.28+i*.112,.02,.152,.03,.38,.012,'#cf9d1f','paint');b.box(0,.2,0,.735,.02,.31,'#4a4a48');for(const x of[-.2,.12])b.at(x,.2,.165,x,()=>b.cyl(0,0,0,.05,.05,.004,x<0?'#c2322b':'#2f6f9c','paint',14),1,PI/2)},1,0,-.05);for(const[x,z]of[[-.36,.1],[-.36,-.1],[.38,-.1]])b.at(x,.1,z,0,()=>b.cyl(0,-.02,0,.04,.04,.03,'#26282b','matte',10),1,PI/2);b.tube([[.36,.4,-.08],[.8,.36,-.08],[.8,.36,.08],[.36,.4,.08]],.012,'#b9bdc0','metal',6)});
@@ -170,8 +170,8 @@ export default{id:'q-rathaus',name:'Rathaus / Niederdorf',x:499,z:28,finds,shops
 'Uf de Gmüesbrugg git’s hüt meh Selfies als Rüebli.',
 'S Niederdorf schlaft nie. Ich scho, im dritte Stock.',
 'Stiig doch ab, uf dene Pflaschterstei schüttlet’s dir ja d Plombe use!',
-'Hämmer no Platz für zwei? Nei? Guet, mir stönd.',
-'Mir händ di chliinschti Chuchi vom Quartier und di gröscht Fondue-Pfanne.',
+'Händ er no Platz für zwei? Nei? Guet, mir stönd.',
+'Mir händ di chliinscht Chuchi vom Quartier und di gröscht Fondue-Pfanne.',
 'Jolifanto bambla! Entschuldigung, das passiert mir in der Spiegelgasse immer.',
 'Früher war hier alles besser. Das hat schon mein Grossvater gesagt.',
 'Nach zweiundzwanzig Uhr bitte nur noch leise lachen.',

@@ -32,6 +32,43 @@
    "name": "Münsterbrücke"
   },
   {
+   "id": "andreasturm",
+   "file": "landmarks/andreasturm.js",
+   "x": 666,
+   "z": -4449,
+   "radius": 2000,
+   "hide": [
+    {
+     "id": "098EBA2D"
+    },
+    {
+     "id": "D6AE0BA3"
+    },
+    {
+     "id": "D94503A7"
+    },
+    {
+     "id": "3430A3CB"
+    },
+    {
+     "id": "D9BCBAA2"
+    }
+   ],
+   "clear": [
+    {
+     "x": 403,
+     "z": -4387,
+     "r": 10
+    },
+    {
+     "x": 425,
+     "z": -4257,
+     "r": 2.2
+    }
+   ],
+   "name": "Andreasturm"
+  },
+  {
    "id": "bahnhofstrasse-bahnhofplatz",
    "file": "landmarks/bahnhofstrasse-bahnhofplatz.js",
    "x": 150,
@@ -250,7 +287,7 @@
     {
      "x": -37.6,
      "z": 1104,
-     "r": 4
+     "r": 5.5
     },
     {
      "x": -104,
@@ -1417,6 +1454,52 @@
     }
    ],
    "name": "Chinagarten"
+  },
+  {
+   "id": "sihlcity",
+   "file": "landmarks/sihlcity.js",
+   "x": -1088,
+   "z": 1640,
+   "radius": 1800,
+   "hide": [
+    {
+     "id": "08A223DD"
+    },
+    {
+     "id": "726CEF07"
+    },
+    {
+     "id": "99808C5F"
+    }
+   ],
+   "clear": [
+    {
+     "x": -1069.5,
+     "z": 1667.5,
+     "r": 2.6
+    },
+    {
+     "x": -1077.5,
+     "z": 1674,
+     "r": 2.6
+    },
+    {
+     "x": -1072,
+     "z": 1677.5,
+     "r": 2.6
+    },
+    {
+     "x": -1066.7,
+     "z": 1674,
+     "r": 2.6
+    },
+    {
+     "x": -1114,
+     "z": 1661.5,
+     "r": 4
+    }
+   ],
+   "name": "Sihlcity"
   },
   {
    "id": "st-peter",
@@ -2683,8 +2766,8 @@
      "title": "The miller’s night shift",
      "caption": "Albisrieden’s old mill stands on Wydlerweg and can be visited. The mice have never needed a ticket.",
      "hint": "Something big and wooden wants to turn on Wydlerweg.",
-     "x": -3974,
-     "z": -248,
+     "x": -3976.3,
+     "z": -246.9,
      "r": 10
     },
     {
@@ -2923,8 +3006,8 @@
     },
     {
      "id": "altwiedikon-ja",
-     "title": "1113 to 23",
-     "caption": "On 9 August 1891 the men of Wiedikon voted to join the city: 1113 yes, 23 no. The 23 are still not talking to anyone.",
+     "title": "1,113 to 23",
+     "caption": "On 9 August 1891 the men of Wiedikon voted to join the city: 1,113 yes, 23 no. The 23 are still not talking to anyone.",
      "hint": "Two piles of paper on Birmensdorferstrasse. One is much smaller.",
      "x": -1288.55,
      "z": 356.81,
@@ -3023,7 +3106,7 @@
     {
      "id": "city-froesche",
      "title": "The ditch strikes back",
-     "caption": "Bahnhofstrasse was once a moat, the Fröschengraben or frogs' ditch. Filling it in began in the 1860s.",
+     "caption": "Bahnhofstrasse was once a moat, the Fröschengraben or frogs’ ditch. Filling it in began in the 1860s.",
      "hint": "Someone is croaking in four parts on Bahnhofstrasse.",
      "x": 60,
      "z": 140,
@@ -3032,7 +3115,7 @@
     {
      "id": "city-maennerbad",
      "title": "Gentlemen first, ducks anyway",
-     "caption": "The wooden men's bath in the Schanzengraben opened in 1864 and is still for men only by day.",
+     "caption": "The wooden men’s bath in the Schanzengraben opened in 1864 and is still for men only by day.",
      "hint": "Striped bathing suits near the moat, on Talstrasse.",
      "x": -235.6,
      "z": 175.5,
@@ -3040,7 +3123,7 @@
     },
     {
      "id": "city-taubenhaus",
-     "title": "Coo d'état",
+     "title": "Coo d’état",
      "caption": "In June 1968 young people demanded a youth centre in the empty Globus store by the station. The night of 29 June became the Globuskrawall.",
      "hint": "A very small demonstration in Schützengasse.",
      "x": 185,
@@ -3059,7 +3142,7 @@
     {
      "id": "city-hamlet",
      "title": "To neigh or not to neigh",
-     "caption": "The theatre on Gessnerallee plays in the army's old stables and riding hall. One actor never left.",
+     "caption": "The theatre on Gessnerallee plays in the army’s old stables and riding hall. One actor never left.",
      "hint": "Follow the smell of hay and greasepaint on Gessnerallee.",
      "x": -249.3,
      "z": -198.2,
@@ -3410,7 +3493,7 @@
     {
      "id": "fluntern-name",
      "title": "Third time lucky",
-     "caption": "Fluntern was written «Fluentrin» around 1150, and an even older «Flobotisreine» may mean the same place. The sign painter charges by the letter.",
+     "caption": "Fluntern was written “Fluentrin” around 1150, and an even older “Flobotisreine” may mean the same place. The sign painter charges by the letter.",
      "hint": "Hochstrasse: a man on a ladder with an ancient spelling mistake.",
      "x": 1389.1,
      "z": -614.4,
@@ -3473,6 +3556,123 @@
    ]
   },
   {
+   "id": "q-friesenberg",
+   "file": "quarters/q-friesenberg.js",
+   "x": -2746,
+   "z": 1384,
+   "name": "Friesenberg",
+   "finds": [
+    {
+     "id": "friesenberg-gartenstadt",
+     "title": "A courgette of the people",
+     "caption": "The Familienheim-Genossenschaft has built in Friesenberg since 1924: a garden city of some 2,300 affordable homes. The vegetables are not regulated by statute. Yet.",
+     "hint": "In Kleinalbis, two neighbours are weighing something enormous.",
+     "x": -2309.98,
+     "z": 1668.06,
+     "r": 10
+    },
+    {
+     "id": "friesenberg-knabenschiessen",
+     "title": "Best boy: a girl",
+     "caption": "The Knabenschiessen has been held at Albisgüetli since 1899. The name means “boys’ shooting”, but since 1991 girls take part too, and they have won it more than once.",
+     "hint": "By the tram loop at Albisgüetli, somebody wears a very large wreath.",
+     "x": -1951.7,
+     "z": 2276.1,
+     "r": 10
+    },
+    {
+     "id": "friesenberg-chilbi",
+     "title": "Pink weather",
+     "caption": "With the shooting comes the Chilbi, one of the biggest fairs in Switzerland. By Monday noon the city is officially sticky.",
+     "hint": "On the square at Albisgüetli a small cloud is hanging far too low.",
+     "x": -1977,
+     "z": 2283,
+     "r": 10
+    },
+    {
+     "id": "friesenberg-uetlibergbahn",
+     "title": "Waiting for snow since 1875",
+     "caption": "The Uetlibergbahn has been climbing Zurich’s own mountain since 1875. In winter people carry sledges up in it. He is early. It is not clear for which winter.",
+     "hint": "On Friesenbergstrasse a man with a sledge looks at the sky.",
+     "x": -2309.76,
+     "z": 1092.94,
+     "r": 10
+    },
+    {
+     "id": "friesenberg-burg",
+     "title": "Ye olde nineteen-twenties",
+     "caption": "Friesenberg castle, first mentioned in 1218, stands in ruins in the wood above. The walls you see today are not medieval: they date from rebuilding in the 1920s. The ghost is checking his papers.",
+     "hint": "On Uetliberghalde, before the wood begins, somebody has been locked out of his own century.",
+     "x": -2153.79,
+     "z": 2172.35,
+     "r": 10
+    },
+    {
+     "id": "friesenberg-lehm",
+     "title": "The hill, slightly rearranged",
+     "caption": "Bricks were fired at the foot of the Uetliberg from the late Middle Ages. The Tiergarten brickworks closed in 1974; much of Zurich is this hill, only squarer. She is keeping one lump round.",
+     "hint": "On Töpferstrasse, Potter Street, listen for a wheel.",
+     "x": -1615,
+     "z": 1518.68,
+     "r": 10
+    },
+    {
+     "id": "friesenberg-katzenleiter",
+     "title": "The residents’ entrance",
+     "caption": "Cat ladders are a Swiss speciality. This one has a landing, a doorbell and right of way from the left.",
+     "hint": "Look up at a house wall on Adolf-Lüchinger-Strasse.",
+     "x": -2214.91,
+     "z": 1886.54,
+     "r": 10
+    },
+    {
+     "id": "friesenberg-fondue",
+     "title": "Whoever drops the bread",
+     "caption": "… does the washing-up. Fondue on the balcony, so the flat does not smell until Easter. Now the whole of Arbentalstrasse does.",
+     "hint": "On Arbentalstrasse, follow your nose to a low balcony.",
+     "x": -2233.31,
+     "z": 1426.24,
+     "r": 10
+    },
+    {
+     "id": "friesenberg-fuchs",
+     "title": "Collection day, unofficial",
+     "caption": "City foxes live well in Zurich. This one separates glass, paper and Cervelat with great care.",
+     "hint": "By the bins on Borrweg, a quiet clinking.",
+     "x": -2289.99,
+     "z": 1304.92,
+     "r": 10
+    },
+    {
+     "id": "friesenberg-rossweidli",
+     "title": "The last horse of Rossweidli",
+     "caption": "Im Rossweidli: “in the little horse pasture”. The horses have gone, the name has stayed, and somebody has kept a representative.",
+     "hint": "In the row houses Im Rossweidli, something is eating the hedge.",
+     "x": -2373.82,
+     "z": 1755.9,
+     "r": 10
+    },
+    {
+     "id": "friesenberg-brombeeri",
+     "title": "Not one eaten, she swears",
+     "caption": "Brombeeriweg is Swiss German for Blackberry Lane. The basket is empty, the season was poor, and please do not look at her hands.",
+     "hint": "On Brombeeriweg, a hedge, a ladder and a guilty expression.",
+     "x": -1968.19,
+     "z": 1695.81,
+     "r": 10
+    },
+    {
+     "id": "friesenberg-imker",
+     "title": "Thirty thousand on night shift",
+     "caption": "There are hives all around the garden city. The beekeeper rests after lunch; his staff do not.",
+     "hint": "Im Hagacker, a gentle hum, and a gentle snore.",
+     "x": -2263.64,
+     "z": 1562.9,
+     "r": 10
+    }
+   ]
+  },
+  {
    "id": "q-gewerbeschule",
    "file": "quarters/q-gewerbeschule.js",
    "x": -441,
@@ -3500,7 +3700,7 @@
     {
      "id": "gewerbeschule-kino",
      "title": "Not suitable for pigeons",
-     "caption": "Films have been shown under the open sky on Röntgenplatz every summer since 1985. Tonight's thriller has emptied the front row.",
+     "caption": "Films have been shown under the open sky on Röntgenplatz every summer since 1985. Tonight’s thriller has emptied the front row.",
      "hint": "Fabrikstrasse, a few steps from the square: a very small screen and a nervous audience.",
      "x": -797.65,
      "z": -1383.03,
@@ -3734,7 +3934,7 @@
     {
      "id": "hirslanden-abstimmung",
      "title": "Seventy-six ayes, twenty-four grumbles",
-     "caption": "76 percent voted to join Zurich, and in 1893 the village became city. He is counting again, just in case.",
+     "caption": "76 per cent voted to join Zurich, and in 1893 the village became city. He is counting again, just in case.",
      "hint": "A hundred ballots on a wall on Freiestrasse, and one man who doubts them.",
      "x": 2197.2,
      "z": 1360,
@@ -3743,7 +3943,7 @@
     {
      "id": "hirslanden-strom",
      "title": "Do not unplug",
-     "caption": "In March 1894 the city's first electric trams rolled out of the Burgwies depot, which came with its own power station.",
+     "caption": "In March 1894 the city’s first electric trams rolled out of the Burgwies depot, which came with its own power station.",
      "hint": "A very small tram charging on Forchstrasse, across from the depot.",
      "x": 2592.2,
      "z": 1597.9,
@@ -3752,7 +3952,7 @@
     {
      "id": "hirslanden-knechte",
      "title": "The farmhands left their boots",
-     "caption": "The farmhands' house by the mill is a neighbourhood meeting place today. The coffee is on, the geraniums are in size 44.",
+     "caption": "The farmhands’ house by the mill is a neighbourhood meeting place today. The coffee is on, the geraniums are in size 44.",
      "hint": "Flowering footwear beside the Quartiertreff, just off Forchstrasse.",
      "x": 2529.7,
      "z": 1602.1,
@@ -3860,7 +4060,7 @@
     {
      "id": "hirzenbach-helen-keller",
      "title": "W-A-T-E-R",
-     "caption": "This path is named after Helen Keller, the deafblind writer. In 1887, at a pump, she understood her first word. The page spells it in Braille.",
+     "caption": "The street sign here says Helen Keller. In 1887, at a pump, the deafblind girl who became a writer understood her first word. The page spells it in Braille.",
      "hint": "By the footpath behind the tram loop, an old pump is running.",
      "x": 3991.5,
      "z": -3377.5,
@@ -3905,7 +4105,7 @@
     {
      "id": "hirzenbach-katzenlift",
      "title": "The lift is being serviced",
-     "caption": "Eleventh floor, no lift, one cat. The neighbours have found a solution and the cat has found a way to look down on them.",
+     "caption": "Third floor, no lift, one cat. The neighbours have found a solution and the cat has found a way to look down on them.",
      "hint": "Look up the foot of the tower on Grosswiesenstrasse.",
      "x": 3887.2,
      "z": -3395.5,
@@ -3916,8 +4116,8 @@
      "title": "Back in December",
      "caption": "The sledge was only left here for a minute. It has since taken up sunbathing.",
      "hint": "A sunshade on the grass by Luchswiesenstrasse, but nobody under it.",
-     "x": 3588.4,
-     "z": -3493.7,
+     "x": 3587,
+     "z": -3493.2,
      "r": 10
     },
     {
@@ -4220,7 +4420,7 @@
     {
      "id": "hottingen-gemeinde",
      "title": "Nobody told him",
-     "caption": "On 1 January 1893 Hottingen and ten other communes became part of the city of Zurich. One post is still manned.",
+     "caption": "On 1 January 1893 Hottingen and ten other municipalities became part of the city of Zurich. One post is still manned.",
      "hint": "A red-and-white barrier on Hottingerstrasse. Have your papers ready.",
      "x": 1333.5,
      "z": 417.5,
@@ -4372,7 +4572,7 @@
     },
     {
      "id": "langstrasse-schach",
-     "title": "Pigeon to E4",
+     "title": "Pigeon to e4",
      "caption": "She knocks over the pieces, walks across the board and coos as if she had won. He has asked for a rematch.",
      "hint": "A very slow game at the edge of the Bäckeranlage park.",
      "x": -976,
@@ -4455,9 +4655,9 @@
      "id": "leimbach-hochregal",
      "title": "Third aisle, forty up",
      "caption": "In 1968 Leimbach got what was then the largest mechanical high-bay warehouse in Europe. Some people here still stack that way.",
-     "hint": "Behind the little works building on Leimbachstrasse: look up at the jam.",
-     "x": -1346.28,
-     "z": 4427.37,
+     "hint": "On Leimbachstrasse, just across from the station: look up at the jam.",
+     "x": -1366.02,
+     "z": 4425.03,
      "r": 10
     },
     {
@@ -4696,7 +4896,7 @@
     },
     {
      "id": "muehlebach-alphorn",
-     "title": "Neighbourly at sixteen feet",
+     "title": "Three and a half metres of neighbour",
      "caption": "House rules say no loud music after ten at night. They say nothing about a window that is too small for an alphorn.",
      "hint": "Follow the long wooden tube in Florastrasse.",
      "x": 1198,
@@ -5113,8 +5313,8 @@
      "title": "Retired, 1810 model",
      "caption": "The wooden Aubrugg of 1810 could not cope with modern traffic. In 1977 it was put up again across the Glatt, for walkers only. The beaver has inspected the oak.",
      "hint": "A very small covered bridge near the Glatt, and a surveyor with a flat tail.",
-     "x": 2202.5,
-     "z": -4349,
+     "x": 2203,
+     "z": -4347.2,
      "r": 10
     },
     {
@@ -5346,7 +5546,7 @@
      "id": "seebach-katzenbach",
      "title": "Written by the cat",
      "caption": "Seebach is named after its stream. The stream itself changed its name later: today it is the Katzenbach.",
-     "hint": "Someone with paws has been correcting a sign on the Katzenbachstrasse.",
+     "hint": "Someone with paws has been correcting a sign on Katzenbachstrasse.",
      "x": 630.4,
      "z": -5528.71,
      "r": 10
@@ -5364,7 +5564,7 @@
      "id": "seebach-ja",
      "title": "One lonely Nei",
      "caption": "In 1931 Seebach voted by an overwhelming majority to join Zurich. On 1 January 1934 the village woke up as part of the city.",
-     "hint": "Slips of paper are still being counted on the Seebacherstrasse.",
+     "hint": "Slips of paper are still being counted on Seebacherstrasse.",
      "x": 373.37,
      "z": -5527.29,
      "r": 10
@@ -5390,7 +5590,7 @@
     {
      "id": "seebach-honig",
      "title": "Honesty box, guarded by 40,000",
-     "caption": "On the Honigstrasse the honey sells itself. Exact change is appreciated, and so is walking slowly.",
+     "caption": "On Honigstrasse the honey sells itself. Exact change is appreciated, and so is walking slowly.",
      "hint": "Follow the humming along the street with the sweetest name in Seebach.",
      "x": 423.66,
      "z": -5873.66,
@@ -5417,7 +5617,7 @@
     {
      "id": "seebach-fondue",
      "title": "Whoever drops the bread",
-     "caption": "...washes up. That is the law from here to Geneva, and the cat on the ladder has come as a witness.",
+     "caption": "… washes up. That is the law from here to Geneva, and the cat on the ladder has come as a witness.",
      "hint": "A low balcony on the Höhenring smells of Gruyère and white wine.",
      "x": 477.88,
      "z": -5184.44,
@@ -5427,7 +5627,7 @@
      "id": "seebach-fuchs",
      "title": "He knows the collection days",
      "caption": "Foxes have been city dwellers in Zurich for decades. This one sorts his glass, paper and cervelat.",
-     "hint": "By the bins on the Köschenrütistrasse somebody with a brush tail is reading.",
+     "hint": "By the bins on Köschenrütistrasse somebody with a bushy tail is reading.",
      "x": -5.13,
      "z": -5579.2,
      "r": 10
@@ -5436,7 +5636,7 @@
      "id": "seebach-coiffeur",
      "title": "Just closing his eyes for a moment",
      "caption": "Coiffeur Traugott has no appointment until four. The customer has no hair since noon.",
-     "hint": "Look for the striped pole on the Schaffhauserstrasse, and ride quietly.",
+     "hint": "Look for the striped pole on Schaffhauserstrasse, and ride quietly.",
      "x": 926.49,
      "z": -5535.9,
      "r": 10
@@ -5462,7 +5662,7 @@
     {
      "id": "seefeld-riesbach",
      "title": "Counter closed since 1893",
-     "caption": "Riesbach was a municipality of its own until 1893, when Zurich swallowed it and eleven neighbours. One clerk has not been informed.",
+     "caption": "Riesbach was a municipality of its own until 1893, when Zurich swallowed it and ten neighbours. One clerk has not been informed.",
      "hint": "A desk stands on the pavement of Feldeggstrasse, waiting for one last stamp.",
      "x": 1087.3,
      "z": 1420.3,
@@ -5597,7 +5797,7 @@
     {
      "id": "sihlfeld-lazarett",
      "title": "Field hospital, teddy ward",
-     "caption": "Henry Dunant, founder of the Red Cross and first winner of the Nobel Peace Prize, rests across the road. The idea still catches on young.",
+     "caption": "Henry Dunant, founder of the Red Cross and co-winner of the first Nobel Peace Prize, rests across the road. The idea still catches on young.",
      "hint": "On Aemtlerstrasse, somebody small is wearing bandages.",
      "x": -1902.2,
      "z": -165.5,
@@ -6091,7 +6291,7 @@
     },
     {
      "id": "wipkingen-wasserwerk",
-     "title": "One percent inspiration",
+     "title": "One per cent inspiration",
      "caption": "The Letten waterworks of 1879 began making electricity in 1892. The inventor on this corner is at one bulb and rising.",
      "hint": "On Wasserwerkstrasse, follow the splashing to the smallest power station in town.",
      "x": -540.78,

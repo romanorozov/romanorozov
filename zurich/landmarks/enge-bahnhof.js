@@ -28,10 +28,14 @@ build(ctx,kit){const b=new kit.Builder();
   b.tube([[0,7,-2.3],[0,5.5,-2.3]],.02,DK).lathe(0,5.05,-2.3,[[.1,0],[.3,.15],[.3,.4],[.08,.55]],'#ffe6b0','glow',12);
   if(i%3===1)b.box(-w*.42,.42,-D+.5,1.3,.07,.42,'#8a6440','wood').box(-w*.42,-.2,-D+.5,1.1,.62,.3,G3,'stone')
  }));
+ // slate roof with its small round-topped dormers, a hand's breadth above the official one
+ const RG=[[18.5,-37.1],[5.9,-28.4],[-1.1,-19.8],[-4.8,-12.5],[-6.7,-6.4],[-8,-.8],[-8.3,5.7],[-7.8,11.1],[-6.7,16],[-4.9,21],[-1.9,27.1],[3.4,34.1],[9.5,39.6]],SL='#4b4c50';
+ for(let i=1;i<13;i++){const e=EAVE[i-1],f=EAVE[i],q=RG[i-1],r=RG[i];b.face([[e[0],10.95,e[1]],[q[0],16.5,q[1]],[r[0],16.5,r[1]],[f[0],10.95,f[1]]],SL,'tile');
+  const mx=(e[0]+f[0])/2,mz=(e[1]+f[1])/2,nx=(q[0]+r[0])/2-mx,nz=(q[1]+r[1])/2-mz,t=.3;b.at(mx+nx*t,10.82+5.5*t,mz+nz*t,Math.atan2(-nx,-nz),()=>b.box(0,-.4,-.3,.9,1,1.3,'#8d9290','metal').slab([[-.33,-.1],[.33,-.1],[.33,.5],[-.33,.5]],.38,.04,'#33424b','glass').at(0,.6,-.95,0,()=>b.cyl(0,0,0,.45,.45,1.3,'#9aa09d','metal',12),1,PI/2))}
  // end piers against the wings
  for(const k of[0,N]){const q=bays[k?N-1:0],p=pts[k];b.at(p[0],0,p[1],q.a,()=>b.box((k?1:-1)*(Math.cos(q.a)*(k?1:-1)<9?.1:0),-1.5,-.3,1.5,12.1,1.3,G,'stone'))}
  // names in bronze letters over the middle doors
- const m=bays[6],T=(s,q,y,o)=>b.at(q.x,0,q.z,q.a,()=>b.text(s,0,y,.32,o));const o={size:.5,color:'#3b3226',weight:600,font:'Georgia,serif'};T('BAHNHOF',bays[5],6.75,o);T('ENGE',bays[7],6.75,o);
+ const m=bays[6],T=(s,q,y,o)=>b.at(q.x,0,q.z,q.a,()=>b.text(s,0,y,.32,o));const o={size:.62,color:'#3b3226',weight:600,font:'Georgia,serif'};T('BAHNHOF',bays[7],6.7,o);T('ENGE',bays[5],6.7,o);
  // SBB sign on the pier
  b.at(m.x,0,m.z,m.a,()=>b.text('Zürich Enge',0,2.95,-3.7,{size:.26,color:'#ffffff',bg:'#1b3f94',glow:.6}));
  return b}};

@@ -7,7 +7,7 @@ const HUT={w:['wine','Glühwein & Punsch','#6f4a2c','#6e1b20'],c:['candles','Che
 // huts: kind, x, z, direction of the front; tables x, z
 const PLACES=[
  {id:'werd',x:162,z:-188,tree:[165.8,-199.5,.3],huts:[['g',150.9,-204,E],['c',150.8,-196.5,E],['t',151,-187,E],['w',158.4,-188.6,E],['b',158,-199.6,E],['r',164.6,-168.2,0]],tables:[[163.6,-189],[166.4,-186.6],[162.7,-185.6]],crowd:[[164.6,-192.6],[166,-192],[167.4,-192.8],[168.9,-191.6],[165.4,-190.9],[167.6,-190.6]]},
- {id:'hb',x:245,z:-469,crystal:[244.5,-470],huts:[['w',237,-476,E],['g',238.2,-466,E],['b',244.4,-460.6,PI],['t',251,-461.8,PI-.3],['r',245.6,-480.4,0],['l',251.8,-478.6,-.35]],tables:[[240,-472.2],[240.6,-463],[248.8,-466],[248.9,-475.6]],crowd:[]},
+ {id:'hb',x:245,z:-466,crystal:[247.8,-467],huts:[['w',243,-472,1.18],['g',239.9,-463.6,1.18],['t',237,-457,1.18],['r',248.6,-475,.15],['l',254.4,-471.2,-.8],['b',254.8,-464.8,-1.35]],tables:[[241.4,-458.4],[249.6,-461.6],[250.8,-471.2]],crowd:[]},
  {id:'rosenhof',x:429,z:21,huts:[['w',419.9,19.4,E],['c',419.9,23.9,E],['l',438.7,19.4,-E],['t',438.7,23.9,-E],['g',428.6,24.6,PI]],tables:[[424,20],[425.4,22.6],[435.2,21.4]],crowd:[]},
  {id:'hirschen',x:468,z:-32,huts:[['w',468.8,-38.6,-E],['b',468.8,-32.6,-E],['g',468.6,-23.2,-E]],tables:[[467.6,-35.6]],crowd:[]},
 ];
@@ -34,8 +34,8 @@ export default{id:'christmas-market',order:45,
     for(const s of[-1,1]){const q=w.wall(x-dz*s*1.6,z+dx*s*1.6,13);W.push(q&&(q.x-x)*-dz*s+(q.z-z)*dx*s>1.2?q:null)}
     if(W[0]&&W[1]){const c=[(W[0].x+W[1].x)/2-X,y+6.6,(W[0].z+W[1].z)/2-Z],e=W.map(q=>[q.x-X,y+7.7,q.z-Z]);P.cable(b,e[0],c,e[1]);for(const q of e)b.box(q[0],q[1]-.06,q[2],.12,.12,.12,'#33383c','metal');
      b.at(c[0],c[1]-(l.star?1:.85),c[2],atan2(dx,dz),()=>{if(l.star)P.star3(b,.9);else P.comet(b,.72);b.tube([[0,l.star?.85:.7,0],[0,l.star?1:.85,0]],.01,'#22262a')})}
-    const q=W[k%2];if(q&&q.width>5){const tx=q.nz,tz=-q.nx,lo=(q.ax-q.x)*tx+(q.az-q.z)*tz,hi=(q.bx-q.x)*tx+(q.bz-q.z)*tz,s=max(min(lo,hi)+1.5,min(max(lo,hi)-1.5,2.6)),wx=q.x+tx*s,wz=q.z+tz*s;if(!taken.some(t=>hypot(t[0]-wx,t[1]-wz)<6)){taken.push([wx,wz]);b.at(wx-X,w.terrain(wx,wz)-y0+3.7,wz-Z,q.ry,()=>P.advent(b,r,String(1+(k*7+l.id.length*3+l.p.length)%24)))}}
-    k++;await pause()}run-=len}return{hot:[],singers:[]}},
+    const q=W[k%2];if(q&&q.width>5){const tx=q.nz,tz=-q.nx,lo=(q.ax-q.x)*tx+(q.az-q.z)*tz,hi=(q.bx-q.x)*tx+(q.bz-q.z)*tz,on=u=>[-1.15,0,1.15].every(v=>{const h=w.wall(q.x+tx*(u+v)+q.nx*.4,q.z+tz*(u+v)+q.nz*.4,1.2);return h&&Math.abs(h.d-.4)<.12&&h.nx*q.nx+h.nz*q.nz>.99}),s=[2.6,-2.6,1.6,-1.6,3.6,-3.6,0].find(u=>u>min(lo,hi)+1.3&&u<max(lo,hi)-1.3&&on(u)),wx=q.x+tx*s,wz=q.z+tz*s;if(s!==undefined&&!taken.some(t=>hypot(t[0]-wx,t[1]-wz)<6)){taken.push([wx,wz,q.nx,q.nz]);b.at(wx-X,w.terrain(wx,wz)-y0+3.7,wz-Z,q.ry,()=>P.advent(b,r,String(1+(k*7+l.id.length*3+l.p.length)%24)))}}
+    k++;await pause()}run-=len}return{hot:[],singers:[],taken}},
  ready(s){const i=floor(s.x/250),j=floor(s.z/250);for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++)if(!this.w.tiles.get((i+a)+'_'+(j+b))?.state)return false;return true},
  async build(s){this.busy=true;try{await this.w.exact(s.x,s.z);this.cur=s;const b=new this.ctx.kit.Builder(),o=await s.make(b),G=b.build();if(s.huts)G.traverse(m=>{if(m.isMesh)for(const k in P.LIT)if(m.material===this.ctx.kit.MAT[k])m.material=P.LIT[k]});if(o.gem)G.add(o.gem);G.position.set(s.x,this.w.terrain(s.x,s.z),s.z);G.updateMatrixWorld(true);s.o=o;s.G=G;this.ctx.scene.add(G);this.ctx.batches.add(G)}catch(e){s.bad=true;console.error('christmas-market',s.id,e)}this.busy=false;this.list()},
  drop(s){this.ctx.batches.remove(s.G);this.ctx.scene.remove(s.G);s.G.traverse(m=>{if(m.isMesh)m.geometry.dispose()});s.G=s.o=null;this.list()},

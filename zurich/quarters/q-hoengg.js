@@ -114,28 +114,28 @@ const finds=[
 
 const S=[
 [-3155.8,-3195.8,.02,'Velo Zwirbel','bike','#1f5f58','#fff'],[-3140.2,-3180.9,-3.1,'Bäckerei Chruschte','bakery','#7a4a24','#ffe9c0','#c98a3c'],[-3134.1,-3196.8,.05,'Blumen Margritli','florist','#3f6f3a','#fff6dc','#7fa860'],
-[-3095.8,-3179.5,3.11,'Zum Räbegügeli','restaurant','#5b2347','#f6e3b0'],[-3089.8,-3193.5,-.33,'Brocki Chrüsimüsi','secondhand','#b5562c','#fff'],[-3081.7,-3177.9,3.09,'Papeterie Tintefläck','stationery','#24406e','#fff'],
-[-3054.4,-3181.1,-.29,'Uhren Tiktak','watchmaker','#2b2b30','#e6c672'],[-3036.5,-3182.6,.06,'Trattoria Zia Pina','restaurant','#2f6b3f','#fff','#b8322c'],[-3020.2,-3184.3,.09,'Schneiderei Fadegrad','tailor','#4a3a5e','#f4ead8'],
+[-3095.8,-3179.5,3.11,'Zum Räbegüggeli','restaurant','#5b2347','#f6e3b0'],[-3089.8,-3193.5,-.33,'Brocki Chrüsimüsi','secondhand','#b5562c','#fff'],[-3081.7,-3177.9,3.09,'Papeterie Tintefläck','stationery','#24406e','#fff'],
+[-3054.4,-3181.1,-.29,'Uhren Tiktak','watchmaker','#2b2b30','#e6c672'],[-3036.5,-3182.6,.06,'Trattoria Vigna Storta','restaurant','#2f6b3f','#fff','#b8322c'],[-3020.2,-3184.3,.09,'Schneiderei Fadegrad','tailor','#4a3a5e','#f4ead8'],
 [-3005.3,-3173,-2.94,'Drogerie Pfefferminz','drugstore','#2e7f6a','#fff'],[-2993.5,-3187,.04,'Schuhmacher Sohle 7','shoemaker','#5a3b22','#ffe2ad'],[-2986.2,-3173.2,-2.99,'Metzgerei Landjäger','butcher','#8a2323','#fff','#a83a34'],
-[-2979.6,-3190.6,-.12,'Anatolia Kebap','takeaway','#c23a22','#fff3c4'],[-2966.9,-3175.7,-3.1,'Optik Durchblick','optician','#1d4f77','#fff'],[-2811.8,-3131.8,-.47,'Musikhuus Dur & Moll','music','#30303a','#f1d58a'],
+[-2979.6,-3190.6,-.12,'Anatolia Kebap','takeaway','#c23a22','#fff3c4'],[-2966.9,-3175.7,-3.1,'Optik Fernsicht','optician','#1d4f77','#fff'],[-2811.8,-3131.8,-.47,'Musikhuus Dur & Moll','music','#30303a','#f1d58a'],
 [-2840.1,-3146.6,-.53,'Tierlädeli Pfote','pets','#6a7d2c','#fff'],[-2848.2,-3151.3,-.53,'Chäs-Egge','cheese','#d9a52e','#3a2a10','#ecc867'],[-2865.8,-3139.3,2.53,'Thai Garden Lotus','restaurant','#6a2d6e','#ffe7b8'],
 [-2821.2,-3108.5,2.27,'Atelier Rahmenlos','framing','#ddd5c4','#33302b'],[-2919.9,-3180.5,-.48,'Café Zwei Höfe','cafe','#3b2a22','#f3ddb0','#7a4a34'],[-2925.7,-3154.4,2.65,'Apotheke am Rebhang','pharmacy','#1c7a4a','#fff'],
-[-2919.1,-3150.3,2.64,'Kiosk Meierli','kiosk','#e0b12c','#2a2416'],[-2895.3,-3143,2.65,'Buchhandlung Eselsohr','bookshop','#7a2f3a','#fbeed2','#9a4a50'],[-2873.8,-3158.2,-.53,'Quartierladen Sächs Säck','grocery','#2f7a44','#fff','#56a064'],
+[-2919.1,-3150.3,2.64,'Kiosk Meierli','kiosk','#e0b12c','#2a2416'],[-2895.3,-3143,2.65,'Buchhandlung Nachtkapitel','bookshop','#7a2f3a','#fbeed2','#9a4a50'],[-2873.8,-3158.2,-.53,'Quartierladen Sächs Säck','grocery','#2f7a44','#fff','#56a064'],
 [-2888.7,-3166.3,-.44,'Gelateria Due Palline','icecream','#e38a9c','#fff','#f3c3cd'],[-3034.8,-3282.4,2.38,'Weinkeller Trübeli','wine','#4b1f38','#f0d9a0'],[-3048.2,-3294.8,2.42,'Spielwaren Holzwurm','toys','#c9702a','#fff'],
 [-3068.3,-3337,-.59,'Schreinerei Spönli','carpenter','#8a6238','#fff3da'],[-2961,-3217.9,2.96,'Hairport Höngg','hairdresser','#26282e','#f29ab0'],[-2970.3,-3242.9,-.64,'Sushi Limmatwelle','restaurant','#1f2f46','#fff'],
 [-2997.2,-3245,2.42,'Töpferei Schärbe','pottery','#a5522f','#fdebd0'],[-2941,-3202.4,1.42,'Reisebüro Heiweh','travel','#1f7fa3','#fff']];
 const shops=S.map(([x,z,r,name,kind,color,text,awning],i)=>({x:+(x+Math.sin(r)).toFixed(1),z:+(z+Math.cos(r)).toFixed(1),name,kind,color,text,...(awning&&{awning}),...(i%3===0&&{blade:true})}));
 
 export default{id:'q-hoengg',name:'Höngg',x:-3035,z:-3226,finds,shops,lines:[
-'Ich gah hüt i d Stadt. – Du wohnsch i de Stadt. – Nei, ich wohn z Höngg.',
+'Ich gang hüt i d Stadt. Nei, i de Stadt wohn ich nöd, ich wohn z Höngg.',
 'S Tram isch grad gfahre. S isch immer grad gfahre.',
 'Vo da obe gsehsch s ganz Limmettal. Und wer de Rase nonig gmäht hät.',
 'Am Wümmetfäscht gsehsch au die, wo susch nie us em Huus chömed.',
 'Abe gaht’s vo elei. Ufe gaht’s mit em Tram.',
-'Zwei Meierhöfe hämmer gha! Und hüt? Kein Parkplatz.',
+'Zwei Meierhöfe hämmer gha! Und hüt? Kei Parkplatz.',
 'Der Höngger schmeckt am besten dort, wo man die Reben sieht.',
-'Seit 1934 gehören wir zur Stadt. Man gewöhnt sich langsam daran.',
+'Seit 1934 gehören wir zur Stadt. Oder die Stadt zu uns, das ist noch nicht entschieden.',
 'Mein Räbeliechtli hat letztes Jahr bis zur Kirche gehalten. Fast.',
 'Bitte nicht klingeln, der Coiffeur schläft.',
 'They said the village was flat. They came by tram.',
-'I only stopped for the view. That was eleven years ago.']};
+'I only stopped for the view. It is still here, and so am I.']};

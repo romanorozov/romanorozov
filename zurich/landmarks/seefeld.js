@@ -3,7 +3,7 @@
 // so everything is built in its own frame: u along the south wall (east), v towards the lake (south). Heights are metres above the lake.
 const O=[1129.2,2021.5],ROT=.5,CA=Math.cos(ROT),SA=Math.sin(ROT),PI=Math.PI;
 const W=(u,v)=>[O[0]+u*CA+v*SA,O[1]-u*SA+v*CA],L=(x,z)=>[(x-O[0])*CA-(z-O[1])*SA,(x-O[0])*SA+(z-O[1])*CA];
-const RED='#a23a24',POST='#8f2418',DARK='#5c1f17',GLAZE='#d69a1e',RIDGE='#e0ab35',GREEN='#2f6f5c',BLUE='#2f5688',STONE='#b9b3a5',CREAM='#f3dfb4';
+const RED='#742818',POST='#7a2016',DARK='#5c1f17',GLAZE='#d69a1e',RIDGE='#e0ab35',GREEN='#2f6f5c',BLUE='#2f5688',STONE='#b9b3a5',CREAM='#f3dfb4';
 const px=a=>a.map(([x,y])=>L(1070+x*90/1100,1955+y*90/1100));
 const POND=px([[500,560],[545,525],[610,495],[680,512],[722,555],[728,640],[704,700],[660,735],[600,790],[572,832],[522,836],[500,760],[478,690],[452,618],[470,570]]);
 const UPPER=px([[238,522],[262,470],[305,432],[388,408],[450,428],[478,440],[560,398],[592,450],[572,476],[500,506],[440,500],[380,478],[318,506]]);
@@ -36,7 +36,8 @@ function lion(b,x,y,z,ball){const c='#cfcabd',S=(X,Y,Z,rx,ry,rz,n=8)=>b.at(X,Y,Z
    for(let j=0;j<4;j++)for(let i=0;i<9;i++){const a=.95+i/8*(PI*2-1.9),r=.27-.03*j,Y=1.32-j*.17;S(Math.sin(a)*r,Y,Math.cos(a)*r+.02,.075,.075,.075,5)}
    for(let i=0;i<3;i++)S(0,.45+i*.2,-.58+i*.03,.11,.15,.09,6);
    if(ball)S(.2,.14,.42,.15,.15,.15,10);else{S(-.2,.12,.42,.12,.1,.16,8);S(-.2,.23,.52,.075,.075,.075,8)}})})}
-const rock=(b,r,x,y,z,s)=>{for(let i=0;i<4;i++){const q=s*(.55+r()*.5);b.at(x+(r()-.5)*s,y+i*s*.42,z+(r()-.5)*s*.8,r()*6,()=>b.geo(new b.T.IcosahedronGeometry(1,1),i%2?'#9b978d':'#87847c','stone'),[q*.75,q*.6,q*.6])}};
+const crag=(T,r,d=1)=>{const g=new T.IcosahedronGeometry(1,d),p=g.attributes.position,k=r()*9;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i),f=.84+.2*Math.sin(x*4.1+k)*Math.cos(z*3.7+k)+.12*Math.sin(y*6+k);p.setXYZ(i,x*f,y*f,z*f)}g.deleteAttribute('normal');return g};
+const rock=(b,r,x,y,z,s)=>{for(let i=0;i<4;i++){const q=s*(.55+r()*.5);b.at(x+(r()-.5)*s,y+i*s*.42,z+(r()-.5)*s*.8,r()*6,()=>b.geo(crag(b.T,r),i%2?'#9b978d':'#87847c','stone'),[q*.75,q*.6,q*.6])}};
 const bamboo=(b,r,x,y,z,n)=>{for(let i=0;i<n;i++){const X=x+(r()-.5)*2.4,Z=z+(r()-.5)*2.4,h=3.5+r()*2.4,lx=(r()-.5)*1.1,lz=(r()-.5)*1.1;b.tube([[X,y-.3,Z],[X+lx*.3,y+h*.6,Z+lz*.3],[X+lx,y+h,Z+lz]],.028,'#7d9a3e','matte',4);const f=[];for(let k=0;k<26;k++){const t=.3+.7*r(),a=r()*6.3,cx=X+lx*t*t,cz=Z+lz*t*t,cy=y+h*t,l=.38+r()*.3,dx=Math.cos(a),dz=Math.sin(a);f.push([cx,cy,cz],[cx+dx*l*.5-dz*.05,cy-.03,cz+dz*l*.5+dx*.05],[cx+dx*l,cy-.26,cz+dz*l])}b.face(f,i%3?'#6f9a3c':'#89a94a','leaf')}};
 const worldPts=P=>P.map(p=>W(...p));
 const inside=(P,x,z)=>{let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++)if(P[i][1]>z!==P[j][1]>z&&x<(P[j][0]-P[i][0])*(z-P[i][1])/(P[j][1]-P[i][1])+P[i][0])c=!c;return c};
@@ -66,7 +67,7 @@ export default{id:'seefeld',name:'Chinagarten',x:O[0],z:O[1],y:0,rot:ROT,radius:
   // stone kiosk with the flat grey roof beside it
   b.at(-25.6,0,-25.2,0,()=>{const y=G(-26,-25);b.box(0,y-1,0,3,3.6,6.6,RED).box(0,y+2.6,0,3.7,.16,7.2,'#6f747a','stone');b.at(-1.52,y+.9,.6,-PI/2,()=>lattice(b,0,0,0,2.4,1.4))});
   // ponds: rim stones, dark water, lotus
-  const pool=(P,y)=>{const n=P.length;for(let i=0;i<n;i++){const a=P[i],c=P[(i+1)%n],l=Math.hypot(c[0]-a[0],c[1]-a[1]),m=Math.max(1,Math.round(l/.75));for(let k=0;k<m;k++){const t=(k+r()*.6)/m,s=.38+r()*.4;b.at(a[0]+(c[0]-a[0])*t,y-.04+r()*.1,a[1]+(c[1]-a[1])*t,r()*6,()=>b.geo(new T.IcosahedronGeometry(1,0),r()<.5?'#a19d92':'#8b887f','stone'),[s*1.15,s*.62,s*.8])}}
+  const pool=(P,y)=>{const n=P.length;for(let i=0;i<n;i++){const a=P[i],c=P[(i+1)%n],l=Math.hypot(c[0]-a[0],c[1]-a[1]),m=Math.max(1,Math.round(l/.75));for(let k=0;k<m;k++){const t=(k+r()*.6)/m,s=.38+r()*.4;b.at(a[0]+(c[0]-a[0])*t,y-.04+r()*.1,a[1]+(c[1]-a[1])*t,r()*6,()=>b.geo(crag(T,r,0),r()<.5?'#a19d92':'#8b887f','stone'),[s*1.15,s*.62,s*.8])}}
    b.prism(P,y-.5,.5,'#1d4a44','water');};
   pool(POND,3.0);pool(UPPER,3.12);
   const lily=(P,y,n)=>{let k=0,q=0;while(k<n&&q++<900){const u=P[0][0]+(r()-.5)*40,v=P[0][1]+(r()-.5)*40;if(!inside(P,u,v))continue;k++;for(let i=0;i<3;i++)b.cyl(u+(r()-.5)*1.6,y+.02+i*.004,v+(r()-.5)*1.6,.2,.24,.01,i%2?'#4f7f3a':'#6a9447','matte',7,false);if(k%3===0)b.cone(u,y+.04,v,.12,.2,'#f0b9c8','matte',7)}};lily(POND,3,9);lily(UPPER,3.12,7);
@@ -76,7 +77,7 @@ export default{id:'seefeld',name:'Chinagarten',x:O[0],z:O[1],y:0,rot:ROT,radius:
   const bridge=(A,B,wd=1.7)=>{const a=L(...A),c=L(...B),l=Math.hypot(c[0]-a[0],c[1]-a[1]);b.at((a[0]+c[0])/2,0,(a[1]+c[1])/2,Math.atan2(a[1]-c[1],c[0]-a[0]),()=>{b.box(0,3.2,0,l,.22,wd,'#bdb7a8','stone');for(const s of[-1,1]){b.box(0,3.72,s*(wd/2-.08),l,.14,.14,'#cbc5b6','stone');const n=Math.max(2,Math.round(l/1.3));for(let i=0;i<=n;i++)b.at(-l/2+i*l/n,3.42,s*(wd/2-.08),0,()=>b.box(0,0,0,.16,.5,.16,'#cbc5b6','stone').sphere(0,.58,0,.1,'#cbc5b6','stone',7))}})};
   bridge([1115.6,1994.8],[1120.2,1992.5]);bridge([1100.4,2001.8],[1107,1999.4]);bridge([1088.6,1997],[1091.2,1994.6],1.5);
   // pavilion on the hill in the north
-  {const y=G(...HEX);b.at(HEX[0],0,HEX[1],.12,()=>{b.cyl(0,y-1,0,3.6,3.2,1.6,'#a7a295','stone',6);for(let i=0;i<14;i++)b.at(Math.sin(i*.45)*3.6,y-.1,Math.cos(i*.45)*3.6,i,()=>b.geo(new T.IcosahedronGeometry(.7,1),'#8d897f','stone'));const f=y+.6,H=3.7;b.ring(6,2.55,()=>post(b,0,f,0,H,.14));b.ring(6,2.2,i=>{beam(b,0,f+H-.45,0,2.4);if(i!==2)rail(b,0,f,0,2.3)},PI/6);star(b,0,f+H+.1,0,0,6,3.9,2.7,1.35);lantern(b,0,f+H-.2,0,1.4)})}
+  {const y=G(...HEX);b.at(HEX[0],0,HEX[1],.12,()=>{b.cyl(0,y-1,0,3.6,3.2,1.6,'#a7a295','stone',6);for(let i=0;i<14;i++)b.at(Math.sin(i*.45)*3.6,y-.1,Math.cos(i*.45)*3.6,i,()=>b.geo(crag(T,r).scale(.7,.7,.7),'#8d897f','stone'));const f=y+.6,H=3.7;b.ring(6,2.55,()=>post(b,0,f,0,H,.14));b.ring(6,2.2,i=>{beam(b,0,f+H-.45,0,2.4);if(i!==2)rail(b,0,f,0,2.3)},PI/6);star(b,0,f+H+.1,0,0,6,3.9,2.7,1.35);lantern(b,0,f+H-.2,0,1.4)})}
   // small shelter on the north wall
   {const y=G(1.5,-53);b.at(1.5,0,-53.6,0,()=>{for(const x of[-1.5,1.5])for(const z of[-.9,.9])post(b,x,y,z,2.6,.1);beam(b,0,y+2.15,.95,3);roof(b,0,y+2.65,0,0,4.4,3.4,1.2,2,.5,.2)})}
   // the water palace: hall with terrace on the pond, side halls round a court

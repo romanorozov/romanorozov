@@ -138,9 +138,9 @@ const S=[
 const shops=S.map(([x,z,r,u,name,kind,color,text,awning],i)=>{const p=at(x,z,r,u,1);return{x:p.x,z:p.z,name,kind,color,text,...(awning&&{awning}),...(i%4===0&&{blade:true})}});
 
 export default{id:'q-escherwyss',name:'Escher Wyss',x:-1507,z:-1913,finds,shops,lines:[
-'Früehner hät’s da nach Iise gschmöckt, hüt nach Haferlatte.',
+'Früener hät’s da nach Iise gschmöckt, hüt nach Haferlatte.',
 'Mir wohned im zwölfte Stock. De Näbel ghört eus.',
-'Isch das Kunscht oder chunt das no wäg?',
+'Isch das Kunscht oder chunnt das no wäg?',
 'Under de Hardbrugg rägnet’s nie. Das isch s einzig Romantische dra.',
 'Mis Büro isch en Container. Im Summer au en Ofe.',
 'De Grossvater hät da Turbine baut. Ich bau da Folie.',

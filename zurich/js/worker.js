@@ -2,6 +2,7 @@ import {POSTS,UNDER} from './canopies.js';
 import {smooth} from './smooth.js';
 import {paint,onSquare} from './paint.js';
 import {LEVELS} from './levels.js';
+import {grade} from './grade.js';
 // Decodes 1 km blocks and makes 250 m tiles: terrain, buildings, kerbs, bridge decks, collision lines and the painted ground.
 const B=new Map(); const T=250,K=1000,N=401,GS=2.5; let base='';
 const rnd=s=>{let h=0;for(let i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),0x01000193)>>>0;h^=h>>>15;h=Math.imul(h,0x85ebca6b)>>>0;return((h^h>>>13)>>>0)/4294967296};
@@ -14,7 +15,7 @@ async function load(cx,cz){const k=cx+'_'+cz;if(B.has(k))return B.get(k);const p
  for(let i=0;i<H.length;i++)H[i]=H[i]*.02+h.tmin;
  // levelled places
  for(const[x,z,r0,r1,y,only]of LEVELS){const lx=x-cx*K,lz=z-cz*K;if(lx<-r1||lz<-r1||lx>K+r1||lz>K+r1)continue;const st=K/(N-1),i0=Math.max(0,Math.ceil((lx-r1)/st)),i1=Math.min(N-1,Math.floor((lx+r1)/st)),j0=Math.max(0,Math.ceil((lz-r1)/st)),j1=Math.min(N-1,Math.floor((lz+r1)/st));for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){const d=Math.hypot(i*st-lx,j*st-lz);if(d>r1)continue;const q=j*N+i,T=y,v=H[q];if(only==='cut'&&v<T||only==='fill'&&v>T)continue;let w=d<=r0?1:1-(d-r0)/(r1-r0);w=w*w*(3-2*w);H[q]=v+(T-v)*w}}
- h.H=H;h.bv=A.bv;h.bi=A.bi;h.p=A.p;h.s=A.s;seat(h);return h})();B.set(k,p);return p}
+ h.H=H;h.bv=A.bv;h.bi=A.bi;h.p=A.p;h.s=A.s;const LV=LEVELS.filter(l=>l[0]>cx*K-80&&l[0]<cx*K+K+80&&l[1]>cz*K-80&&l[1]<cz*K+K+80);grade(H,N,GS,h.r,(x,z)=>LV.some(l=>Math.hypot(x+cx*K-l[0],z+cz*K-l[1])<l[3]+2));seat(h);return h})();B.set(k,p);return p}
 const hs=(H,x,z)=>{x=Math.max(0,Math.min(N-1.001,x/GS));z=Math.max(0,Math.min(N-1.001,z/GS));const i=x|0,j=z|0,f=x-i,g=z-j,q=j*N+i;return(H[q]*(1-f)+H[q+1]*f)*(1-g)+(H[q+N]*(1-f)+H[q+N+1]*f)*g};
 // Houses on a slope: the high ground hidden inside a house must not spill out through the wall on its low side (the grid is only 2.5 m fine).
 // Grid points just inside such a wall, or right at it, come down to the ground in front of it, never below the foot of the house.
@@ -23,7 +24,7 @@ function seat(h){const H=h.H,O=H.slice(),v=h.bv,ix=h.bi,IN=3.3,OUT=2.9;let c=0;
   for(let t=0;t<nw;t++){const p=[0,1,2].map(q=>{const o=(vs+ix[(ts+t)*3+q])*3;return[v[o]/50-100,v[o+1]/50+h.by,v[o+2]/50-100]});let m=null,L=1;for(let q=0;q<3;q++){const A=p[q],E=p[(q+1)%3],l=Math.hypot(E[0]-A[0],E[2]-A[2]);if(l>L){L=l;m=[A,E]}foot=Math.min(foot,A[1])}if(!m)continue;
    const[a,e,d]=p;let nx=(e[1]-a[1])*(d[2]-a[2])-(e[2]-a[2])*(d[1]-a[1]),nz=(e[0]-a[0])*(d[1]-a[1])-(e[1]-a[1])*(d[0]-a[0]);const n=Math.hypot(nx,nz);if(n<1e-3)continue;nx/=n;nz/=n;const X=(m[0][0]+m[1][0])/2,Z=(m[0][2]+m[1][2])/2;if(X<0||Z<0||X>K||Z>K||Math.min(a[1],e[1],d[1])>hs(O,X,Z)+.5)continue;W.push(m[0][0],m[0][2],m[1][0],m[1][2],nx,nz)}
   for(let i=0;i<W.length;i+=6){const x0=W[i],z0=W[i+1],dx=W[i+2]-x0,dz=W[i+3]-z0,l=Math.hypot(dx,dz),nx=W[i+4],nz=W[i+5];const a0=Math.max(1,Math.floor((Math.min(x0,x0+dx)-IN)/GS)),a1=Math.min(N-2,Math.ceil((Math.max(x0,x0+dx)+IN)/GS)),b0=Math.max(1,Math.floor((Math.min(z0,z0+dz)-IN)/GS)),b1=Math.min(N-2,Math.ceil((Math.max(z0,z0+dz)+IN)/GS));
-   for(let j=b0;j<=b1;j++)for(let k=a0;k<=a1;k++){const x=k*GS-x0,z=j*GS-z0,u=(x*dx+z*dz)/l,w=x*nx+z*nz;if(w>OUT||w<-IN||u<-.4||u>l+.4)continue;const q=j*N+k,at=d=>hs(O,x0+dx*u/l+nx*d,z0+dz*u/l+nz*d),f1=at(4.2),f2=at(6),flat=Math.abs(f1-f2)<.45;if(w>.7&&!flat)continue;
+   for(let j=b0;j<=b1;j++)for(let k=a0;k<=a1;k++){const x=k*GS-x0,z=j*GS-z0,u=(x*dx+z*dz)/l,w=x*nx+z*nz;if(w>OUT||w<-IN||u<-.4||u>l+.4)continue;const q=j*N+k;if(H[q]<=foot+.25||O[q]-foot-.25<=.12)continue;const at=d=>hs(O,x0+dx*u/l+nx*d,z0+dz*u/l+nz*d),f1=at(4.2),f2=at(6),flat=Math.abs(f1-f2)<.45;if(w>.7&&!flat)continue;
     // in front of the wall lies a street: its height reaches up to the wall
     const g=Math.max(foot+.25,(flat?f1:at(3.4))+.05),e=w>.7?.12:.6;if(O[q]-g>e&&H[q]>g){H[q]=g;c++}}}}
  return c}
@@ -36,9 +37,11 @@ function terrain(h,ox,oz){const n=101,s=n+2,P=new Float32Array(s*s*3),Nn=new Int
 const PAL={0:[0xe9e1cf,0xdfd3b8,0xe8dcc4,0xd9d6cc,0xe6d9c9,0xcfc9bb,0xe3c9a8,0xd8cdbf,0xc9ccc4,0xeee9dd,0xd6b99a,0xc4b8a6],1:[0xeadfc8,0xe2c99a,0xdcb98a,0xe9d9c0,0xcfd3c4,0xd9b7a0,0xf0e9da,0xc9c2b0,0xb9c3b8,0xe4d2a4,0xc98f73,0xdfe0d8],2:[0x9aa3a8,0xb9bcb8,0x8a9298,0xc7c5bd,0x7e8a90,0xd2cfc6,0xa59f94],3:[0xb5aea2,0xa35f48,0x9a958c,0xc2bfb6,0x8f6a56,0xaab0b2],4:[0xefeae0,0xe8dcc4,0xe3cfa6,0xf2efe8,0xd8c4a8,0x9b7a58,0xdedbd2],5:[0xd8d2c2,0xcbbfa6,0xe6e0d2,0xb9ad98],6:[0xb8b2a6,0x8d7a64,0xcac6bc,0x7d6a55],7:[0xdcd8cd,0xcbc3b0,0xe4d8bb,0xb5b3ab,0xc9a98a],8:[0xaaa9a4],9:[0xb0aca4],10:[0xd5e2e0]};
 const RP=[0x9c5a42,0x8d4d3a,0xa8644a,0x7c4a3c,0x94604c,0x6e5147],RF=[0x8b8a85,0x9d9b93,0x787a78,0xa7a398,0x7d8a6a,0x6f7f5e];
 /** Undersides and posts of an open roof: tri = its triangles, ends with [a,c,d,nx,ny,nz,null,kind] pushed on; kind 1 underside, 2 post */
-function canopy(h,tri,id,g,ev){const wall=tri.filter(t=>t[6]),roof=tri.filter(t=>!t[6]&&t[4]>.5),bare=[];
- for(const[a,c,d]of roof){let n=0;for(const[p,q]of[[1/3,1/3],[.15,.15],[.7,.15],[.15,.7]]){const x=a[0]+(c[0]-a[0])*p+(d[0]-a[0])*q,z=a[2]+(c[2]-a[2])*p+(d[2]-a[2])*q+.0137,y=Math.min(a[1],c[1],d[1],ev>g+2?ev-.3:1e9)-.5;let k=0;
-   for(const w of wall){let x0,z0,m=0;for(let i=0;i<3;i++){const s=w[i],e=w[(i+1)%3];if((s[1]>y)!==(e[1]>y)){const t=(y-s[1])/(e[1]-s[1]),X=s[0]+(e[0]-s[0])*t,Z=s[2]+(e[2]-s[2])*t;if(!m++){x0=X;z0=Z}else if((z0>z)!==(Z>z)&&x0+(X-x0)*(z-z0)/(Z-z0)>x)k++}}}if(!(k&1))n++}if(n>1)bare.push([a,c,d])}
+function canopy(h,tri,id,g,ev){const wall=tri.filter(t=>t[6]),lim=wall.map(w=>[Math.min(w[0][1],w[1][1],w[2][1]),Math.max(w[0][1],w[1][1],w[2][1]),Math.min(w[0][2],w[1][2],w[2][2]),Math.max(w[0][2],w[1][2],w[2][2]),Math.max(w[0][0],w[1][0],w[2][0])]),roof=tri.filter(t=>!t[6]&&t[4]>.5),bare=[];
+ for(const[a,c,d]of roof){// only walls that this triangle could meet
+  const Y=Math.min(a[1],c[1],d[1],ev>g+2?ev-.3:1e9)-.5,za=Math.min(a[2],c[2],d[2]),zb=Math.max(a[2],c[2],d[2])+.02,xa=Math.min(a[0],c[0],d[0]),wl=wall.filter((_,i)=>{const l=lim[i];return l[0]<=Y&&l[1]>=Y&&l[2]<=zb&&l[3]>=za&&l[4]>=xa});
+  let n=0;for(const[p,q]of[[1/3,1/3],[.15,.15],[.7,.15],[.15,.7]]){const x=a[0]+(c[0]-a[0])*p+(d[0]-a[0])*q,z=a[2]+(c[2]-a[2])*p+(d[2]-a[2])*q+.0137,y=Y;let k=0;
+   for(const w of wl){let x0,z0,m=0;for(let i=0;i<3;i++){const s=w[i],e=w[(i+1)%3];if((s[1]>y)!==(e[1]>y)){const t=(y-s[1])/(e[1]-s[1]),X=s[0]+(e[0]-s[0])*t,Z=s[2]+(e[2]-s[2])*t;if(!m++){x0=X;z0=Z}else if((z0>z)!==(Z>z)&&x0+(X-x0)*(z-z0)/(Z-z0)>x)k++}}}if(!(k&1))n++}if(n>1)bare.push([a,c,d])}
  const dn=p=>[p[0],p[1]-.22,p[2]];for(const[a,c,d]of bare)tri.push([dn(a),dn(d),dn(c),0,-1,0,null,1]);
  if(!POSTS.has(id)||!bare.length)return;let L=0,ux=1,uz=0;for(const t of bare)for(let i=0;i<3;i++){const p=t[i],q=t[(i+1)%3],l=Math.hypot(q[0]-p[0],q[2]-p[2]);if(l>L){L=l;ux=(q[0]-p[0])/l;uz=(q[2]-p[2])/l}}
  let u0=1e9,u1=-1e9,v0=1e9,v1=-1e9;for(const t of bare)for(const p of t){const u=p[0]*ux+p[2]*uz,w=p[2]*ux-p[0]*uz;u0=Math.min(u0,u);u1=Math.max(u1,u);v0=Math.min(v0,w);v1=Math.max(v1,w)}
@@ -50,27 +53,31 @@ function canopy(h,tri,id,g,ev){const wall=tri.filter(t=>t[6]),roof=tri.filter(t=
  for(const u of line(u0,u1))for(const w of line(v0,v1)){const x=u*ux-w*uz,z=u*uz+w*ux,y=over(x,z);if(y===null||n>150||x<0||z<0||x>=K||z>=K)continue;if(way.some(s=>{const t=Math.max(0,Math.min(1,((x-s[0])*s[2]+(z-s[1])*s[3])/(s[2]*s[2]+s[3]*s[3]||1)));return Math.hypot(s[0]+s[2]*t-x,s[1]+s[3]*t-z)<s[4]}))continue;
   const lo=hs(h.H,x,z)-.2,hi=y-.2;if(hi-lo<2||hi-lo>9.5)continue;n++;const e=hi-lo>5?.14:.08,c=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([a,b])=>[x+(a*ux-b*uz)*e,z+(a*uz+b*ux)*e]);
   for(let i=0;i<4;i++){const a=c[i],b=c[(i+1)%4],nx=(a[0]+b[0])/2-x,nz=(a[1]+b[1])/2-z,l=Math.hypot(nx,nz),A=[a[0],lo,a[1]],B=[b[0],lo,b[1]],C=[b[0],hi,b[1]],D=[a[0],hi,a[1]];tri.push([A,C,B,nx/l,0,nz/l,null,2],[A,D,C,nx/l,0,nz/l,null,2])}}}
-function buildings(h,ox,oz,hide){const P=[],Nn=[],U=[],W=[],C=[],S=[],info=[];const v=h.bv,ix=h.bi;
+function buildings(h,ox,oz,hide){const Q=[],P=[],Nn=[],U=[],W=[],C=[],S=[],info=[];const v=h.bv,ix=h.bi;
  for(const b of h.b){const[vs,ts,nw,nr,cx,cz,y0,y1,ev,g,cl,lv,fc,rc,id]=b;if(cx<ox||cx>=ox+T||cz<oz||cz>=oz+T)continue;
   const wx=cx+h.cx*K,wz=cz+h.cz*K;const hid=hide.some(q=>q.id?id.startsWith(q.id):q.x!=null&&Math.hypot(q.x-wx,q.z-wz)<q.r);
   const s=rnd(id+cl),s2=rnd(id+'r'),pal=PAL[cl]||PAL[0],wc=fc||pal[s*pal.length|0],pt=q=>{const o=(vs+ix[q])*3;return[v[o]/50-100,v[o+1]/50+h.by,v[o+2]/50-100]};
   const faces=new Map(),tri=[];const e0=ts*3;
-  for(let t=0;t<nw+nr;t++){const a=pt(e0+t*3),c=pt(e0+t*3+1),d=pt(e0+t*3+2);let nx=(c[1]-a[1])*(d[2]-a[2])-(c[2]-a[2])*(d[1]-a[1]),ny=(c[2]-a[2])*(d[0]-a[0])-(c[0]-a[0])*(d[2]-a[2]),nz=(c[0]-a[0])*(d[1]-a[1])-(c[1]-a[1])*(d[0]-a[0]);const l=Math.hypot(nx,ny,nz);if(l<1e-4)continue;nx/=l;ny/=l;nz/=l;
-   let f=null;if(t<nw||Math.abs(ny)<.08){const q=Math.hypot(nx,nz)||1,ax=nx/q,az=nz/q,k0=ax*a[0]+az*a[2];for(const g of faces.values())if(g.ax*ax+g.az*az>.996&&Math.abs(g.ax*a[0]+g.az*a[2]-g.k)<.35){f=g;break}if(!f)faces.set(faces.size,f={ax,az,k:k0,u0:1e9,u1:-1e9,lo:1e9});for(const p of[a,c,d]){const u=p[0]*f.az-p[2]*f.ax;f.u0=Math.min(f.u0,u);f.u1=Math.max(f.u1,u);f.lo=Math.min(f.lo,p[1]);(f.pts??=[]).push(u,p[1])}}
+  // big wall triangles first: they set the planes, small ones join the plane that fits all their corners best (else windows are cut diagonally)
+  const area=[],ord=[];for(let t=0;t<nw+nr;t++){ord.push(t);const a=pt(e0+t*3),c=pt(e0+t*3+1),d=pt(e0+t*3+2),x=c[0]-a[0],y=c[1]-a[1],z=c[2]-a[2],X=d[0]-a[0],Y=d[1]-a[1],Z=d[2]-a[2];area.push(t<nw?Math.hypot(y*Z-z*Y,z*X-x*Z,x*Y-y*X):-t)}ord.sort((p,q)=>area[q]-area[p]);
+  for(const t of ord){const a=pt(e0+t*3),c=pt(e0+t*3+1),d=pt(e0+t*3+2);let nx=(c[1]-a[1])*(d[2]-a[2])-(c[2]-a[2])*(d[1]-a[1]),ny=(c[2]-a[2])*(d[0]-a[0])-(c[0]-a[0])*(d[2]-a[2]),nz=(c[0]-a[0])*(d[1]-a[1])-(c[1]-a[1])*(d[0]-a[0]);const l=Math.hypot(nx,ny,nz);if(l<1e-4)continue;nx/=l;ny/=l;nz/=l;
+   let f=null;if(t<nw||Math.abs(ny)<.08){const q=Math.hypot(nx,nz)||1,ax=nx/q,az=nz/q,k0=ax*a[0]+az*a[2];let fd=.35;for(const g of faces.values())if(g.ax*ax+g.az*az>.996){const e=Math.max(Math.abs(g.ax*a[0]+g.az*a[2]-g.k),Math.abs(g.ax*c[0]+g.az*c[2]-g.k),Math.abs(g.ax*d[0]+g.az*d[2]-g.k));if(e<fd){fd=e;f=g}}if(!f)faces.set(faces.size,f={ax,az,k:k0,u0:1e9,u1:-1e9,lo:1e9});for(const p of[a,c,d]){const u=p[0]*f.az-p[2]*f.ax;f.u0=Math.min(f.u0,u);f.u1=Math.max(f.u1,u);f.lo=Math.min(f.lo,p[1]);(f.pts??=[]).push(u,p[1])}}
    tri.push([a,c,d,nx,ny,nz,f])}
   if(!hid&&(POSTS.has(id)||UNDER.has(id)))canopy(h,tri,id,g,ev);
   // height of each wall: the lower of its two upper corners (eaves for a gable)
   for(const f of faces.values()){const top=U=>{let m=-1e9;for(let i=0;i<f.pts.length;i+=2)if(Math.abs(f.pts[i]-U)<.4)m=Math.max(m,f.pts[i+1]);return m};f.top=Math.min(top(f.u0),top(f.u1));
    // a side whose street lies a storey or more below the house's own ground gets that storey: doors stand on the street
-   f.g=g;if(f.u1-f.u0>3&&cl!==5){let q=0,n=0;for(const t of[.2,.5,.8]){const u=f.u0+(f.u1-f.u0)*t,x=(f.k+3.4)*f.ax+u*f.az,z=(f.k+3.4)*f.az-u*f.ax;if(x>1&&z>1&&x<K-1&&z<K-1){q+=hs(h.H,x,z);n++}}if(n){const d=g-q/n;if(d>1.5&&d<14)f.g=g-d}}}
+   f.g=g;if(f.u1-f.u0>3&&cl!==5){let q=0,n=0;for(const t of[.2,.5,.8]){const u=f.u0+(f.u1-f.u0)*t,x=(f.k+3.4)*f.ax+u*f.az,z=(f.k+3.4)*f.az-u*f.ax;if(x>1&&z>1&&x<K-1&&z<K-1){q+=hs(h.H,x,z);n++}}if(n){const d=g-q/n;if(d>1.5&&d<14)f.g=g-d}}
+   // height of the street at both ends of the wall, from the storey line: doors, plinths and shop fronts follow it (facade.glsl)
+   f.s=[0,0];if(f.u1-f.u0>1.7&&f.lo<g+3)f.s=[f.u0+.4,f.u1-.4].map(u=>Math.round(Math.max(-1,Math.min(1,(hs(h.H,(f.k+1.4)*f.ax+u*f.az,(f.k+1.4)*f.az-u*f.ax)-f.g)/8))*127))}
   for(const[a,c,d,nx,ny,nz,f,kd]of tri){if(f&&!f.p){f.p=a}
    if(hid)continue;const roof=!f,col=kd?(kd===1?0xb9b6ae:0x8f9497):roof?(rc||(Math.abs(ny)<.985&&cl!==2&&cl!==3||cl===5?RP[s2*RP.length|0]:RF[s2*RF.length|0])):wc;
    for(const p of[a,c,d]){P.push(p[0],p[1],p[2]);Nn.push(nx*127,ny*127,nz*127,0);
-    if(roof){const q=Math.hypot(nx,nz);if(q<.05)U.push(p[0],p[2]);else U.push((p[0]*nz-p[2]*nx)/q,p[1]/q);W.push(-1,Math.abs(ny),s2,cl)}
-    else{U.push(p[0]*f.az-p[2]*f.ax-f.u0,p[1]-f.g);W.push(f.u1-f.u0,Math.max(2.2,f.top-f.g),s,cl)}
+    if(roof){const q=Math.hypot(nx,nz);if(q<.05)U.push(p[0],p[2]);else U.push((p[0]*nz-p[2]*nx)/q,p[1]/q);W.push(-1,Math.abs(ny),s2,cl);Q.push(0,0,0,0)}
+    else{U.push(p[0]*f.az-p[2]*f.ax-f.u0,p[1]-f.g);W.push(f.u1-f.u0,Math.max(2.2,f.top-f.g),s,cl);Q.push(f.s[0],f.s[1],0,0)}
     C.push(col>>16&255,col>>8&255,col&255,255)}}
   for(const f of faces.values())if(f.p&&f.lo<g+3&&f.u1-f.u0>.25&&cl!==8){const k=f.ax*f.p[0]+f.az*f.p[2];info.push(k*f.ax+f.u0*f.az,k*f.az-f.u0*f.ax,k*f.ax+f.u1*f.az,k*f.az-f.u1*f.ax)}}
- return{pos:new Float32Array(P),nor:new Int8Array(Nn),uv:new Float32Array(U),wall:new Float32Array(W),col:new Uint8Array(C),solid:new Float32Array(info)}}
+ return{pos:new Float32Array(P),nor:new Int8Array(Nn),uv:new Float32Array(U),wall:new Float32Array(W),slope:new Int8Array(Q),col:new Uint8Array(C),solid:new Float32Array(info)}}
 // Kerbs that run across the carriageway of another street or a tram track (lanes that overlap in the map) are cut out. Once a block.
 function cutKerbs(h){if(h.kc)return;h.kc=true;const G=new Map(),C=20;
  for(const r of h.r){const c=r[0],w=c===15?Math.max(1.95,r[1]/2-.9):r[1]/2-.7;if(!(c>=2&&c<=7||c===15)||r[3]&1||r[7]||w<.3)continue;const p=r[4];for(let i=0;i+3<p.length;i+=2){const s=[p[i],p[i+1],p[i+2]-p[i],p[i+3]-p[i+1],w];for(let a=Math.floor((Math.min(p[i],p[i+2])-w)/C);a<=(Math.max(p[i],p[i+2])+w)/C;a++)for(let b=Math.floor((Math.min(p[i+1],p[i+3])-w)/C);b<=(Math.max(p[i+1],p[i+3])+w)/C;b++){const k=a*9973+b;(G.get(k)||G.set(k,[]).get(k)).push(s)}}}
@@ -134,6 +141,6 @@ onmessage=async({data:d})=>{if(d.base!=null){base=d.base;return}
  const names=h.bn.map(([i,n])=>[h.b[i][4],h.b[i][5],n,h.b[i][8]]).filter(q=>q[0]>=ox&&q[0]<ox+T&&q[1]>=oz&&q[1]<oz+T);
  const out={id:d.id,t,b,k,q,pts:new Float32Array(pts),shops:new Float32Array(sh),wood:new Float32Array(wood),streets,names};
  if(d.needH)out.H=h.H.slice();
- postMessage(out,[t.pos.buffer,b.pos.buffer,b.uv.buffer,b.wall.buffer,b.col.buffer,b.nor.buffer])};
+ postMessage(out,[t.pos.buffer,b.pos.buffer,b.uv.buffer,b.wall.buffer,b.slope.buffer,b.col.buffer,b.nor.buffer])};
 function paintPaths(h){if(!h.ap)paint(h,0,0,8);if(!h.seg){h.seg=new Map();for(const r of h.rp)for(let i=0;i+3<r.q.length;i+=2){const l=Math.hypot(r.q[i+2]-r.q[i],r.q[i+3]-r.q[i+1]);for(let d=0;d<=l;d+=2){const x=r.q[i]+(r.q[i+2]-r.q[i])*d/l,z=r.q[i+1]+(r.q[i+3]-r.q[i+1])*d/l;for(let a=-1;a<2;a++)for(let b=-1;b<2;b++)if(r.w>1.5||(!a&&!b))h.seg.set((x/2+a|0)*4096+(z/2+b|0),1)}}}}
 const near=(h,x,z)=>h.seg.has((x/2|0)*4096+(z/2|0));

@@ -134,7 +134,7 @@ const shops=S.map(([x,z,r,name,kind,color,text,awning],i)=>({x:+(x+Math.sin(r)).
 export default{id:'q-enge',name:'Enge',x:-555,z:1354,finds,shops,lines:[
 'Mir säged nöd Stress, mir säged Bederstrass am Morge.',
 'Isch das de Sibner? Nei? Dänn lauf ich halt em See naa.',
-'S Rietberg isch gschlosse? Dänn lueg ich halt de Park aa, dä choscht nüt.',
+'Isch s Rietberg zue? Dänn lueg ich halt de Park aa, dä choschtet nüüt.',
 'Hüt i de Badi: Wasser zwölf Grad. Also praktisch Karibik.',
 'Exgüsi, isch de Hund versicheret? In der Enge fröged mir das eifach.',
 'Uf em Tessinerplatz isch es immer zwei Grad wärmer. Behauptet mini Nonna.',

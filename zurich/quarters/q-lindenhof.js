@@ -164,7 +164,7 @@ const finds=[
 
 // name, trade and colours; x,z is the wall and r the way it faces
 const C='#f7f0dc',S=[
-[142.3,-14.8,-1.14,'Rückenwind Velos','Velos','#1f5a73',C,'#dfe9ec'],[138.8,-23,-1.15,'Zuckerhüetli','Confiserie','#7d2f3b','#f6dcc0'],[132.4,-36.4,-1.15,'Regenschirm Trocken & Söhne','Schirme','#28343c',C],[126.4,-48.1,-1.1,'Papeterie Eselsohr','Papeterie','#c98a2b','#2a211c'],
+[142.3,-14.8,-1.14,'Rückenwind Velos','Velos','#1f5a73',C,'#dfe9ec'],[138.8,-23,-1.15,'Zuckerhüetli','Confiserie','#7d2f3b','#f6dcc0'],[132.4,-36.4,-1.15,'Regenschirm Trocken & Söhne','Schirme','#28343c',C],[126.4,-48.1,-1.1,'Papeterie Siegellack','Papeterie','#c98a2b','#2a211c'],
 [107.8,-78.4,-1.07,'Kaffeerösterei Bohnenkönig','Café','#4a2c1d','#f1d9a0','#e8d6b0'],[105.7,-57.9,2.08,'Uhrwerk Fünf vor Zwölf','Uhren','#20303f','#e3c77a'],[110.1,-49.8,2.04,'La Petite Aiguille','Mercerie','#8a5a7d',C],[125.5,-21.2,1.96,'Chäs-Loch','Käse','#e0ae35','#3a2413','#fbe9ad'],
 [136.6,-1.3,2.12,'Buchhandlung Eselsbrücke','Bücher','#2f5f39',C],[146.3,15.5,2.08,'Schuhhaus Blase','Schuhe','#7a3f1f',C],[154.4,30.9,2.02,'Bäckerei Knuspertraum','Bäckerei','#a9713a','#fff6e0','#f3e3c2'],[162.8,48.5,2.05,'Vinoteca Tappo','Wein','#5a1f2c','#f1d9a0'],
 [174.7,43.1,-1.09,'Hut ab!','Hüte','#33413a','#f3e3c2'],[178.9,51.6,-1.12,'Spielwaren Purzel','Spielwaren','#d4472f','#fff3cf'],[192.8,70.8,-.78,'Fern & Seh Optik','Optik','#1f6f78',C],[173.7,64.8,2.13,'Blueme Chrüsimüsi','Blumen','#4f7d5a',C,'#e4efe2'],[187.4,86.8,2.12,'Gelateria Due Palline','Glace','#d987a0','#fffaf0','#fbe3ea'],
@@ -176,7 +176,7 @@ const C='#f7f0dc',S=[
 const shops=S.map(([x,z,r,name,kind,color,text,awning],i)=>({x:+(x+Math.sin(r)*.6).toFixed(1),z:+(z+Math.cos(r)*.6).toFixed(1),name,kind,color,text,...(awning&&{awning}),...(i%3===0&&{blade:true})}));
 export default{id:'q-lindenhof',name:'Lindenhof',x:183,z:143,finds,shops,lines:[
 'Schach! … Nei, wart. Doch nöd.',
-'Uf em Lindehof isch es immer zwei Grad chüeler und drüü Grad schöner.',
+'Uf em Lindehof isch es immer zwei Grad chüeler und drei Grad schöner.',
 'Tuesch bitte nöd uf d Boule-Chugle trampe, mir sind bim Mässe.',
 'D Schipfe isch am Morge am schönschte, wänn d Limmat no schlaaft.',
 'Am Rennweg rennt niemer. Usser s Tram fahrt grad.',

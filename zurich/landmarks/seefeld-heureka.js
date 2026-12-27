@@ -1,6 +1,6 @@
 // Heureka, Jean Tinguely (1964, at Zürichhorn since 1967): the machine without a purpose. Scrap-iron frame, wheels, pans, pipes, belts. It runs for a while every four minutes.
 // Local x points north, z east. Everything that turns or rocks is a mesh of its own, moved in update().
-const PI=Math.PI,I='#2f2925',I2='#443730',RU='#5e4334',TIN='#77736b',WOOD='#6b4e35',CYCLE=240,RUN=105;
+const PI=Math.PI,I='#201e1d',I2='#2e2a27',RU='#41332b',TIN='#66645f',WOOD='#6b4e35',CYCLE=240,RUN=105;
 export default{id:'seefeld-heureka',name:'Heureka',x:1142.7,z:2216.2,rot:PI/2,radius:380,clear:[{x:1142.7,z:2216,r:5}],solid:[[1142.7,2213.2,1142.7,2219.4,1.7]],
  build(ctx,kit){const T=kit.THREE,b=new kit.Builder(),G=new T.Group(),mv=[];
   const wheel=(q,R,n,t,col,o={})=>{q.torus(0,0,0,R,t,col,'iron',36);if(o.double)q.torus(0,0,.22,R,t,col,'iron',36);for(let i=0;i<n;i++){const a=i/n*PI*2;q.tube([[0,0,0],[Math.cos(a)*R,Math.sin(a)*R,0]],t*.55,col,'iron',5)}q.at(0,0,-.16,0,()=>q.cyl(0,0,0,.13,.13,.36,I2,'iron',10),1,PI/2);if(o.teeth)for(let i=0;i<o.teeth;i++)q.at(Math.cos(i/o.teeth*PI*2)*(R+t),Math.sin(i/o.teeth*PI*2)*(R+t),0,0,()=>q.box(0,-.05,0,.08,.1,.1,col,'iron'),1,0,i/o.teeth*PI*2)};
@@ -24,6 +24,6 @@ export default{id:'seefeld-heureka',name:'Heureka',x:1142.7,z:2216.2,rot:PI/2,ra
   part(1.9,4.15,0,q=>{q.tube([[-1.9,0,0],[2.0,.15,0]],.06,I,'iron',7);for(const[x,R]of[[-1.85,.42],[1.95,.52]])q.at(x,.1,0,0,()=>pan(q,R,.22,x<0?RU:TIN));q.at(.95,.12,0,0,()=>pan(q,.3,.16,I2));q.tube([[.9,0,0],[.95,-1.1,.5]],.035,I2,'iron',5)},(o,t)=>o.rotation.z=Math.sin(t*2.1)*.24);
   part(3.3,1.9,-.9,q=>{q.tube([[0,0,0],[.35,1.4,0],[.2,2.5,0]],.05,RU,'iron',6);q.at(.2,2.5,0,0,()=>pan(q,.38,.2),1,0,-1.1)},(o,t)=>o.rotation.z=Math.sin(t*1.72+1)*.3);
   part(-3.2,2.9,.6,q=>{q.tube([[0,-1.6,0],[0,1.5,0]],.045,TIN,'metal',7).sphere(0,1.55,0,.16,RU,'iron',10);q.at(0,-.2,0,0,()=>pan(q,.45,.15,I))},(o,t)=>o.position.y=Math.sin(t*2.8)*.38);
-  const m=kit.patch(new T.MeshStandardMaterial({vertexColors:true,roughness:.62,metalness:.35}),{color:'{float q=n3(wp*3.);diffuseColor.rgb*=.8+.45*q;diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.16,.075,.035),smoothstep(.62,.85,n3(wp*5.+3.))*.55);}'});
+  const m=kit.patch(new T.MeshStandardMaterial({vertexColors:true,roughness:.62,metalness:.35}),{color:'{float q=n3(wp*3.);diffuseColor.rgb*=.8+.45*q;diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.075,.04,.024),smoothstep(.62,.85,n3(wp*5.+3.))*.5);}'});
   G.add(b.build());G.traverse(o=>{if(o.isMesh&&o.material===kit.MAT.matte)o.material=m});G.userData.mv=mv;G.userData.t=0;G.userData.v=0;return G},
  update(dt,ctx,o){const u=o?.userData;if(!u?.mv)return;const on=(ctx.time.elapsed||0)%CYCLE<RUN;u.v+=((on?1:0)-u.v)*Math.min(1,dt*.6);if(u.v<.004&&!on)return;u.t+=dt*u.v;for(const[m,f]of u.mv)f(m,u.t)}};

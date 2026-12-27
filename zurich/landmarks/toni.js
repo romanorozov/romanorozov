@@ -10,15 +10,15 @@ else{bool tw=wp.y>21.15;float fh=tw?3.1:4.5,y=(wp.y-(tw?21.1:1.7))/fh,fl=floor(y
  float r=h31(vec3(bi,fl,tw?7.:2.)),r2=h31(vec3(floor(b/3.),fl,5.));
  float ph=fract(u/.3),corr=.5+.5*sin(u/.3*6.2832),k=1.-smoothstep(.12,.5,pu/.3);corr=mix(.5,corr,k);
  float mesh=mix(1.,.72+.28*step(.32,fract((u+wp.y*.5)*22.))*step(.3,fract((u-wp.y*.5)*22.)),clamp(1.-far/14.,0.,1.));
- vec3 metal=vec3(.50,.515,.52)*(.7+.42*corr)*mesh*(.93+.12*h31(vec3(floor(u/1.2),fl,1.)));metal*=1.-.3*(1.-smoothstep(.0,.03,abs(fract(u/1.2)-.5)*1.2))*k;
- float lo=tw?.2:.25,hi=tw?.86:.8,e=py/fh+.002;float win=bandT(f,lo,hi,e)*((!tw||r>.13)?1.:0.);
+ vec3 metal=vec3(.44,.455,.46)*(.7+.42*corr)*mesh*(.93+.12*h31(vec3(floor(u/1.2),fl,1.)));metal*=1.-.3*(1.-smoothstep(.0,.03,abs(fract(u/1.2)-.5)*1.2))*k;
+ float lo=tw?.2:.25,hi=tw?.86:.8,e=py/fh+.002;float win=bandT(f,lo,hi,e)*1.;
  if(!tw&&fl>3.5)win=0.;
  float fw=pu/bw+.004,mul=1.-bandT(bf,.035,.965,fw);float mid=(1.-smoothstep(.01,.01+fw,abs(bf-.62)))*step(.3,r);
  vec3 gl=mix(vec3(.045,.06,.07),vec3(.2,.26,.3),clamp(.25+.5*r+.35*f,0.,1.));
  float cur=step(.72,h31(vec3(bi,fl,9.)))*step(bf,.2+.6*r);gl=mix(gl,vec3(.36,.35,.32),cur*.7);
  float fr=max(mul,mid);gl=mix(gl,vec3(.2,.21,.215),fr);
- float scr=(tw?step(.86,r):step(.56,r2))*win;                    // panels of the mesh run on in front of some windows
- float open=win*(1.-fr);gW=open*(1.-scr*.75);gL=open*(1.-scr*.6)*step(.52,h31(vec3(bi,fl,21.)))*(.45+.55*r);
+ float scr=(tw?step(.94,r):step(.7,r2))*win;                    // panels of the mesh run on in front of some windows
+ float open=win*(1.-fr);gW=open*(1.-scr*.75);gL=open*(1.-scr*.6)*step(.66,h31(vec3(bi,fl,21.)))*(.45+.55*r);
  vec3 c=mix(metal,mix(gl,metal*.62+gl*.3,scr),win);
  c*=1.-.55*smoothstep(hi-.07,hi,f)*win;                           // shade under the head of the window
  c=mix(c,vec3(.27,.28,.285),(1.-smoothstep(.012,.022+e,f)));      // joint at each storey
@@ -26,7 +26,7 @@ else{bool tw=wp.y>21.15;float fh=tw?3.1:4.5,y=(wp.y-(tw?21.1:1.7))/fh,fl=floor(y
 const at=(x,z,nx,nz)=>[x,0,z,Math.atan2(nx,nz)];
 export default{id:'toni',name:'Toni-Areal',x:-1974,z:-1840,y:0,radius:1800,hide:[{id:'FCD700ED'},{id:'2AC6A614'}],clear:[],
 build(ctx,kit){const G=new THREE.Group(),g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(MESH.flat(),3));g.computeVertexNormals();
- const m=kit.patch(new THREE.MeshStandardMaterial({roughness:.6,metalness:.12}),{head:HEAD,color:COLOR,rough:'roughnessFactor=mix(roughnessFactor,.07,gW);',emit:'totalEmissiveRadiance+=vec3(1.,.8,.52)*gL*uNight*.75;'});
+ const m=kit.patch(new THREE.MeshStandardMaterial({roughness:.6,metalness:.12}),{head:HEAD,color:COLOR,rough:'roughnessFactor=mix(roughnessFactor,.07,gW);',emit:'totalEmissiveRadiance+=vec3(1.,.74,.42)*gL*uNight*.7;'});
  const M=new THREE.Mesh(g,m);M.castShadow=M.receiveShadow=true;G.add(M);
  const b=new kit.Builder(),ALU='#8d9396',DK='#2b3033',CON='#a9a498';
  const glazing=(x,y,w,h,n)=>{b.box(x,y,.03,w,h,.1,'#39464c','glass');b.box(x,y-.12,.1,w+.3,.12,.3,CON,'stone').box(x,y+h,.12,w+.3,.16,.34,ALU,'metal');for(let i=0;i<=n;i++)b.box(x-w/2+w*i/n,y,.12,.08,h,.12,DK,'paint');b.box(x,y+h*.7,.12,w,.07,.1,DK,'paint')};
@@ -38,9 +38,9 @@ build(ctx,kit){const G=new THREE.Group(),g=new THREE.BufferGeometry();g.setAttri
  // Duttweilerstrasse, from the south corner northwards
  b.at(...at(22.6,-2.7,.899,.438),()=>{ledges(170,[1.7,6.2,10.7,15.2]);const y=-4.35;
   for(let i=0;i<19;i++){const x=6+i*8.8;if(i===6||i===7)continue;if(i===11||i===12||i===14)dock(x,y+.95,4.2,3.6,i-10);else glazing(x,y+.75,7.2,3.9,4)}
-  doors(63.2,y-.3,13.5,4.4,9);portal(63.2,y-.3,14.2,4.55,2.6);b.text('Zürcher Hochschule der Künste',63.2,2.75,.32,{size:.95,color:'#f4f3ee',weight:500})});
+  doors(63.2,y-.3,13.5,4.4,9);portal(63.2,y-.3,14.2,4.55,2.6);b.text('Zürcher Hochschule der Künste',63.2,2.75,.32,{size:.95,color:'#1d2326',weight:700})});
  // Pfingstweidstrasse: under the tower
- b.at(...at(-28.1,-26.7,-.438,.899),()=>{ledges(56,[1.7,6.2,10.7,15.2]);const y=-4.2;for(const x of[5,13.4,46,52.2])glazing(x,y+.75,x>50?4:7,3.9,x>50?2:4);doors(29,y-.1,17,4.3,11);portal(29,y-.1,17.6,4.45,2.4);b.text('Museum für Gestaltung Zürich',29,2.75,.32,{size:.85,color:'#f4f3ee',weight:700})});
+ b.at(...at(-28.1,-26.7,-.438,.899),()=>{ledges(56,[1.7,6.2,10.7,15.2]);const y=-4.2;for(const x of[5,13.4,46,52.2])glazing(x,y+.75,x>50?4:7,3.9,x>50?2:4);doors(29,y-.1,17,4.3,11);portal(29,y-.1,17.6,4.45,2.4);b.text('Museum für Gestaltung Zürich',29,2.75,.32,{size:.85,color:'#1d2326',weight:700})});
  // west side, by the railway: deliveries
  b.at(...at(11.1,-195.9,-.899,-.438),()=>{ledges(131,[1.7,6.2,10.7,15.2]);const y=-4.5;for(let i=0;i<15;i++){const x=5+i*8.6;i%5<2?dock(x,y+1,4.2,3.6,i+1):glazing(x,y+.9,7,3.7,4)}});
  // north side: hall doors on the ramp's terrace, and the gate at its upper end

@@ -3,7 +3,7 @@
 const X=-1779,Z=-1648;
 const E=[23.9,-1],N=[-16.2,-23.5],W=[-30.5,-6.1],SW=[-9.8,16.1],S=[14.6,23.9],PENTA=[E,N,W,SW,S];   // left to right seen from outside
 const mid=[-3.6,2],inset=k=>PENTA.map(p=>[mid[0]+(p[0]-mid[0])*k,mid[1]+(p[1]-mid[1])*k]);
-const STONES=['#d6cebd','#d9d2c2','#d2c9b7','#d8cfbd','#cfc7b6'],BAND='#cbc2b0',REV='#bdb4a2',BRONZE='#6e5a41',GLASS=['#33414a','#3a4850','#2f3c45'],LIT='#61584a',CURT=['#8f8b80','#9a9384','#7d7c76'];
+const STONES=['#d6cebd','#d9d2c2','#d2c9b7','#d8cfbd','#cfc7b6'],BAND='#cbc2b0',REV='#bdb4a2',BRONZE='#6e5a41',GLASS=['#33414a','#3a4850','#2f3c45'],LIT='#474540',CURT=['#8f8b80','#9a9384','#7d7c76'];
 const BRICK='#d2c8b1',CONC='#b4b0a5',STEEL='#5c666a',ALU='#a5abab';
 const TA=-.4353,TX=14.1,TZ=-142.1,TY=-.45;      // the Technopark's own axes: x along the front, -z into the block
 const WING=[[0,17.7],[41.3,60.6],[84,103.7]],HALL=[[17.7,41.3],[60.6,84]];
@@ -15,7 +15,8 @@ solid:[[-1722.4,-1756.4,-1722.4,-1756.4,1.3]],
 build(ctx,kit){
  const T=kit.THREE,b=new kit.Builder(),R=kit.rng('mobimo'),pick=a=>a[R()*a.length|0];
  kit.MAT.mobimoGlass??=kit.patch(new T.MeshStandardMaterial({vertexColors:true,roughness:.1,metalness:.55}),{});
- kit.MAT.mobimoRoom??=kit.patch(new T.MeshStandardMaterial({vertexColors:true,roughness:.12,metalness:.5}),{emit:'totalEmissiveRadiance+=vec3(1.,.69,.38)*vColor.g*uNight*(3.+5.*h31(floor(wp*.31)));'});
+ kit.MAT.mobimoRoom??=kit.patch(new T.MeshStandardMaterial({vertexColors:true,roughness:.12,metalness:.5}),{emit:'totalEmissiveRadiance+=vec3(1.,.62,.29)*vColor.g*uNight*(4.+7.*h31(floor(wp*.31)));'});
+ kit.MAT.mobimoLobby??=kit.patch(new T.MeshStandardMaterial({vertexColors:true,roughness:.8}),{emit:'totalEmissiveRadiance+=vColor.rgb*vec3(1.,.8,.56)*uNight*.75;'});
  const quad=(x0,x1,y0,y1,z,c,m='stone')=>b.face([[x0,y0,z],[x1,y0,z],[x1,y1,z],[x0,y1,z]],c,m);
  const sideR=(x,y0,y1,z0,z1,c,m='stone')=>b.face([[x,y0,z1],[x,y0,z0],[x,y1,z0],[x,y1,z1]],c,m);   // looks to +x
  const sideL=(x,y0,y1,z0,z1,c,m='stone')=>b.face([[x,y0,z0],[x,y0,z1],[x,y1,z1],[x,y1,z0]],c,m);   // looks to -x
@@ -41,7 +42,7 @@ build(ctx,kit){
      const r=R();if(r<.42)quad(a+t,a+t+(m-a)*(.35+r),w0+t,w1-t,-.375,pick(CURT),'mobimoGlass');else if(r>.86)quad(m+.04,c-t,w1-t-wh*(r-.6),w1-t,-.375,'#aaa594','matte')}}};
   for(let j=0;j<HOTEL;j++)storey(F0+j*HH,HH,1.72,.62,1.92,false);
   const y2=F0+HOTEL*HH;for(let j=0;j<FLAT;j++)storey(y2+j*FH,FH,2.02,.3,2.62,true);
-  const y3=y2+FLAT*FH;quad(0,l,y3,TOP,0,'#d6cebd');b.box(l/2,TOP,-.3,l+.35,.12,.75,'#a89f8d','stone');quad(0,l,y3,TOP,-.6,REV);b.face([[l,y3,-.6],[0,y3,-.6],[0,TOP,-.6],[l,TOP,-.6]],REV,'stone');
+  const y3=y2+FLAT*FH;quad(0,l,y3,TOP,0,'#d6cebd');down(0,l,y3,-.1,0,REV);down(0,l,F0+.005,-.6,0,REV);b.box(l/2,TOP,-.3,l+.35,.12,.75,'#a89f8d','stone');quad(0,l,y3,TOP,-.6,REV);b.face([[l,y3,-.6],[0,y3,-.6],[0,TOP,-.6],[l,TOP,-.6]],REV,'stone');
   // two tall public storeys: a pier on every second axis
   const G=g*2,k=n/2,p=.55;
   for(let i=0;i<=k;i++){const x=i*G,a=i?x-p:0,c=i<k?x+p:l;quad(a,c,-1.5,F0,0,pick(STONES));if(i)sideL(a,-1.5,F0,-.6,0,REV);if(i<k)sideR(c,-1.5,F0,-.6,0,REV);
@@ -61,6 +62,7 @@ build(ctx,kit){
    b.box(0,4.15,1.9,w+4.4,.3,4.6,'#5f4e39','metal').box(0,4.12,1.9,w+4,.03,4.2,'#cdbb95','matte');for(let i=0;i<5;i++)for(const z of[.8,2.9])b.cyl(-3+i*1.5,4.085,z,.09,.09,.03,'#ffe2b0','light',8);
    for(const s of[-1,1])b.cyl(s*(w/2+1.7),0,3.7,.09,.09,4.15,BRONZE,'metal',10);
    b.text('MOBIMO TOWER',0,4.3,4.215,{size:.2,color:'#f2e3c0',weight:500,glow:.8});
+   b.at(0,.05,2.4,0,()=>b.box(0,-.6,4.2,11.5,.6,8.4,'#a29e94','stone'),1,.032);
    // revolving door
    b.cyl(0,2.75,-.2,1.32,1.32,.32,BRONZE,'metal',24).cyl(0,.06,-.2,1.3,1.3,2.7,'#a9bcbc','pane',20,true).cyl(0,.05,-.2,1.32,1.32,.03,'#3b3835','matte',24);for(let i=0;i<4;i++)b.at(0,.08,-.2,.4+i*Math.PI/2,()=>b.box(.62,0,0,1.2,2.66,.03,'#a9bcbc','pane').box(1.2,0,0,.05,2.66,.05,BRONZE,'metal').box(.9,1,.05,.03,.4,.03,'#d8c9a0','metal'));
    b.box(0,.075,2.3,2.6,.02,3.4,'#5b2630','matte');
@@ -68,7 +70,7 @@ build(ctx,kit){
    // brass luggage trolley
    b.at(-4.3,.05,2.6,.5,()=>{b.box(0,.2,0,1.1,.07,.6,'#6d2530','matte');for(const s of[-1,1]){for(const q of[-1,1])b.sphere(s*.45,.1,q*.24,.1,'#222','matte',8).tube([[s*.5,.24,q*.26],[s*.5,1.5,q*.26]],.02,'#d8b45a','gold',6);b.tube([[s*.5,1.5,-.26],[s*.3,1.85,0],[s*.5,1.5,.26]],.02,'#d8b45a','gold',6,true)}b.tube([[-.42,1.74,0],[.42,1.74,0]],.02,'#d8b45a','gold').box(-.2,.27,0,.5,.62,.3,'#2f5f78','paint').box(.28,.27,.04,.36,.5,.26,'#c9572f','paint').box(-.15,.89,0,.46,.2,.3,'#6b4a30','matte')});
    person(b,2.2,.05,2.2,.4,'#2b2f3c','#23252c')})}
- b.prism(inset(1.16),-.5,.555,'#a9a59b','stone').prism(inset(.975),-.3,.4,'#8a7a66','wood').prism(inset(.98),5.2,.2,'#d9d0bd','matte').prism(inset(.72),0,5.2,'#8d6a48','wood').prism(inset(.985),82.2,.2,'#8d8a82','matte');
+ b.prism(inset(1.16),-.5,.555,'#a9a59b','stone').prism(inset(.975),-.3,.4,'#8a7a66','mobimoLobby').prism(inset(.98),5.2,.2,'#d9d0bd','mobimoLobby').prism(inset(.72),0,5.2,'#8d6a48','mobimoLobby').prism(inset(.985),82.2,.2,'#8d8a82','matte');
  b.at(-5.9,82.4,-2.2,-.507,()=>{b.box(0,0,0,16,3.2,7.4,'#9b978d','metal');for(let i=0;i<20;i++)for(const s of[-1,1])b.box(-7.6+i*.8,.3,s*3.75,.1,2.6,.12,'#7d7a72','metal');b.cyl(5,3.2,0,.05,.03,5,'#c9cccb','metal',6).sphere(5,8.2,0,.16,'#ff3322','glow',8)});
 
  // ---------- Technopark ----------
@@ -102,8 +104,8 @@ build(ctx,kit){
    b.box(m,7.7,-39.8,w-.1,.5,79.4,'#8a8b84','matte');b.at(m,8.2,-36,P,()=>b.gable(0,0,0,53,1.6,9.6,'#5f757c','mobimoGlass',0));
    b.box(m,-2,-121.6,w-.1,10.3,47,'#a9aba4','metal');b.at(c,0,-145.2,Math.PI,()=>{for(let i=0;i<5;i++){b.box((i+.5)*w/5,.1,.06,w/5-.7,4.6,.12,'#76808a','paint');for(let q=1;q<8;q++)b.box((i+.5)*w/5,.1+q*.57,.13,w/5-.7,.04,.03,'#5d666f','paint')}});
    // glazed front, 24 m wide and two storeys high, with the hall behind it
-   b.box(m,-2,-10,w-.05,2.08,20,'#9a968b','stone').box(m,0,-19.8,w,7.7,.3,'#d9d3c4','matte').box(m,3.75,-17.2,w-.1,.3,5,CONC,'stone').railing([[a+.2,4.05,-14.7],[c-.2,4.05,-14.7]],1.05,ALU,2.6);
-   for(const s of[-1,1]){b.box(m+s*(w/2-.1),0,-10,.2,7.7,19.6,'#cfc7b4','brick');for(const z of[-5,-12])b.cyl(m+s*5.6,.05,z,.24,.24,7.7,CONC,'stone',14)}
+   b.box(m,-2,-10,w-.05,2.08,20,'#9a968b','mobimoLobby').box(m,0,-19.8,w,7.7,.3,'#d9d3c4','mobimoLobby').box(m,3.75,-17.2,w-.1,.3,5,CONC,'stone').railing([[a+.2,4.05,-14.7],[c-.2,4.05,-14.7]],1.05,ALU,2.6);
+   for(const s of[-1,1]){b.box(m+s*(w/2-.1),0,-10,.2,7.7,19.6,'#cfc7b4','mobimoLobby');for(const z of[-5,-12])b.cyl(m+s*5.6,.05,z,.24,.24,7.7,CONC,'stone',14)}
    for(let i=0;i<7;i++)b.box(m-9+i*3,1.2,-19.6,1.1,2.2,.06,pick(['#b4543a','#d29a3a','#47708a','#7a8f5c']),'paint').box(m-9+i*3,5,-19.6,2,1.7,.05,LIT,'mobimoRoom');
    for(let i=0;i<4;i++)for(const z of[-3.5,-9])b.box(m-7.5+i*5,6.9,z,2.6,.07,.18,'#fff0d2','light');
    const n=12,g=w/n;for(let i=0;i<=n;i++)b.box(a+i*g,-.5,0,i%3?.07:.16,8.2,i%3?.12:.3,STEEL,'paint');for(const y of[.1,2.75,5.2,7.6])b.box(m,y,0,w,.09,.14,STEEL,'paint');
@@ -111,7 +113,7 @@ build(ctx,kit){
    b.box(m,7.68,.15,w,.75,.6,ALU,'metal');
    if(!k){ // way in
     b.box(m,3,2.1,10,.22,4.2,STEEL,'paint').box(m,2.97,2.1,9.6,.03,3.9,'#e2ded2','matte');for(let i=0;i<4;i++)b.box(m-3.6+i*2.4,2.94,2.4,1.1,.03,.12,'#fff0d2','light');for(const s of[-1,1]){b.tube([[m+s*4.6,3.2,3.9],[m+s*4.6,6.9,.1]],.035,ALU,'metal');quad(m+s*1.5-.9,m+s*1.5+.9,.1,2.72,.09,'#a7bcbf','pane');b.box(m+s*.62,.1,.1,.05,2.6,.05,ALU,'metal')}
-    b.text('TECHNOPARK',m,9.3,.3,{size:1.35,color:'#24506e',weight:700,glow:.9});b.box(m,8.42,.2,11.5,.1,.1,STEEL,'metal');for(const s of[-1,-.33,.33,1])b.box(m+s*5.3,8.2,.2,.07,1.7,.07,STEEL,'metal');
+    b.text('TECHNOPARK',m,9.3,.3,{size:1.25,color:'#f4f3ec',bg:'#1c4058',weight:700,glow:.8});b.box(m,8.42,.2,11.5,.1,.1,STEEL,'metal');for(const s of[-1,-.33,.33,1])b.box(m+s*5.3,8.2,.2,.07,1.7,.07,STEEL,'metal');
     b.box(m+4.5,.08,-9.5,4.4,1.1,.8,'#8a6542','wood').box(m+4.5,1.18,-9.5,4.6,.06,1,'#e8e4da','paint');person(b,m+4,.08,-10.4,0,'#d8d2c4','#30343c');person(b,m-3.4,.08,-4,.9,'#7c3b3b','#2b3140');person(b,m-2.5,.08,-3.5,-2.3,'#3c6470','#4b4238','#a07a45');
     b.steps(m-6.5,.08,-10,2.6,14,.285,.33,CONC)}
    else{b.cyl(m,.08,-3.6,1.5,1.5,.45,'#e6e3da','paint',28);person(b,m+2.9,.08,-4.4,-1.2,'#dfe5e6','#30343c');person(b,m-3.3,.08,-3.2,1.2,'#55704a','#2b3140','#1f1a18')}
@@ -131,11 +133,13 @@ build(ctx,kit){
  const A0=a0.build(),A1=a1.build(),A2=a2.build();A0.position.set(72.3,.53,-3.6);A1.position.y=.95;A2.position.y=1.5;A1.add(A2);A0.add(A1);local.add(A0);
  // window cleaners on the south-east front
  const c=new kit.Builder();c.box(0,0,.75,4.2,.08,.8,'#8b9192','metal');for(const z of[.38,1.12])for(const y of[.5,1.02])c.box(0,y,z,4.2,.05,.05,'#e0a82e','paint');for(const x of[-2.08,-.7,.7,2.08])for(const z of[.38,1.12])c.box(x,0,z,.05,1.05,.05,'#e0a82e','paint');c.box(0,.06,1.15,4.2,.4,.02,'#e0a82e','paint');
- for(const x of[-1.9,1.9])c.box(x,1,.75,.3,.45,.3,'#3a4043','paint').box(x,1.4,.75,.03,68,.03,'#3a4043','metal');
+ for(const x of[-1.9,1.9])c.box(x,1,.75,.3,.45,.3,'#3a4043','paint');
  person(c,-.9,.08,.72,Math.PI,'#d9622b','#28425e');person(c,.8,.08,.75,2.6,'#d9622b','#28425e','#c9a35a');c.cyl(0,.08,.8,.13,.16,.3,'#3f7fb0','paint',12).tube([[-.72,1,.5],[-.6,2,.2]],.02,'#c9cccb','metal').box(-.6,1.98,.16,.5,.04,.05,'#2a2a2a','matte');
- const cr=c.build(),dx=E[0]-S[0],dz=E[1]-S[1];cr.position.set(S[0]+dx*.42,13,S[1]+dz*.42);cr.rotation.y=Math.atan2(-dz,dx);G.add(cr);
- G.userData.mob={rings,A0,A1,A2,cr,t:0};return G},
+ const rope=new kit.Builder();for(const x of[-1.9,1.9])rope.box(x,0,.75,.035,1,.035,'#3a4043','metal');const ro=rope.build();ro.position.y=1.4;
+ const dv=new kit.Builder();for(const x of[-1.9,1.9])dv.box(x,TOP+.1,-.3,.4,.5,.9,'#3a4043','paint').box(x,TOP+.6,.1,.16,.18,1.6,'#e0a82e','paint');const dav=dv.build();
+ const cr=c.build(),dx=E[0]-S[0],dz=E[1]-S[1];cr.position.set(S[0]+dx*.42,13,S[1]+dz*.42);cr.rotation.y=Math.atan2(-dz,dx);cr.add(ro);dav.position.set(cr.position.x,0,cr.position.z);dav.rotation.y=cr.rotation.y;G.add(cr,dav);
+ G.userData.mob={rings,A0,A1,A2,cr,ro,t:0};return G},
 update(dt,ctx,obj){const m=obj?.userData?.mob;if(!m)return;const t=m.t+=dt,s=Math.sin;
  m.rings.forEach((r,i)=>{r.rotation.y+=dt*[.5,-.8,1.3][i]});
  m.A0.rotation.y=s(t*.35)*1.1;m.A1.rotation.x=.25+s(t*.5)*.28;m.A2.rotation.x=-.15+s(t*.5+1.4)*.35;
- m.cr.position.y=14+3.1*(1.5+1.5*s(t*.05))+Math.min(1,Math.abs(s(t*.9)))*.02}};
+ m.cr.position.y=14+3.1*(1.5+1.5*s(t*.05))+Math.min(1,Math.abs(s(t*.9)))*.02;m.ro.scale.y=TOP+.6-1.4-m.cr.position.y}};

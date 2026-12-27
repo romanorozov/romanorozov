@@ -24,7 +24,7 @@ const finds=[
   b.at(1.25,.0,1.75,PI+.5,()=>person(b,0,0,0,0,{coat:'#e2b12e',legs:'#35578a',hair:'#6b3f22',shoe:'#c2322b',nod:.25,hands:[[-.12,.95,.42],[.12,.95,.42]]}),.68);
   b.at(1.65,.1,.72,-1.1,()=>{ell(b,0,.13,0,.11,.1,.17,'#8d8f8c');ell(b,0,.17,-.17,.05,.04,.08,'#efefea');ell(b,0,.17,.12,.075,.08,.07,'#6e4632');b.cyl(0,.2,.14,.032,.036,.12,'#246b45','paint',9).cyl(0,.225,.14,.037,.037,.015,'#fff','matte',9);ell(b,0,.34,.155,.05,.048,.06,'#246b45','paint',9);ell(b,0,.33,.225,.026,.011,.045,'#e0a92c');for(const s of[-1,1])b.sphere(s*.04,.355,.18,.009,'#111','paint',5);b.cyl(0,.385,.15,.05,.05,.03,'#f7f7f4','matte',12).cyl(0,.38,.17,.058,.058,.01,'#1b2a44','matte',12)});return b}},
 
-{id:'albisrieden-muehle',title:'The miller’s night shift',caption:'Albisrieden’s old mill stands on Wydlerweg and can be visited. The mice have never needed a ticket.',hint:'Something big and wooden wants to turn on Wydlerweg.',x:-3974,z:-248,ry:.44,build(kit){const b=make(kit),W='#6f4e30',D='#543820',cy=1.32;
+{id:'albisrieden-muehle',title:'The miller’s night shift',caption:'Albisrieden’s old mill stands on Wydlerweg and can be visited. The mice have never needed a ticket.',hint:'Something big and wooden wants to turn on Wydlerweg.',x:-3976.3,z:-246.9,ry:.44,build(kit){const b=make(kit),W='#6f4e30',D='#543820',cy=1.32;
   b.box(-.75,-.6,.62,2.9,.72,1,'#8b867a','stone');b.box(-.75,.12,.62,2.6,.03,.6,'#5f9db0','glass');for(const s of[-1,1])b.box(-.75,.1,.62+s*.42,2.9,.16,.14,'#a19c90','stone');
   for(const z of[.4,.84]){b.at(-.75,cy,z,0,()=>{b.torus(0,0,0,1.02,.055,W,'wood',28).torus(0,0,0,.8,.03,D,'wood',24)});for(let i=0;i<4;i++)b.at(-.75,cy,z,0,()=>b.box(0,-1,0,.085,2,.05,W,'wood'),1,0,i*PI/4+.1)}
   for(let i=0;i<16;i++)b.at(-.75,cy,.62,0,()=>b.box(0,.82,0,.035,.32,.44,i%3?W:D,'wood').box(.09,.82,0,.18,.025,.42,D,'wood'),1,0,i*PI/8+.1);
@@ -108,7 +108,7 @@ const finds=[
   for(const[x,z]of[[1.1,1.4],[-1.1,.4]])b.at(x,.45,z,0,()=>{for(let k=0;k<5;k++)b.at(0,0,0,k*1.257,()=>b.at(0,0,0,0,()=>b.cone(0,.02,0,.045,.2,'#f0b32e','leaf',5),1,.75))});
   person(b,-.35,.2,.42,.1,{coat:'#5b7f9f',hat:'felt',hatCol:'#d9bf7a',legs:'#4a5a3a',hair:'#8d8a84',shoe:'#2f6b45',hands:[[-.55,1.3,.12],[.55,1.3,.12]]});
   b.at(2.2,0,1.35,-1.25,()=>person(b,0,0,0,0,{coat:'#c9573f',legs:'#35578a',hair:'#d9b36a',tilt:.2,hands:[[-.1,1.36,.16],[.24,.9,.08]]}),.94);
-  b.box(-1.72,.2,1.5,.05,.75,.05,'#8a6b45','wood');b.at(-1.72,.85,1.54,.1,()=>b.text('GRATIS\nBITTE!!',0,.05,0,{size:.13,color:'#7a2f2a',bg:'#f1e6cc',weight:700}));bucket(b,-1.3,0,1.95);return b}},
+  b.box(-1.72,.2,1.5,.05,.75,.05,'#8a6b45','wood');b.at(-1.72,.85,1.54,.1,()=>b.text('GRATIS\nBITTE!!',0,.05,0,{size:.13,color:'#7a2f2a',bg:'#f1e6cc',weight:700}));bucket(b,-1.3,.2,1.95);return b}},
 
 {id:'albisrieden-chatzeleitere',title:'Second floor, please use the stairs',caption:'The Chatzeleitere is Swiss architecture at its most serious: planned, screwed on, and mostly used for sitting in the way.',hint:'On Bockhornstrasse the smallest staircase has a traffic jam.',x:-4067.7,z:-289.3,ry:-2.74,build(kit){const b=make(kit),W='#b38a56';
   const ramp=(x0,y0,x1,y1,z)=>{const L=Math.hypot(x1-x0,y1-y0),a=Math.atan2(y1-y0,x1-x0),n=Math.round(L/.17);b.at((x0+x1)/2,(y0+y1)/2,z,0,()=>{b.box(0,-.03,0,L,.035,.24,W,'wood');for(let i=0;i<n;i++)b.box(-L/2+(i+.5)*L/n,.005,0,.025,.025,.24,'#7d5a34','wood')},1,0,a)};
@@ -134,17 +134,17 @@ const finds=[
 const C='#f7f0dc',S=[
 // Albisriederstrasse, from the city end up to the old village
 [-3687.6,-258.3,-2.48,'Kiosk am Rank','Kiosk','#e3b545','#23262b'],[-3807,-213,-2.92,'Velo Chettespanner','Velowerkstatt','#1f6f8a',C],[-3847.6,-203.4,-2.91,'Beck Vollmond','Bäckerei','#7a4a24','#f6dfae','#e8c98a'],[-3888.3,-218.5,.29,'Fahrschule Halbgas','Fahrschule','#2459a8','#ffffff'],[-3900.6,-216.9,.44,'Apotheke zur Linde','Apotheke','#2f7a4a','#ffffff'],
-[-3960.7,-208.6,-.1,'Blueme Morgetau','Blumen','#7a3f6b','#fbe9f2','#e9d3e2'],[-3982.9,-189.2,-2.67,'Pizzeria Zio Peperone','Ristorante','#2f6b45',C,'#b8392c'],[-4026.4,-174.3,-2.42,'Dorfchäsi Löchli','Käserei','#e8c04a','#3a2414','#f3e2a8'],[-4041.3,-162.3,-2.43,'Metzgerei Wursthimmel','Metzgerei','#a92b32','#ffffff','#f1e6e2'],[-4071.1,-133.8,-2.4,'Papeterie Eselsohr','Papeterie','#e9e0c8','#23407a'],
+[-3960.7,-208.6,-.1,'Blueme Morgetau','Blumen','#7a3f6b','#fbe9f2','#e9d3e2'],[-3982.9,-189.2,-2.67,'Pizzeria Zio Peperone','Ristorante','#2f6b45',C,'#b8392c'],[-4026.4,-174.3,-2.42,'Dorfchäsi Löchli','Käserei','#e8c04a','#3a2414','#f3e2a8'],[-4041.3,-162.3,-2.43,'Metzgerei Wursthimmel','Metzgerei','#a92b32','#ffffff','#f1e6e2'],[-4071.1,-133.8,-2.4,'Papeterie Büroklammer','Papeterie','#e9e0c8','#23407a'],
 [-4125.9,-103.8,.7,'Zum gstillte Durscht','Beiz','#4a3020','#f1d9a0'],[-4134.9,-72.8,-2.33,'Brocki Estrich','Brockenhaus','#7a5233',C],[-4151.2,-88.7,.81,'Schreinerei Spanfroh','Schreinerei','#8a6238','#fff3d9'],[-4167.4,-70.6,.65,'Sattlerei Rossgnuss','Sattlerei','#5b2f1c','#e8c98a'],[-4175.1,-65.8,.49,'Hofladen Rüebli','Hofladen','#5d7f35','#fff6d8','#d9e2c0'],[-4185.8,-29.3,-2.34,'Töpferei Schiefer Krug','Töpferei','#b5663f',C],
 // Altstetterstrasse
-[-4032.4,-235.8,2.09,'Kafi Zwüschehalt','Café','#7c2f28',C,'#f0e6d8'],[-4026.2,-255.3,-1.16,'Buchhandlung Leseratte','Buchhandlung','#2d4a3e',C],[-4053,-272.3,1.98,'Anadolu Sofrası','Restaurant','#1f5f6b','#ffe9b8','#e9e3cf'],[-4041.4,-290.6,-1.15,'Näh-Atelier Fadegrad','Schneiderei','#d9d2e4','#4a2f5c'],[-4073.3,-316.2,1.94,'Mercearia Saudade','Portugiesische Spezialitäten','#23568a','#ffe08a'],[-4058.7,-326.6,-1.16,'Quartierlade Chrüsimüsi','Lebensmittel','#d4622a',C],[-4087.2,-348.4,1.93,'Schuhmacher Absatz','Schuhmacherei','#4a3a2c','#f1d9a0'],
+[-4032.4,-235.8,2.09,'Kafi Zwüschehalt','Café','#7c2f28',C,'#f0e6d8'],[-4026.2,-255.3,-1.16,'Buchhandlung Leseratte','Buchhandlung','#2d4a3e',C],[-4053,-272.3,1.98,'Anadolu Sofrası','Restaurant','#1f5f6b','#ffe9b8','#e9e3cf'],[-4041.4,-290.6,-1.15,'Näh-Atelier Fadegrad','Schneiderei','#d9d2e4','#4a2f5c'],[-4073.3,-316.2,1.94,'Mercearia Saudade','Portugiesische Spezialitäten','#23568a','#ffe08a'],[-4087.2,-348.4,1.93,'Schuhmacher Absatz','Schuhmacherei','#4a3a2c','#f1d9a0'],
 // Triemlistrasse
 [-4105.4,-69.1,2.29,'Antiquitäten Ziitlos','Antiquitäten','#3d4a3a','#e8d9a8'],[-4006.4,10,-.73,'Tierpraxis Pfötli','Tierarztpraxis','#4b8a8f','#ffffff'],[-3994.9,49.5,2.45,'Sport Schlittelhang','Sportgeschäft','#b8322c','#ffffff'],[-3958.9,46.2,-.74,'Musikschule Blockflöte','Musikschule','#e6d3a0','#5b2f1c'],[-3924.4,65.3,-.46,'Coiffure Wirbelwind','Coiffeur','#d9b8c0','#4a2430'],
 // around Bachwiesen and Wydlerweg
 [-3999.4,-244.1,-2.23,'Teigwaren Al Dente','Pastificio','#e9d9a6','#8c2f22','#e9d9a6'],[-3955.9,-238.8,-2.65,'Mühlilädeli Korn & Co.','Mehl und Müesli','#c9ab78','#3d2a18'],[-4007.6,-337.4,1.7,'Ludothek Würfelglück','Spielverleih','#e2b12e','#23407a'],[-4053.7,-104.5,-2.14,'Kerzen Wachsmal','Kerzenmacher','#efe6cf','#7a3b2a']];
 const shops=S.map(([x,z,r,name,kind,color,text,awning],i)=>({x:+(x+Math.sin(r)).toFixed(1),z:+(z+Math.cos(r)).toFixed(1),name,kind,color,text,...(awning&&{awning}),...(i%3===0&&{blade:true})}));
 export default{id:'q-albisrieden',name:'Albisrieden',x:-3975,z:-156,finds,shops,lines:[
-'Mir gönd id Stadt. Also ja, mir sind d Stadt, aber du weisch scho.',
+'Mir gönd i d Stadt. Also ja, mir sind d Stadt, aber du weisch scho.',
 'Bi eus im Dorf grüesst me no. Grüezi!',
 'Hesch de Bach ghört? Sit 1991 plauderet er wieder.',
 'S Drüü chunnt grad. Pressier nöd, es wändet da eh.',

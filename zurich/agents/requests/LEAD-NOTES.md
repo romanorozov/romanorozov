@@ -123,3 +123,8 @@ systems/water.js (or js/levels.js): on the towpath at Oberer Letten, in front of
 - tools/shot.cjs: `--at 742,-5226 --heading 212` with all systems on timed out at page.screenshot (30 s) on the busy machine. Seebach was therefore only checked with base-sky and sky-weather.
 - Alps: peaks small at normal lens (true scale); ~510k triangles before culling (t-speed); faint lake seam from above; Lindenhof, high quality, overcast unchecked.
 - Open roofs (js/canopies.js, worker canopy()): 1568 with posts, 2217 underside only, new; look for posts in odd places (t-*).
+- Dogs and cats: dogs about 1,700 triangles (budget 700; t-speed); old-town cats, winter, night unseen.
+- Oerlikon: Messeturm is only the official building; reddish patch high on the open track's east stand; entrance and track not ridden; race also runs in dry winter (should it?).
+- Opening: real-time smoothness and tap on a real phone untested; repeat visits depend on loading speed.
+- Rote Fabrik: 62k triangles, 17 meshes (over budget, t-speed); brick shimmers at distance (t-lake); window layout, shipyard hall and slip position guessed.
+- Hardau/Lochergut: 63k triangles (t-speed); loggia and window layout estimated; deck edges are earth slopes, should be walls (t-west).

@@ -6,7 +6,7 @@ const BUFF='#b99f78',PALE='#cfc6b2',RED='#9a4f38',TRIM='#d3c3a4',CONC='#b8afa1',
 
 /** solid with ribbon windows: a glass core, a ceramic band per floor and piers between the panes */
 function clad(b,c,poly,y0,y1,floors,bay,col,glassCol,skip=()=>false){
- let A=0;poly.forEach((p,i)=>{const q=poly[(i+1)%poly.length];A+=p[0]*q[1]-q[0]*p[1]});if(A<0)poly=[...poly].reverse();
+ let A=0;poly.forEach((p,i)=>{const q=poly[(i+1)%poly.length];A+=p[0]*q[1]-q[0]*p[1]});if(A>0)poly=[...poly].reverse();
  const cx=poly.reduce((s,p)=>s+p[0],0)/poly.length,cz=poly.reduce((s,p)=>s+p[1],0)/poly.length,F=(y1-y0)/floors,B=F*.3;
  b.prism(poly.map(p=>[cx+(p[0]-cx)*.966,cz+(p[1]-cz)*.966]),y0,y1-y0-.1,glassCol,'glass');
  for(let f=0;f<=floors;f++)c.prism(poly,y0+f*F-(f?B*.5:0),f===floors?B*1.6:B,col,'matte');
@@ -24,15 +24,6 @@ const grid=(b,x0,x1,n,ys,w,h,o)=>{for(const y of ys)for(let i=0;i<n;i++)win(b,x0
 function gate(b,x,y,w,h){b.box(x,y,.08,w,h,.12,'#7d8688','metal');for(let i=1;i<9;i++)b.box(x,y+h*i/9,.15,w,.05,.04,'#5f686b','metal');b.box(x,y+h,.2,w+.5,.35,.4,DARK,'metal');
  for(const s of[-1,1]){b.box(x+s*(w/2+.12),y,.12,.24,h,.24,DARK,'metal').cyl(x+s*(w/2+.35),y,.85,.11,.11,1.1,'#e2b51e','matte',10);for(const k of[.25,.65])b.cyl(x+s*(w/2+.35),y+k,.85,.115,.115,.2,'#22262a','matte',10)}
  b.box(x,y+h+.55,.3,.7,.16,.4,'#ffe2ae','glow')}
-
-/** covered hopper wagon for grain, buffers along x */
-function wagon(b,x,y,z){b.at(x,y,z,0,()=>{const g='#a9aaa2',L=12.4;b.box(0,1.05,0,L+.6,.24,2.3,DARK,'metal');
- b.at(L/2-.9,0,0,Math.PI/2,()=>b.slab([[-1.4,2],[1.4,2],[1.45,3.35],[1.05,3.95],[.4,4.15],[-.4,4.15],[-1.05,3.95],[-1.45,3.35]],0,L-1.8,g,'matte'));
- for(let i=0;i<4;i++){const c=-4.05+i*2.7;b.face([[c-1.3,2,1.4],[c-.4,1.0,.5],[c+.4,1.0,.5],[c+1.3,2,1.4]],g).face([[c+1.3,2,-1.4],[c+.4,1.0,-.5],[c-.4,1.0,-.5],[c-1.3,2,-1.4]],g).face([[c-1.3,2,-1.4],[c-.4,1,-.5],[c-.4,1,.5],[c-1.3,2,1.4]],g).face([[c+1.3,2,1.4],[c+.4,1,.5],[c+.4,1,-.5],[c+1.3,2,-1.4]],g).box(c,4.13,0,1.1,.12,.8,'#8d8f88','metal')}
- for(let i=0;i<9;i++)for(const s of[-1,1])b.box(-5+i*1.25,2,s*1.45,.09,1.35,.08,'#8f9089');
- for(const e of[-1,1]){b.box(e*4.4,.62,0,3,.3,2.05,'#2d3032','metal');for(const w of[-.9,.9])for(const s of[-1,1])b.at(e*4.4+w,.46,s*.75,0,()=>b.cyl(0,-.07,0,.46,.46,.14,'#4b4542','metal',16),1,Math.PI/2);
-  for(const s of[-1,1])b.at(e*(L/2+.55),1.17,s*.87,0,()=>b.cyl(0,-.3,0,.09,.09,.5,DARK,'metal',8).cyl(0,.2,0,.2,.2,.06,DARK,'metal',12),1,0,-e*Math.PI/2);
-  for(let k=0;k<7;k++)b.box(e*(L/2-.45),1.4+k*.4,1.15,.05,.05,.5,'#d9b23a')}})}
 
 function tower(b,c,g){
  const U0=19.5,U1=48.9,V0=-41.8,V1=-19.8,cu=34.2,cv=-30.8,w=U1-U0,d=V1-V0;
@@ -116,17 +107,16 @@ function brewery(b,c,g){
  const K='#25272a';clad(b,c,[[-18.5,58.4],[3,58.8],[2.4,79],[-18.9,78.6]],-3.2,22,8,3.7,K,'#414d55');
  clad(b,c,[[-18.5,58.2],[3,59],[2.1,87],[-19.4,86.2]],22.2,70,15,3.7,K,'#414d55');b.box(-8.2,70.2,71,8,2.4,9,'#303336','metal');
  // Red: offices, a low wing to the yard and a high one to Limmatstrasse
- const R='#8e3526';clad(b,c,[[44,61.5],[62.1,62.1],[72.4,90.6],[43.1,90.2]],-3,23.5,7,3.4,R,'#4d5a60');clad(b,c,[[43,90.4],[72.6,91.3],[72,109.6],[42.4,108.5]],-3,37.2,11,3.4,R,'#4d5a60');b.box(58,37.4,100,9,2.2,7,'#6c3a30','metal');
+ const R='#7c2d22';clad(b,c,[[44,61.5],[62.1,62.1],[72.4,90.6],[43.1,90.2]],-3,23.5,7,3.4,R,'#4d5a60');clad(b,c,[[43,90.4],[72.6,91.3],[72,109.6],[42.4,108.5]],-3,37.2,11,3.4,R,'#4d5a60');b.box(58,37.4,100,9,2.2,7,'#6c3a30','metal');
 }
 
 export default {id:'swissmill',name:'Swissmill und Löwenbräu-Areal',x:X,z:Z,y:0,radius:2200,
  hide:['237349B9','A5955D27','E578D458','A6AA5E6A','A373595C','BA9442A6','6A792030'].map(id=>({id})),
  // Sihlquai, its pavement and the sidings run under the conveyor bridge
  open:[seg(6,-9.5,31,-9.5,5),seg(6,-15.6,31,-15.4,2.4),seg(6,2,31,2,5)],
- solid:[[...seg(-37,.2,-8,.1,1.4)]],
  build(ctx,kit){
   const{THREE}=kit,b=new kit.Builder(),con=new kit.Builder(),cer=new kit.Builder(),y=0,g=(u,v)=>ctx.world.terrain(wx(u,v),wz(u,v));
-  b.at(0,-y,0,RY,()=>{con.at(0,-y,0,RY,()=>cer.at(0,-y,0,RY,()=>{tower(b,con,g);bridge(b,g);mill(b,g);brewery(b,cer,g);for(const u of[-30,-15.8])wagon(b,u,g(u,.15)+.1,.15)}))});
+  b.at(0,-y,0,RY,()=>{con.at(0,-y,0,RY,()=>cer.at(0,-y,0,RY,()=>{tower(b,con,g);bridge(b,g);mill(b,g);brewery(b,cer,g)}))});
   const G=b.build(),cx=wx(34.2,-30.8).toFixed(2),cz=wz(34.2,-30.8).toFixed(2);
   // slip-formed concrete: panel joints, faint lift marks, rain streaks, and the seam where the old silo ended
   const cm=kit.patch(new THREE.MeshStandardMaterial({vertexColors:true,roughness:.9}),{color:`if(abs(wn.y)<.5){vec2 n=normalize(wn.xz),t=vec2(-n.y,n.x);float s=dot(wp.xz-vec2(${cx},${cz}),t),bay=abs(dot(n,vec2(${C},${S})))>.5?5.5:4.9,q=s/bay,e=abs(fract(q+.5)-.5)*bay,a=max(fwidth(s),.02);

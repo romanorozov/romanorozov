@@ -31,7 +31,7 @@ const finds=[
   b.box(.25,.78,.8,.24,.045,.17,'#efe3d2');b.text('NEIN',.25,.95,.8,{size:.07,color:'#a02a24',bg:'#f6f1e4'});
   person(b,-.35,0,.22,0,{coat:'#3a3f47',hat:'felt',beard:'#a9a49a',hands:[[-.32,1.0,.32],[.3,1.0,.32]]});
   person(b,1.2,0,.75,-.5,{coat:'#5b6b48',legs:'#4a3b2d',hat:'felt',hatCol:'#5a4632',hair:'#8d8a84',beard:'#8d8a84',nod:.12,hands:[[-.13,1.18,.24],[.13,1.14,.26]]});b.at(1.2,0,.75,-.5,()=>{b.box(0,1.2,.31,.3,.2,.012,'#f6f1e4');b.text('NEIN!',0,1.3,.325,{size:.09,color:'#a02a24'})});
-  b.box(-.3,1.86,.05,2.15,.62,.05,'#24332c','wood');b.text('Eingemeindig 1931\nJA 85,5 %   NEIN 20 Stimme',-.3,2.17,.09,{size:.115,color:'#f1efe4',font:'Georgia,serif'});cat(b,-1.5,0,.7,.4,'#5d5a55');return b}},
+  b.box(-.3,1.86,.05,2.15,.62,.05,'#24332c','wood');b.text('IIGMEINDIG 1931\nJA 85,5 %   NEIN 20 Stimme',-.3,2.17,.09,{size:.115,color:'#f1efe4',font:'Georgia,serif'});cat(b,-1.5,0,.7,.4,'#5d5a55');return b}},
 
 {id:'witikon-chileli',title:'Thirteen chapels, one tired pen',caption:'S’alt Chileli first turns up in a document of 1270, listed with twelve other chapels of the Grossmünster. Somebody had to write them all down.',hint:'By the wall of the old church on the hill, a monk is counting.',x:4326.8,z:1670.3,ry:-.45,build(kit){const b=make(kit);
   const ch=(x,y,z,w,roof,t)=>b.at(x,y,z,0,()=>{b.box(0,0,0,.24,.15,.16,w).gable(0,.15,0,.24,.11,.16,roof,'tile',.02,w).box(-.14,0,0,.09,.27,.09,w).spire(-.14,.27,0,.065,.17,roof,'tile',4).box(.02,.05,.083,.03,.07,.006,'#33312c').box(.075,.05,.083,.03,.07,.006,'#33312c').box(-.14,.17,.047,.03,.05,.006,'#33312c')},t);
@@ -85,7 +85,7 @@ const finds=[
    b.at(.86,1.27,.06,0,()=>b.torus(0,0,0,.215,.022,'#7b2d28','matte',16),1,0,0);b.lathe(.86,.86,.12,[[.1,0],[.085,.08],[.06,.17],[.02,.19]],'#d9a93f','gold',12)});
   b.cyl(-.5,0,1.72,.02,.02,.3,'#7a5233','wood',6).cyl(-.5,.3,1.72,.15,.15,.04,'#8a603d','wood',12);b.at(-.5,-.14,1.72,PI,()=>person(b,0,0,0,0,{sit:1,coat:'#3f5f86',legs:'#4a3b2d',hat:'felt',hatCol:'#6a5136',hands:[[-.09,.72,.46],[.09,.72,.46]]}));b.cyl(-.42,0,1.12,.12,.15,.26,'#b9bdc0','metal',14).cyl(-.42,.24,1.12,.135,.135,.012,'#fbf8ee','matte',14);
   for(let i=0;i<46;i++){const a=r()*6,q=r()*.36;b.at(1.35+Math.cos(a)*q,.02+(.38-q)*.6*r(),.95+Math.sin(a)*q,r()*6,()=>b.box(0,0,0,.36,.02,.02,i%3?'#cdb45f':'#a8a850'),1,r()*.8,r()*.8)}
-  b.box(-.1,1.75,.05,2.05,.5,.04,'#5c3c25','wood');b.text('Witikon 1923\nFabrikarbeiter: 0   Chüe: jede Menge',-.1,2.0,.08,{size:.085,color:'#f3e6c4',font:'Georgia,serif'});cat(b,.25,0,1.65,-1.4,'#3a3735');return b}},
+  b.box(-.1,1.75,.05,2.05,.5,.04,'#5c3c25','wood');b.text('Witikon 1923\nFabrikarbeiter: 0   Chüe: jedi Mengi',-.1,2.0,.08,{size:.085,color:'#f3e6c4',font:'Georgia,serif'});cat(b,.25,0,1.65,-1.4,'#3a3735');return b}},
 
 {id:'witikon-steine',title:'Solid neighbourhood',caption:'Verrucanoweg, Diabasweg, Glimmerweg: a corner of Witikon has its paths named after rocks. He is testing whether they live up to it.',hint:'Listen for a small hammer on the Glimmerweg.',x:3683.9,z:1750.3,ry:.59,build(kit){const b=make(kit),r=kit.rng('stein');
   const rock=(x,z,s,c,c2,spark,n)=>{for(let i=0;i<4;i++)b.at(x+(r()-.5)*s*.8,s*(i==3?.55:.2),z+(r()-.5)*s*.5,r()*6,()=>ell(b,0,0,0,s*(.6-.07*i),s*(.52-.06*i),s*.48,i%2?c2:c,'stone',6),1,r()*.5,r()*.5);for(let i=0;i<(spark?34:14);i++){const a=(i/(spark?34:14)-.5)*2.6,h=.1+r()*.75;b.at(x+Math.sin(a)*s*.62*(1.1-h*.5),s*h,z+Math.cos(a)*s*.56*(1.1-h*.4),a,()=>b.box(0,0,0,.035,.03,.012,spark||'#c9b8ae',spark?'gold':'stone'),1,r(),r()*3)}
@@ -132,7 +132,7 @@ S(3695.3,1609.4,3.14,0,'Blumen Morgentau','flowers','#5a7f3c','#fff',{awning:'#8
 S(3722.3,1585.9,-.03,0,'Chäs-Egge','cheese','#d9a62e','#33240f'),
 S(3609.8,1607,3.13,0,'Velo Bergauf','bicycles','#c9352c','#fff',{blade:'Velo'}),
 S(3602.9,1606.6,3.13,0,'Atelier Nadelöhr','tailor','#5a3d63','#f5e9f7'),
-S(3578.5,1605.8,3.11,0,'Buchhandlung Eselsohr','books','#7a3b34','#f6ead2'),
+S(3578.5,1605.8,3.11,0,'Buchhandlung Höhenlage','books','#7a3b34','#f6ead2'),
 S(3453.1,1572.7,2.56,0,'Trattoria Collina','restaurant','#2f6b45','#fff8e4',{awning:'#c23b30'}),
 S(3428.3,1557.5,2.56,0,'Musikschule Taktvoll','music','#22343c','#f3e6c4'),
 S(3857.5,1601.8,-2.87,0,'Physio Rückenwind','physiotherapy','#e8e4d8','#23617a'),
@@ -155,14 +155,14 @@ S(4458.1,1380.1,-2.71,9,'Brocki Estrich','second-hand','#c98a2e','#2b1d10'),
 ];
 
 const lines=[
-'Mir gönd i d Stadt. Ja, ich weiss, mir sind d Stadt.',
+'Z Witike gaht’s immer obsi. Sogar mit em Bus.',
 'Bi eus obe schiint d Sunne. Und dunde? Suppe.',
-'De Bus fahrt direkt! Das het mis Grosi no erläbe wele.',
+'De Bus fahrt direkt! Das hett mis Grosi no welle erläbe.',
 'Ufe isch s Training, abe isch d Belohnig.',
-'Grüezi! Händ Sie das Velo würkli ohni Motor do ufe brocht?',
+'Grüezi! Händ Sie das Velo würkli ohni Motor da ufe bracht?',
 'Der Elefant? Immer dem Bach nach, er läuft nicht weg.',
 'Früher war das alles Wiese. Heute ist es alles Wiese mit Tiefgarage.',
-'Seit 1934 gehören wir zu Zürich. Man gewöhnt sich daran.',
+'Seit 1934 gehören wir zu Zürich. Auf den direkten Bus haben wir bis 2017 gewartet.',
 'Am Sonntag gehen wir auf den Loorenkopf, von dort sieht man die Alpen und die Nachbarn.',
 'Is this still Zurich? The cows seem unsure.',
 'You cycled up from Klusplatz? Sit down. Water? Medal?',

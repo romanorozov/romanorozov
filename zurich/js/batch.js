@@ -37,7 +37,7 @@ export class Batch{
  commit(n){this.n=Math.min(n,this.max);this.dirty=true}
  cull(F,c){this.dirty=false;const L=this.lv,S=this.sh,M=this.M,r0=this.r,o=this.o,sd=45+r0*20;for(const s of this.sets)s.n=0;const put=(s,i)=>{const k=s.n++*16,a=s.at.array,q=i*16;for(let e=0;e<16;e++)a[k+e]=M[q+e];if(s.ct){const b=s.ct.array,k=(s.n-1)*3;b[k]=this.C[i*3];b[k+1]=this.C[i*3+1];b[k+2]=this.C[i*3+2]}};
   for(let i=0;i<this.n;i++){const q=i*16,x=M[q+12],y=M[q+13],z=M[q+14],r=r0*this.S[i],d=Math.hypot(x-c.x,y-c.y,z-c.z);if(S&&d<Math.min(sd,200)+r)put(S,i);if(d-r>o.far||r<d*.003)continue;const p=r+.6+d*.02;let ok=true;if(d>p)for(let e=0;e<24;e+=4)if(F[e]*x+F[e+1]*y+F[e+2]*z+F[e+3]<-p){ok=false;break}if(ok){let l=0;while(d-r>L[l].to)l++;put(L[l],i)}}
-  for(const s of this.sets){for(const m of s.ms)m.count=s.n;for(const a of[s.at,s.ct])if(a&&s.n){a.clearUpdateRanges();a.addUpdateRange(0,s.n*a.itemSize);a.needsUpdate=true}}}
+  for(const s of this.sets){for(const m of s.ms){m.count=s.n;if(s!==S)m.visible=s.n>0&&!this.hidden}for(const a of[s.at,s.ct])if(a&&s.n){a.clearUpdateRanges();a.addUpdateRange(0,s.n*a.itemSize);a.needsUpdate=true}}}
 }
 /** a building or scene that stands still: all its solid parts in one mesh, one shape for its shadow */
 class Still{

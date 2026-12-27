@@ -8,4 +8,5 @@ export const LEVELS=[
  // Hardau: the survey's ground is the top of the deck. Bullingerstrasse runs under it, and the houses on Norastrasse stand at street level
  ...[[[-2156,-934],[-2132,-970],[-2121,-972],[-2108.5,-940],[-2107,-905.5],[-2119,-887],[-2126,-891],[-2140,-907]],[[-2178,-906],[-2158,-937],[-2141,-928],[-2140,-914],[-2148,-913],[-2174,-897]]].flatMap(P=>{const o=[];for(let x=-2180;x<=-2104;x+=3)for(let z=-974;z<=-884;z+=3){let c=false;P.forEach((a,i)=>{const b=P[(i+1)%P.length];if(a[1]>z!==b[1]>z&&x<a[0]+(b[0]-a[0])*(z-a[1])/(b[1]-a[1]))c=!c});if(c)o.push([x,z,2.2,3.6,2.15,'cut'])}return o}),
  [1118,1998,3,5,2.5,'cut'],[1123,2001,4,6,2.5,'cut'],[1126,2005,3,5,2.5,'cut'],[1121,2009,5,7,2.5,'cut'],[1117,2018,4,5.5,2.5,'cut'],[1095,1994,3,5,2.6,'cut'],[1101,1991.5,3,5,2.6,'cut'],[1107,1993,3,5,2.6,'cut'],[1115,1991.5,3,5,2.6,'cut'], // China garden: bed of the ponds
+ [401.0,-4390.5,5,6.2,30.6,'cut'],[402.0,-4388.7,5,6.2,30.6,'cut'],[403.0,-4387.0,5,6.2,30.6,'cut'],[404.0,-4385.3,5,6.2,30.6,'cut'],[404.5,-4384.4,5,6.2,30.6,'cut'], // Bahnhof Oerlikon: pit of the stair to the underpass (landmarks/andreasturm.js)
 ];
