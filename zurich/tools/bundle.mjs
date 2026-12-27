@@ -1,0 +1,12 @@
+import {build} from 'esbuild';import fs from 'fs';
+const R='/home/user/romanorozov/zurich/',O=R+'dist/';fs.rmSync(O,{recursive:true,force:true});fs.mkdirSync(O+'js',{recursive:true});
+const man=JSON.parse(fs.readFileSync(R+'manifest.json'));const files=new Set;JSON.stringify(man,(k,v)=>(typeof v==='string'&&/^(landmarks|models|quarters|systems)\/.*\.js$/.test(v)&&files.add(v),v));
+console.log('modules',files.size);
+const map='const MODS={'+[...files].map(f=>`${JSON.stringify(f)}:()=>import(${JSON.stringify(R+f)})`).join(',')+'};globalThis.__mods=MODS;';
+let n=0;
+await build({stdin:{contents:map+`await import(${JSON.stringify(R+'js/main.js')});`,resolveDir:R},bundle:true,format:'esm',minify:true,target:'es2022',outfile:O+'js/main.js',alias:{three:R+'vendor/three.module.min.js'},logLevel:'error',plugins:[{name:'x',setup(b){b.onLoad({filter:/zurich\/(js|systems)\/[^/]+\.js$/},a=>{let s=fs.readFileSync(a.path,'utf8');s=s.replace(/import\((['"`][^()]*?(?:\+|\$\{)[^()]*)\)/g,(m,e)=>{console.log('IMPORT',a.path.split('/').pop(),m);return `__imp(${e})`});if(s.includes('__imp('))s=`const __imp=u=>{u=String(u);const k=Object.keys(globalThis.__mods).find(k=>u.split('?')[0].endsWith(k));if(!k)throw Error('no module '+u);return globalThis.__mods[k]()};`+s;return{contents:s,loader:'js'}})}}]});
+for(const w of ['js/worker.js','systems/sound-synth.js','systems/roofs-worker.js'])await build({entryPoints:[R+w],bundle:true,format:'esm',minify:true,target:'es2022',outfile:O+'js/'+w.split('/').pop(),alias:{three:R+'vendor/three.module.min.js'},logLevel:'error'});
+for(const f of fs.readdirSync(R+'js').filter(f=>f.endsWith('.glsl')))fs.copyFileSync(R+'js/'+f,O+'js/'+f);
+for(const f of ['signs-data.bin','water-data.bin'])fs.copyFileSync(R+'systems/'+f,O+'js/'+f);
+fs.copyFileSync(R+'manifest.json',O+'manifest.json');fs.copyFileSync(R+'vendor/three-LICENSE',O+'three-LICENSE.txt');
+fs.writeFileSync(O+'index.html',fs.readFileSync(R+'index.html','utf8').replace(/<script type="importmap">.*?<\/script>/,''));fs.symlinkSync(R+'data',O+'data');
