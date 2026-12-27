@@ -15,7 +15,7 @@ const M_BODY=[[119.4,-4155.4],[156.5,-4177.7],[183.9,-4193.2],[190,-4194.3],[192
 // --- the stair to the underpass: local +z leads under the tracks
 const UX=403,UZ=-4387,UR=.513,US=Math.sin(UR),UC=Math.cos(UR),W=(x,z)=>[UX+x*UC+z*US,UZ-x*US+z*UC];let UY=null;
 const wall=(a,b,c,d)=>[...W(a,b),...W(c,d),.15];
-const solid=[wall(-2.5,-8,-2.5,1),wall(2.5,-8,2.5,1),wall(-2.5,1,2.5,1),wall(-2.5,-8,2.5,-8)];
+const solid=[wall(-2.5,-8,-2.5,1),wall(2.5,-8,2.5,1),wall(-2.5,1,2.5,1),wall(-2.5,-8,2.5,-8),wall(8.9,-12.4,8.9,1)];
 
 function build(ctx,kit){const{THREE}=kit,G=ctx.world.terrain(X,Z),b=new kit.Builder(),out=new THREE.Group();
  const skin=()=>({p:[],n:[],u:[]}),quad=(S,e,y0,y1,yb)=>{const[p,q]=[e.p,e.q],r=(q[0]-p[0])*e.nz-(q[1]-p[1])*e.nx>0?[p,q]:[q,p];const c=[[r[0],y0,0],[r[1],y0,e.l],[r[1],y1,e.l],[r[0],y0,0],[r[1],y1,e.l],[r[0],y1,0]];for(const[v,y,u]of c){S.p.push(v[0]-X,y-G,v[1]-Z);S.n.push(e.nx,0,e.nz);S.u.push(u,y-yb)}};
@@ -61,7 +61,7 @@ function build(ctx,kit){const{THREE}=kit,G=ctx.world.terrain(X,Z),b=new kit.Buil
   // ============ head office of the Maschinenfabrik Oerlikon
   const BR='#a4573d',ST='#d9cfb8',BS=skin(),brick=(P,y0,y1,rows,o={})=>{for(const e of edges(P))quad(BS,e,y0,y1,y0);b.prism(grow(P,-.04),y0,y1-y0-.05,'#8a4c38','matte').prism(grow(P,.32),y1-.5,.28,ST,'stone').prism(grow(P,.5),y1-.22,.24,'#c9bea6','stone').prism(grow(P,-.2),y1,.35,'#5d5a55','metal');
    W0(P,(l,e)=>{const n=Math.floor((l-.8)/3.05);if(!o.top){b.box(0,34,.08,l+.16,2.75,.2,'#b9b09c','stone').box(0,40.55,.06,l+.1,.22,.16,ST,'stone')}
-    for(const s of[-1,1])b.box(s*(l/2-.28),36.7,.05,.56,y1-37.2,.14,'#935a45','matte');
+    for(const s of[-1,1])b.box(s*(l/2-.28),36.7,.05,.56,y1-37.2,.14,'#7d4a3a','matte');
     for(let i=0;i<n;i++)for(const y of rows){const x=(i-(n-1)/2)*(l-1)/n;if(!o.top&&y<40&&e.nz<-.7&&l>30&&i===(n>>1)){b.box(x,36,.12,2.1,3.7,.3,ST,'stone').box(x,36,.24,1.5,3,.12,'#4b3325','wood').box(x,39.05,.24,1.5,.5,.1,'#33434d','glass').box(x,35.85,.8,2.6,.2,1.3,ST,'stone').box(x,39.75,.6,2.9,.16,1.2,ST,'stone');continue}
      b.window(x,y,.01,1.35,2.25,{frame:'#efe9dc',sill:ST}).box(x,y+2.3,.06,1.8,.34,.16,ST,'stone').box(x,y+2.3,.1,.34,.44,.18,ST,'stone')}})};
   brick(M_BODY,31.5,48.9,[37.1,41.3,45.2]);brick(M_HIGH,48.5,52.9,[49.5],{top:1});
@@ -71,10 +71,10 @@ function build(ctx,kit){const{THREE}=kit,G=ctx.world.terrain(X,Z),b=new kit.Buil
   const sy=ctx.world.terrain(424,-4257);b.at(424,sy,-4256.9,.4,()=>{b.box(0,-.3,0,1.5,3.3,.22,'#1f3f94','paint').text('Zürich\nOerlikon',0,2.1,.125,{size:.24,color:'#fff',glow:.5}).text('Zürich\nOerlikon',0,2.1,-.125,{size:.24,color:'#fff'});
    b.cyl(2.4,-.3,0,.08,.07,3.7,'#4a5055','metal',10).cyl(2.4,3.3,0,.05,.05,.3,'#4a5055','metal',8);b.at(2.4,4.1,0,0,()=>{b.at(0,0,-.09,0,()=>b.cyl(0,0,0,.56,.56,.18,'#3a3f43','metal',28),1,Math.PI/2);b.clock(0,0,.105,.5,{face:'#f7f7f2',mark:'#16181a',hand:'#16181a',roman:false});b.at(0,0,-.105,Math.PI,()=>b.clock(0,0,0,.5,{face:'#f7f7f2',mark:'#16181a',hand:'#16181a',roman:false}))})});
   // ============ stair to the underpass
-  UY=ctx.world.ground(...W(0,-10.5))+.05;const T=skin(),D=3.3,by=UY-D,tq=(ax,az,bx,bz,y0,y1,nx,nz)=>{const p=W(ax,az),q=W(bx,bz),N=[nx*UC+nz*US,-nx*US+nz*UC];quad(T,{p,q,l:Math.hypot(q[0]-p[0],q[1]-p[1]),nx:N[0],nz:N[1]},y0,y1,by)};
+  UY=35.72;const T=skin(),D=3.3,by=UY-D,tq=(ax,az,bx,bz,y0,y1,nx,nz)=>{const p=W(ax,az),q=W(bx,bz),N=[nx*UC+nz*US,-nx*US+nz*UC];quad(T,{p,q,l:Math.hypot(q[0]-p[0],q[1]-p[1]),nx:N[0],nz:N[1]},y0,y1,by)};
   tq(-2.3,-8,-2.3,6.5,by-.1,UY,1,0);tq(2.3,1,2.3,3,by-.1,UY,-1,0);tq(2.3,-8,2.3,1,by-.1,UY,-1,0);tq(2.3,5.5,2.3,6.5,by-.1,UY,-1,0);tq(-2.3,6.5,2.3,6.5,by-.1,UY,0,-1);tq(-2.3,.98,2.3,.98,by+2.62,UY-.02,0,-1);
   add(T,uvm({roughness:.16,metalness:.05,side:THREE.DoubleSide},{color:`{vec2 q=fu/vec2(.2,.2),c=floor(q),f=abs(fract(q)-.5);float r=h31(vec3(c,2.)),a=fwidth(q.x)+fwidth(q.y);vec3 t=mix(vec3(.02,.09,.36),vec3(.05,.27,.66),r);t=mix(t,vec3(.2,.55,.8),step(.93,h31(vec3(c,5.))));diffuseColor.rgb=mix(t,vec3(.55,.62,.7),smoothstep(.455,.475,max(f.x,f.y))*(1.-smoothstep(.2,.8,a)));}`,emit:'totalEmissiveRadiance+=diffuseColor.rgb*smoothstep(3.2,.6,fu.y)*(.3+.3*uNight);'}),false);
-  b.at(UX,UY,UZ,UR,()=>{const P='#aaa59a';b.box(-5.75,-.5,-.5,6.5,.5,24,P,'stone').box(5.75,-.5,-.5,6.5,.5,24,P,'stone').box(0,-.5,-10.25,5,.5,4.5,P,'stone').box(0,-.35,6.25,5,.35,10.5,P,'stone');
+  b.at(UX,UY,UZ,UR,()=>{const P='#aaa59a';b.box(-5.75,-1.8,-.5,6.5,1.8,24,P,'stone').box(5.75,-1.8,-.5,6.5,1.8,24,P,'stone').box(0,-1.8,-10.25,5,1.8,4.5,P,'stone').face([[-9,0,-12.5],[9,0,-12.5],[9,-.95,-18],[-9,-.95,-18]],P,'stone').face([[9,0,-12.5],[9,-3,-12.5],[9,-3,-18],[9,-.95,-18]],P,'stone').face([[-9,-3,-12.5],[-9,0,-12.5],[-9,-.95,-18],[-9,-3,-18]],P,'stone').railing([[8.9,0,-12.4],[8.9,0,1]],1,'#5a6165').box(0,-.35,6.25,5,.35,10.5,P,'stone');
    for(let i=0;i<20;i++){b.box(0,-D-.3,-8+.45*i+.225,4.6,D+.3-(i+1)*.165,.45,'#b4afa3','stone');b.box(0,-(i+1)*.165,-8+.45*i+.4,4.5,.006,.05,'#f2efe6')}
    b.box(0,-D-.2,3.75,4.6,.2,5.5,'#8f8c85','stone');
    for(let i=0;i<5;i++){const z=1+i*1.1;b.face([[-2.3,-.68+(i%2)*.22,z],[2.3,-.68+(i%2)*.22,z],[2.3,-.68+((i+1)%2)*.22,z+1.1],[-2.3,-.68+((i+1)%2)*.22,z+1.1]],'#b9b5aa','light')}                          // folded concrete ceiling
@@ -86,5 +86,5 @@ function build(ctx,kit){const{THREE}=kit,G=ctx.world.terrain(X,Z),b=new kit.Buil
  });
  const o=b.build();o.add(out);return o}
 export default{id:'andreasturm',name:'Andreasturm',x:X,z:Z,radius:2000,hide:['098EBA2D','D6AE0BA3','D94503A7','3430A3CB','D9BCBAA2'].map(id=>({id})),clear:[{x:UX,z:UZ,r:10},{x:425,z:-4257,r:2.2}],solid,floorR:420,
- floor(x,z){if(UY===null)return;const dx=x-UX,dz=z-UZ;if(dx*dx+dz*dz>250)return;const lx=dx*UC-dz*US,lz=dx*US+dz*UC;if(lx>-9&&lx<9&&lz>-12.5&&lz<11.5)return UY},
+ floor(x,z){if(UY===null)return;const dx=x-UX,dz=z-UZ;if(dx*dx+dz*dz>410)return;const lx=dx*UC-dz*US,lz=dx*US+dz*UC;if(lx>-9&&lx<9&&lz>-18&&lz<11.5)return lz>-12.5?UY:UY+(lz+12.5)*.173},
  build,update(dt,ctx,o){if((o.userData.t=(o.userData.t||0)+dt)>1){o.userData.t=0;o.userData.tick?.()}}};

@@ -70,7 +70,7 @@ const CSS=`
 const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
 const clock=h=>{const m=Math.round(h*60)%1440;return String(m/60|0).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
 export default{id:'display',order:6,
- init(ctx){this.ctx=ctx;const{store,cfg,time,weather}=ctx;this.pages=new Map();this.extra=[];this.timers=new Map();this.held=false;this.isBare=false;
+ init(ctx){this.ctx=ctx;const{store,cfg,time,weather}=ctx;this.pages=new Map();this.extra=[];this.timers=new Map();this.held=false;this.isBare=false;this.thumb=matchMedia('(pointer:coarse)').matches;
   // what you chose last time
   if(!cfg.shot){const h=store.get('hour',null);if(cfg.hour==null&&typeof h==='number')time.hour=h;const s=store.get('season',null);if(!cfg.season&&s)time.season=s;const w=store.get('weather',null);if(!cfg.weather&&w)weather.kind=w;if(!cfg.view)ctx.player.view=store.get('view',ctx.player.view);if(store.get('clock',false))time.speed=120}
   const st=el('style');st.textContent=CSS;document.head.append(st);
@@ -96,6 +96,8 @@ export default{id:'display',order:6,
   if(this.sayT>0&&(this.sayT-=dt)<=0)this.sayBox.classList.add('away');
   if(this.menu.hidden===false&&ctx.mode!=='menu')this.close(true);
   for(const[id,t]of this.timers)if(t.left!=null){t.left-=dt;if(t.left<.4)t.el.style.opacity=0;if(t.left<=0){t.el.remove();this.timers.delete(id)}}
+  // inside a page (claude.ai) the keys go to the page around the ride until the ride is clicked
+  const deaf=ride&&ctx.started&&!this.thumb&&!document.hasFocus();this.deafT=deaf?(this.deafT||0)+dt:0;if(!this.deafB===this.deafT>.8){if(this.deafB){this.deafB.remove();this.deafB=null}else this.word.append(this.deafB=el('div','say deaf','Click the picture so that the keys reach the bike'))}
   if(!ride)return;
   const v=Math.round(Math.abs(p.v)*3.6);if(v!==this._v){this._v=v;this.kmh.textContent=v}
   this.map.update(dt,p.pos.x,p.pos.z,p.yaw,ctx.quarters?.finds,f=>this.found(f));

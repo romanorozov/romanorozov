@@ -39,7 +39,7 @@ function step(dt){ctx.time.elapsed+=dt;kit.U.time.value=ctx.time.elapsed;if(ctx.
  if(!cfg.cam)player.update(dt);for(const s of ctx.systems)if(!s.bad||s.bad<5)try{s.update?.(dt,ctx)}catch(e){s.bad=(s.bad||0)+1;console.error('system',s.id,e)}
  if(cfg.cam){camera.position.set(...cfg.cam);camera.lookAt(...cfg.look)}
  const f=ctx.focus;if(!ctx.freeFocus){const p=cfg.cam?camera.position:player.pos;f.x=p.x;f.z=p.z}
- acc-=dt;if(acc<=0){acc=.2;world.update(f.x,f.z);reg.update();ctx.scatter.update();ctx.quarters.update()}reg.tick(dt);ctx.batches.update(dt);
+ acc-=dt;if(acc<=0){acc=.2;world.update(f.x,f.z);reg.update();ctx.scatter.update();ctx.quarters.update()}world.tell();reg.tick(dt);ctx.batches.update(dt);
  ctx.render?ctx.render(dt):renderer.render(scene,camera);frames++;
  if(!ctx.started&&world.ready&&frames>3&&!reg.busy){ctx.started=true;ctx.emit('start');document.getElementById('cover')?.classList.add('gone');setTimeout(()=>document.getElementById('cover')?.remove(),900)}}
 ctx.step=step;ctx.stats=()=>({calls:renderer.info.render.calls,tris:renderer.info.render.triangles,geos:renderer.info.memory.geometries,tex:renderer.info.memory.textures,tiles:world.tiles.size});

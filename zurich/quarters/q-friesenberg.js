@@ -33,7 +33,7 @@ const finds=[
   b.at(-1.25,1.25,-.05,0,()=>{for(let i=0;i<6;i++)b.at(0,0,i*.006,0,()=>b.cyl(0,0,0,.6-i*.1,.6-i*.1,.006,i<2?(i%2?'#f6f1e1':'#2b2b2b'):i%2?'#3c3c3a':'#191919','paint',20),1,PI/2);for(const[x,y]of[[.02,.03],[-.05,-.02],[.04,-.06],[-.01,.07],[.07,.01]])b.sphere(x,y,.04,.017,'#f7e9a0','paint',7)});
   sign(b,'35 PUNKTE',-1.25,2.0,-.04,{size:.15,bg:'#b8322c'});
   // podium and queen
-  b.box(.35,-.5,.35,1.1,.85,.8,'#f0ede4','wood');b.box(.35,-.5,.76,1.12,.86,.02,'#2b5fa5','paint');b.text('1',.35,.04,.785,{size:.3,color:'#fff',weight:800});
+  b.box(.35,-.5,.35,1.1,.85,.8,'#f0ede4','wood');b.box(.35,-.5,.76,1.12,.86,.02,'#2b5fa5','paint');b.text('1',.35,.12,.785,{size:.2,color:'#fff',weight:800});
   person(b,.35,.35,.35,0,{coat:'#d9a62e',legs:'#2b3d5e',hair:'#6b3f22',hands:[[-.42,1.62,.12],[.42,1.62,.12]]});
   for(const s of[-1,1])b.tube([[.35+s*.09,1.98,.24],[.35+s*.17,1.84,.26],[.35+s*.16,1.7,.3]],.035,'#6b3f22','matte',7,true);
   b.at(.35,1.42,.53,0,()=>{for(let i=0;i<16;i++){const a=i/16*PI*2;ell(b,Math.cos(a)*.27,Math.sin(a)*.29,0,.075,.075,.06,i%2?'#3f7a3a':'#5c9a48','leaf',5)}for(const s of[-1,1])b.box(s*.05,-.62,.04,.08,.34,.012,s<0?'#f4f4f0':'#2b5fa5')});
@@ -52,7 +52,7 @@ const finds=[
   // the child is somewhere behind it
   b.at(1.15,0,1.15,-.35,()=>person(b,0,0,0,0,{coat:'#2f78a0',legs:'#7a3b34',hair:'#8a5a30',hands:[[-.08,1.1,.34],[.1,1.12,.34]]}),.72);puff(1.06,1.26,1.42,1.45,'#f48fb4');
   for(let i=0;i<8;i++){const x=-.98+i*.13;b.at(x,.98,.42,0,()=>b.box(0,0,0,.1,.05,.12,'#5b2f1d')),b.box(x,1.03,.42,.06,.006,.08,'#e9b5c2')}return b}},
-{id:'friesenberg-uetlibergbahn',title:'Waiting for snow since 1875',caption:'The Uetlibergbahn has been climbing Zurich’s own mountain since 1875. In winter people carry sledges up in it. He is early. It is not clear for which winter.',hint:'On Friesenbergstrasse a man with a sledge looks at the sky.',...P(-2313.4,1096.8,-2.35,-5.3),ry:-2.35,build(kit){const b=make(kit);
+{id:'friesenberg-uetlibergbahn',title:'Waiting for snow since 1875',caption:'The Uetlibergbahn has been climbing Zurich’s own mountain since 1875. In winter people carry sledges up in it. He is early. It is not clear for which winter.',hint:'On Friesenbergstrasse a man with a sledge looks at the sky.',...P(-2313.4,1096.8,-2.35,-7.5),ry:-2.35,build(kit){const b=make(kit);
   // bench
   for(const s of[-1,1])b.box(s*.75,-.4,.55,.08,.83,.42,'#4a5358','metal');for(let i=0;i<4;i++)b.box(0,.43,.4+i*.11,1.9,.04,.09,'#9b5a33','wood');for(let i=0;i<3;i++)b.box(0,.6+i*.13,.33,1.9,.1,.03,'#9b5a33','wood');for(const s of[-1,1])b.box(s*.75,.4,.3,.05,.6,.04,'#4a5358','metal');
   person(b,-.35,0,.58,.1,{sit:true,coat:'#b8322c',legs:'#33414f',hair:'#d9d5cc',beard:'#e8e5dc',hat:'wool',hatCol:'#2b5fa5',scarf:'#e4b84a',nod:-.35,hands:[[-.2,.72,.42],[.35,.95,.36]]});

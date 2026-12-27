@@ -135,5 +135,5 @@ build(ctx,kit){const{THREE}=kit,b=new kit.Builder(),R=kit.rng('stadelhofen');
  G.userData.decks=[line(11.1,7.2,s=>top(s)+.05,S0+1,G1[0],'Promenade'),line(11.1,7.2,s=>top(s)+.05,G1[1],S1-1,'Promenade'),line(9.35,4.1,pf,S0+1,S1-1,'Perron'),line(16.9,4,s=>Math.max(h16(s),h19(s))+.08,S0,G1[0],''),line(16.9,4,s=>Math.max(h16(s),h19(s))+.08,G1[1],S1,''),line(16.5,12,()=>6.35,G1[0],G1[1],'Schanzengasse')];
  return G},
 update(dt,ctx,o){const u=o.userData;u.tick?.();if(u.green)u.green.visible=ctx.time.season!=='winter';
- u.w=(u.w||0)-dt;if(u.w>0)return;u.w=1;const t=this.home?.(ctx);if(t&&!t.decks.some(d=>d.sta))t.decks.push(...u.decks)},
+ u.w=(u.w||0)-dt;if(u.w>0)return;u.w=1;const t=this.home?.(ctx);if(t?.decks&&!t.decks.some(d=>d.sta))t.decks.push(...u.decks)},
 home(ctx){return ctx.world.tiles.get('3_2')}};

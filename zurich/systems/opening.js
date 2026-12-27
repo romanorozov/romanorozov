@@ -23,7 +23,7 @@ export default{id:'opening',order:1,state:'off',
   // main.js lifts whatever is called #cover on 'start'. From here on this module decides when.
   this.cover=document.getElementById('cover');if(this.cover)this.cover.id='opening-cover';
   const st=document.createElement('style');st.textContent=CSS;document.head.append(st);
-  const touch=matchMedia('(pointer:coarse)').matches;this.tip=document.createElement('div');this.tip.id='opening';this.tip.textContent=touch?'Tap to start riding':'Press any key to start riding';
+  const touch=matchMedia('(pointer:coarse)').matches;this.tip=document.createElement('div');this.tip.id='opening';this.tip.textContent=touch?'Tap to start riding':'Click or press any key to start riding';
   this.veil=document.createElement('div');this.veil.id='opening-veil';ctx.ui.append(this.veil,this.tip);
   this.skip=e=>{if(e.type==='keydown'&&(QUIET.test(e.code||e.key)||e.ctrlKey||e.metaKey||e.altKey))return;this.want=true};
   addEventListener('keydown',this.skip,true);addEventListener('pointerdown',this.skip,true);

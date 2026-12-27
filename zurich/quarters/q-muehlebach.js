@@ -44,7 +44,7 @@ const finds=[
   b.box(-1.2,0,.6,.5,.05,.4,'#7a5233','wood');for(let i=0;i<5;i++)b.box(-1.2+(i%2)*.03,.05+i*.065,.6,.42,.06,.3,['#8c2f28','#2f5a53','#d8cfb8','#23407a','#b98a3a'][i],'matte');cat(b,-1.2,.375,.6,.5,'#6d6a66');
   plaque(b,'Kuh, vermutlich',-.3,.62,.74,{size:.075,bg:'#f4f1e6',color:'#333'});return b}},
 
-{id:'muehlebach-roesslitram',title:'One horsepower, no timetable app',caption:'From 1882 to 1896 a horse tram joined Riesbach with the main station. Delays were blamed on oats.',hint:'Hooves, not wheels, on Seefeldstrasse.',x:1136.6,z:1435.1,ry:2.16,build(kit){const b=make(kit),L='#3a2418';
+{id:'muehlebach-roesslitram',title:'One horsepower, no timetable app',caption:'From 1882 until 1900 a horse tram joined Riesbach with the main station. Delays were blamed on oats.',hint:'Hooves, not wheels, on Seefeldstrasse.',x:1136.6,z:1435.1,ry:2.16,build(kit){const b=make(kit),L='#3a2418';
   horse(b,-.2,.85,'#9a5a32','#2c1c14');b.torus&&b.at(.62,1.3,.85,PI/2,()=>b.torus(0,0,0,.33,.055,L,'matte',14),1,.45);
   b.box(-.2,1.49,.85,.5,.05,.5,'#23407a').box(-.2,1.2,1.15,.46,.32,.02,'#23407a').text('TRAM',-.2,1.26,1.18,{size:.13,color:'#f4f1e6',weight:700});rope(b,[.6,1.2,1.16],[-1.05,1.05,1.16],.02,L);
   b.at(1.12,1.44,.85,0,()=>b.cyl(0,0,0,.12,.15,.26,'#c9ae7c','matte',10),1,0,-.3);rope(b,[1.08,1.66,.95],[.8,1.96,.92],.012,L);

@@ -84,14 +84,14 @@ function brewery(b,c,g){
  b.box(-4,15.5,99,10.4,.45,12.8,TRIM).box(-4,16,99,9.4,.5,11.8,RED,'brick');
  b.hip(21.5,19.2,96.3,41,2.6,19.4,'#6b4a3f','tile',.2,24);
  // stepped gable to Limmatstrasse with the brewery's name
- b.at(21.8,0,106.42,.0144,()=>{b.slab([[-5.6,18.6],[5.6,18.6],[5.6,20.6],[4.2,20.6],[4.2,22],[2.8,22],[2.8,23.4],[-2.8,23.4],[-2.8,22],[-4.2,22],[-4.2,20.6],[-5.6,20.6]],.3,.9,RED,'brick');
+ b.at(21.8,0,106.42,-.0144,()=>{b.slab([[-5.6,18.6],[5.6,18.6],[5.6,20.6],[4.2,20.6],[4.2,22],[2.8,22],[2.8,23.4],[-2.8,23.4],[-2.8,22],[-4.2,22],[-4.2,20.6],[-5.6,20.6]],.3,.9,RED,'brick');
   for(const [x,y,w] of[[-4.9,20.6,1.7],[4.9,20.6,1.7],[-3.5,22,1.7],[3.5,22,1.7],[0,23.4,6]])b.box(x,y,-.15,w,.22,1.2,TRIM);
   b.text('LÖWENBRÄU',0,20.3,.33,{size:.95,color:'#e9d9b0',font:'Georgia,serif'});
   for(let i=0;i<=9;i++){const x=-20.2+i*4.45;b.box(x,-2.6,.1,.75,21.2,.3,'#8d4632','brick')}
   for(let i=0;i<9;i++){const x=-17.98+i*4.45;for(const y of[5.4,10,14.4])win(b,x,y,1.7,2.7);if(i!==4)b.window(x,-.9,.0,2.1,4,{arch:'round',frame:TRIM,bars:2,depth:.16});for(let k=0;k<6;k++)b.box(x-1.65+k*.66,18.05,.16,.3,.62,.34,'#8d4632','brick')}
   // carriage gate
   b.slab([[-1.5,g(21.8,107.5)],[1.5,g(21.8,107.5)],...Array.from({length:11},(_,i)=>[Math.cos(i/10*Math.PI)*1.5,1.2+Math.sin(i/10*Math.PI)*1.5])],.12,.1,'#3f4a3c');b.box(0,g(21.8,107.5),.15,.08,5,.06,'#2a3228').box(0,3.2,.35,.6,.3,.5,'#ffe2ae','glow')});
- b.at(-4,0,105.55,.075,()=>{for(const y of[-.6,5.4,10.2])for(const x of[-2.6,.9])win(b,x,y,1.6,2.6)});
+ b.at(-4,0,105.62,-.078,()=>{for(const y of[-.6,5.4,10.2])for(const x of[-2.6,.9])win(b,x,y,1.6,2.6)});
  b.at(16,0,86.2,Math.PI-.0067,()=>{for(let i=0;i<7;i++)for(const y of[-.6,5.4,10,14.4])win(b,-13+i*4.3,y,1.6,2.6)});
  b.at(42.85,0,100.1,Math.PI/2,()=>grid(b,-6,6,3,[-.6,5.4,10,14.4],1.6,2.6));
  // chimney
@@ -107,7 +107,7 @@ function brewery(b,c,g){
  const K='#25272a';clad(b,c,[[-18.5,58.4],[3,58.8],[2.4,79],[-18.9,78.6]],-3.2,22,8,3.7,K,'#414d55');
  clad(b,c,[[-18.5,58.2],[3,59],[2.1,87],[-19.4,86.2]],22.2,70,15,3.7,K,'#414d55');b.box(-8.2,70.2,71,8,2.4,9,'#303336','metal');
  // Red: offices, a low wing to the yard and a high one to Limmatstrasse
- const R='#7c2d22';clad(b,c,[[44,61.5],[62.1,62.1],[72.4,90.6],[43.1,90.2]],-3,23.5,7,3.4,R,'#4d5a60');clad(b,c,[[43,90.4],[72.6,91.3],[72,109.6],[42.4,108.5]],-3,37.2,11,3.4,R,'#4d5a60');b.box(58,37.4,100,9,2.2,7,'#6c3a30','metal');
+ const R='#64241b';clad(b,c,[[44,61.5],[62.1,62.1],[72.4,90.6],[43.1,90.2]],-3,23.5,7,3.4,R,'#4d5a60');clad(b,c,[[43,90.4],[72.6,91.3],[72,109.6],[42.4,108.5]],-3,37.2,11,3.4,R,'#4d5a60');b.box(58,37.4,100,9,2.2,7,'#6c3a30','metal');
 }
 
 export default {id:'swissmill',name:'Swissmill und Löwenbräu-Areal',x:X,z:Z,y:0,radius:2200,
@@ -127,6 +127,6 @@ export default {id:'swissmill',name:'Swissmill und Löwenbräu-Areal',x:X,z:Z,y:
    float r=n3(vec3(s*2.6,wp.y*.03,9.));diffuseColor.rgb*=1.-.13*smoothstep(.55,.9,r)*smoothstep(70.,118.,wp.y);
    float near=clamp(1.-length(wp-cameraPosition)/45.,0.,1.);vec2 h=vec2(fract(s/1.225)-.5,fract(wp.y/1.2)-.5)*1.2;diffuseColor.rgb*=1.-near*.45*(1.-smoothstep(.025,.05,length(h)))*step(wp.y,1.2)-near*.08*n3(wp*14.);}`});
   // glazed ceramic: upright flutes that melt into a sheen farther away
-  const km=kit.patch(new THREE.MeshStandardMaterial({vertexColors:true,roughness:.3,metalness:.05}),{color:`if(abs(wn.y)<.5){vec2 n=normalize(wn.xz);float s=dot(wp.xz,vec2(-n.y,n.x)),k=clamp(.06/max(fwidth(s),.001),0.,1.);diffuseColor.rgb*=.92+.16*h31(vec3(floor(s/.6),floor(wp.y/1.1),2.))+k*.4*(abs(fract(s/.2)-.5)*2.-.5);}`});
+  const km=kit.patch(new THREE.MeshStandardMaterial({vertexColors:true,roughness:.45,metalness:.05}),{color:`if(abs(wn.y)<.5){vec2 n=normalize(wn.xz);float s=dot(wp.xz,vec2(-n.y,n.x)),k=clamp(.06/max(fwidth(s),.001),0.,1.);diffuseColor.rgb*=.92+.16*h31(vec3(floor(s/.6),floor(wp.y/1.1),2.))+k*.4*(abs(fract(s/.2)-.5)*2.-.5);}`});
   for(const [k,m] of[[con,cm],[cer,km]]){const o=k.build();o.traverse(q=>{if(q.isMesh)q.material=m});G.add(o)}
   return G}};

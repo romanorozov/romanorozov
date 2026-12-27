@@ -62,7 +62,7 @@ build(ctx,kit){
    b.box(0,4.15,1.9,w+4.4,.3,4.6,'#5f4e39','metal').box(0,4.12,1.9,w+4,.03,4.2,'#cdbb95','matte');for(let i=0;i<5;i++)for(const z of[.8,2.9])b.cyl(-3+i*1.5,4.085,z,.09,.09,.03,'#ffe2b0','light',8);
    for(const s of[-1,1])b.cyl(s*(w/2+1.7),0,3.7,.09,.09,4.15,BRONZE,'metal',10);
    b.text('MOBIMO TOWER',0,4.3,4.215,{size:.2,color:'#f2e3c0',weight:500,glow:.8});
-   b.at(0,.05,2.4,0,()=>b.box(0,-.6,4.2,11.5,.6,8.4,'#a29e94','stone'),1,.032);
+   b.at(0,.05,2.4,0,()=>b.box(0,-.6,4.2,11.5,.6,8.4,'#a29e94','stone'),1,.055);
    // revolving door
    b.cyl(0,2.75,-.2,1.32,1.32,.32,BRONZE,'metal',24).cyl(0,.06,-.2,1.3,1.3,2.7,'#a9bcbc','pane',20,true).cyl(0,.05,-.2,1.32,1.32,.03,'#3b3835','matte',24);for(let i=0;i<4;i++)b.at(0,.08,-.2,.4+i*Math.PI/2,()=>b.box(.62,0,0,1.2,2.66,.03,'#a9bcbc','pane').box(1.2,0,0,.05,2.66,.05,BRONZE,'metal').box(.9,1,.05,.03,.4,.03,'#d8c9a0','metal'));
    b.box(0,.075,2.3,2.6,.02,3.4,'#5b2630','matte');
@@ -79,7 +79,7 @@ build(ctx,kit){
   for(let j=base?1:0;j<6;j++){const y=j?5.2+(j-1)*3.5:0,sill=j?.95:.45,top=j?3.05:4.4,hh=j?3.5:5.2;
    if(j)quad(0,w,y-.02,y+sill,0,BRICK,'brick');else quad(0,w,-2,sill,0,CONC,'stone');quad(0,w,y+top,y+hh+(j===5?0:-.02),0,j?BRICK:CONC,j?'brick':'stone');
    for(let i=0;i<=n;i++){const x=i*g,a=Math.max(0,x-.2),c=Math.min(w,x+.2);quad(a,c,y+sill,y+top,0,j?BRICK:CONC,j?'brick':'stone');if(i)sideL(a,y+sill,y+top,-.24,0,'#a89f8c','matte');if(i<n)sideR(c,y+sill,y+top,-.24,0,'#a89f8c','matte')}
-   up(0,w,y+sill,-.24,.07,ALU,'metal');quad(0,w,y+sill-.07,y+sill,.07,ALU,'metal');quad(0,w,y+sill,y+top,-.24,STEEL,'paint');
+   down(0,w,y+top,-.25,0,'#a89f8c','matte');up(0,w,y+sill,-.24,.07,ALU,'metal');quad(0,w,y+sill-.07,y+sill,.07,ALU,'metal');quad(0,w,y+sill,y+top,-.24,STEEL,'paint');
    for(let i=0;i<n;i++){const a=i*g+.24,ww=(g-.48)/2,on=R()<.3;for(let q=0;q<2;q++)quad(a+q*ww+.04,a+(q+1)*ww-.04,y+sill+.07,y+top-.07,-.21,on?LIT:pick(GLASS),on?'mobimoRoom':'mobimoGlass');
     const r=R();if(j&&r<.4){const d=(top-sill)*(.2+r*1.7);quad(a,a+2*ww,y+top-d,y+top,-.12,'#b9bcb8','matte')}}
    if(j)ledge(0,w,y-.16,.14,0,.1,CONC)}

@@ -1,2 +1,0 @@
-# q-hirzenbach
-- Building 3AA7F53F (one-storey shops, Hirzenbachstrasse, about x 3860, z -3444): a long thin brown bar (looks like a roof edge) floats clear of the flat roof and reaches out past the walls. Seen from x 3830.6, z -3452.9 looking west to east, and from x 3825, z -3420 looking north. Probably an eave/roof-edge piece generated for this flat roof at the wrong height; please check in the roofs code.

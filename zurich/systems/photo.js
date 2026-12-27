@@ -8,7 +8,7 @@ const el=(t,a={},...c)=>{const e=document.createElement(t);for(const k in a)k===
 const clock=h=>{const m=round(h*60)%1440;return String(m/60|0).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
 const arrow=r=>{const s=el('span',{class:'arr'});s.style.transform=`rotate(${r}deg)`;return s};
 export default{id:'photo',order:95,on:false,
- init(ctx){this.ctx=ctx;this.film='clean';this.mm=18;this.roll=0;this.grid=false;this.rider=true;this.vel=new THREE.Vector3();this.hold=new Set();this.ptr=new Map();this.size=new THREE.Vector2();
+ init(ctx){this.ctx=ctx;this.film='clean';this.mm=18;this.roll=0;this.grid=false;this.rider=true;this.vel=new THREE.Vector3();this.hold=new Set();this.ptr=new Map();this.size=new THREE.Vector2();this.askSave();
   document.head.append(el('style',{text:CSS}));
   ctx.on('key',k=>this.key(k));ctx.on('resize',()=>this.on&&this.lens());
   ctx.on('start',()=>{ctx.sys.display?.control?.(['P'],'Photo mode');const t=ctx.ui.querySelector('#hud .top');if(t)t.prepend(this.btn=el('button',{class:'burger photo-open',type:'button','aria-label':'Photo mode',title:'Photo mode (P)',onclick:e=>{e.currentTarget.blur();this.open()}},el('i')))})},
@@ -23,8 +23,8 @@ export default{id:'photo',order:95,on:false,
    el('div',{class:'take'},el('button',{type:'button',class:'shut','aria-label':'Take the picture',title:'Take the picture (Space)',onclick:()=>this.shoot()}),el('button',{type:'button',class:'leave',text:'Back to the bike',onclick:()=>this.close()})));
   const pad=(k,r,t)=>{const b=el('button',{type:'button','aria-label':t,class:k},arrow(r));b.addEventListener('pointerdown',e=>{e.preventDefault();b.setPointerCapture(e.pointerId);this.hold.add(k)});for(const u of['pointerup','pointercancel','lostpointercapture'])b.addEventListener(u,()=>this.hold.delete(k));return b};
   this.pad=el('div',{class:'pad'},pad('KeyW',0,'Forward'),pad('KeyA',-90,'Left'),pad('KeyS',180,'Back'),pad('KeyD',90,'Right'),pad('KeyE',0,'Up'),pad('KeyQ',180,'Down'));
-  this.img=el('img',{alt:'Your picture of Zurich',draggable:'true'});this.copyB=el('button',{type:'button',text:'Copy picture',onclick:()=>this.copy()});this.shareB=el('button',{type:'button',text:'Share',onclick:()=>this.share()});
-  this.print=el('div',{class:'print',role:'dialog','aria-label':'Your picture',hidden:''},this.img,el('div',{class:'under'},el('p',{text:'Hold or right-click to save'}),this.copyB,this.shareB,el('button',{type:'button',class:'main',text:'Take another',onclick:()=>this.unprint()})));
+  this.img=el('img',{alt:'Your picture of Zurich',draggable:'true'});this.saveB=el('button',{type:'button',text:'Save picture',onclick:()=>this.save()});this.copyB=el('button',{type:'button',text:'Copy picture',onclick:()=>this.copy()});this.shareB=el('button',{type:'button',text:'Share',onclick:()=>this.share()});
+  this.print=el('div',{class:'print',role:'dialog','aria-label':'Your picture',hidden:''},this.img,el('div',{class:'under'},this.saveB,this.how=el('p'),this.copyB,this.shareB,el('button',{type:'button',class:'main',text:'Take another',onclick:()=>this.unprint()})));
   R.append(this.glass,this.over,this.tip,this.pad,this.bar,this.print,this.flash);
   // a mouse click must not leave the keyboard stuck on a slider or button
   R.addEventListener('pointerup',()=>setTimeout(()=>{const a=document.activeElement;if(R.contains(a)&&this.print.hidden)a.blur()},0));
@@ -49,7 +49,9 @@ export default{id:'photo',order:95,on:false,
   const p=c.player.pos,s=c.world.street(p.x,p.z,60);this.place=c.player.road?.name||s?.name||'';
   this.draw=()=>{const r=c.renderer;this.was.render?this.was.render(0):r.render(c.scene,k);this.develop()};c.render=this.draw;
   this.tip.textContent=matchMedia('(pointer:coarse)').matches?'Drag to look, pinch to zoom, two fingers to slide':'Drag to look · W A S D to walk · Q down, E up · Scroll to zoom · Space takes the picture';this.tip.classList.remove('gone');this.tipT=9;
-  this.shareB.hidden=!(navigator.canShare&&matchMedia('(pointer:coarse)').matches);c.ui.classList.add('photo');this.root.hidden=false;this.hide(false);this.lens();c.canvas.focus?.({preventScroll:true});c.emit('photo',{open:true});return true},
+  const T=matchMedia('(pointer:coarse)').matches;this.ways();
+  // inside a frame (claude.ai) the browser refuses sharing, so it is not offered there
+  this.shareB.hidden=!(navigator.canShare&&T&&window.top===window);c.ui.classList.add('photo');this.root.hidden=false;this.hide(false);this.lens();c.canvas.focus?.({preventScroll:true});c.emit('photo',{open:true});return true},
  close(){if(!this.on)return;const c=this.ctx,k=c.camera,w=this.was,b=c.sys['bike-player'];this.on=this.leaving=false;this.print.hidden=true;c.render=w.render;
   c.time.speed=w.speed;if(c.time.hour!==w.hour){c.time.hour=w.hour;c.emit('hour',w.hour)}if(c.time.season!==w.season){c.time.season=w.season;c.emit('season',w.season)}
   if(b?.rig)b.rig.visible=true;k.clearViewOffset();k.near=w.near;k.fov=c.player.view==='bars'?70:58;k.updateProjectionMatrix();
@@ -91,10 +93,16 @@ export default{id:'photo',order:95,on:false,
   try{r.setPixelRatio(1);r.setSize(round(W*S),round(H*S),false);this.draw();const R=card?cardRect(W,H-this.below()):F;out.width=round(R.w*S);out.height=round(R.h*S);g.drawImage(c.canvas,F.x*S,F.y*S,F.w*S,F.h*S,(F.x-R.x)*S,(F.y-R.y)*S,F.w*S,F.h*S);
    if(card){g.scale(S,S);g.translate(-R.x,-R.y);paintCard(g,R,this.place,c.time.season)}}
   finally{r.setPixelRatio(pr);r.setSize(W,H,false);this.draw()}
-  this.out=out;this.img.src=out.toDataURL('image/jpeg',.93);this.copyB.textContent='Copy picture';this.print.hidden=false;this.print.classList.toggle('card',card);this.flash.classList.remove('go');void this.flash.offsetWidth;this.flash.classList.add('go');c.input.keys.clear();
+  this.out=out;this.img.src=out.toDataURL('image/jpeg',.93);this.copyB.textContent='Copy picture';this.saveB.textContent='Save picture';this.ways();this.print.hidden=false;this.print.classList.toggle('card',card);this.flash.classList.remove('go');void this.flash.offsetWidth;this.flash.classList.add('go');c.input.keys.clear();
   c.emit('photo',{open:true,taken:true,film:this.film,mm:round(this.mm),place:this.place});return out},
  unprint(){this.print.hidden=true;this.img.removeAttribute('src');this.out=null;this.ctx.canvas.focus?.({preventScroll:true})},
  blob(type){const o=this.out;return new Promise((y,n)=>o.toBlob(b=>b?y(b):n(new Error('no picture')),type,.93))},
- async copy(){const b=this.copyB;try{await navigator.clipboard.write([new ClipboardItem({'image/png':this.blob('image/png')})]);b.textContent='Copied'}catch{b.textContent='Copying is blocked here'}},
+ /** claude.ai hands out saving through window.claude; the answer may take a minute, so it is asked for once at the start and never waited for */
+ askSave(){this.saver=null;try{const u=window.claude?.use;if(typeof u==='function')Promise.resolve(window.claude.use('downloads')).then(d=>{this.saver=d||null;if(this.root)this.ways()},()=>{})}catch{}},
+ /** which ways to keep the picture work here: a save button (claude.ai, or a plain download outside a frame), else by hand */
+ ways(){const can=!!this.saver||window.top===window,T=matchMedia('(pointer:coarse)').matches;this.saveB.hidden=!can;this.how.textContent=T?(can?'Or press and hold the picture':'Press and hold the picture to save it'):can?'Or right-click the picture':'Right-click the picture to save it'},
+ async save(){const b=this.saveB,o=this.out;if(!o||this.saving)return;this.saving=true;const name='zurich'+(this.place?'-'+this.place.toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/[^a-z0-9]+/g,'-'):'')+'.jpg';
+  try{const data=await this.blob('image/jpeg');if(this.saver)await this.saver.save({filename:name,data});else{const u=URL.createObjectURL(data),a=el('a',{href:u,download:name});a.click();setTimeout(()=>URL.revokeObjectURL(u),20000)}if(this.out===o)b.textContent='Saved'}catch{/* declined: the button simply stays */}finally{this.saving=false}},
+ async copy(){const b=this.copyB;try{await navigator.clipboard.write([new ClipboardItem({'image/png':this.blob('image/png')})]);b.textContent='Copied'}catch{b.textContent='Copying is blocked, save it by hand'}},
  async share(){try{const f=new File([await this.blob('image/jpeg')],'zurich.jpg',{type:'image/jpeg'});if(navigator.canShare({files:[f]}))await navigator.share({files:[f]});else this.shareB.hidden=true}catch(e){if(e.name!=='AbortError')this.shareB.hidden=true}}
 };

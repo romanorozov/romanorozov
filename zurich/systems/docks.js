@@ -42,17 +42,18 @@ export default{id:'docks',order:62,
   P.push(...this.lamps(x,z));return{S,W,P}},
  /** the lamps that really stand here: street-lamps moves and adds some */
  lamps(x,z){const g=this.ctx.sys['street-lamps']?.grid,L=[];if(g?.get)for(let a=-1;a<2;a++)for(let b=-1;b<2;b++)for(const l of g.get((floor(x/25)+a)+','+(floor(z/25)+b))||[])if(hypot(l.x-x,l.z-z)<20)L.push([l.x,l.z,.45]);return L},
- settle(q){const{ctx}=this,w=ctx.world,A=this.around(q.x,q.z);if(!A)return null;const key=round(q.x)+'_'+round(q.z),R=ctx.kit.rng((round(q.x)*7919^round(q.z)*104729)>>>0),{S,W,P}=A,water=w.city?.water||[],skip=ctx.scatter?.skip||[];
+ /** finds the best place for a row; a generator, so that the search spreads over frames */
+ *settle(q){const{ctx}=this,w=ctx.world,A=this.around(q.x,q.z);if(!A)return null;const key=round(q.x)+'_'+round(q.z),R=ctx.kit.rng((round(q.x)*7919^round(q.z)*104729)>>>0),{S,W,P}=A,water=w.city?.water||[],skip=ctx.scatter?.skip||[];
   let road=null,rd=1e9,nm=null,nd=1e9;for(const s of S){const d=segD(q.x,q.z,s.a,s.b,s.e,s.f)-s.w/2;if(s.c<=9&&d<rd){rd=d;road=s}if(s.name&&s.c<=11&&d<nd){nd=d;nm=s.name}}
   const al=road?atan2(road.e-road.a,road.f-road.b):q.a+PI/2,inWater=(x,z)=>ctx.player.inPoly?.(water,x,z);
-  const cost=(x,z,ry,n)=>{const c=cos(ry),s=sin(ry),h=n*GAP/2,at=(u,v)=>[x+u*c+v*s,z-u*s+v*c];let k=hypot(x-q.x,z-q.z)*.3,lo=1e9,hi=-1e9;
+  const cost=(x,z,ry,n)=>{const M=B?min(40,B.k):40,c=cos(ry),s=sin(ry),h=n*GAP/2,at=(u,v)=>[x+u*c+v*s,z-u*s+v*c];let k=hypot(x-q.x,z-q.z)*.3,lo=1e9,hi=-1e9;
    for(const v of[-.35,.7,1.75])for(const u of[-h,-h/2,0,h/2,h+.95]){const[X,Z]=at(u,v);for(const e of S){if(e.c===11||e.c===9||e.c===17)continue;const d=segD(X,Z,e.a,e.b,e.e,e.f)-(e.c>14?1.5:e.w/2);if(d<.3)k+=e.c>14||e.c<7?3:e.c===13?4:1.4}
-     for(const g of W)if(segD(X,Z,...g)<.35||cross(q.x,q.z,X,Z,...g)){k+=7;break}for(const g of skip)if(hypot(g.x-X,g.z-Z)<g.r)k+=.5;if(k>40)return k}
+     for(const g of W)if(segD(X,Z,...g)<.35||cross(q.x,q.z,X,Z,...g)){k+=7;break}for(const g of skip)if(hypot(g.x-X,g.z-Z)<g.r)k+=.5;if(k>M)return k}
    for(const u of[-h,0,h]){const[X,Z]=at(u,3);for(const g of W)if(segD(X,Z,...g)<.6||cross(...at(u,.7),X,Z,...g)){k+=3;break}}
    for(const p of P){const dx=p[0]-x,dz=p[1]-z,u=dx*c-dz*s,v=dx*s+dz*c;if(u>-h-p[2]&&u<h+.9+p[2]&&v>-.35-p[2]&&v<1.7+p[2])k+=5}
-   if(k>30)return k;for(const u of[-h,h]){const[X,Z]=at(u,.7),y=w.ground(X,Z);lo=min(lo,y);hi=max(hi,y);if(inWater(X,Z))k+=20}return k+max(0,hi-lo-.35)*6};
+   if(k>30||k>M)return k;for(const u of[-h,h]){const[X,Z]=at(u,.7),y=w.ground(X,Z);lo=min(lo,y);hi=max(hi,y);if(inWater(X,Z))k+=20}return k+max(0,hi-lo-.35)*6};
   let n=6+floor(R()*4),B=null;const walls=[...new Set(W.filter(g=>hypot(g[2]-g[0],g[3]-g[1])>5&&segD(q.x,q.z,...g)<9).map(g=>round(atan2(g[2]-g[0],g[3]-g[1])*20)/20))].slice(0,2);
-  for(;;n--){for(const a of[al,...walls])for(const f of[PI/2,-PI/2])for(let u=-8;u<=8;u+=2)for(let v=-8;v<=8;v+=1){const x=q.x+sin(a)*u+cos(a)*v,z=q.z+cos(a)*u-sin(a)*v,ry=wrap(a+f),k=cost(x,z,ry,n);if(!B||k<B.k)B={k,x,z,ry,n}}if(B.k<5||n<=5)break}
+  for(;;n--){for(const a of[al,...walls])for(const f of[PI/2,-PI/2])for(let u=-8;u<=8;u+=2){yield;for(let v=-8;v<=8;v+=1){const x=q.x+sin(a)*u+cos(a)*v,z=q.z+cos(a)*u-sin(a)*v,ry=wrap(a+f),k=cost(x,z,ry,n);if(!B||k<B.k)B={k,x,z,ry,n}}}if(B.k<5||n<=5)break}
   const T={key,name:nm||w.street(q.x,q.z,160,s=>s.name&&s.c<=12)?.name||'Zürich',x:B.x,z:B.z,ry:B.ry,n:B.n,k:B.k,P,c:cos(B.ry),s:sin(B.ry),h:B.n*GAP/2,slots:[]};const full=min(T.n-1,4+floor(R()*(T.n-3)));for(let i=0;i<T.n;i++)T.slots.push({p:pick(R()),v:floor(R()*3),on:false});
   const o=T.slots.map((_,i)=>[R(),i]).sort((a,b)=>a[0]-b[0]);for(let i=0;i<full;i++)T.slots[o[i][1]].on=true;T.slots.forEach((e,i)=>{e.u=(i-(T.n-1)/2)*GAP});return T},
  at(T,u,v){return[T.x+u*T.c+v*T.s,T.z-u*T.s+v*T.c]},
@@ -68,7 +69,7 @@ export default{id:'docks',order:62,
   F.free.commit(a);F.taken.commit(b);F.pillar.commit(c);F.bikes.forEach((B,i)=>B.commit(k[i]))},
  pose(T,s,v){const w=this.ctx.world,[x,z]=this.at(T,s.u,v),f=w.ground(...this.at(T,s.u,v-.55)),r=w.ground(...this.at(T,s.u,v+.55));return{x,z,y:(f+r)/2,p:Math.atan((f-r)/1.1)}},
  look(){const f=this.ctx.focus,L=[];let missing=null,md=1e9;for(const t of this.tiles.values())for(const q of t){const d=hypot(q.x-f.x,q.z-f.z);if(d>FAR)continue;const k=round(q.x)+'_'+round(q.z),T=this.memo.get(k);if(T)L.push(T);else if(d<md){md=d;missing=q}}
-  if(missing){const T=this.settle(missing);if(T){this.memo.set(T.key,T);L.push(T)}}
+  if(missing){if(this.jobAt!==missing){this.jobAt=missing;this.job=this.settle(missing)}const t0=performance.now();let r;do r=this.job.next();while(!r.done&&performance.now()-t0<3);if(!r.done)this.scan=0;else{this.jobAt=null;const T=r.value;if(T){this.memo.set(T.key,T);L.push(T)}}}
   if(this.T&&!L.includes(this.T))L.push(this.T);if(L.length!==this.stations.length||L.some(T=>!this.stations.includes(T))){for(const T of this.stations)if(!L.includes(T))this.unsign(T);this.stations=L;this.dirty=true}
   for(const T of L){const on=hypot(T.x-f.x,T.z-f.z)<70;if(on&&!T.sign&&this.fl)this.sign(T);else if(!on&&T.sign)this.unsign(T)}},
  // ---- the rider's part

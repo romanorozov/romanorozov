@@ -1655,7 +1655,11 @@
    "x": -1932,
    "z": -2043,
    "radius": 900,
-   "hide": [],
+   "hide": [
+    {
+     "id": "B7BCA4B5"
+    }
+   ],
    "clear": [
     {
      "x": -1929,
@@ -3594,8 +3598,8 @@
      "title": "Waiting for snow since 1875",
      "caption": "The Uetlibergbahn has been climbing Zurich’s own mountain since 1875. In winter people carry sledges up in it. He is early. It is not clear for which winter.",
      "hint": "On Friesenbergstrasse a man with a sledge looks at the sky.",
-     "x": -2309.76,
-     "z": 1092.94,
+     "x": -2308.22,
+     "z": 1091.38,
      "r": 10
     },
     {
@@ -4195,7 +4199,7 @@
     {
      "id": "hochschulen-polyball",
      "title": "The morning after the waltz",
-     "caption": "Since the 1940s every Polyball at ETH has had its own theme and matching decorations. The theme at five in the morning is always the same.",
+     "caption": "For decades every Polyball at ETH has had its own theme and matching decorations. The theme at five in the morning is always the same.",
      "hint": "Opposite the ETH, a mirror ball that didn’t want to go home.",
      "x": 858.62,
      "z": -262.3,
@@ -4500,8 +4504,8 @@
     },
     {
      "id": "langstrasse-achttausend",
-     "title": "Number 8,501",
-     "caption": "About 8,500 cyclists a day ride through the Langstrasse underpass, says the city. Somebody finally brought a cake.",
+     "title": "Congratulations, it is you",
+     "caption": "No stretch of road in Zurich carries more cyclists than the Langstrasse underpass. Somebody finally brought a cake.",
      "hint": "A finishing tape on the way to the railway underpass.",
      "x": -756.6,
      "z": -739.8,
@@ -4870,7 +4874,7 @@
     {
      "id": "muehlebach-roesslitram",
      "title": "One horsepower, no timetable app",
-     "caption": "From 1882 to 1896 a horse tram joined Riesbach with the main station. Delays were blamed on oats.",
+     "caption": "From 1882 until 1900 a horse tram joined Riesbach with the main station. Delays were blamed on oats.",
      "hint": "Hooves, not wheels, on Seefeldstrasse.",
      "x": 1136.6,
      "z": 1435.1,
@@ -5310,8 +5314,8 @@
     },
     {
      "id": "saatlen-aubrugg",
-     "title": "Retired, 1810 model",
-     "caption": "The wooden Aubrugg of 1810 could not cope with modern traffic. In 1977 it was put up again across the Glatt, for walkers only. The beaver has inspected the oak.",
+     "title": "Aubrugg, second attempt",
+     "caption": "The covered wooden Aubrugg of 1810 got a new place across the Glatt in 1977, and was destroyed by arson in 2009. The beaver remembers it well and is rebuilding.",
      "hint": "A very small covered bridge near the Glatt, and a surveyor with a flat tail.",
      "x": 2203,
      "z": -4347.2,
@@ -5653,7 +5657,7 @@
     {
      "id": "seefeld-vermessung",
      "title": "Please move the tram",
-     "caption": "Seefeldstrasse was laid out in the late 1830s, straight as a ruler. The surveyor is happy with it. He would only like the number 4 out of his picture.",
+     "caption": "Seefeldstrasse was laid out in the late 1830s, straight as a ruler. The surveyor is happy with it. He would only like the number 11 out of his picture.",
      "hint": "A brass telescope on three legs looks down Seefeldstrasse.",
      "x": 1256.8,
      "z": 1611,
@@ -5707,7 +5711,7 @@
     {
      "id": "seefeld-hund",
      "title": "The usual, with oat milk",
-     "caption": "He has a table, an account and a view of the number 2. She is allowed to come along and pay.",
+     "caption": "He has a table, an account and a view of the number 15. She is allowed to come along and pay.",
      "hint": "A poodle in a good coat holds court on Seefeldstrasse.",
      "x": 1017.1,
      "z": 1212,

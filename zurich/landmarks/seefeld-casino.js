@@ -1,5 +1,5 @@
 // The shore at Zürichhorn: landing stage of the lake boats, the small jetty, the stone lake steps, and the terrace and awnings of the Casino Zürichhorn. World metres, plan from the federal aerial photo.
-const X=1207,Z=2262,PI=Math.PI,DK=1.12,SY=.5,TY=1.52,OAK='#9a8468',WH='#eceae2';
+const X=1207,Z=2262,PI=Math.PI,DK=1.29,SY=.5,TY=1.52,OAK='#9a8468',WH='#eceae2';
 const PX=z=>1207.2+(z-2258)*.038;
 const PL=[[1131,2249.5],[1129.5,2252.5],[1136,2261],[1171,2259],[1175,2256.4],[1183,2254.6],[1183,2249.5]];
 const crag=(T,r,d=1)=>{const g=new T.IcosahedronGeometry(1,d),p=g.attributes.position,k=r()*9;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i),f=.84+.2*Math.sin(x*4.1+k)*Math.cos(z*3.7+k)+.12*Math.sin(y*6+k);p.setXYZ(i,x*f,y*f,z*f)}g.deleteAttribute('normal');return g};

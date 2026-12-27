@@ -128,3 +128,35 @@ systems/water.js (or js/levels.js): on the towpath at Oberer Letten, in front of
 - Opening: real-time smoothness and tap on a real phone untested; repeat visits depend on loading speed.
 - Rote Fabrik: 62k triangles, 17 meshes (over budget, t-speed); brick shimmers at distance (t-lake); window layout, shipyard hall and slip position guessed.
 - Hardau/Lochergut: 63k triangles (t-speed); loggia and window layout estimated; deck edges are earth slopes, should be walls (t-west).
+## Hirzenbach
+- Building 3AA7F53F (one-storey shops, Hirzenbachstrasse, about x 3860, z -3444): a long thin brown bar (looks like a roof edge) floats clear of the flat roof and reaches out past the walls. Seen from x 3830.6, z -3452.9 looking west to east, and from x 3825, z -3420 looking north. Probably an eave/roof-edge piece generated for this flat roof at the wrong height; please check in the roofs code.
+- Hardbrücke: decks lifted to the survey heights (js/worker.js, toni-deck.js): t-west: ride every ramp end and the tram line, look for modules with fixed heights there.
+- Albisrieden: sign Kiosk am Rank unconfirmed; facts from search summaries (t-facts).
+1. systems/signs.js: real house number plates are hung without looking at the facade, so some sit on a window pane (Feldeggstrasse 42 at 1087,1420) or between windows instead of beside the door. Proposal: move the plate to the nearest door edge or pier. (js/facade.glsl painted a second, random number beside every door, for instance 9 and another at Konradstrasse; I removed it.)
+2. js/facade.glsl still paints a random "year of building" (1380 to 1789) over some old doors. On real houses that is an invented fact: remove it or use the register's year.
+3. Züri-Sack lettering is wider than the bag (q-gewerbeschule fox scene, q-sihlfeld, others): letters float beside it.
+4. Passers-by stand in front of finds (Langstrasse horse at -878,-430).
+5. Tamil and Serbian lines need a native reader; Zurich German was checked by an agent, not by a person from Zurich.
+6. The same shop names still occur in several quarters (Waschsalon Schleudergang, Musikhaus Halbton, Gelateria Due Palline, Chäs-Egge). Harmless, but noticeable on a long ride.
+- FIFA: flag, door and name wall positions estimated; garage ramp only a pit; 63k triangles, 15 meshes (t-speed).
+- Saatlen: half the signs unseen; mole's tunnel fact (1986) from memory (t-facts).
+- Leimbach: sandpit blocks a front door; fox and cat notices too small to read (t-west or t-seams).
+- Christmas market: choir silent (systems/sound could sing it), bare trees partly hide the stage; bumping into huts and switching season untested.
+- Hirzenbach (t-facts): meaning of Hirz, line 9 terminus, Helen Keller's pump are from memory; compare the terminus with LINES in systems/tram-stops-data.js. Some shop signs unseen.
+- Enge: roof of the station wings now slate through ROOF in js/worker.js (not yet seen in a picture, t-lake); arcade bay count, lettering, tree species and table design are guesses (t-facts); peak lettering on the Alps table not re-shot.
+- Mobimo/Technopark: facade colours, window sizes, interiors unsourced; wind sculpture on the forecourt invented (t-facts: remove it or make it clearly no real artwork); Turbinenstrasse has nothing of its own; triangles unmeasured (t-speed).
+- Swissmill/Löwenbräu: colours, window layouts, signs, gates and Black's overhang interpreted (t-facts); riding under the conveyor bridge on Sihlquai untested (t-west).
+- Seefeld: China Garden 69k triangles, Heureka 13 meshes (t-speed); Heureka's height and mechanism and the Corbusier panel pattern approximated (t-facts); riding around all four untested (t-lake).
+- Andreasturm/Bahnhof Oerlikon: underpass is a dead end, not rideable (t-north: at least a closed end that looks right); blue tiles, stair position and Franklinturm's colour are guesses (t-facts).
+- Friesenberg: six finds over 4,000 triangles (max 4,728, fine); courgette scene partly blocks a door (t-hills); railway date 1875 from memory (t-facts); half the signs unseen.
+## Old town, open after the test
+# t-old-town: what remains, by importance
+Fixed (js/worker.js, js/world.js, js/facade.glsl): walls are grouped largest first and by best fit (split wall area in the centre 41,000 -> 1,200 m2 by offline count); new wall attribute `slope` makes doors, plinths and shop fronts follow the street; widths, heights and seeds are rounded so doors and windows no longer speckle.
+1. Rathausbrücke, south-west corner (about 326,178): a small blue hole beside the abutment. North-east end not looked at.
+2. "Hilfsbrücke Süd" (328,182 to 303,174; js/worker.js decks/archBridges): a dark deck rises over the Weinplatz quay without railings, and its end juts into the view. Decide whether this temporary bridge should be shown at all.
+3. Speed: 395 to 586 draw calls in the lanes by day (target 350); worst at Ankengasse (484,200). For t-speed.
+4. systems/dogs-cats.js repeats the facade layout on the CPU without `slope`: cats on ground-floor ledges of sloping walls may sit beside the window.
+5. Plinths on steep lanes step once per window bay; coarse on Fortunagasse (184,-21).
+6. Pfalzgasse/Lindenhof (250,-36): paving heaves up steeply against the terrace wall.
+Resolved on looking: yellow house at (-45,-213) now has its windows.
+Not looked at: riding with the pedals (all still views, winter 15 h), night, Rathaus lions at night, (88,259), (-182,-95), Schipfe steps, Spiegelgasse, Trittligasse, Zähringerplatz, Bellevue end.

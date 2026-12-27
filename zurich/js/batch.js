@@ -56,7 +56,7 @@ class Still{
  /** false when something in it has begun to move: it is then taken apart and put together again without that part */
  cull(cam){let ok=this.own.every(m=>m.parent===this.obj)&&this.all.every(e=>e.m.parent);for(const[n,s]of this.nodes)if(Math.abs(this.sum(n)-s)>1e-4){this.moving.add(n);ok=false}for(const e of this.all)if(e.one&&e.m.material!==e.mat){this.moving.add(e.m);ok=false}if(!ok){this.undo();this.t=0;this.look();return false}
   const c=V.copy(cam).applyMatrix4(this.inv.copy(this.obj.matrixWorld).invert()),d=Math.max(0,c.distanceTo(this.c)-this.r);
-  for(const e of this.all){if(e.one)continue;const q=c.distanceTo(e.c)-e.r,k=q>60&&(e.w<q*.0045||e.r<q*.004)?0:e.mask;if(e.m.layers.mask!==k)e.m.layers.mask=k}
+  for(const e of this.all){if(e.one)continue;const q=c.distanceTo(e.c)-e.r,k=q>60&&(e.w<q*(q>150?.007:.0045)||e.r<q*.004)?0:e.mask;if(e.m.layers.mask!==k)e.m.layers.mask=k}
   if(this.one)this.one.visible=this.r>d*.004;this.shade=d<Math.min(170,45+this.r*8);if(this.lone)this.lone.castShadow=this.shade;return true}
 }
 export class Batches{

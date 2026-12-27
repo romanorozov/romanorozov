@@ -12,7 +12,7 @@ const idx=(S,x,z)=>{let m=1e9,k=0;S.forEach((p,i)=>{const d=(p[0]-x)**2+(p[1]-z)
 const i0=idx(L,30,-224),i1=idx(L,47,-219),i2=idx(L,78,-175.6),i3=idx(H,31,-216),i4=idx(H,20,-200);
 // left is the outside of the oval, right the inside. Openings: the terrace to the building, and where the lower way slips under the upper one
 const wallL=(p,i)=>!(i>i2-3),wallR=(p,i)=>!(i>i0+1&&i<i1),upR=(p,i)=>i>2;
-export default{id:'toni-rampe',name:'Rampe Toni-Areal',x:X+CX,z:Z+CZ,y:0,radius:900,hide:[],clear:[{x:X+45,z:Z-203,r:20},{x:X+16,z:Z-212,r:17},{x:X+76,z:Z-195,r:18}],floorR:R,
+export default{id:'toni-rampe',name:'Rampe Toni-Areal',x:X+CX,z:Z+CZ,y:0,radius:900,hide:[{id:'B7BCA4B5'}],clear:[{x:X+45,z:Z-203,r:20},{x:X+16,z:Z-212,r:17},{x:X+76,z:Z-195,r:18}],floorR:R,
 floor(x,z,y){x-=X;z-=Z;const b=at(H,grid[1],x,z);if(b>-90&&b<=y+1.3)return b;const a=at(L,grid[0],x,z);return a>-90&&a<=y+1.3?a:undefined},
 solid:[...side(L,-1,0,i0,5),...side(L,1,0,i0,5),...side(L,-1,i1,i2-3,3),...side(L,1,i1,i2,3),...side(L,1,i2,L.length-1,6),...side(H,1,3,i3,3),...side(H,-1,i4,i3,3)],
 build(ctx,kit){const b=new kit.Builder(),CON='#b3aea2',RAW='#a39e92',ox=X-this.x,oz=Z-this.z;b.at(ox,0,oz,0,()=>{
@@ -28,6 +28,8 @@ build(ctx,kit){const b=new kit.Builder(),CON='#b3aea2',RAW='#a39e92',ox=X-this.x
  for(let i=idx(H,38,-218.6);i<H.length-4;i+=6)for(const s of[-1,1])pier(H[i],s,GROUND-1.5,H[i][2]-.05);
  for(const i of[i4,i4+3,i3-1])for(const s of[-1,1])if(!(s>0&&i<=2))pier(H[i],s,GROUND-1.5,H[i][2]-.05);
  for(let i=i2+3;i<L.length-1;i+=4)pier(L[i],1,GROUND-1.5,L[i][2]-.05);
+ // low podium under the bend, with a planted roof
+ const Q=[[66,-189.8],[66.2,-192.9],[75.6,-212.8],[80.3,-210.6],[112,-195.8],[102.2,-174.7],[99.2,-168.4],[68.9,-182.6],[67.6,-184.7]];b.prism(Q,-8,8,CON,'stone').prism(Q.map(([x,z])=>[x+(88-x)*.03,z+(-191-z)*.03]),-.1,.16,'#7b8058','matte');
  // clearance bar and signs at the foot
  const f=L[2];b.at(f[0],f[2],f[1],Math.atan2(-f[4],-f[5]),()=>{for(const s of[-1,1])b.cyl(s*3.9,-1,0,.08,.08,5.3,'#73797c','metal',8);b.box(0,4.1,0,7.9,.22,.12,'#e9e6dc','paint');for(let i=0;i<8;i+=2)b.box(-3.4+i,4.1,.07,.9,.22,.03,'#c23a2e','paint');b.box(0,3.3,.02,4.6,.62,.06,'#20282c','paint').text('Toni-Areal  Eingang Ebene 3',0,3.61,.06,{size:.27,color:'#ffffff'})});
  });return b.build()}};

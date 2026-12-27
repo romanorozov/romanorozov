@@ -32,9 +32,9 @@ vec3 goods(float h){return h<.2?vec3(.45,.05,.05):h<.36?vec3(.05,.12,.27):h<.5?v
 void facadeL(inout vec3 c,vec3 L){
  vec2 P=vU;gE=max(vec2(length(vec2(dFdx(P.x),dFdy(P.x))),length(vec2(dFdx(P.y),dFdy(P.y)))),.0015);
  if(vW.x<0.){roof(c);return;}
- int cl=int(vW.w+.5);float u=P.x,v=P.y,W=vW.x,H=vW.y,q0=floor(vW.z*4095.+.5);
+ int cl=int(vW.w+.5);float u=P.x,v=P.y,W=floor(vW.x*64.+.5)/64.,H=floor(vW.y*64.+.5)/64.,q0=floor(vW.z*4095.+.5);
  // gs: the street at both ends of the wall, metres from the storey line (0 = level)
- vec2 gs=max(abs(vS.x),abs(vS.y))>.5?vS:vec2(0.);bool slo=gs.x!=0.||gs.y!=0.;float gy=mix(gs.x,gs.y,clamp(u/W,0.,1.));
+ vec2 gs=floor(vS*15.875+.5)/15.875;if(max(abs(gs.x),abs(gs.y))<.5)gs=vec2(0.);bool slo=gs.x!=0.||gs.y!=0.;float gy=mix(gs.x,gs.y,clamp(u/W,0.,1.));
  float a=h31(vec3(q0,3.,7.)),b=h31(vec3(q0*.37,11.,5.)),e=h31(vec3(q0*.71,1.,19.));
  float near=1.-smoothstep(25.,80.,length(wp-cameraPosition));
  // plaster: broad patches, fine grain, rain streaks, damp foot
@@ -77,7 +77,7 @@ void facadeL(inout vec3 c,vec3 L){
  float mg=st==6||st==12||st==13?.12:.45,n=floor((W-2.*mg)/bay+.35);bool cells=n>.5&&W>1.7&&gh>2.05&&v>min(-.6,gy-.6);float B=cells?(W-2.*mg)/n:bay;if(st==6||st==13||st==12)w+=B-bay;w=min(w,B-.08);
  float x=(u-mg)/B,ix=clamp(floor(x),0.,max(0.,n-1.)),fx=(x-ix-.5)*B;
  float gb=slo?mix(gs.x,gs.y,(ix+.5)/max(n,1.)):0.,di=!slo?floor(e*n*.999):gs.x*gs.y<0.?clamp(floor(gs.x/(gs.x-gs.y)*n),0.,n-1.):abs(gs.x)<abs(gs.y)?0.:n-1.;
- vec3 id=vec3(ix+floor(W*7.)*.13,iy,q0*.173+floor(N.x*3.+.5));float r1=h31(id),r2=h31(id+7.),r3=h31(id*1.7+3.);
+ vec3 id=vec3(ix+floor(W*7.)*.13,iy,q0*.173);float r1=h31(id),r2=h31(id+7.),r3=h31(id*1.7+3.);
  // above the eaves: windows only where a gable leaves room, all of them on tall wide walls
  if(iy>nf+.5){float cx=abs((ix+.5)*B+mg-W*.5),yt=gh+(iy-1.)*fh+s+h;if(st==11||nf<.5||W<14.&&cx+w*.5+.3>W*.5-(yt-H)*1.05)cells=false;}
  // ---- wall dress
@@ -135,9 +135,9 @@ void facadeL(inout vec3 c,vec3 L){
   c*=1.-.45*rc(vec2(abs(fx+so.x*.05*sun)-x0,fy-s+.05),vec2(0.),vec2(lw+.03,h)); // shadow
   float f=max(1.-rc(z,vec2(.05,.07),vec2(lw-.05,h-.07)),iv(abs(z.y-h*.5),-1.,.04,gE.y));float sl=fract(z.y/.052);
   vec3 k=sc*(.9+.15*r1)*mix(mix(.75,.55+.75*sl,1.-smoothstep(.012,.03,gE.y)),1.12,f);c=mix(c,k,rc(z,vec2(0.),vec2(lw,h)));}
- // house number and, on old houses, the year of building
+ // house numbers hang there as real plates (systems/signs.js)
  if(door&&near>0.){ // no number here: systems/signs.js hangs the real ones
-  if(st==0&&b>.35){vec2 y=p-vec2(0.,s+h+sw+.16);c=mix(c,trim,rc(y,vec2(-.42,-.15),vec2(.42,.15)));c=mix(c,vec3(.07,.05,.04),.85*number(y,1380+int(a*410.),4,.17));}}
+  }
  // ---- the opening
  float inW=rc(p,vec2(-w*.5,s),vec2(w*.5,s+h));if(arch>0.&&p.y>s+h-arch)inW=iv(length(vec2(max(abs(p.x)-(w*.5-arch),0.),p.y-(s+h-arch))),-9.,arch,max(gE.x,gE.y));
  if(st==11&&n<1.5&&e<.5)inW=0.;

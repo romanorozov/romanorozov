@@ -1,1 +1,0 @@
-- js/worker.js (roof colours): Bahnhof Enge, building E9A9E10A, gets a red tile roof; the 2022 aerial picture shows dark grey slate (about #4b4c50) on all wings. I cover only the curved front. Proposal: a small table of roof colours by building id, `E9A9E10A: 0x4b4c50`, used before `rc`.

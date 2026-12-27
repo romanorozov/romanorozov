@@ -53,7 +53,7 @@ function mall(b,R){
    b.box(c,3.4,.3,s-.5,.06,.12,'#ffe2b4','glow').box(c,2.72,.2,w,.07,.1,'#30363a','metal');for(let k=1;k<m;k++)b.box(c-w/2+w*k/m,.3,.2,.06,3.2,.1,'#30363a','metal');
    if(!shop){b.box(c,.3,.08,w,3.2,.1,'#46555b','glass');continue}
    // a lit window display behind the pane
-   b.box(c,.3,.02,w,3.2,.06,WARM[R()*4|0],'glow').box(c,.3,.09,w,.34,.12,'#6d5e4c','matte').box(c,.3,.275,w,3.2,.012,'#c8d6da','pane');
+   b.box(c,.3,.02,w,3.2,.06,WARM[R()*4|0],'glow').box(c,.3,.09,w,.34,.12,'#6d5e4c','matte').box(c,.3,.275,w,3.2,.012,'#5d6f76','pane');
    const kind=R()*3|0;for(let k=0;k<m;k++){const x=c-w/2+w*(k+.5)/m,t=GOODS[R()*GOODS.length|0];
     if(kind===0){for(let j=0;j<3;j++){b.box(x,.98+j*.55,.1,w/m-.3,.04,.14,'#e8e2d4','matte');for(let q=0;q<4;q++)b.box(x-.45+q*.28,1.02+j*.55,.1,.12+R()*.1,.18+R()*.2,.1,GOODS[R()*GOODS.length|0],'matte')}}   // shelves
     else if(kind===1){b.cyl(x,.64,.13,.09,.05,.12,'#d9d4c8','matte',8);b.at(x,.76,.14,0,()=>b.lathe(0,0,0,[[.1,.5],[.21,.62],[.15,.95],[.23,1.24],[.07,1.36],[.06,1.44],[.1,1.52],[.09,1.66],[.01,1.72]],t,'matte',10).lathe(0,0,0,[[.24,0],[.2,.55],[.1,.62]],GOODS[R()*GOODS.length|0],'matte',10),[1,1,.45])}   // dressmaker's figures
@@ -75,7 +75,7 @@ function mall(b,R){
  wall(b,[14.6,6.4],[-22.7,12.3],.02,l=>{front(l,5,-l/2,l/2-15.4);const x=l/2-7.7;
   b.box(x,-1,.1,15.2,6.6,.28,'#23272b','metal').box(x,.1,.27,7,3,.06,'#4a5c62','glass');for(let i=0;i<=4;i++)b.box(x-3.5+i*1.75,.1,.32,.08,3,.1,'#c9a24a','metal');
   b.box(x,3.7,1.1,14,.9,2,'#8c1f2b','metal').box(x,3.64,1.1,13.4,.06,1.7,'#fff0cf','glow');for(let i=0;i<28;i++)for(const y of[3.8,4.5])b.box(x-6.75+i*.5,y,2.13,.1,.1,.06,'#ffd58a','glow');
-  b.text('KINO',x,5.75,.5,{size:1.5,color:'#fff3d6',weight:800,glow:.8});
+  b.text('KINO',x,5.75,.5,{size:1.5,color:'#fff3d6',weight:800,glow:1.3});
   const C=[['#2f6b7a','#f0c25a'],['#a33a2c','#f2e6cf'],['#3b3f73','#e58a5a'],['#e0b040','#37424a']];C.forEach(([a,c],i)=>{const px=x+(i<2?-6.7+i*1.75:3.2+(i-1)*1.75-.05);b.box(px,.75,.3,1.45,2.1,.1,'#c9a24a','metal').box(px,.83,.36,1.28,1.94,.04,a,'glow').box(px,1.05,.4,.9,.3,.02,c,'matte').cyl(px,0,0,0,0,0,c,'matte',3);b.at(px,1.95,.385,0,()=>b.slab(Array.from({length:16},(_,k)=>[Math.cos(k/8*Math.PI)*.38,Math.sin(k/8*Math.PI)*.38]),.02,.02,c,'matte'))});
  });
  // blue street sign on the paper hall
@@ -106,14 +106,18 @@ function heron(b,x,y,z,ry,bend=0){b.at(x,y,z,ry,()=>{const G='#8b959c',W='#e6e6e
  b.at(0,.66,0,0,()=>b.sphere(0,0,0,.13,G,'matte',12),[.85,.95,1.95],-.35);b.at(0,.6,-.24,0,()=>b.sphere(0,0,0,.08,K,'matte',8),[.8,.6,2],-.45);
  const n=bend?[[0,.72,.2],[0,.86,.33],[0,.8,.43],[0,.78,.52]]:[[0,.72,.2],[0,.9,.3],[0,1.02,.2],[0,1.18,.22]];b.tube(n,.034,W,'matte',7,true);const[,hy,hz]=n[3];
  b.at(0,hy+.02,hz+.02,0,()=>{b.at(0,0,0,0,()=>b.sphere(0,0,0,.048,W,'matte',9),[.8,.8,1.5]);b.box(0,.022,-.03,.055,.022,.13,K).tube([[0,.03,-.08],[0,-.03,-.24]],.008,K,'matte',4);b.at(0,-.005,.05,0,()=>b.cone(0,0,0,.02,.17,'#d9a035','matte',6),1,Math.PI/2)},1,bend?.7:.08)})}
+/** a bank of loose gravel: half a unit ball with every corner nudged, in four greys */
+function gravel(b,kit,R){const g=new kit.THREE.IcosahedronGeometry(1,10),a=g.attributes.position.array,h=(x,y,z,k)=>{const v=Math.sin(Math.round(x*400)*12.99+Math.round(y*400)*78.23+Math.round(z*400)*37.7+k)*43758.5;return v-Math.floor(v)-.5},P=[[],[],[],[]];
+ for(let i=0;i<a.length;i+=9){if(a[i+1]+a[i+4]+a[i+7]<-.1)continue;const q=[];for(let k=0;k<9;k+=3){const x=a[i+k],y=a[i+k+1],z=a[i+k+2];q.push([x+h(x,y,z,1)*.09,y*(.9+h(x,y,z,2)*.32),z+h(x,y,z,3)*.05])}P[R()*4|0].push(...q)}
+ P.forEach((q,i)=>b.face(q,['#a39c8b','#969083','#aea797','#8d877b'][i],'stone'))}
 function river(b,kit,ground){const R=kit.rng('sihl'),S=['#a8a294','#8f8b80','#bdb6a6','#7d7b74'],spots={};
  const shore=(z,s)=>{const c=(along(EAST,z).x+along(WEST,z).x)/2;let bed=99;for(let d=-8;d<=8;d+=4)bed=Math.min(bed,ground(c+d,z-Z));let d=0;while(d<26&&ground(c+s*d,z-Z)<bed+.35)d+=.5;return[c+s*d,bed]};
  // boulders along the foot of both banks
  for(const s of[-1,1])for(let z=1430;z<1860;z+=1.5){const[x,y]=shore(z,s),r=.45+R()*.55;b.at(x-s*(.2+R()*.9),y-r*.35,z-Z+R(),R()*3,()=>b.geo(new kit.THREE.IcosahedronGeometry(r,0),S[R()*4|0],'stone'),[1.25,.7,.95],R(),R()*.4)}
  // gravel bars, longer than wide, along the inside of the bends
  for(const[z,s,len,w]of[[1492,1,17,3.6],[1578,-1,15,3.4],[1652,-1,19,4.2],[1716,-1,14,3.2],[1762,1,18,3.8],[1826,-1,15,3.4]]){const[x,y]=shore(z,s),ry=along(WEST,z).ry,cx=x-s*w*.75;
-  b.at(cx,y-.25,z-Z,ry,()=>b.dome(0,0,0,1,'#a39c8b','stone',20),[w,.62,len*.62]);
-  for(let i=0;i<46;i++){const a=R()*6.3,q=Math.sqrt(R())*1.02,u=Math.cos(a)*q*w,v=Math.sin(a)*q*len*.62,r=.08+R()*R()*.34,h=.62*Math.sqrt(Math.max(0,1-q*q));b.at(cx+Math.cos(ry)*u+Math.sin(ry)*v,y-.25+h+r*.15,z-Z-Math.sin(ry)*u+Math.cos(ry)*v,R()*3,()=>b.geo(new kit.THREE.IcosahedronGeometry(r,0),S[R()*4|0],'stone'),[1.3,.6,1])}
+  b.at(cx,y-.25,z-Z,ry,()=>gravel(b,kit,R),[w,.62,len*.62]);
+  for(let i=0;i<95;i++){const a=R()*6.3,q=Math.sqrt(R())*1.02,u=Math.cos(a)*q*w,v=Math.sin(a)*q*len*.62,r=.06+R()*R()*.3,h=.62*Math.sqrt(Math.max(0,1-q*q));b.at(cx+Math.cos(ry)*u+Math.sin(ry)*v,y-.25+h+r*.15,z-Z-Math.sin(ry)*u+Math.cos(ry)*v,R()*3,()=>b.geo(new kit.THREE.IcosahedronGeometry(r,0),S[R()*4|0],'stone'),[1.3,.6,1])}
   spots[z]=[cx,y,ry,w,s]}
  // a stranded trunk on the bar below the mall
  {const[x,y,ry]=spots[1652];b.at(x,y+.42,18,ry+.5,()=>{b.tube([[0,-.1,-2.6],[.1,.12,-.6],[0,.2,1.2],[.25,.55,2.5]],.13,'#8a7d69','matte',7,true).tube([[.05,.2,.9],[-.5,.7,1.6]],.05,'#8a7d69','matte',5)})}

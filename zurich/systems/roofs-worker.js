@@ -50,7 +50,10 @@ self.onmessage=({data:{id,pos,uv,wall,G,streets}})=>{const big=new Out(),fine=ne
    else if(lev&&my>hiY-.2&&len>2.5){const t=add(a,y,.09),t1=add(b,y,.09);fine.quad(add(add(a,o,-.16),y,-.03),add(add(b,o,-.16),y,-.03),t1,t,clay,5,len,.1);fine.quad(t,t1,add(add(b,o,.16),y,-.03),add(add(a,o,.16),y,-.03),clay,5,len,.1)}
    else if(!lev&&len>1){const x=add(a,o,.03),z=add(b,o,.03);fine.quad(add(x,y,.05),add(z,y,.05),add(z,y,-.17),add(x,y,-.17),cl===1?hex(0x5d4a3a):met)}}
   // the official roofs are sheets seen only from above: boards under the eaves, ceilings and posts under open roofs
-  if(cl<9)for(const f of F){if(!f.up||f.n[1]<.2||f.flat&&cl!==8)continue;const O=cl===8?big:fine,col=cl===8&&f.flat?hex(0xb9b7ae):cl===1||cl===8?hex(0x7a6048):hex(0xb3a48c);
+  // a flat roof that reaches out past its walls needs a ceiling too, else its edge hangs in the air like a loose bar
+  const foot=[];for(const t of W){const v=[V(t,0),V(t,1),V(t,2)];let L=.3,m=null;for(let k=0;k<3;k++){const p=v[k],r=v[(k+1)%3],l=Math.hypot(r[0]-p[0],r[2]-p[2]);if(l>L){L=l;m=[p[0],p[2],r[0]-p[0],r[2]-p[2]]}}if(m)foot.push(m)}
+  const juts=f=>(flatE.get(f)||[]).some(([a,b,len])=>{if(len<2.5)return false;const x=(a[0]+b[0])/2,z=(a[2]+b[2])/2;return!foot.some(([p,r,c,d])=>{const q=Math.max(0,Math.min(1,((x-p)*c+(z-r)*d)/(c*c+d*d||1)));return Math.hypot(p+c*q-x,r+d*q-z)<1})});
+  if(cl<9)for(const f of F){if(!f.up||f.n[1]<.2||f.flat&&cl!==8&&!juts(f))continue;const O=cl===8?big:fine,col=cl===8&&f.flat?hex(0xb9b7ae):cl===1||cl===8?hex(0x7a6048):hex(0xb3a48c);
    for(const t of f.T){const v=t.v.map(p=>[p[0],p[1]-.09,p[2]]);O.tri(v[0],v[2],v[1],col,f.flat?0:4,t.q[0],t.q[2],t.q[1])}}
   if(cl===8&&G){const at=[],road=(x,z)=>streets.some(s=>{for(let k=0;k+3<s.p.length;k+=2){const a=s.p[k],b=s.p[k+1],c=s.p[k+2]-a,d=s.p[k+3]-b,q=Math.max(0,Math.min(1,((x-a)*c+(z-b)*d)/(c*c+d*d||1)));if(Math.hypot(a+c*q-x,b+d*q-z)<s.w/2+.4)return true}return false});
    for(const[key,L]of E){if(L.length!==1||up.has(key))continue;const A=T[L[0][0]],a=A.v[L[0][1]],b=A.v[(L[0][1]+1)%3],c=A.v[(L[0][1]+2)%3],dx=b[0]-a[0],dz=b[2]-a[2],l=Math.hypot(dx,dz);if(!A.f.up||A.n[1]<.2||A.f.A<6||l<2)continue;

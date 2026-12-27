@@ -11,7 +11,7 @@ async build(ctx,kit){const b=new kit.Builder(),root=new kit.THREE.Group(),r=kit.
  P(VP[0],VP[1],PI-147*PI/180,()=>{b.cyl(0,-.6,0,2.9,2.9,.66,'#9a958a','stone',28).cyl(0,.05,0,.55,.42,.9,ST,'stone',10).cyl(0,.9,0,.62,.8,.12,ST,'stone',24);
   // tilted half-round plate, its straight edge towards the reader
   b.at(0,1.2,0,PI,()=>{const H=[];for(let i=0;i<=24;i++){const a=i/24*PI;H.push([Math.cos(a)*1.15,Math.sin(a)*1.15-.45])}b.slab(H,0,.12,ST,'stone').slab(H.map(p=>[p[0]*.93,(p[1]+.45)*.93-.41]),.02,.02,BR,'metal');
-   for(const[n,d,m]of PEAK){const t=(d-147)*PI/180*1.25;b.at(0,-.4,.025,0,()=>{b.box(0,.12,0,.012,.24,.01,'#e9d9a8','metal').at(0,.68,.012,PI/2*0,()=>b.text(`${n} ${m}`,0,0,0,{size:.05,color:'#fff1c4',weight:600,pad:.1}),1,0,PI/2)},1,0,-t)}
+   for(const[n,d,m]of PEAK){const t=(d-147)*PI/180*1.7;b.at(0,-.4,.025,0,()=>{b.box(0,.12,0,.012,.24,.01,'#e9d9a8','metal').at(0,.71,.012,0,()=>b.text(`${n} ${m}`,0,0,0,{size:.05,color:"#fff6d8",weight:700,pad:.1,glow:.35}),1,0,PI/2)},1,0,-t)}
   },1,-1.12);
   // low half-round parapet on the view side
   for(let i=0;i<9;i++){const a=(i-4)*.27;b.at(Math.sin(a)*2.75,0,Math.cos(a)*2.75,a,()=>b.box(0,-.6,0,.78,1.12,.32,ST,'stone').box(0,.52,0,.8,.1,.42,'#bdb8ab','stone'))}

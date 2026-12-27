@@ -17,7 +17,7 @@ const std=o=>new THREE.MeshStandardMaterial({vertexColors:true,...o});
 export const MAT={
  matte:patch(std({roughness:.88}),{color:'diffuseColor.rgb*=.93+.1*n3(wp*2.3);'}),
  stone:patch(std({roughness:.92}),{color:'diffuseColor.rgb*=.84+.2*n3(wp*vec3(.9,1.7,.9))+.08*n3(wp*7.);'}),
- brick:patch(std({roughness:.9}),{color:`{vec2 q=vec2(abs(wn.x)>abs(wn.z)?wp.z:wp.x,wp.y)*vec2(4.,13.);q.x+=step(1.,mod(q.y,2.))*.5;vec2 f=abs(fract(q)-.5);float far=clamp(1.-length(wp-cameraPosition)/60.,0.,1.);diffuseColor.rgb*=.86+.24*h31(vec3(floor(q),1.));diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.66,.62,.56),max(step(.47,f.x),step(.42,f.y))*.6*far);}`}),
+ brick:patch(std({roughness:.9}),{color:`{vec2 q=vec2(abs(wn.x)>abs(wn.z)?wp.z:wp.x,wp.y)*vec2(4.,13.);q.x+=step(1.,mod(q.y,2.))*.5;vec2 f=abs(fract(q)-.5);vec3 dp=fwidth(wp);vec2 px=max(vec2(max(dp.x,dp.z)*4.,dp.y*13.),vec2(.001));float far=1.-smoothstep(.3,1.1,max(px.x,px.y));diffuseColor.rgb*=mix(.98,.86+.24*h31(vec3(floor(q),1.)),far);vec2 mo=smoothstep(vec2(.47,.42)-px*.5,vec2(.47,.42)+px*.5,f);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.66,.62,.56),mix(.13,max(mo.x,mo.y)*.6,far));}`}),
  tile:patch(std({roughness:.85}),{color:`{float far=clamp(1.-length(wp-cameraPosition)/90.,0.,1.);float r=wp.y*7.;diffuseColor.rgb*=.86+.22*h31(vec3(floor(r),floor((wp.x+wp.z)*4.+step(1.,mod(r,2.))*.5),1.));diffuseColor.rgb*=1.-.35*far*smoothstep(.8,1.,fract(r));}`}),
  wood:patch(std({roughness:.8}),{color:'diffuseColor.rgb*=.82+.3*n3(wp*vec3(9.,1.2,9.));'}),
  metal:patch(std({roughness:.38,metalness:.75}),{}),

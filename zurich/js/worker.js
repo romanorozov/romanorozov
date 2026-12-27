@@ -1,3 +1,4 @@
+import {deckY} from '../landmarks/toni-deck.js';
 import {POSTS,UNDER} from './canopies.js';
 import {smooth} from './smooth.js';
 import {paint,onSquare} from './paint.js';
@@ -15,7 +16,7 @@ async function load(cx,cz){const k=cx+'_'+cz;if(B.has(k))return B.get(k);const p
  for(let i=0;i<H.length;i++)H[i]=H[i]*.02+h.tmin;
  // levelled places
  for(const[x,z,r0,r1,y,only]of LEVELS){const lx=x-cx*K,lz=z-cz*K;if(lx<-r1||lz<-r1||lx>K+r1||lz>K+r1)continue;const st=K/(N-1),i0=Math.max(0,Math.ceil((lx-r1)/st)),i1=Math.min(N-1,Math.floor((lx+r1)/st)),j0=Math.max(0,Math.ceil((lz-r1)/st)),j1=Math.min(N-1,Math.floor((lz+r1)/st));for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){const d=Math.hypot(i*st-lx,j*st-lz);if(d>r1)continue;const q=j*N+i,T=y,v=H[q];if(only==='cut'&&v<T||only==='fill'&&v>T)continue;let w=d<=r0?1:1-(d-r0)/(r1-r0);w=w*w*(3-2*w);H[q]=v+(T-v)*w}}
- h.H=H;h.bv=A.bv;h.bi=A.bi;h.p=A.p;h.s=A.s;const LV=LEVELS.filter(l=>l[0]>cx*K-80&&l[0]<cx*K+K+80&&l[1]>cz*K-80&&l[1]<cz*K+K+80);grade(H,N,GS,h.r,(x,z)=>LV.some(l=>Math.hypot(x+cx*K-l[0],z+cz*K-l[1])<l[3]+2));seat(h);return h})();B.set(k,p);return p}
+ h.H=H;h.bv=A.bv;h.bi=A.bi;h.p=A.p;h.s=A.s;const LV=LEVELS.filter(l=>l[0]>cx*K-80&&l[0]<cx*K+K+80&&l[1]>cz*K-80&&l[1]<cz*K+K+80);grade(H,N,GS,h.r,h.a,(x,z)=>LV.some(l=>Math.hypot(x+cx*K-l[0],z+cz*K-l[1])<l[3]+2));seat(h);return h})();B.set(k,p);return p}
 const hs=(H,x,z)=>{x=Math.max(0,Math.min(N-1.001,x/GS));z=Math.max(0,Math.min(N-1.001,z/GS));const i=x|0,j=z|0,f=x-i,g=z-j,q=j*N+i;return(H[q]*(1-f)+H[q+1]*f)*(1-g)+(H[q+N]*(1-f)+H[q+N+1]*f)*g};
 // Houses on a slope: the high ground hidden inside a house must not spill out through the wall on its low side (the grid is only 2.5 m fine).
 // Grid points just inside such a wall, or right at it, come down to the ground in front of it, never below the foot of the house.
@@ -35,6 +36,9 @@ function terrain(h,ox,oz){const n=101,s=n+2,P=new Float32Array(s*s*3),Nn=new Int
  return{pos:P,nor:Nn,idx:new Uint16Array(I)}}
 // wall colours by building kind (0 homes,1 old town,2 office,3 industry,4 house,5 church,6 shed,7 public,8 open roof,9 tower/tank,10 glasshouse)
 const PAL={0:[0xe9e1cf,0xdfd3b8,0xe8dcc4,0xd9d6cc,0xe6d9c9,0xcfc9bb,0xe3c9a8,0xd8cdbf,0xc9ccc4,0xeee9dd,0xd6b99a,0xc4b8a6],1:[0xeadfc8,0xe2c99a,0xdcb98a,0xe9d9c0,0xcfd3c4,0xd9b7a0,0xf0e9da,0xc9c2b0,0xb9c3b8,0xe4d2a4,0xc98f73,0xdfe0d8],2:[0x9aa3a8,0xb9bcb8,0x8a9298,0xc7c5bd,0x7e8a90,0xd2cfc6,0xa59f94],3:[0xb5aea2,0xa35f48,0x9a958c,0xc2bfb6,0x8f6a56,0xaab0b2],4:[0xefeae0,0xe8dcc4,0xe3cfa6,0xf2efe8,0xd8c4a8,0x9b7a58,0xdedbd2],5:[0xd8d2c2,0xcbbfa6,0xe6e0d2,0xb9ad98],6:[0xb8b2a6,0x8d7a64,0xcac6bc,0x7d6a55],7:[0xdcd8cd,0xcbc3b0,0xe4d8bb,0xb5b3ab,0xc9a98a],8:[0xaaa9a4],9:[0xb0aca4],10:[0xd5e2e0]};
+// roof colours seen on aerial pictures where the register's kind of house misleads
+const ROOF={E9A9E10A:0x4b4c50}; // Bahnhof Enge: slate
+const KIND={'88CA6D29':10}; // Voliere Seebach: an aviary, light cages instead of garage doors
 const RP=[0x9c5a42,0x8d4d3a,0xa8644a,0x7c4a3c,0x94604c,0x6e5147],RF=[0x8b8a85,0x9d9b93,0x787a78,0xa7a398,0x7d8a6a,0x6f7f5e];
 /** Undersides and posts of an open roof: tri = its triangles, ends with [a,c,d,nx,ny,nz,null,kind] pushed on; kind 1 underside, 2 post */
 function canopy(h,tri,id,g,ev){const wall=tri.filter(t=>t[6]),lim=wall.map(w=>[Math.min(w[0][1],w[1][1],w[2][1]),Math.max(w[0][1],w[1][1],w[2][1]),Math.min(w[0][2],w[1][2],w[2][2]),Math.max(w[0][2],w[1][2],w[2][2]),Math.max(w[0][0],w[1][0],w[2][0])]),roof=tri.filter(t=>!t[6]&&t[4]>.5),bare=[];
@@ -53,8 +57,15 @@ function canopy(h,tri,id,g,ev){const wall=tri.filter(t=>t[6]),lim=wall.map(w=>[M
  for(const u of line(u0,u1))for(const w of line(v0,v1)){const x=u*ux-w*uz,z=u*uz+w*ux,y=over(x,z);if(y===null||n>150||x<0||z<0||x>=K||z>=K)continue;if(way.some(s=>{const t=Math.max(0,Math.min(1,((x-s[0])*s[2]+(z-s[1])*s[3])/(s[2]*s[2]+s[3]*s[3]||1)));return Math.hypot(s[0]+s[2]*t-x,s[1]+s[3]*t-z)<s[4]}))continue;
   const lo=hs(h.H,x,z)-.2,hi=y-.2;if(hi-lo<2||hi-lo>9.5)continue;n++;const e=hi-lo>5?.14:.08,c=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([a,b])=>[x+(a*ux-b*uz)*e,z+(a*uz+b*ux)*e]);
   for(let i=0;i<4;i++){const a=c[i],b=c[(i+1)%4],nx=(a[0]+b[0])/2-x,nz=(a[1]+b[1])/2-z,l=Math.hypot(nx,nz),A=[a[0],lo,a[1]],B=[b[0],lo,b[1]],C=[b[0],hi,b[1]],D=[a[0],hi,a[1]];tri.push([A,C,B,nx/l,0,nz/l,null,2],[A,D,C,nx/l,0,nz/l,null,2])}}}
+// Flat roofs that reach out past the walls are one thin sheet in the survey: their free edges get a fascia, so they look built
+function rim(tri){const R=tri.filter(t=>!t[6]&&!t[7]&&t[4]>.985);if(!R.length||R.length>300)return;const E=new Map(),k=p=>Math.round(p[0]*10)+','+Math.round(p[1]*10)+','+Math.round(p[2]*10);
+ for(const t of tri){if(t[6]||t[7])continue;for(let i=0;i<3;i++){const a=t[i],c=t[(i+1)%3],A=k(a),C=k(c),q=A<C?A+C:C+A,e=E.get(q);if(e)e.n++;else E.set(q,{n:1,a,c,d:t[(i+2)%3],f:t[4]>.985})}}
+ const F=[...new Set(tri.map(t=>t[6]).filter(Boolean))];
+ for(const{n,a,c,d,f}of E.values()){if(n>1||!f)continue;let nx=c[2]-a[2],nz=a[0]-c[0];const l=Math.hypot(nx,nz);if(l<.6)continue;nx/=l;nz/=l;if(nx*(d[0]-a[0])+nz*(d[2]-a[2])>0){nx=-nx;nz=-nz}
+  const x=(a[0]+c[0])/2,z=(a[2]+c[2])/2;let m=9;for(const g of F){const u=x*g.az-z*g.ax;if(u>g.u0-.3&&u<g.u1+.3)m=Math.min(m,Math.abs(x*g.ax+z*g.az-g.k))}if(m<.35)continue;
+  const A=[a[0],a[1]-.24,a[2]],C=[c[0],c[1]-.24,c[2]];const w=(a[2]-c[2])*nx+(c[0]-a[0])*nz<0;tri.push(...(w?[[a,C,c,nx,0,nz,null,1],[a,A,C,nx,0,nz,null,1]]:[[a,c,C,nx,0,nz,null,1],[a,C,A,nx,0,nz,null,1]]))}}
 function buildings(h,ox,oz,hide){const Q=[],P=[],Nn=[],U=[],W=[],C=[],S=[],info=[];const v=h.bv,ix=h.bi;
- for(const b of h.b){const[vs,ts,nw,nr,cx,cz,y0,y1,ev,g,cl,lv,fc,rc,id]=b;if(cx<ox||cx>=ox+T||cz<oz||cz>=oz+T)continue;
+ for(const b of h.b){const[vs,ts,nw,nr,cx,cz,y0,y1,ev,g,cl0,lv,fc,rc,id]=b,cl=KIND[id]??cl0;if(cx<ox||cx>=ox+T||cz<oz||cz>=oz+T)continue;
   const wx=cx+h.cx*K,wz=cz+h.cz*K;const hid=hide.some(q=>q.id?id.startsWith(q.id):q.x!=null&&Math.hypot(q.x-wx,q.z-wz)<q.r);
   const s=rnd(id+cl),s2=rnd(id+'r'),pal=PAL[cl]||PAL[0],wc=fc||pal[s*pal.length|0],pt=q=>{const o=(vs+ix[q])*3;return[v[o]/50-100,v[o+1]/50+h.by,v[o+2]/50-100]};
   const faces=new Map(),tri=[];const e0=ts*3;
@@ -64,6 +75,7 @@ function buildings(h,ox,oz,hide){const Q=[],P=[],Nn=[],U=[],W=[],C=[],S=[],info=
    let f=null;if(t<nw||Math.abs(ny)<.08){const q=Math.hypot(nx,nz)||1,ax=nx/q,az=nz/q,k0=ax*a[0]+az*a[2];let fd=.35;for(const g of faces.values())if(g.ax*ax+g.az*az>.996){const e=Math.max(Math.abs(g.ax*a[0]+g.az*a[2]-g.k),Math.abs(g.ax*c[0]+g.az*c[2]-g.k),Math.abs(g.ax*d[0]+g.az*d[2]-g.k));if(e<fd){fd=e;f=g}}if(!f)faces.set(faces.size,f={ax,az,k:k0,u0:1e9,u1:-1e9,lo:1e9});for(const p of[a,c,d]){const u=p[0]*f.az-p[2]*f.ax;f.u0=Math.min(f.u0,u);f.u1=Math.max(f.u1,u);f.lo=Math.min(f.lo,p[1]);(f.pts??=[]).push(u,p[1])}}
    tri.push([a,c,d,nx,ny,nz,f])}
   if(!hid&&(POSTS.has(id)||UNDER.has(id)))canopy(h,tri,id,g,ev);
+  if(!hid)rim(tri);
   // height of each wall: the lower of its two upper corners (eaves for a gable)
   for(const f of faces.values()){const top=U=>{let m=-1e9;for(let i=0;i<f.pts.length;i+=2)if(Math.abs(f.pts[i]-U)<.4)m=Math.max(m,f.pts[i+1]);return m};f.top=Math.min(top(f.u0),top(f.u1));
    // a side whose street lies a storey or more below the house's own ground gets that storey: doors stand on the street
@@ -71,10 +83,10 @@ function buildings(h,ox,oz,hide){const Q=[],P=[],Nn=[],U=[],W=[],C=[],S=[],info=
    // height of the street at both ends of the wall, from the storey line: doors, plinths and shop fronts follow it (facade.glsl)
    f.s=[0,0];if(f.u1-f.u0>1.7&&f.lo<g+3)f.s=[f.u0+.4,f.u1-.4].map(u=>Math.round(Math.max(-1,Math.min(1,(hs(h.H,(f.k+1.4)*f.ax+u*f.az,(f.k+1.4)*f.az-u*f.ax)-f.g)/8))*127))}
   for(const[a,c,d,nx,ny,nz,f,kd]of tri){if(f&&!f.p){f.p=a}
-   if(hid)continue;const roof=!f,col=kd?(kd===1?0xb9b6ae:0x8f9497):roof?(rc||(Math.abs(ny)<.985&&cl!==2&&cl!==3||cl===5?RP[s2*RP.length|0]:RF[s2*RF.length|0])):wc;
+   if(hid)continue;const roof=!f,col=kd?(kd===1?0xb9b6ae:0x8f9497):roof?(ROOF[id]||rc||(Math.abs(ny)<.985&&cl!==2&&cl!==3||cl===5?RP[s2*RP.length|0]:RF[s2*RF.length|0])):wc;
    for(const p of[a,c,d]){P.push(p[0],p[1],p[2]);Nn.push(nx*127,ny*127,nz*127,0);
     if(roof){const q=Math.hypot(nx,nz);if(q<.05)U.push(p[0],p[2]);else U.push((p[0]*nz-p[2]*nx)/q,p[1]/q);W.push(-1,Math.abs(ny),s2,cl);Q.push(0,0,0,0)}
-    else{U.push(p[0]*f.az-p[2]*f.ax-f.u0,p[1]-f.g);W.push(f.u1-f.u0,Math.max(2.2,f.top-f.g),s,cl);Q.push(f.s[0],f.s[1],0,0)}
+    else{U.push(p[0]*f.az-p[2]*f.ax-f.u0,p[1]-f.g);W.push(f.u1-f.u0,Math.max(2.2,f.top-f.g),Math.round(s*4095)/4095,cl);Q.push(f.s[0],f.s[1],0,0)}
     C.push(col>>16&255,col>>8&255,col&255,255)}}
   for(const f of faces.values())if(f.p&&f.lo<g+3&&f.u1-f.u0>.25&&cl!==8){const k=f.ax*f.p[0]+f.az*f.p[2];info.push(k*f.ax+f.u0*f.az,k*f.az-f.u0*f.ax,k*f.ax+f.u1*f.az,k*f.az-f.u1*f.ax)}}
  return{pos:new Float32Array(P),nor:new Int8Array(Nn),uv:new Float32Array(U),wall:new Float32Array(W),slope:new Int8Array(Q),col:new Uint8Array(C),solid:new Float32Array(info)}}
@@ -93,15 +105,18 @@ function kerbs(h,ox,oz){cutKerbs(h);const P=[],I=[];for(const k of h.k){const n=
 // Bridge decks whose ends stand on the slope of a cutting: lift them to the street and reach out to it. Runs once a block.
 // Footbridges that a landmark builds itself, with their stairs: [x,z,radius] around both ends; the flat deck of the map is left out.
 const BUILT=[[-419,-860,14],[-481,-713,14]]; // Negrellisteg (landmarks/europaallee.js)
-function liftBridges(h){if(h.lifted)return;h.lifted=true;h.r=h.r.filter(r=>{if(!(r[3]&1)||r[0]<9||r[0]>14)return true;const p=r[4],near=(i)=>BUILT.some(b=>Math.hypot(p[i]+h.cx*K-b[0],p[i+1]+h.cz*K-b[1])<b[2]);return!(near(0)&&near(p.length-2))});for(const r of h.r)if(r[3]&1&&r[0]<15){let n=0;for(let i=0;i<r[4].length;i+=2)n+=onSquare(r[4][i]+h.cx*K,r[4][i+1]+h.cz*K);if(n*2>r[4].length*.7)r[3]&=~1}const B=h.r.filter(r=>(r[3]&1)&&r[0]!==16&&r[0]!==17&&r[4].length>3),N=new Map(),key=(p,i)=>Math.round(p[i*2])+','+Math.round(p[i*2+1]);
+function liftBridges(h){if(h.lifted)return;h.lifted=true;for(const r of h.r)if(r[3]&1&&r[0]<=15)r[5]=r[5].map((y,i)=>deckY(r[4][i*2]+h.cx*K,r[4][i*2+1]+h.cz*K)??y); // Hardbrücke: surveyed heights
+ h.r=h.r.filter(r=>{if(!(r[3]&1)||r[0]<9||r[0]>14)return true;const p=r[4],near=(i)=>BUILT.some(b=>Math.hypot(p[i]+h.cx*K-b[0],p[i+1]+h.cz*K-b[1])<b[2]);return!(near(0)&&near(p.length-2))});for(const r of h.r)if(r[3]&1&&r[0]<15){let n=0;for(let i=0;i<r[4].length;i+=2)n+=onSquare(r[4][i]+h.cx*K,r[4][i+1]+h.cz*K);if(n*2>r[4].length*.7)r[3]&=~1}const B=h.r.filter(r=>(r[3]&1)&&r[0]!==16&&r[0]!==17&&r[4].length>3),N=new Map(),key=(p,i)=>Math.round(p[i*2])+','+Math.round(p[i*2+1]);
  // a track or lane that ends on another deck takes the height of that deck
  const onDeck=(x,z,self)=>{let b=-1e9,bd=1.5;for(const r of B){if(r===self)continue;const p=r[4];for(let i=0;i+3<p.length;i+=2){const dx=p[i+2]-p[i],dz=p[i+3]-p[i+1],s=Math.max(0,Math.min(1,((x-p[i])*dx+(z-p[i+1])*dz)/(dx*dx+dz*dz||1))),d=Math.hypot(p[i]+dx*s-x,p[i+1]+dz*s-z);if(d<bd){bd=d;b=r[5][i/2]+(r[5][i/2+1]-r[5][i/2])*s}}}return b};
  const nd=k=>{let v=N.get(k);if(!v)N.set(k,v={e:[]});return v};B.forEach(r=>{const p=r[4],n=p.length/2;let l=0;for(let i=1;i<n;i++)l+=Math.hypot(p[i*2]-p[i*2-2],p[i*2+1]-p[i*2-1]);const a=nd(key(p,0)),b=nd(key(p,n-1));a.e.push([b,l,r,0]);b.e.push([a,l,r,1])});
- for(const v of N.values()){const[,,r,s]=v.e[0],p=r[4],n=p.length/2,i=s?n-1:0,j=s?n-2:1,x=p[i*2],z=p[i*2+1];v.y=r[5][i];if(v.e.length>1)continue;v.end=true;{const y=onDeck(x,z,r);if(y>v.y+.8){v.y=y;v.up=true;continue}}let dx=x-p[j*2],dz=z-p[j*2+1];const l=Math.hypot(dx,dz)||1;let m=v.y,at=0;for(let d=2;d<=14;d+=2){const X=x+dx/l*d,Z=z+dz/l*d;if(X<0||Z<0||X>K||Z>K)break;const q=hs(h.H,X,Z);if(q>m+.15){m=q;at=d}}if((m-v.y>.8||m-v.y>.4&&at<=8)&&m-v.y<9){v.up=true;v.y=m;v.out=[x+dx/l*at,z+dz/l*at]}}
+ for(const v of N.values()){const[,,r,s]=v.e[0],p=r[4],n=p.length/2,i=s?n-1:0,j=s?n-2:1,x=p[i*2],z=p[i*2+1];v.y=r[5][i];if(v.e.length>1)continue;v.end=true;{const y=onDeck(x,z,r);if(y>v.y+.8){v.y=y;v.up=true;continue}}let dx=x-p[j*2],dz=z-p[j*2+1];const l=Math.hypot(dx,dz)||1;let m=v.y,at=0;for(let d=2;d<=14;d+=2){const X=x+dx/l*d,Z=z+dz/l*d;if(X<0||Z<0||X>K||Z>K)break;const q=hs(h.H,X,Z);if(q>m+.15){m=q;at=d}}if((m-v.y>.8||m-v.y>.4&&at<=8)&&m-v.y<9){v.up=true;v.y=m;v.out=[x+dx/l*at,z+dz/l*at]}
+  // an end that hangs over a dip: a short piece on to the nearest ground of its height, if a plain way (no stairs) goes on there
+  else if(r[0]<13&&v.y-hs(h.H,x,z)>.6){let ok=false,st=false;for(const w of h.r){if(w[3]&1)continue;const p=w[4],m=p.length-2;if(Math.hypot(p[0]-x,p[1]-z)<1.5||Math.hypot(p[m]-x,p[m+1]-z)<1.5)w[0]===13?st=true:ok=true}if(ok&&!st)find:for(let d=1.5;d<=8;d+=1)for(const t of[0,.4,-.4,.8,-.8]){const c=Math.cos(t),s=Math.sin(t),X=x+(dx*c-dz*s)/l*d,Z=z+(dx*s+dz*c)/l*d;if(X>0&&Z>0&&X<K&&Z<K&&Math.abs(hs(h.H,X,Z)-v.y)<.3){v.on=[X,Z,hs(h.H,X,Z)];break find}}}}
  for(let t=0;t<40;t++)for(const v of N.values())if(!v.end){let s=0,w=0;for(const[o,l]of v.e){const q=1/Math.max(1,l);s+=o.y*q;w+=q}v.y=s/w}
  const seen=new Set();const reach=v=>{const st=[v];while(st.length){const q=st.pop();if(seen.has(q))continue;seen.add(q);for(const[o]of q.e)st.push(o)}};for(const v of N.values())if(v.up)reach(v);
- for(const r of B){let p=r[4],y=r[5],n=p.length/2;const a=N.get(key(p,0)),b=N.get(key(p,n-1));if(!seen.has(a))continue;const D=[0];for(let i=1;i<n;i++)D.push(D[i-1]+Math.hypot(p[i*2]-p[i*2-2],p[i*2+1]-p[i*2-1]));r[5]=y=y.map((v,i)=>Math.max(v,a.y+(b.y-a.y)*D[i]/(D[n-1]||1)));
-  if(a.out){r[4]=p=[...a.out,...p];r[5]=y=[a.y,...y]}if(b.out){r[4]=[...p,...b.out];r[5]=[...y,b.y]}}}
+ for(const r of B){let p=r[4],y=r[5],n=p.length/2;const a=N.get(key(p,0)),b=N.get(key(p,n-1));const tip=()=>{if(a.on){r[4]=[a.on[0],a.on[1],...r[4]];r[5]=[a.on[2],...r[5]]}if(b.on){r[4]=[...r[4],b.on[0],b.on[1]];r[5]=[...r[5],b.on[2]]}};if(!seen.has(a)){tip();continue}const D=[0];for(let i=1;i<n;i++)D.push(D[i-1]+Math.hypot(p[i*2]-p[i*2-2],p[i*2+1]-p[i*2-1]));r[5]=y=y.map((v,i)=>Math.max(v,a.y+(b.y-a.y)*D[i]/(D[n-1]||1)));
+  if(a.out){r[4]=p=[...a.out,...p];r[5]=y=[a.y,...y]}if(b.out){r[4]=[...p,...b.out];r[5]=[...y,b.y]}tip()}}
 // The low bridges over the Limmat arch up to 2.6 m, so that the boats pass under them (landmarks/altstadt-bridges-data.js holds the same heights).
 const arch=(p,y,A,B)=>{const n=y.length,D=[0];for(let i=1;i<n;i++)D.push(D[i-1]+Math.hypot(p[i*2]-p[i*2-2],p[i*2+1]-p[i*2-1]));const L=D[n-1];return y.map((v,i)=>Math.max(v,Math.min(2.6,A?y[0]+.12*D[i]:9,B?y[n-1]+.12*(L-D[i]):9)))};
 function archBridges(h){if(h.arched)return;h.arched=true;for(const r of h.r){if(!(r[3]&1)||r[0]>14||r[4].length<4)continue;const p=r[4],n=p.length/2,wx=p[0]+h.cx*K,wz=p[1]+h.cz*K;if(wx<250||wx>470||wz<-660||wz>640||Math.max(...r[5])>2.9)continue;const q=[[p[0],p[1]]];for(let i=1;i<n;i++){const l=Math.hypot(p[i*2]-p[i*2-2],p[i*2+1]-p[i*2-1]),m=Math.max(1,Math.ceil(l/4));for(let e=1;e<=m;e++)q.push([p[i*2-2]+(p[i*2]-p[i*2-2])*e/m,p[i*2-1]+(p[i*2+1]-p[i*2-1])*e/m,i-1,e/m])}
